@@ -1,5 +1,3 @@
----
-
 # IS24-LB02
 
 Members of the group:
@@ -37,5 +35,3 @@ WIP
 
 ## Notable Features
 WIP
-
----
