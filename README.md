@@ -17,9 +17,7 @@ Legend:
 
 | Feature        | Status |
 |----------------|--------|
-| Complete rules | 🔴     |
-| TCP            | 🔴     |
-| RMI            | 🔴     |
+| Complete rules | 🔴     |  
 | CLI            | 🔴     |
 | GUI            | 🔴     |
 | Resilience     | 🔴     |
