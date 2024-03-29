@@ -1,5 +1,6 @@
 package server;
 
+
 import javax.smartcardio.Card;
 import java.util.List;
 
@@ -48,7 +49,6 @@ public class User {
     public void setTable(List<Card> table) {
         this.table = table;
     }
-
     public Card getObjectiveCard() { return ObjectiveCard; }
 
     public void setObjectiveCard(Card ObjectiveCard) { this.ObjectiveCard = ObjectiveCard; }
