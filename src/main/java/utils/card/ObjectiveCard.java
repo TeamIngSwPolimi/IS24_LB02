@@ -1,9 +1,6 @@
-package utils;
+package card;
 
-class ResourceCard extends GameCard {
-}
-
-class GoldCard extends GameCard {
+class ObjectiveCard extends Card {
     private Mission mission;
 
     public Mission getMission() {

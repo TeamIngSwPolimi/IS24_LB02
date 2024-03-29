@@ -1,4 +1,4 @@
-package utils;
+package mission;
 
 class PositionPointMission extends Mission {
 }

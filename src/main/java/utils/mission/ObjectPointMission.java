@@ -1,4 +1,4 @@
-package utils;
+package mission;
 
 class ObjectPointMission extends Mission {
     private String sign;

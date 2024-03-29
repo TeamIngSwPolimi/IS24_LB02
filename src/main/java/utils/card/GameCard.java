@@ -1,4 +1,4 @@
-package utils;
+package card;
 
 class GameCard extends Card {
     private String[] corners;

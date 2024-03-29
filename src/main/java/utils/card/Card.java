@@ -1,4 +1,4 @@
-package utils;
+package card;
 
 class Card {
     private boolean flipped;
