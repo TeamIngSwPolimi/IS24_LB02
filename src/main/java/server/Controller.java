@@ -1,6 +1,5 @@
 package server;
 
-import client.User;
 import client.view.View;
 
 import javax.smartcardio.Card;
@@ -12,6 +11,14 @@ public class Controller {
     private Card[] goldDeck;
     private Card[] objectiveDeck;
     private int[] shuffledIndexes;
+
+    public Controller(User player, View view, Card[] resourceDeck, Card[] goldDeck, Card[] objectiveDeck) {
+        this.player = player;
+        this.view = view;
+        this.resourceDeck = resourceDeck;
+        this.goldDeck = goldDeck;
+        this.objectiveDeck = objectiveDeck;
+    }
 
     public User getPlayer() {
         return player;
@@ -57,12 +64,8 @@ public class Controller {
         return shuffledIndexes;
     }
 
-    public void setShuffledIndexes(int[] shuffledIndexes) {
-        this.shuffledIndexes = shuffledIndexes;
-    }
-
     public int[] shuffle() {
-        int[] shuffledIndexes = new int[20]; //to be changed
+        shuffledIndexes = new int[20]; //to be changed
         // creation shuffledIndexes
         return shuffledIndexes;
     }

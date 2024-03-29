@@ -1,8 +1,8 @@
-package card;
+package utils.card;
 
-class GameCard extends Card {
-    private String[] corners;
-    private String type;
+public class GameCard extends Card {
+    protected String[] corners;
+    protected String type;
 
     public String[] getCorners() {
         return corners;

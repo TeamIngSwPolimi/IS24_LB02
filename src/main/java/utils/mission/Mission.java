@@ -1,13 +1,11 @@
-package mission;
+package utils.mission;
 
 import java.util.List;
-class Mission {
-    private int points;
-    private List<String> requirements;
+public abstract class Mission {
+    protected int points;
+    protected List<String> requirements;
 
-    public int getPoints() {
-        return points;
-    }
+    public abstract int getPoints();
 
     public List<String> getRequirements() {
         return requirements;

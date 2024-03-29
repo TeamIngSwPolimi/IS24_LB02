@@ -1,7 +1,13 @@
-package card;
+package utils.card;
 
-class ObjectiveCard extends Card {
-    private Mission mission;
+import utils.mission.Mission;
+
+public class ObjectiveCard extends Card {
+    private final Mission mission;
+
+    public ObjectiveCard(Mission mission) {
+        this.mission = mission;
+    }
 
     public Mission getMission() {
         return mission;

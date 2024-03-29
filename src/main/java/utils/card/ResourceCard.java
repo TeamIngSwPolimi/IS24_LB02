@@ -1,12 +1,8 @@
-package card;
+package utils.card;
 
-class ResourceCard extends GameCard {
-}
-
-class GoldCard extends GameCard {
-    private Mission mission;
-
-    public Mission getMission() {
-        return mission;
+public class ResourceCard extends GameCard {
+    public ResourceCard(String[] corners, String type) {
+        this.corners = corners;
+        this.type = type;
     }
 }
