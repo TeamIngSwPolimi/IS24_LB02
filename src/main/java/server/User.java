@@ -1,13 +1,21 @@
-package client;
+package server;
 
 import javax.smartcardio.Card;
 import java.util.List;
 
-class User {
+public class User {
     private String username;
     private int score;
     private Card[] hand;
     private List<Card> table;
+    private Card ObjectiveCard;
+
+    public User(String username, int score, Card[] hand, List<Card> table) {
+        this.username = username;
+        this.score = score;
+        this.hand = hand;
+        this.table = table;
+    }
 
     public String getUsername() {
         return username;
@@ -40,4 +48,8 @@ class User {
     public void setTable(List<Card> table) {
         this.table = table;
     }
+
+    public Card getObjectiveCard() { return ObjectiveCard; }
+
+    public void setObjectiveCard(Card ObjectiveCard) { this.ObjectiveCard = ObjectiveCard; }
 }

@@ -1,9 +1,9 @@
-package utils;
+package utils.card;
 
-class Card {
-    private boolean flipped;
-    private boolean placed;
-    private boolean canBePlaced;
+public class Card {
+    protected boolean flipped = false;
+    protected boolean placed = false;
+    protected boolean canBePlaced = false;
 
     public boolean getFlipped() {
         return flipped;
