@@ -1,7 +1,7 @@
-package app;
+package client;
 
-// launcher
-public class Launcher
+// application
+public class CodexNaturalisApplication
 {
     public static void main( String[] args )
     {
