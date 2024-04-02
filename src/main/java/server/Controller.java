@@ -1,8 +1,7 @@
 package server;
 
 import client.view.View;
-
-import javax.smartcardio.Card;
+import utils.card.Card;
 
 public class Controller {
     private User player;
