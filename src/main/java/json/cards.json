@@ -1,0 +1,717 @@
+{
+  "cards": {
+    "resource": [
+      {
+        "name": "mr0",
+        "type": "resource",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Front%20resource%20cards%20(1).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Back%20resource%20cards%20(1).png",
+        "resource": ["M","V","N","M"]
+      },
+      {
+        "name": "mr1",
+        "type": "resource",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Front%20resource%20cards%20(2).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Back%20resource%20cards%20(1).png",
+        "resource": ["M","M","V","N"]
+      },
+      {
+        "name": "mr2",
+        "type": "resource",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Front%20resource%20cards%20(3).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Back%20resource%20cards%20(1).png",
+        "resource": ["V","N","M","M"]
+      },
+      {
+        "name": "mr3",
+        "type": "resource",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Front%20resource%20cards%20(4).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Back%20resource%20cards%20(1).png",
+        "resource": ["N","M","M","V"]
+      },
+      {
+        "name": "mr4",
+        "type": "resource",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Front%20resource%20cards%20(5).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Back%20resource%20cards%20(1).png",
+        "resource": ["N","G","M","L"]
+      },
+      {
+        "name": "mr5",
+        "type": "resource",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Front%20resource%20cards%20(6).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Back%20resource%20cards%20(1).png",
+        "resource": ["I","M","W","N"]
+      },
+      {
+        "name": "mr6",
+        "type": "resource",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Front%20resource%20cards%20(7).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Back%20resource%20cards%20(1).png",
+        "resource": ["M","B","V","P"]
+      },
+      {
+        "name": "mr7",
+        "type": "resource",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Front%20resource%20cards%20(8).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Back%20resource%20cards%20(1).png",
+        "resource": ["V","M","N","V"]
+      },
+      {
+        "name": "mr8",
+        "type": "resource",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Front%20resource%20cards%20(9).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Back%20resource%20cards%20(1).png",
+        "resource": ["M","N","V","V"]
+      },
+      {
+        "name": "mr9",
+        "type": "resource",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Front%20resource%20cards%20(10).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Back%20resource%20cards%20(1).png",
+        "resource": ["N","V","V","M"]
+      },
+      {
+        "name": "lr0",
+        "type": "resource",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Front%20resource%20cards%20(11).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Back%20resource%20cards%20(2).png",
+        "resource": ["L","V","N","L"]
+      },
+      {
+        "name": "lr1",
+        "type": "resource",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Front%20resource%20cards%20(12).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Back%20resource%20cards%20(2).png",
+        "resource": ["L","L","V","N"]
+      },
+      {
+        "name": "lr2",
+        "type": "resource",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Front%20resource%20cards%20(13).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Back%20resource%20cards%20(2).png",
+        "resource": ["V","N","L","L"]
+      },
+      {
+        "name": "lr3",
+        "type": "resource",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Front%20resource%20cards%20(14).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Back%20resource%20cards%20(2).png",
+        "resource": ["N","L","L","V"]
+      },
+      {
+        "name": "lr4",
+        "type": "resource",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Front%20resource%20cards%20(15).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Back%20resource%20cards%20(2).png",
+        "resource": ["N","B","L","G"]
+      },
+      {
+        "name": "lr5",
+        "type": "resource",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Front%20resource%20cards%20(16).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Back%20resource%20cards%20(2).png",
+        "resource": ["M","L","I","N"]
+      },
+      {
+        "name": "lr6",
+        "type": "resource",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Front%20resource%20cards%20(17).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Back%20resource%20cards%20(2).png",
+        "resource": ["P","N","W","L"]
+      },
+      {
+        "name": "lr7",
+        "type": "resource",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Front%20resource%20cards%20(18).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Back%20resource%20cards%20(2).png",
+        "resource": ["V","V","N","L"]
+      },
+      {
+        "name": "lr8",
+        "type": "resource",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Front%20resource%20cards%20(19).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Back%20resource%20cards%20(2).png",
+        "resource": ["V","V","L","N"]
+      },
+      {
+        "name": "lr9",
+        "type": "resource",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Front%20resource%20cards%20(20).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Back%20resource%20cards%20(2).png",
+        "resource": ["N","L","V","V"]
+      },
+      {
+        "name": "wr0",
+        "type": "resource",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Front%20resource%20cards%20(21).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Back%20resource%20cards%20(3).png",
+        "resource": ["W","W","N","V"]
+      },
+      {
+        "name": "wr1",
+        "type": "resource",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Front%20resource%20cards%20(22).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Back%20resource%20cards%20(3).png",
+        "resource": ["N","V","W","W"]
+      },
+      {
+        "name": "wr2",
+        "type": "resource",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Front%20resource%20cards%20(23).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Back%20resource%20cards%20(3).png",
+        "resource": ["W","N","V","W"]
+      },
+      {
+        "name": "wr3",
+        "type": "resource",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Front%20resource%20cards%20(24).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Back%20resource%20cards%20(3).png",
+        "resource": ["V","W","W","N"]
+      },
+      {
+        "name": "wr4",
+        "type": "resource",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Front%20resource%20cards%20(25).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Back%20resource%20cards%20(3).png",
+        "resource": ["N","B","W","I"]
+      },
+      {
+        "name": "wr5",
+        "type": "resource",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Front%20resource%20cards%20(26).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Back%20resource%20cards%20(3).png",
+        "resource": ["L","W","P","N"]
+      },
+      {
+        "name": "wr6",
+        "type": "resource",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Front%20resource%20cards%20(27).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Back%20resource%20cards%20(3).png",
+        "resource": ["G","N","M","W"]
+      },
+      {
+        "name": "wr7",
+        "type": "resource",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Front%20resource%20cards%20(28).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Back%20resource%20cards%20(3).png",
+        "resource": ["N","V","V","W"]
+      },
+      {
+        "name": "wr8",
+        "type": "resource",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Front%20resource%20cards%20(29).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Back%20resource%20cards%20(3).png",
+        "resource": ["N","V","V","W"]
+      },
+      {
+        "name": "wr9",
+        "type": "resource",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Front%20resource%20cards%20(30).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Back%20resource%20cards%20(3).png",
+        "resource": ["V","W","N","V"]
+      },
+      {
+        "name": "br0",
+        "type": "resource",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Front%20resource%20cards%20(31).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Back%20resource%20cards%20(4).png",
+        "resource": ["B","B","N","V"]
+      },
+      {
+        "name": "br1",
+        "type": "resource",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Front%20resource%20cards%20(32).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Back%20resource%20cards%20(4).png",
+        "resource": ["N","V","B","B"]
+      },
+      {
+        "name": "br2",
+        "type": "resource",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Front%20resource%20cards%20(33).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Back%20resource%20cards%20(4).png",
+        "resource": ["B","B","N","V"]
+      },
+      {
+        "name": "br3",
+        "type": "resource",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Front%20resource%20cards%20(34).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Back%20resource%20cards%20(4).png",
+        "resource": ["V","B","B","N"]
+      },
+      {
+        "name": "br4",
+        "type": "resource",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Front%20resource%20cards%20(35).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Back%20resource%20cards%20(4).png",
+        "resource": ["N","G","B","W"]
+      },
+      {
+        "name": "br5",
+        "type": "resource",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Front%20resource%20cards%20(36).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Back%20resource%20cards%20(4).png",
+        "resource": ["P","B","M","N"]
+      },
+      {
+        "name": "br6",
+        "type": "resource",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Front%20resource%20cards%20(37).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Back%20resource%20cards%20(4).png",
+        "resource": ["B","L","N","I"]
+      },
+      {
+        "name": "br7",
+        "type": "resource",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Front%20resource%20cards%20(38).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Back%20resource%20cards%20(4).png",
+        "resource": ["B","N","V","V"]
+      },
+      {
+        "name": "br8",
+        "type": "resource",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Front%20resource%20cards%20(39).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Back%20resource%20cards%20(4).png",
+        "resource": ["V","V","B","N"]
+      },
+      {
+        "name": "br9",
+        "type": "resource",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Front%20resource%20cards%20(40).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/resource/Back%20resource%20cards%20(4).png",
+        "resource": ["N","B","V","V"]
+      }
+    ],
+    "gold": [
+      {
+        "name": "mg0",
+        "type": "gold",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Front%20gold%20cards%20(1).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Back%20gold%20cards%20(1).png",
+        "resource": ["N","V","I","V"]
+      },
+      {
+        "name": "mg1",
+        "type": "gold",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Front%20gold%20cards%20(2).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Back%20gold%20cards%20(1).png",
+        "resource": ["V","I","V","N"]
+      }
+    ,
+      {
+        "name": "mg2",
+        "type": "gold",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Front%20gold%20cards%20(3).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Back%20gold%20cards%20(1).png",
+        "resource": ["P","V","N","V"]
+      },
+      {
+        "name": "mg3",
+        "type": "gold",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Front%20gold%20cards%20(4).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Back%20gold%20cards%20(1).png",
+        "resource": ["V","V","V","N"]
+      },
+      {
+        "name": "mg4",
+        "type": "gold",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Front%20gold%20cards%20(5).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Back%20gold%20cards%20(1).png",
+        "resource": ["V","V","N","V"]
+      },
+      {
+        "name": "mg5",
+        "type": "gold",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Front%20gold%20cards%20(6).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Back%20gold%20cards%20(1).png",
+        "resource": ["V","N","V","V"]
+      },
+      {
+        "name": "mg6",
+        "type": "gold",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Front%20gold%20cards%20(7).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Back%20gold%20cards%20(1).png",
+        "resource": ["V","N","N","I"]
+      },
+      {
+        "name": "mg7",
+        "type": "gold",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Front%20gold%20cards%20(8).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Back%20gold%20cards%20(1).png",
+        "resource": ["G","V","N","N"]
+      },
+      {
+        "name": "mg8",
+        "type": "gold",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Front%20gold%20cards%20(9).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Back%20gold%20cards%20(1).png",
+        "resource": ["N","P","V","N"]
+      },
+      {
+        "name": "mg9",
+        "type": "gold",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Front%20gold%20cards%20(10).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Back%20gold%20cards%20(1).png",
+        "resource": ["V","N","N","V"]
+      },
+      {
+        "name": "lg0",
+        "type": "gold",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Front%20gold%20cards%20(11).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Back%20gold%20cards%20(2).png",
+        "resource": ["G","V","N","V"]
+      },
+      {
+        "name": "lg1",
+        "type": "gold",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Front%20gold%20cards%20(12).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Back%20gold%20cards%20(2).png",
+        "resource": ["V","P","V","N"]
+      },
+      {
+        "name": "lg2",
+        "type": "gold",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Front%20gold%20cards%20(13).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Back%20gold%20cards%20(2).png",
+        "resource": ["V","N","V","I"]
+      },
+      {
+        "name": "lg3",
+        "type": "gold",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Front%20gold%20cards%20(14).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Back%20gold%20cards%20(2).png",
+        "resource": ["N","V","V","N"]
+      },
+      {
+        "name": "lg4",
+        "type": "gold",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Front%20gold%20cards%20(15).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Back%20gold%20cards%20(2).png",
+        "resource": ["V","V","N","V"]
+      },
+      {
+        "name": "lg5",
+        "type": "gold",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Front%20gold%20cards%20(16).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Back%20gold%20cards%20(2).png",
+        "resource": ["V","N","V","V"]
+      },
+      {
+        "name": "lg6",
+        "type": "gold",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Front%20gold%20cards%20(17).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Back%20gold%20cards%20(2).png",
+        "resource": ["V","N","N","G"]
+      },
+      {
+        "name": "lg7",
+        "type": "gold",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Front%20gold%20cards%20(18).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Back%20gold%20cards%20(2).png",
+        "resource": ["P","V","N","N"]
+      },
+      {
+        "name": "lg8",
+        "type": "gold",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Front%20gold%20cards%20(19).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Back%20gold%20cards%20(2).png",
+        "resource": ["N","I","V","N"]
+      },
+      {
+        "name": "lg9",
+        "type": "gold",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Front%20gold%20cards%20(20).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Back%20gold%20cards%20(2).png",
+        "resource": ["V","V","N","N"]
+      },
+      {
+        "name": "wg0",
+        "type": "gold",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Front%20gold%20cards%20(21).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Back%20gold%20cards%20(3).png",
+        "resource": ["I","V","N","V"]
+      },
+      {
+        "name": "wg1",
+        "type": "gold",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Front%20gold%20cards%20(22).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Back%20gold%20cards%20(3).png",
+        "resource": ["N","V","P","V"]
+      },
+      {
+        "name": "wg2",
+        "type": "gold",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Front%20gold%20cards%20(23).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Back%20gold%20cards%20(3).png",
+        "resource": ["V","N","V","G"]
+      },
+      {
+        "name": "wg3",
+        "type": "gold",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Front%20gold%20cards%20(24).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Back%20gold%20cards%20(3).png",
+        "resource": ["V","V","V","N"]
+      },
+      {
+        "name": "wg4",
+        "type": "gold",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Front%20gold%20cards%20(25).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Back%20gold%20cards%20(3).png",
+        "resource": ["V","N","V","V"]
+      },
+      {
+        "name": "wg5",
+        "type": "gold",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Front%20gold%20cards%20(26).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Back%20gold%20cards%20(3).png",
+        "resource": ["N","V","V","V"]
+      },
+      {
+        "name": "wg6",
+        "type": "gold",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Front%20gold%20cards%20(27).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Back%20gold%20cards%20(3).png",
+        "resource": ["V","N","N","P"]
+      },
+      {
+        "name": "wg7",
+        "type": "gold",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Front%20gold%20cards%20(28).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Back%20gold%20cards%20(3).png",
+        "resource": ["V","I","N","N"]
+      },
+      {
+        "name": "wg8",
+        "type": "gold",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Front%20gold%20cards%20(29).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Back%20gold%20cards%20(3).png",
+        "resource": ["N","V","G","N"]
+      },
+      {
+        "name": "wg9",
+        "type": "gold",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Front%20gold%20cards%20(30).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Back%20gold%20cards%20(3).png",
+        "resource": ["N","V","V","N"]
+      },
+      {
+        "name": "bg0",
+        "type": "gold",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Front%20gold%20cards%20(31).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Back%20gold%20cards%20(4).png",
+        "resource": ["V","G","V","N"]
+      },
+      {
+        "name": "bg1",
+        "type": "gold",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Front%20gold%20cards%20(32).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Back%20gold%20cards%20(4).png",
+        "resource": ["V","N","V","P"]
+      },
+      {
+        "name": "bg2",
+        "type": "gold",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Front%20gold%20cards%20(33).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Back%20gold%20cards%20(4).png",
+        "resource": ["N","V","I","V"]
+      },
+      {
+        "name": "bg3",
+        "type": "gold",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Front%20gold%20cards%20(34).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Back%20gold%20cards%20(4).png",
+        "resource": ["V","V","V","N"]
+      },
+      {
+        "name": "bg4",
+        "type": "gold",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Front%20gold%20cards%20(35).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Back%20gold%20cards%20(4).png",
+        "resource": ["V","V","N","V"]
+      },
+      {
+        "name": "bg5",
+        "type": "gold",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Front%20gold%20cards%20(36).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Back%20gold%20cards%20(4).png",
+        "resource": ["V","N","V","V"]
+      },
+      {
+        "name": "bg6",
+        "type": "gold",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Front%20gold%20cards%20(37).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Back%20gold%20cards%20(4).png",
+        "resource": ["I","N","N","V"]
+      },
+      {
+        "name": "bg7",
+        "type": "gold",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Front%20gold%20cards%20(38).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Back%20gold%20cards%20(4).png",
+        "resource": ["V","P","N","N"]
+      },
+      {
+        "name": "bg8",
+        "type": "gold",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Front%20gold%20cards%20(39).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Back%20gold%20cards%20(4).png",
+        "resource": ["N","N","V","G"]
+      },
+      {
+        "name": "bg9",
+        "type": "gold",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Front%20gold%20cards%20(40).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/gold/Back%20gold%20cards%20(4).png",
+        "resource": ["V","V","N","N"]
+      }
+    ],
+    "terrain": [
+      {
+        "name": "t0",
+        "type": "terrain",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/terrain/Front-facing%20terrain%20cards%20(1).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/terrain/Back%20terrain%20cards%20(1).png",
+        "front": ["V","L","V","B","B"],
+        "back": ["M","L","W","B"]
+      },
+      {
+        "name": "t1",
+        "type": "terrain",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/terrain/Front-facing%20terrain%20cards%20(2).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/terrain/Back%20terrain%20cards%20(2).png",
+        "front": ["W","V","M","V","M"],
+        "back": ["L","W","B","M"]
+      },
+      {
+        "name": "t2",
+        "type": "terrain",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/terrain/Front-facing%20terrain%20cards%20(3).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/terrain/Back%20terrain%20cards%20(3).png",
+        "front": ["V","V","V","V","M","L"],
+        "back": ["B","W","L","M"]
+      },
+      {
+        "name": "t3",
+        "type": "terrain",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/terrain/Front-facing%20terrain%20cards%20(4).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/terrain/Back%20terrain%20cards%20(4).png",
+        "front": ["V","V","V","V","W","B"],
+        "back": ["F","B","M","W"]
+      },
+      {
+        "name": "t4",
+        "type": "terrain",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/terrain/Front-facing%20terrain%20cards%20(5).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/terrain/Back%20terrain%20cards%20(5).png",
+        "front": ["V","V","N","N","W","B","L"],
+        "back": ["B","M","W","L"]
+      },
+      {
+        "name": "t5",
+        "type": "terrain",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/terrain/Front-facing%20terrain%20cards%20(6).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/terrain/Back%20terrain%20cards%20(6).png",
+        "front": ["V","V","N","N","W","M","L"],
+        "back": ["M","W","B","L"]
+      }
+    ],
+    "objective": [
+      {
+        "name": "ob0",
+        "type": "objective",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/objective/Front-facing%20objective%20cards%20(1).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/objective/back%20objective%20cards%20(1).png"
+      },
+      {
+        "name": "ob1",
+        "type": "objective",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/objective/Front-facing%20objective%20cards%20(2).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/objective/back%20objective%20cards%20(1).png"
+      },
+      {
+        "name": "ob2",
+        "type": "objective",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/objective/Front-facing%20objective%20cards%20(3).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/objective/back%20objective%20cards%20(1).png"
+      },
+      {
+        "name": "ob3",
+        "type": "objective",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/objective/Front-facing%20objective%20cards%20(4).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/objective/back%20objective%20cards%20(1).png"
+      },
+      {
+        "name": "ob4",
+        "type": "objective",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/objective/Front-facing%20objective%20cards%20(5).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/objective/back%20objective%20cards%20(1).png"
+      },
+      {
+        "name": "ob5",
+        "type": "objective",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/objective/Front-facing%20objective%20cards%20(6).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/objective/back%20objective%20cards%20(1).png"
+      },
+      {
+        "name": "ob6",
+        "type": "objective",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/objective/Front-facing%20objective%20cards%20(7).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/objective/back%20objective%20cards%20(1).png"
+      },
+      {
+        "name": "ob7",
+        "type": "objective",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/objective/Front-facing%20objective%20cards%20(8).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/objective/back%20objective%20cards%20(1).png"
+      },
+      {
+        "name": "ob8",
+        "type": "objective",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/objective/Front-facing%20objective%20cards%20(9).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/objective/back%20objective%20cards%20(1).png"
+      },
+      {
+        "name": "ob9",
+        "type": "objective",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/objective/Front-facing%20objective%20cards%20(10).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/objective/back%20objective%20cards%20(1).png"
+      },
+      {
+        "name": "ob10",
+        "type": "objective",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/objective/Front-facing%20objective%20cards%20(11).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/objective/back%20objective%20cards%20(1).png"
+      },
+      {
+        "name": "ob11",
+        "type": "objective",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/objective/Front-facing%20objective%20cards%20(12).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/objective/back%20objective%20cards%20(1).png"
+      },
+      {
+        "name": "ob12",
+        "type": "objective",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/objective/Front-facing%20objective%20cards%20(13).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/objective/back%20objective%20cards%20(1).png"
+      },
+      {
+        "name": "ob13",
+        "type": "objective",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/objective/Front-facing%20objective%20cards%20(14).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/objective/back%20objective%20cards%20(1).png"
+      },
+      {
+        "name": "ob14",
+        "type": "objective",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/objective/Front-facing%20objective%20cards%20(15).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/objective/back%20objective%20cards%20(1).png"
+      },
+      {
+        "name": "ob15",
+        "type": "objective",
+        "front_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/objective/Front-facing%20objective%20cards%20(16).png",
+        "back_url": "https://github.com/TommasoTosca02/IS24_LB02/blob/main/src/main/resources/objective/back%20objective%20cards%20(2).png"
+      }
+    ]
+  }
+}
