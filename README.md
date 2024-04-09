@@ -17,12 +17,13 @@ Legend:
 
 | Feature        | Status |
 |----------------|--------|
-| Complete rules | 🔴     |  
+| UML            | 🟢     | 
+| Network        | 🟢     |  
+| Model          | 🟡     |  
+| Controller     | 🔴     |
 | CLI            | 🔴     |
-| GUI            | 🔴     |
-| Resilience     | 🔴     |
+| GUI            | 🟡     |
 | Persistence    | 🔴     |
-| Multiple games | 🔴     |
 | Chat           | 🔴     |
 
 ## Documentation
