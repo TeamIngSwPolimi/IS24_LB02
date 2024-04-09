@@ -3,7 +3,7 @@ package server;
 import client.view.View;
 import utils.card.Card;
 
-public class Controller {
+public class GameController {
     private User player;
     private View view;
     private Card[] resourceDeck;
@@ -11,7 +11,7 @@ public class Controller {
     private Card[] objectiveDeck;
     private int[] shuffledIndexes;
 
-    public Controller(User player, View view, Card[] resourceDeck, Card[] goldDeck, Card[] objectiveDeck) {
+    public GameController(User player, View view, Card[] resourceDeck, Card[] goldDeck, Card[] objectiveDeck) {
         this.player = player;
         this.view = view;
         this.resourceDeck = resourceDeck;
