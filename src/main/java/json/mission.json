@@ -1,310 +1,220 @@
 {
   "mission": {
-    "resource": [
+    "static_mission": [
       {
         "point": 1,
-        "requirement": ["N","N","N","N","N"],
+        "requirement": ["N"],
         "card_reference": "mr7"
       },
       {
         "point": 1,
-        "requirement": ["N","N","N","N","N"],
+        "requirement": ["N"],
         "card_reference": "mr8"
       },
       {
         "point": 1,
-        "requirement": ["N","N","N","N","N"],
+        "requirement": ["N"],
         "card_reference": "mr9"
       },
       {
         "point": 1,
-        "requirement": ["N","N","N","N","N"],
+        "requirement": ["N"],
         "card_reference": "lr7"
       },
       {
         "point": 1,
-        "requirement": ["N","N","N","N","N"],
+        "requirement": ["N"],
         "card_reference": "lr8"
       },
       {
         "point": 1,
-        "requirement": ["N","N","N","N","N"],
+        "requirement": ["N"],
         "card_reference": "lr9"
       },
       {
         "point": 1,
-        "requirement": ["N","N","N","N","N"],
+        "requirement": ["N"],
         "card_reference": "wr7"
       },
       {
         "point": 1,
-        "requirement": ["N","N","N","N","N"],
+        "requirement": ["N"],
         "card_reference": "wr8"
       },
       {
         "point": 1,
-        "requirement": ["N","N","N","N","N"],
+        "requirement": ["N"],
         "card_reference": "wr9"
       },
       {
         "point": 1,
-        "requirement": ["N","N","N","N","N"],
+        "requirement": ["N"],
         "card_reference": "br7"
       },
       {
         "point": 1,
-        "requirement": ["N","N","N","N","N"],
+        "requirement": ["N"],
         "card_reference": "br8"
       },
       {
         "point": 1,
-        "requirement": ["N","N","N","N","N"],
+        "requirement": ["N"],
         "card_reference": "br9"
+      },
+      {
+        "point": 3,
+        "requirement": ["M","M","M"],
+        "card_reference": "mg6"
+      },
+      {
+        "point": 3,
+        "requirement": ["M","M","M"],
+        "card_reference": "mg7"
+      },
+      {
+        "point": 3,
+        "requirement": ["M","M","M"],
+        "card_reference": "mg8"
+      },
+      {
+        "point": 5,
+        "requirement": ["M","M","M","M","M"],
+        "card_reference": "mg9"
+      },
+      {
+        "point": 3,
+        "requirement": ["L","L","L"],
+        "card_reference": "lg6"
+      },
+      {
+        "point": 3,
+        "requirement": ["L","L","L"],
+        "card_reference": "lg7"
+      },
+      {
+        "point": 3,
+        "requirement": ["L","L","L"],
+        "card_reference": "lg8"
+      },
+      {
+        "point": 5,
+        "requirement": ["L","L","L","L","L"],
+        "card_reference": "lg9"
+      },
+      {
+        "point": 3,
+        "requirement": ["W","W","W"],
+        "card_reference": "wg6"
+      },
+      {
+        "point": 3,
+        "requirement": ["W","W","W"],
+        "card_reference": "wg7"
+      },
+      {
+        "point": 3,
+        "requirement": ["W","W","W"],
+        "card_reference": "wg8"
+      },
+      {
+        "point": 5,
+        "requirement": ["W","W","W","L","L"],
+        "card_reference": "wg9"
+      },
+      {
+        "point": 3,
+        "requirement": ["B","B","B"],
+        "card_reference": "bg6"
+      },
+      {
+        "point": 3,
+        "requirement": ["B","B","B"],
+        "card_reference": "bg7"
+      },
+      {
+        "point": 3,
+        "requirement": ["B","B","B"],
+        "card_reference": "bg8"
+      },
+      {
+        "point": 5,
+        "requirement": ["B","B","B","B","B"],
+        "card_reference": "bg9"
       }
     ],
-    "gold": [
+    "object_mission": [
       {
         "point": 1,
-        "requirement": ["M","M","W","N","N"],
+        "requirement": ["M","M","W"],
         "card_reference": "mg0",
         "seed": "G"
       },
       {
         "point": 1,
-        "requirement": ["M","M","L","N","N"],
+        "requirement": ["M","M","L"],
         "card_reference": "mg1",
         "seed": "I"
       },
       {
         "point": 1,
-        "requirement": ["M","M","B","N","N"],
+        "requirement": ["M","M","B"],
         "card_reference": "mg2",
         "seed": "P"
       },
       {
-        "point": 2,
-        "requirement": ["M","M","M","W","N"],
-        "card_reference": "mg3",
-        "seed": "BHL"
-      },
-      {
-        "point": 2,
-        "requirement": ["M","M","M","L","N"],
-        "card_reference": "mg4",
-        "seed": "BHL"
-      },
-      {
-        "point": 2,
-        "requirement": ["M","M","M","B","N"],
-        "card_reference": "mg5",
-        "seed": "BHL"
-      },
-      {
-        "point": 3,
-        "requirement": ["M","M","M","N","N"],
-        "card_reference": "mg6",
-        "seed": "N"
-      },
-      {
-        "point": 3,
-        "requirement": ["M","M","M","N","N"],
-        "card_reference": "mg7",
-        "seed": "N"
-      },
-      {
-        "point": 3,
-        "requirement": ["M","M","M","N","N"],
-        "card_reference": "mg8",
-        "seed": "N"
-      },
-      {
-        "point": 5,
-        "requirement": ["M","M","M","M","M"],
-        "card_reference": "mg9",
-        "seed": "N"
-      },
-      {
         "point": 1,
-        "requirement": ["L","L","B","N","N"],
+        "requirement": ["L","L","B"],
         "card_reference": "lg0",
         "seed": "G"
       },
       {
         "point": 1,
-        "requirement": ["L","L","M","N","N"],
+        "requirement": ["L","L","M"],
         "card_reference": "lg1",
         "seed": "P"
       },
       {
         "point": 1,
-        "requirement": ["L","L","W","N","N"],
+        "requirement": ["L","L","W"],
         "card_reference": "lg2",
         "seed": "I"
       },
       {
-        "point": 2,
-        "requirement": ["L","L","L","B","N"],
-        "card_reference": "lg3",
-        "seed": "BHL"
-      },
-      {
-        "point": 2,
-        "requirement": ["L","L","L","W","N"],
-        "card_reference": "lg4",
-        "seed": "BHL"
-      },
-      {
-        "point": 2,
-        "requirement": ["L","L","L","M","N"],
-        "card_reference": "lg5",
-        "seed": "BHL"
-      },
-      {
-        "point": 3,
-        "requirement": ["L","L","L","N","N"],
-        "card_reference": "lg6",
-        "seed": "N"
-      },
-      {
-        "point": 3,
-        "requirement": ["L","L","L","N","N"],
-        "card_reference": "lg7",
-        "seed": "N"
-      },
-      {
-        "point": 3,
-        "requirement": ["L","L","L","N","N"],
-        "card_reference": "lg8",
-        "seed": "N"
-      },
-      {
-        "point": 5,
-        "requirement": ["L","L","L","L","L"],
-        "card_reference": "lg9",
-        "seed": "N"
-      },
-      {
         "point": 1,
-        "requirement": ["W","W","B","N","N"],
+        "requirement": ["W","W","B"],
         "card_reference": "wg0",
         "seed": "I"
       },
       {
         "point": 1,
-        "requirement": ["W","W","L","N","N"],
+        "requirement": ["W","W","L"],
         "card_reference": "wg1",
         "seed": "P"
       },
       {
         "point": 1,
-        "requirement": ["W","W","M","N","N"],
+        "requirement": ["W","W","M"],
         "card_reference": "wg2",
         "seed": "G"
       },
       {
-        "point": 2,
-        "requirement": ["W","W","W","B","N"],
-        "card_reference": "wg3",
-        "seed": "BHL"
-      },
-      {
-        "point": 2,
-        "requirement": ["W","W","W","M","N"],
-        "card_reference": "wg4",
-        "seed": "BHL"
-      },
-      {
-        "point": 2,
-        "requirement": ["W","W","W","L","N"],
-        "card_reference": "wg5",
-        "seed": "BHL"
-      },
-      {
-        "point": 3,
-        "requirement": ["W","W","W","N","N"],
-        "card_reference": "wg6",
-        "seed": "N"
-      },
-      {
-        "point": 3,
-        "requirement": ["W","W","W","N","N"],
-        "card_reference": "wg7",
-        "seed": "N"
-      },
-      {
-        "point": 3,
-        "requirement": ["W","W","W","N","N"],
-        "card_reference": "wg8",
-        "seed": "N"
-      },
-      {
-        "point": 5,
-        "requirement": ["W","W","W","L","L"],
-        "card_reference": "wg9",
-        "seed": "N"
-      },
-      {
         "point": 1,
-        "requirement": ["B","B","L","N","N"],
+        "requirement": ["B","B","L"],
         "card_reference": "bg0",
         "seed": "G"
       },
       {
         "point": 1,
-        "requirement": ["B","B","W","N","N"],
+        "requirement": ["B","B","W"],
         "card_reference": "wg1",
         "seed": "P"
       },
       {
         "point": 1,
-        "requirement": ["B","B","M","N","N"],
+        "requirement": ["B","B","M"],
         "card_reference": "bg2",
         "seed": "I"
       },
-      {
-        "point": 2,
-        "requirement": ["B","B","B","W","N"],
-        "card_reference": "bg3",
-        "seed": "BHL"
-      },
-      {
-        "point": 2,
-        "requirement": ["B","B","B","L","N"],
-        "card_reference": "bg4",
-        "seed": "BHL"
-      },
-      {
-        "point": 2,
-        "requirement": ["B","B","B","M","N"],
-        "card_reference": "bg5",
-        "seed": "BHL"
-      },
-      {
-        "point": 3,
-        "requirement": ["B","B","B","N","N"],
-        "card_reference": "bg6",
-        "seed": "N"
-      },
-      {
-        "point": 3,
-        "requirement": ["B","B","B","N","N"],
-        "card_reference": "bg7",
-        "seed": "N"
-      },
-      {
-        "point": 3,
-        "requirement": ["B","B","B","N","N"],
-        "card_reference": "bg8",
-        "seed": "N"
-      },
-      {
-        "point": 5,
-        "requirement": ["B","B","B","B","B"],
-        "card_reference": "bg9",
-        "seed": "N"
-      }
-    ],
-    "objective": [
       {
         "point": 2,
         "seed": ["M","M","M"],
@@ -344,6 +254,120 @@
         "point": 2,
         "seed": ["G","G","N"],
         "card_reference": "ob15"
+      }
+    ],
+    "position_mission": [
+      {
+        "point": 2,
+        "requirement": ["B","B","B","W"],
+        "card_reference": "bg3",
+        "seed": "BHL"
+      },
+      {
+        "point": 2,
+        "requirement": ["B","B","B","L"],
+        "card_reference": "bg4",
+        "seed": "BHL"
+      },
+      {
+        "point": 2,
+        "requirement": ["B","B","B","M"],
+        "card_reference": "bg5",
+        "seed": "BHL"
+      },
+      {
+        "point": 2,
+        "requirement": ["W","W","W","B"],
+        "card_reference": "wg3",
+        "seed": "BHL"
+      },
+      {
+        "point": 2,
+        "requirement": ["W","W","W","M"],
+        "card_reference": "wg4",
+        "seed": "BHL"
+      },
+      {
+        "point": 2,
+        "requirement": ["W","W","W","L"],
+        "card_reference": "wg5",
+        "seed": "BHL"
+      },
+      {
+        "point": 2,
+        "requirement": ["L","L","L","B"],
+        "card_reference": "lg3",
+        "seed": "BHL"
+      },
+      {
+        "point": 2,
+        "requirement": ["L","L","L","W"],
+        "card_reference": "lg4",
+        "seed": "BHL"
+      },
+      {
+        "point": 2,
+        "requirement": ["L","L","L","M"],
+        "card_reference": "lg5",
+        "seed": "BHL"
+      },
+      {
+        "point": 2,
+        "requirement": ["M","M","M","W"],
+        "card_reference": "mg3",
+        "seed": "BHL"
+      },
+      {
+        "point": 2,
+        "requirement": ["M","M","M","L"],
+        "card_reference": "mg4",
+        "seed": "BHL"
+      },
+      {
+        "point": 2,
+        "requirement": ["M","M","M","B"],
+        "card_reference": "mg5",
+        "seed": "BHL"
+      },
+      {
+        "point": 2,
+        "requirement": ["M","M","M"],
+        "card_reference": "ob0"
+      },
+      {
+        "point": 2,
+        "requirement": ["L","L","L"],
+        "card_reference": "ob1"
+      },
+      {
+        "point": 2,
+        "requirement": ["W","W","W"],
+        "card_reference": "ob2"
+      },
+      {
+        "point": 2,
+        "requirement": ["B","B","B"],
+        "card_reference": "ob3"
+      },
+      {
+        "point": 2,
+        "requirement": ["M","M","L"],
+        "card_reference": "ob4"
+      },
+      {
+        "point": 2,
+        "requirement": ["L","L","B"],
+        "card_reference": "ob5"
+      },
+      {
+        "point": 2,
+        "requirement": ["W","W","M"],
+        "card_reference": "ob6"
+      },
+      {
+        "point": 2,
+        "requirement": ["B","B","W"],
+        "card_reference": "ob7"
       }
     ]
   }
