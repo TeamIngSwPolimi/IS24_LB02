@@ -1,5 +1,6 @@
 package server;
 
+
 import java.io.*;
 import java.net.Socket;
 
@@ -7,9 +8,11 @@ public class ClientHandler implements Runnable {
     private final Socket clientSocket;
     private final ObjectInputStream in;
     private final ObjectOutputStream out;
-    private Controller controller;
+    private GameController controller;
+    private boolean disconnection;
 
     public ClientHandler(Socket socket) {
+        this.disconnection = false;
         this.clientSocket = socket;
         try {
             this.out = new ObjectOutputStream(clientSocket.getOutputStream());
@@ -20,7 +23,8 @@ public class ClientHandler implements Runnable {
     }
     @Override
     public void run() {
-        //codice di gestione dei client da parte del server
+        System.out.println("client connected");
+        ClientRequests request;
     }
 
 }
