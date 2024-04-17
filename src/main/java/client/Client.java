@@ -2,33 +2,64 @@ package client;
 
 import javafx.application.Application;
 import javafx.stage.Stage;
+import server.ClientRequests;
 import server.ConnectionUtil;
 
-import java.io.IOException;
-import java.io.ObjectInputStream;
-import java.io.ObjectOutputStream;
+import java.io.*;
 import java.net.Socket;
+import java.util.Timer;
+import java.util.TimerTask;
 
 // application
 public class Client implements Runnable
 {
-    private ObjectInputStream in;
-    private ObjectOutputStream out;
+    private BufferedReader in;
+    private PrintWriter out;
     private Socket socket;
+    private boolean ping;
+    private boolean disconnection;
     public Client(Socket socket) {
         this.socket = socket;
         try {
-            this.out = new ObjectOutputStream(socket.getOutputStream());
-            this.in = new ObjectInputStream(socket.getInputStream());
+            this.out = new PrintWriter(socket.getOutputStream());
+            this.in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+        this.disconnection = false;
+        ping = false;
     }
     @Override
     public void run() {
         System.out.println("client started");
-        while(true) {
+        sendMessage("CONNECTION");
+        String response = null;
 
+        while(!disconnection) {
+            try {
+                response = in.readLine();
+            } catch(IOException e) {
+                System.out.println("Server closed");
+                disconnection = true;
+            }
+
+            if(response == null) {
+                response = "CLOSE";
+            }
+
+            switch(response) {
+                case "PING":
+                    if(ping == false) {
+                        new Thread(this::serverStillOnline).start();
+                    }
+                    ping = true;
+                    sendMessage("PONG");
+                    break;
+                case "CLOSE":
+                    disconnection = true;
+                    System.out.println("server closed");
+                    break;
+            }
         }
     }
 
@@ -43,5 +74,30 @@ public class Client implements Runnable
         } catch(IOException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    /**
+     * verify that server is not closed
+     */
+    public void serverStillOnline() {
+        Timer timer = new Timer();
+        timer.schedule(new TimerTask() {
+            @Override
+            public void run() {
+                if(ping == true) {
+                    ping = false;
+                } else {
+                    System.out.println("Server closed");
+                }
+            }
+        }, 10000);
+    }
+
+    /**
+     * send message to the server
+     */
+    public void sendMessage(String message) {
+        out.println(message);
+        out.flush();
     }
 }
