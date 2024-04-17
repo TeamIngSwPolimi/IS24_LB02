@@ -24,7 +24,7 @@
                           <menus>
                             <Menu mnemonicParsing="false" text="Game">
                               <items>
-                                <MenuItem fx:id="QuitGame" mnemonicParsing="false" onAction="#SwitchToStartScreen" text="Quit game" />
+                                <MenuItem fx:id="QuitGame" mnemonicParsing="false" onAction="#switchToStartScreen" text="Quit game" />
                                     <MenuItem mnemonicParsing="false" text="New game" />
                                     <MenuItem fx:id="FullscreenMenuItem" mnemonicParsing="false" onAction="#toggleFullScreenGame" text="Full screen" />
                               </items>
