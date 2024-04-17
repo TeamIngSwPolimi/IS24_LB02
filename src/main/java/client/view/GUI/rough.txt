@@ -1,0 +1,104 @@
+package client;
+
+import javafx.application.Application;
+import javafx.stage.Stage;
+import server.ConnectionUtil;
+
+import java.io.IOException;
+import java.io.ObjectOutputStream;
+import java.net.Socket;
+
+// application
+public class CodexNaturalisApplication extends Application
+{
+    ObjectOutputStream output = null;
+    ConnectionUtil connection;
+
+    /**
+     * connette il client al server
+     * e comincia la comunicazione avviando un thread
+     */
+    @Override
+    public void start(Stage primaryStage){
+        try {
+            connection = new ConnectionUtil();
+            Socket socket = new Socket(connection.host, connection.port);
+            output = new ObjectOutputStream(socket.getOutputStream());
+            //bisogna proseguire
+        } catch(IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public static void main( String[] args )
+    {
+        launch(); //questo comando tira su l'interfaccia grafica
+    }
+}
+----------------------------------------------------------
+
+/**
+     * Switches the application's scene to the home start screen of the game when the "Quit game" button is clicked.
+     *
+     * @param event the event that triggers this method, in this case, the click of the "Quit game" button.
+     * @throws IOException if an I/O error occurs while loading the FXML file.
+     */
+    public void switchToStartScreen(ActionEvent event) throws IOException {
+
+        Parent root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("/fxml/StartScreen.fxml")));
+        stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        Scene newScene = new Scene(root);
+        stage.setScene(newScene);
+        stage.setMinHeight(574);
+        stage.setMinWidth(1040);
+
+        stage.show();
+    }
+
+--------------------------------------------------------------------------------
+ /**
+     * Controller of the "CreateGame" scene that is seen when the player choose to create a new game
+     */
+/*public class CreateGameViewController implements GuiInterface{
+
+    private static ClientInterface client;
+    @FXML
+    TextField NumOfPlayers;
+
+    /**
+     * Method that triggers when the button "Start" is pressed and change the scene in GameTurn
+     * @param actionEvent is the trigger of this method and in this case it's the click of the button "Start"
+     * @throws IOException .
+
+    public void GotoGame(ActionEvent actionEvent) throws IOException {
+        if(NumOfPlayers.getText().length() != 0) {
+            int players = Integer.parseInt(NumOfPlayers.getText());
+            client.createGame(players);
+        }else {
+            GUIApplication.showAlert(Alert.AlertType.WARNING, "Create Game error", "You must enter a number of players");
+        }
+    }
+
+    /**
+     * Setter method for the reference of the client
+     * @param clientRef is the reference of the client
+
+    public void setClient(ClientInterface clientRef){
+        client = clientRef;
+    }
+}*/
+
+    /*
+     * Method that triggers when the button "Join" is pressed after the client has written the game ID to join a certain game
+     * @param actionEvent is the trigger of this method and in this case it's represented by the click of the button "Start"
+     * @throws IOException .
+
+    public void StartGame(ActionEvent actionEvent) throws IOException {
+        if(!GameIdField.getText().isEmpty()) {
+            int id = Integer.parseInt(GameIdField.getText());
+
+        }else {
+            GUIApplication.showAlert(Alert.AlertType.WARNING, "Join Game error", "You must enter a game id !");
+        }
+    }
+     */
