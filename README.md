@@ -1,3 +1,5 @@
+![image](https://github.com/TommasoTosca02/IS24_LB02/assets/143168956/039076ee-47d0-4396-ab21-e1277bbbf158)
+
 # IS24-LB02
 
 Members of the group:
