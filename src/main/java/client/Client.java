@@ -2,7 +2,6 @@ package client;
 
 import javafx.application.Application;
 import javafx.stage.Stage;
-import server.ClientRequests;
 import server.ConnectionUtil;
 
 import java.io.*;
