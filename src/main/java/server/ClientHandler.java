@@ -8,8 +8,8 @@ import java.util.TimerTask;
 
 public class ClientHandler implements Runnable {
     private final Socket clientSocket;
-    private BufferedReader in;
-    private PrintWriter out;
+    private final BufferedReader in;
+    private final PrintWriter out;
     private GameController controller;
     private boolean pong;
     private boolean disconnection;
@@ -67,6 +67,7 @@ public class ClientHandler implements Runnable {
             public void run() {
                 if(pong) {
                     pong = false;
+                    sendMessage("PING");
                 } else {
                     System.out.println("client disconnected");
                     disconnection = true;
