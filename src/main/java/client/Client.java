@@ -48,11 +48,16 @@ public class Client implements Runnable
 
             switch(response) {
                 case "PING":
-                    if(ping == false) {
+                    if(!ping) {
                         new Thread(this::serverStillOnline).start();
                     }
                     ping = true;
                     sendMessage("PONG");
+                    break;
+                case "OK":
+                    System.out.println("join lobby");
+                    sendMessage("JOINLOBBY");
+                    sendMessage("tommy");
                     break;
                 case "CLOSE":
                     disconnection = true;

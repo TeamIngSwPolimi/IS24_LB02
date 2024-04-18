@@ -1,7 +1,7 @@
 package server;
 
 
-import javax.smartcardio.Card;
+import utils.card.Card;
 import java.util.List;
 
 public class User {
@@ -11,11 +11,9 @@ public class User {
     private List<Card> table;
     private Card ObjectiveCard;
 
-    public User(String username, int score, Card[] hand, List<Card> table) {
+    public User(String username, int score) {
         this.username = username;
         this.score = score;
-        this.hand = hand;
-        this.table = table;
     }
 
     public String getUsername() {
