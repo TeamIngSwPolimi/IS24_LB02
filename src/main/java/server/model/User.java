@@ -12,7 +12,6 @@ public class User {
     private String username;
     private int score;
     private ArrayList<Card> hand;
-    private List<Card> table;
     private Card objectiveCard;
     private boolean isInGame;
     private Board board;
@@ -44,25 +43,39 @@ public class User {
     public void drawCard(Card card) {
         this.hand.add(card);
     }
-    public void placeCard(int index, int position){
-        Card card = this.hand.get(index);
-        removeCardFromHand(index);
-        card.setPosition(position);
-        // Aggiornamento Board Virtuale DA IMPLEMENTARE
-    }
 /*
 First user draw
  */
    public void firstDraw(@NotNull ArrayList<Card> deck) {
-       for (int cardPosition = 0; cardPosition < 3; cardPosition++) {
+       for (int cardHandPosition = 0; cardHandPosition < 3; cardHandPosition++) {
            this.hand.add(deck.getFirst());
            deck.removeFirst();
        }
-this.hand.add(deck.getFirst());
-       deck.removeFirst();
    }
+    /*
+    places a card inside the board
+     */
+
+    public void placeCard(Card card, String position){
+        card.setPosition(position);
+        board.addCardTable(card);
+   }
+   /*
+   places a card from the hand inside the board
+    */
+    public void placeCard(int index, String position){
+        Card card = this.hand.get(index);
+        removeCardFromHand(index);
+        placeCard(card, position);
+    }
+  /*
+  after selecting your secret objective this method places it at the center of your board (position #0|0)
+   */
+    public void startingTable(Card selectedSecretObjectiveCard){
+       placeCard(selectedSecretObjectiveCard,"#0|0");
+    }
    public CodexNaturalis createCodex() {
-      // this.board = this.game.getBoard();
+       this.board = this.game.getBoard();
        return this.codex = new CodexNaturalis(this);
    }
     public void setGame(Game game){
@@ -96,12 +109,6 @@ this.hand.add(deck.getFirst());
     }
     public void setHand(ArrayList<Card> hand) {
         this.hand = hand;
-    }
-    public List<Card> getTable() {
-        return  this.table;
-    }
-    public void setTable(List<Card> table) {
-        this.table = table;
     }
     public Card getObjectiveCard() { return  this.objectiveCard; }
     public void setObjectiveCard(Card newObjectiveCard) { this.objectiveCard = newObjectiveCard; }
