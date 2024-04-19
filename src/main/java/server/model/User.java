@@ -5,12 +5,13 @@ import org.jetbrains.annotations.NotNull;
 import server.model.board.Board;
 import utils.card.Card;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class User {
     private String username;
     private int score;
-    private Card[] hand;
+    private ArrayList<Card> hand;
     private List<Card> table;
     private Card objectiveCard;
     private boolean isInGame;
@@ -21,42 +22,45 @@ public class User {
         this.username = username;
         this.score = 0;
         this.isInGame = false;
-        this.hand = new Card[3];
+        this.hand = new ArrayList<>();
         this.codex = new CodexNaturalis(this);
     }
     public void removeCardFromHand(int index) {
-    this.hand[index] = null;
-    switch (index) {
-        case 0:
-            this.hand[0] =  this.hand[1];
-            this.hand[1] = this.hand[2];
-        case 1:
-            this.hand[1] = this.hand[2];
-            this.hand[2] = null;
-        }
+    this.hand.remove(index);
+    }
+    public void addCardToHand(Card card) {
+        this.hand.add(card);
     }
     /*
     Draw from a deck
      */
     public void drawCard(@NotNull List<Card> deck) {
-        this.hand[2] = deck.getFirst();
+        this.hand.add(deck.getFirst());
         deck.removeFirst();
     }
     /*
    Draw from one of the two showed cards
     */
     public void drawCard(Card card) {
-        this.hand[2] = card;
+        this.hand.add(card);
     }
     public void placeCard(int index, int position){
-        Card card = this.hand[index];
+        Card card = this.hand.get(index);
         removeCardFromHand(index);
         card.setPosition(position);
         // Aggiornamento Board Virtuale DA IMPLEMENTARE
     }
 /*
-------------Create first user draw------------
+First user draw
  */
+   public void firstDraw(@NotNull ArrayList<Card> deck) {
+       for (int cardPosition = 0; cardPosition < 3; cardPosition++) {
+           this.hand.add(deck.getFirst());
+           deck.removeFirst();
+       }
+this.hand.add(deck.getFirst());
+       deck.removeFirst();
+   }
    public CodexNaturalis createCodex() {
       // this.board = this.game.getBoard();
        return this.codex = new CodexNaturalis(this);
@@ -87,10 +91,10 @@ public class User {
     public void setScore(int newScore) {
         this.score = newScore;
     }
-    public Card[] getHand() {
+    public ArrayList<Card> getHand() {
         return  this.hand;
     }
-    public void setHand(Card[] hand) {
+    public void setHand(ArrayList<Card> hand) {
         this.hand = hand;
     }
     public List<Card> getTable() {
@@ -102,3 +106,5 @@ public class User {
     public Card getObjectiveCard() { return  this.objectiveCard; }
     public void setObjectiveCard(Card newObjectiveCard) { this.objectiveCard = newObjectiveCard; }
 }
+
+
