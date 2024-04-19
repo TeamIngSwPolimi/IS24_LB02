@@ -5,21 +5,20 @@ import org.jetbrains.annotations.NotNull;
 import java.util.Objects;
 
 public class Card {
-    protected boolean flipped = false;
+    protected boolean flipped = true; // Card.getFlipped() == true means that you see its back
     protected boolean placed = false;
     protected boolean canBePlaced = false;
-    protected  int position;
+    protected  String position;
     protected String id;
-
     public boolean getFlipped() {
-        return flipped;
+        return this.flipped;
     }
 
     public void setFlipped(boolean flip) {
         this.flipped = flip;
     }
-    public void flip(Card card){
-        card.flipped= !card.flipped;
+    public void flip(){
+        this.flipped= !this.flipped;
     }
     public boolean getPlaced() {
         return placed;
@@ -42,14 +41,15 @@ public class Card {
     public void setCanBePlaced(boolean canBe) {
         this.canBePlaced = canBe;
     }
-    public int getPosition() {
+    public String getPosition() {
         return this.position;
     }
 
-    public void setPosition(int newPosition) {
+    public void setPosition(String newPosition) {
         this.position = newPosition;
     }
 
-public static boolean equals(@NotNull Card expected, @NotNull Card actual) {
-    return Objects.equals(expected.getId(), actual.getId());
-}}
+    public static boolean equals(@NotNull Card cardA, @NotNull Card cardB) {
+        return Objects.equals(cardA.getId(), cardB.getId());
+    }
+}
