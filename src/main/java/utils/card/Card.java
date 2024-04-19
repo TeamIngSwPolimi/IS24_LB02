@@ -4,6 +4,7 @@ public class Card {
     protected boolean flipped = false;
     protected boolean placed = false;
     protected boolean canBePlaced = false;
+    protected  int position;
 
     public boolean getFlipped() {
         return flipped;
@@ -27,5 +28,12 @@ public class Card {
 
     public void setCanBePlaced(boolean canBe) {
         this.canBePlaced = canBe;
+    }
+    public int getPosition() {
+        return this.position;
+    }
+
+    public void setPosition(int newPosition) {
+        this.position = newPosition;
     }
 }

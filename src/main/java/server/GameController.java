@@ -1,5 +1,6 @@
 package server;
 
+import server.model.User;
 import client.view.View;
 import utils.card.Card;
 
