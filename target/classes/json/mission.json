@@ -1,0 +1,759 @@
+{
+  "mission": {
+    "static_mission": [
+      {
+        "point": 1,
+        "requirement": ["N"],
+        "card_reference": "mr7"
+      },
+      {
+        "point": 1,
+        "requirement": ["N"],
+        "card_reference": "mr8"
+      },
+      {
+        "point": 1,
+        "requirement": ["N"],
+        "card_reference": "mr9"
+      },
+      {
+        "point": 1,
+        "requirement": ["N"],
+        "card_reference": "lr7"
+      },
+      {
+        "point": 1,
+        "requirement": ["N"],
+        "card_reference": "lr8"
+      },
+      {
+        "point": 1,
+        "requirement": ["N"],
+        "card_reference": "lr9"
+      },
+      {
+        "point": 1,
+        "requirement": ["N"],
+        "card_reference": "wr7"
+      },
+      {
+        "point": 1,
+        "requirement": ["N"],
+        "card_reference": "wr8"
+      },
+      {
+        "point": 1,
+        "requirement": ["N"],
+        "card_reference": "wr9"
+      },
+      {
+        "point": 1,
+        "requirement": ["N"],
+        "card_reference": "br7"
+      },
+      {
+        "point": 1,
+        "requirement": ["N"],
+        "card_reference": "br8"
+      },
+      {
+        "point": 1,
+        "requirement": ["N"],
+        "card_reference": "br9"
+      },
+      {
+        "point": 3,
+        "requirement": {
+          "mushroom": 3,
+          "leaf": 0,
+          "wolf": 0,
+          "butterfly": 0,
+          "goose_quill": 0,
+          "parchment": 0,
+          "inkwell": 0
+        },
+        "card_reference": "mg6"
+      },
+      {
+        "point": 3,
+        "requirement": {
+          "mushroom": 3,
+          "leaf": 0,
+          "wolf": 0,
+          "butterfly": 0,
+          "goose_quill": 0,
+          "parchment": 0,
+          "inkwell": 0
+        },
+        "card_reference": "mg7"
+      },
+      {
+        "point": 3,
+        "requirement": {
+          "mushroom": 3,
+          "leaf": 0,
+          "wolf": 0,
+          "butterfly": 0,
+          "goose_quill": 0,
+          "parchment": 0,
+          "inkwell": 0
+        },
+        "card_reference": "mg8"
+      },
+      {
+        "point": 5,
+        "requirement": {
+          "mushroom": 5,
+          "leaf": 0,
+          "wolf": 0,
+          "butterfly": 0,
+          "goose_quill": 0,
+          "parchment": 0,
+          "inkwell": 0
+        },
+        "card_reference": "mg9"
+      },
+      {
+        "point": 3,
+        "requirement": {
+          "mushroom": 0,
+          "leaf": 3,
+          "wolf": 0,
+          "butterfly": 0,
+          "goose_quill": 0,
+          "parchment": 0,
+          "inkwell": 0
+        },
+        "card_reference": "lg6"
+      },
+      {
+        "point": 3,
+        "requirement": {
+          "mushroom": 0,
+          "leaf": 3,
+          "wolf": 0,
+          "butterfly": 0,
+          "goose_quill": 0,
+          "parchment": 0,
+          "inkwell": 0
+        },
+        "card_reference": "lg7"
+      },
+      {
+        "point": 3,
+        "requirement": {
+          "mushroom": 0,
+          "leaf": 3,
+          "wolf": 0,
+          "butterfly": 0,
+          "goose_quill": 0,
+          "parchment": 0,
+          "inkwell": 0
+        },
+        "card_reference": "lg8"
+      },
+      {
+        "point": 5,
+        "requirement": {
+          "mushroom": 0,
+          "leaf": 5,
+          "wolf": 0,
+          "butterfly": 0,
+          "goose_quill": 0,
+          "parchment": 0,
+          "inkwell": 0
+        },
+        "card_reference": "lg9"
+      },
+      {
+        "point": 3,
+        "requirement": {
+          "mushroom": 0,
+          "leaf": 0,
+          "wolf": 3,
+          "butterfly": 0,
+          "goose_quill": 0,
+          "parchment": 0,
+          "inkwell": 0
+        },
+        "card_reference": "wg6"
+      },
+      {
+        "point": 3,
+        "requirement": {
+          "mushroom": 0,
+          "leaf": 0,
+          "wolf": 3,
+          "butterfly": 0,
+          "goose_quill": 0,
+          "parchment": 0,
+          "inkwell": 0
+        },
+        "card_reference": "wg7"
+      },
+      {
+        "point": 3,
+        "requirement": {
+          "mushroom": 0,
+          "leaf": 0,
+          "wolf": 3,
+          "butterfly": 0,
+          "goose_quill": 0,
+          "parchment": 0,
+          "inkwell": 0
+        },
+        "card_reference": "wg8"
+      },
+      {
+        "point": 5,
+        "requirement": {
+          "mushroom": 0,
+          "leaf": 0,
+          "wolf": 5,
+          "butterfly": 0,
+          "goose_quill": 0,
+          "parchment": 0,
+          "inkwell": 0
+        },
+        "card_reference": "wg9"
+      },
+      {
+        "point": 3,
+        "requirement": {
+          "mushroom": 0,
+          "leaf": 0,
+          "wolf": 0,
+          "butterfly": 3,
+          "goose_quill": 0,
+          "parchment": 0,
+          "inkwell": 0
+        },
+        "card_reference": "bg6"
+      },
+      {
+        "point": 3,
+        "requirement": {
+          "mushroom": 0,
+          "leaf": 0,
+          "wolf": 0,
+          "butterfly": 3,
+          "goose_quill": 0,
+          "parchment": 0,
+          "inkwell": 0
+        },
+        "card_reference": "bg7"
+      },
+      {
+        "point": 3,
+        "requirement": {
+          "mushroom": 0,
+          "leaf": 0,
+          "wolf": 0,
+          "butterfly": 3,
+          "goose_quill": 0,
+          "parchment": 0,
+          "inkwell": 0
+        },
+        "card_reference": "bg8"
+      },
+      {
+        "point": 5,
+        "requirement": {
+          "mushroom": 0,
+          "leaf": 0,
+          "wolf": 0,
+          "butterfly": 5,
+          "goose_quill": 0,
+          "parchment": 0,
+          "inkwell": 0
+        },
+        "card_reference": "bg9"
+      }
+    ],
+    "object_mission": [
+      {
+        "point": 1,
+        "requirement": {
+          "mushroom": 2,
+          "leaf": 0,
+          "wolf": 1,
+          "butterfly": 0,
+          "goose_quill": 0,
+          "parchment": 0,
+          "inkwell": 0
+        },
+        "card_reference": "mg0",
+        "seed": "G"
+      },
+      {
+        "point": 1,
+        "requirement": {
+          "mushroom": 2,
+          "leaf": 1,
+          "wolf": 0,
+          "butterfly": 0,
+          "goose_quill": 0,
+          "parchment": 0,
+          "inkwell": 0
+        },
+        "card_reference": "mg1",
+        "seed": "I"
+      },
+      {
+        "point": 1,
+        "requirement": {
+          "mushroom": 2,
+          "leaf": 0,
+          "wolf": 0,
+          "butterfly": 1,
+          "goose_quill": 0,
+          "parchment": 0,
+          "inkwell": 0
+        },
+        "card_reference": "mg2",
+        "seed": "P"
+      },
+      {
+        "point": 1,
+        "requirement": {
+          "mushroom": 0,
+          "leaf": 2,
+          "wolf": 0,
+          "butterfly": 1,
+          "goose_quill": 0,
+          "parchment": 0,
+          "inkwell": 0
+        },
+        "card_reference": "lg0",
+        "seed": "G"
+      },
+      {
+        "point": 1,
+        "requirement": {
+          "mushroom": 1,
+          "leaf": 2,
+          "wolf": 0,
+          "butterfly": 0,
+          "goose_quill": 0,
+          "parchment": 0,
+          "inkwell": 0
+        },
+        "card_reference": "lg1",
+        "seed": "P"
+      },
+      {
+        "point": 1,
+        "requirement": {
+          "mushroom": 0,
+          "leaf": 2,
+          "wolf": 1,
+          "butterfly": 0,
+          "goose_quill": 0,
+          "parchment": 0,
+          "inkwell": 0
+        },
+        "card_reference": "lg2",
+        "seed": "I"
+      },
+      {
+        "point": 1,
+        "requirement": {
+          "mushroom": 0,
+          "leaf": 0,
+          "wolf": 2,
+          "butterfly": 1,
+          "goose_quill": 0,
+          "parchment": 0,
+          "inkwell": 0
+        },
+        "card_reference": "wg0",
+        "seed": "I"
+      },
+      {
+        "point": 1,
+        "requirement": {
+          "mushroom": 0,
+          "leaf": 1,
+          "wolf": 2,
+          "butterfly": 0,
+          "goose_quill": 0,
+          "parchment": 0,
+          "inkwell": 0
+        },
+        "card_reference": "wg1",
+        "seed": "P"
+      },
+      {
+        "point": 1,
+        "requirement": {
+          "mushroom": 1,
+          "leaf": 0,
+          "wolf": 2,
+          "butterfly": 0,
+          "goose_quill": 0,
+          "parchment": 0,
+          "inkwell": 0
+        },
+        "card_reference": "wg2",
+        "seed": "G"
+      },
+      {
+        "point": 1,
+        "requirement": {
+          "mushroom": 0,
+          "leaf": 1,
+          "wolf": 0,
+          "butterfly": 2,
+          "goose_quill": 0,
+          "parchment": 0,
+          "inkwell": 0
+        },
+        "card_reference": "bg0",
+        "seed": "G"
+      },
+      {
+        "point": 1,
+        "requirement": {
+          "mushroom": 0,
+          "leaf": 0,
+          "wolf": 1,
+          "butterfly": 2,
+          "goose_quill": 0,
+          "parchment": 0,
+          "inkwell": 0
+        },
+        "card_reference": "wg1",
+        "seed": "P"
+      },
+      {
+        "point": 1,
+        "requirement": {
+          "mushroom": 1,
+          "leaf": 0,
+          "wolf": 0,
+          "butterfly": 2,
+          "goose_quill": 0,
+          "parchment": 0,
+          "inkwell": 0
+        },
+        "card_reference": "bg2",
+        "seed": "I"
+      },
+      {
+        "point": 2,
+        "seed": {
+          "mushroom": 3,
+          "leaf": 1,
+          "wolf": 0,
+          "butterfly": 0,
+          "goose_quill": 0,
+          "parchment": 0,
+          "inkwell": 0
+        },
+        "card_reference": "ob8"
+      },
+      {
+        "point": 2,
+        "seed": {
+          "mushroom": 0,
+          "leaf": 3,
+          "wolf": 0,
+          "butterfly": 0,
+          "goose_quill": 0,
+          "parchment": 0,
+          "inkwell": 0
+        },
+        "card_reference": "ob9"
+      },
+      {
+        "point": 2,
+        "seed": {
+          "mushroom": 0,
+          "leaf": 0,
+          "wolf": 3,
+          "butterfly": 0,
+          "goose_quill": 0,
+          "parchment": 0,
+          "inkwell": 0
+        },
+        "card_reference": "ob10"
+      },
+      {
+        "point": 2,
+        "seed": {
+          "mushroom": 0,
+          "leaf": 0,
+          "wolf": 0,
+          "butterfly": 3,
+          "goose_quill": 0,
+          "parchment": 0,
+          "inkwell": 0
+        },
+        "card_reference": "ob11"
+      },
+      {
+        "point": 3,
+        "seed": {
+          "mushroom": 0,
+          "leaf": 0,
+          "wolf": 0,
+          "butterfly": 0,
+          "goose_quill": 1,
+          "parchment": 1,
+          "inkwell": 1
+        },
+        "card_reference": "ob12"
+      },
+      {
+        "point": 2,
+        "seed": {
+          "mushroom": 0,
+          "leaf": 0,
+          "wolf": 0,
+          "butterfly": 0,
+          "goose_quill": 0,
+          "parchment": 2,
+          "inkwell": 0
+        },
+        "card_reference": "ob13"
+      },
+      {
+        "point": 2,
+        "seed": {
+          "mushroom": 0,
+          "leaf": 0,
+          "wolf": 0,
+          "butterfly": 0,
+          "goose_quill": 0,
+          "parchment": 0,
+          "inkwell": 2
+        },
+        "card_reference": "ob14"
+      },
+      {
+        "point": 2,
+        "seed": {
+          "mushroom": 0,
+          "leaf": 0,
+          "wolf": 0,
+          "butterfly": 0,
+          "goose_quill": 2,
+          "parchment": 0,
+          "inkwell": 0
+        },
+        "card_reference": "ob15"
+      }
+    ],
+    "position_mission": [
+      {
+        "point": 2,
+        "requirement": {
+          "mushroom": 0,
+          "leaf": 0,
+          "wolf": 1,
+          "butterfly": 3,
+          "goose_quill": 0,
+          "parchment": 0,
+          "inkwell": 0
+        },
+        "card_reference": "bg3",
+        "seed": "BHL"
+      },
+      {
+        "point": 2,
+        "requirement": {
+          "mushroom": 0,
+          "leaf": 1,
+          "wolf": 0,
+          "butterfly": 3,
+          "goose_quill": 0,
+          "parchment": 0,
+          "inkwell": 0
+        },
+        "card_reference": "bg4",
+        "seed": "BHL"
+      },
+      {
+        "point": 2,
+        "requirement": {
+          "mushroom": 1,
+          "leaf": 0,
+          "wolf": 0,
+          "butterfly": 3,
+          "goose_quill": 0,
+          "parchment": 0,
+          "inkwell": 0
+        },
+        "card_reference": "bg5",
+        "seed": "BHL"
+      },
+      {
+        "point": 2,
+        "requirement": {
+          "mushroom": 0,
+          "leaf": 0,
+          "wolf": 3,
+          "butterfly": 1,
+          "goose_quill": 0,
+          "parchment": 0,
+          "inkwell": 0
+        },
+        "card_reference": "wg3",
+        "seed": "BHL"
+      },
+      {
+        "point": 2,
+        "requirement": {
+          "mushroom": 1,
+          "leaf": 0,
+          "wolf": 3,
+          "butterfly": 0,
+          "goose_quill": 0,
+          "parchment": 0,
+          "inkwell": 0
+        },
+        "card_reference": "wg4",
+        "seed": "BHL"
+      },
+      {
+        "point": 2,
+        "requirement": {
+          "mushroom": 0,
+          "leaf": 1,
+          "wolf": 3,
+          "butterfly": 0,
+          "goose_quill": 0,
+          "parchment": 0,
+          "inkwell": 0
+        },
+        "card_reference": "wg5",
+        "seed": "BHL"
+      },
+      {
+        "point": 2,
+        "requirement": {
+          "mushroom": 0,
+          "leaf": 3,
+          "wolf": 0,
+          "butterfly": 1,
+          "goose_quill": 0,
+          "parchment": 0,
+          "inkwell": 0
+        },
+        "card_reference": "lg3",
+        "seed": "BHL"
+      },
+      {
+        "point": 2,
+        "requirement": {
+          "mushroom": 0,
+          "leaf": 3,
+          "wolf": 1,
+          "butterfly": 0,
+          "goose_quill": 0,
+          "parchment": 0,
+          "inkwell": 0
+        },
+        "card_reference": "lg4",
+        "seed": "BHL"
+      },
+      {
+        "point": 2,
+        "requirement": {
+          "mushroom": 1,
+          "leaf": 3,
+          "wolf": 0,
+          "butterfly": 0,
+          "goose_quill": 0,
+          "parchment": 0,
+          "inkwell": 0
+        },
+        "card_reference": "lg5",
+        "seed": "BHL"
+      },
+      {
+        "point": 2,
+        "requirement": {
+          "mushroom": 3,
+          "leaf": 0,
+          "wolf": 1,
+          "butterfly": 0,
+          "goose_quill": 0,
+          "parchment": 0,
+          "inkwell": 0
+        },
+        "card_reference": "mg3",
+        "seed": "BHL"
+      },
+      {
+        "point": 2,
+        "requirement": {
+          "mushroom": 3,
+          "leaf": 1,
+          "wolf": 0,
+          "butterfly": 0,
+          "goose_quill": 0,
+          "parchment": 0,
+          "inkwell": 0
+        },
+        "card_reference": "mg4",
+        "seed": "BHL"
+      },
+      {
+        "point": 2,
+        "requirement": {
+          "mushroom": 3,
+          "leaf": 0,
+          "wolf": 0,
+          "butterfly": 1,
+          "goose_quill": 0,
+          "parchment": 0,
+          "inkwell": 0
+        },
+        "card_reference": "mg5",
+        "seed": "BHL"
+      },
+      {
+        "point": 2,
+        "requirement": ["M","M","M"],
+        "card_reference": "ob0"
+      },
+      {
+        "point": 2,
+        "requirement": ["L","L","L"],
+        "card_reference": "ob1"
+      },
+      {
+        "point": 2,
+        "requirement": ["W","W","W"],
+        "card_reference": "ob2"
+      },
+      {
+        "point": 2,
+        "requirement": ["B","B","B"],
+        "card_reference": "ob3"
+      },
+      {
+        "point": 2,
+        "requirement": ["M","M","L"],
+        "card_reference": "ob4"
+      },
+      {
+        "point": 2,
+        "requirement": ["L","L","B"],
+        "card_reference": "ob5"
+      },
+      {
+        "point": 2,
+        "requirement": ["W","W","M"],
+        "card_reference": "ob6"
+      },
+      {
+        "point": 2,
+        "requirement": ["B","B","W"],
+        "card_reference": "ob7"
+      }
+    ]
+  }
+}
+
