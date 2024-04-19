@@ -36,7 +36,7 @@
             </ImageView>
             <TextField fx:id="usernameField" alignment="CENTER" maxHeight="40.0" maxWidth="180.0" minHeight="60.0" minWidth="130.0" prefHeight="60.0" prefWidth="150.0" promptText="Username" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="BOTTOM">
                <font>
-                  <Font size="21.0" />
+                  <Font name="Comfortaa SemiBold" size="21.0" />
                </font>
             </TextField>
             <Button fx:id="fullScreenButton" alignment="CENTER" minHeight="20.0" minWidth="100.0" mnemonicParsing="false" onAction="#toggleFullScreen" prefHeight="35.0" prefWidth="180.0" style="-fx-background-color: black;" text="Full Screen" textAlignment="CENTER" textFill="#cfc395" GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.valignment="TOP">

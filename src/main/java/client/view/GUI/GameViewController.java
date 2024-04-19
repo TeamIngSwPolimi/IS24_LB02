@@ -4,6 +4,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
+import javafx.scene.control.ChoiceBox;
 import javafx.scene.input.KeyCode;
 import javafx.stage.Stage;
 
@@ -12,7 +13,7 @@ public class GameViewController extends GUIApplication {
     @FXML
     public Button fullScreenButton = null;
 
-    public boolean isFullScreen = false;
+    public boolean isFullScreen;
 
     /**
      * Toggles the full-screen mode when the "Full Screen" button is clicked on the start screen.
@@ -22,6 +23,7 @@ public class GameViewController extends GUIApplication {
      */
     @FXML
     public void toggleFullScreen(ActionEvent event) {
+
         Node source = (Node) event.getSource();
         Stage stage = (Stage) source.getScene().getWindow();
 
@@ -31,7 +33,7 @@ public class GameViewController extends GUIApplication {
             }
         });
 
-        if (!isFullScreen) {
+        if (!(stage.isFullScreen())) {
             stage.setFullScreen(true);
             isFullScreen = true;
             fullScreenButton.setText("Exit Full Screen");
@@ -40,6 +42,13 @@ public class GameViewController extends GUIApplication {
             isFullScreen = false;
             fullScreenButton.setText("Full Screen");
         }
+
     }
+
+    public void setFullScreenButtonText(String fullScreenButtonText){
+         fullScreenButton.setText(fullScreenButtonText);
+    }
+
 }
+
 

@@ -13,7 +13,9 @@ import javafx.scene.Scene;
 import javafx.util.Duration;
 import java.io.IOException;
 
-
+/**
+ * Controller for start screen where the user chooses to play the game
+ */
 public class PlayGameController extends GameViewController {
 
     @FXML
@@ -24,12 +26,19 @@ public class PlayGameController extends GameViewController {
     public AnchorPane anchorPane;
     @FXML
     public TextField usernameField;
+    @FXML
+    public Label playerMaster;
+    @FXML
+    public Label playerTwo;
+    @FXML
+    public Label playerThree;
+    @FXML
+    public Label playerFour;
 
 
     /**
-     * If you're not the creator of the match:
-     * switches the application to the waiting room screen when triggered by an event, the button "Play game".
-     * If the username field is empty, displays a warning alert prompting the user to insert their username.
+     * Method that if you're not the creator of the game:
+     * Switches the start screen to the waiting room screen when triggered the button "Play game".
      *
      * @param event the event that triggers this method is the button "Play game"
      * @throws IOException if an I/O exception occurs while loading the WaitingScreen.fxml file
@@ -44,12 +53,13 @@ public class PlayGameController extends GameViewController {
 
         } else {
 
-
             String username = usernameField.getText();
 
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/WaitingScreen.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/WaitingRoomScreen.fxml"));
             Parent root = loader.load();
 
+            GameViewController gameViewController = loader.getController();
+            gameViewController.setFullScreenButtonText(fullScreenButton.getText());
 
             stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
 
@@ -57,7 +67,7 @@ public class PlayGameController extends GameViewController {
 
             scene = new Scene(root);
 
-            FadeTransition effect = new FadeTransition(Duration.millis(1100), root);
+            FadeTransition effect = new FadeTransition(Duration.millis(700), root);
             effect.setFromValue(0.0);
             effect.setToValue(1.5);
             effect.play();
@@ -73,9 +83,8 @@ public class PlayGameController extends GameViewController {
 
 
     /**
-     * Switches the application to the game creation screen when triggered by an event, typically a button click.
-     * If the username field is empty, displays a warning alert prompting the user to insert their username.
-     * Otherwise, loads the GameCreateScreen.fxml file, sets up the scene with the provided username displayed.
+     * Method that if you are the creator of a new game:
+     * Switches the start screen to the game creating room screen when triggered the button "Play game".
      *
      * @param event the event that triggers this method is the button "Play game"
      * @throws IOException if an I/O exception occurs while loading the GameCreateScreen.fxml file
@@ -95,6 +104,9 @@ public class PlayGameController extends GameViewController {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/GameCreateScreen.fxml"));
             Parent root = loader.load();
 
+            GameViewController gameViewController = loader.getController();
+            gameViewController.setFullScreenButtonText(fullScreenButton.getText());
+
             GameCreateController gameCreateController = loader.getController();
             gameCreateController.displayUsername(username);
 
@@ -108,11 +120,9 @@ public class PlayGameController extends GameViewController {
             effect.setFromValue(0.0);
             effect.setToValue(1.5);
             effect.play();
-
             stage.setScene(scene);
             stage.setMinHeight(574);
-            stage.setMinWidth(900);
-
+            stage.setMinWidth(1040);
             stage.setFullScreen(isFullScreenBefore);
             stage.show();
 
