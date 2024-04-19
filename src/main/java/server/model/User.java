@@ -32,6 +32,7 @@ public class User {
             this.hand[1] = this.hand[2];
         case 1:
             this.hand[1] = this.hand[2];
+            this.hand[2] = null;
         }
     }
     /*
@@ -53,7 +54,9 @@ public class User {
         card.setPosition(position);
         // Aggiornamento Board Virtuale DA IMPLEMENTARE
     }
-
+/*
+------------Create first user draw------------
+ */
    public CodexNaturalis createCodex() {
       // this.board = this.game.getBoard();
        return this.codex = new CodexNaturalis(this);
