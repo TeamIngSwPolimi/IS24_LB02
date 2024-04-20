@@ -1,4 +1,4 @@
-package utils.card;
+package server.model.utils.card;
 
 public class ResourceCard extends GameCard {
     public ResourceCard(String[] corners, String type) {

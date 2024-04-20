@@ -1,4 +1,4 @@
-package utils.card;
+package server.model.utils.card;
 
 import org.jetbrains.annotations.NotNull;
 
