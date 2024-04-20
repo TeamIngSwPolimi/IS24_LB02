@@ -40,10 +40,13 @@ public class Game {
         switch (playersNum) {
             case 2:
                 this.board = new B2P();
+                break;
             case 3:
                 this.board = new B3P();
+                break;
             case 4:
                 this.board = new B4P();
+                break;
         }
 
     }

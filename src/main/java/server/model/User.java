@@ -4,6 +4,9 @@ import org.jetbrains.annotations.NotNull;
 
 import server.model.utils.board.Board;
 import server.model.utils.card.Card;
+import server.model.utils.card.GameCard;
+import server.model.utils.card.GoldCard;
+import server.model.utils.card.TerrainCard;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -15,8 +18,9 @@ public class User {
     private String username;
     private int score;
     private Card secretObjectiveCard;
-    private ArrayList<Card> hand;
+    private ArrayList<GameCard> hand;
     private Card objectiveCard;
+    private TerrainCard terrainCard;
     private boolean isInGame;
     private Board board;
     private Game game;
@@ -34,28 +38,28 @@ public class User {
         this.hand.remove(index);
     }
 
-    public void addCardToHand(Card card) {
+    public void addCardToHand(GameCard card) {
         this.hand.add(card);
     }
 
     /*
     Draw from a deck
     */
-    public void drawCard(@NotNull List<Card> deck) {
+    public void drawCard(@NotNull List<GameCard> deck) {
         this.hand.add(deck.getFirst());
     }
 
     /*
     Draw from one of the two showed cards
     */
-    public void drawCard(Card card) {
+    public void drawCard(GameCard card) {
         this.hand.add(card);
     }
 
     /*
     First user draw
     */
-    public void firstDraw(@NotNull ArrayList<Card> deck) {
+    public void firstDraw(@NotNull ArrayList<GameCard> deck) {
         for (int cardHandPosition = 0; cardHandPosition < 3; cardHandPosition++)
             this.hand.add(deck.getFirst());
 
@@ -64,7 +68,7 @@ public class User {
     /*
     places a card inside the board
     */
-    public void placeCard(@NotNull Card card, String position) {
+    public void placeCard(@NotNull GameCard card, String position) {
         card.setPosition(position);
         this.codex.addCardTable(card);
     }
@@ -73,9 +77,12 @@ public class User {
     places a card from the hand inside the board
     */
     public void placeCard(int index, String position) {
-        Card card = this.hand.get(index);
+        GameCard card = this.hand.get(index);
         removeCardFromHand(index);
+        updateCorners(position, card);
         placeCard(card, position);
+        if (card instanceof GoldCard)
+            this.score += ((GoldCard) card).getMission().getPoints();
     }
 
     /*
@@ -90,7 +97,32 @@ public class User {
     after selecting your secret objective this method places it at the center of your board (position #0|0)
     */
     public void startingTable() {
-        placeCard(this.secretObjectiveCard, "#0|0");
+        placeCard(this.terrainCard, "#0|0");
+    }
+
+    /*
+    updates the corners where the card is being placed with its ID so that they
+    do not count as a resource in case they had one
+     */
+    public void updateCorners(String position, GameCard placingCard) { // ---------- test needed
+        GameCard[] corners = {
+                codex.searchCardWithPosition(GameCard.updatePosition(position, -1, 1)),
+                codex.searchCardWithPosition(GameCard.updatePosition(position, 1, 1)),
+                codex.searchCardWithPosition(GameCard.updatePosition(position, -1, -1)),
+                codex.searchCardWithPosition(GameCard.updatePosition(position, 1, -1))
+        };
+        if (corners[0] != null)
+            corners[0].setTLCorner(placingCard.getId());
+
+        if (corners[1] != null)
+            corners[1].setTRCorner(placingCard.getId());
+
+        if (corners[2] != null)
+            corners[2].setBLCorner(placingCard.getId());
+
+        if (corners[3] != null)
+            corners[3].setBLCorner(placingCard.getId());
+
     }
 
     public CodexNaturalis createCodex() {
@@ -128,18 +160,18 @@ public class User {
     }
 
     public int getScore() {
-        return this.score;
+        return this.score + codex.getObjectivePoints();
     }
 
     public void setScore(int newScore) {
         this.score = newScore;
     }
 
-    public ArrayList<Card> getHand() {
+    public ArrayList<GameCard> getHand() {
         return this.hand;
     }
 
-    public void setHand(ArrayList<Card> hand) {
+    public void setHand(ArrayList<GameCard> hand) {
         this.hand = hand;
     }
 
@@ -150,6 +182,12 @@ public class User {
     public void setObjectiveCard(Card newObjectiveCard) {
         this.objectiveCard = newObjectiveCard;
     }
+
+    public void setTerrainCard(TerrainCard terrainCard) {
+        this.terrainCard = terrainCard;
+    }
+
+    public TerrainCard getTerrainCard() {
+        return this.terrainCard;
+    }
 }
-
-
