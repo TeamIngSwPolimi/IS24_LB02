@@ -11,6 +11,7 @@ import java.util.List;
 public class User {
     private String username;
     private int score;
+    private Card secretObjectiveCard;
     private ArrayList<Card> hand;
     private Card objectiveCard;
     private boolean isInGame;
@@ -32,47 +33,53 @@ public class User {
     }
     /*
     Draw from a deck
-     */
+    */
     public void drawCard(@NotNull List<Card> deck) {
         this.hand.add(deck.getFirst());
         deck.removeFirst();
     }
-    /*
+   /*
    Draw from one of the two showed cards
-    */
+   */
     public void drawCard(Card card) {
         this.hand.add(card);
     }
-/*
-First user draw
- */
+   /*
+   First user draw
+   */
    public void firstDraw(@NotNull ArrayList<Card> deck) {
        for (int cardHandPosition = 0; cardHandPosition < 3; cardHandPosition++) {
            this.hand.add(deck.getFirst());
            deck.removeFirst();
        }
    }
-    /*
-    places a card inside the board
-     */
-
-    public void placeCard(Card card, String position){
+   /*
+   places a card inside the board
+   */
+   public void placeCard(@NotNull Card card, String position){
         card.setPosition(position);
         board.addCardTable(card);
    }
-   /*
-   places a card from the hand inside the board
+    /*
+    places a card from the hand inside the board
     */
     public void placeCard(int index, String position){
         Card card = this.hand.get(index);
         removeCardFromHand(index);
         placeCard(card, position);
     }
-  /*
-  after selecting your secret objective this method places it at the center of your board (position #0|0)
-   */
-    public void startingTable(Card selectedSecretObjectiveCard){
-       placeCard(selectedSecretObjectiveCard,"#0|0");
+    /*
+    allows the user to select the secret objective wanted (from the pool of secret objectives given)
+    with the chosen card index
+    */
+    public void selectSecretObjectiveCard(@NotNull ArrayList<Card> secretObjectiveCards, int indexCardChosen){
+        this.secretObjectiveCard = secretObjectiveCards.get(indexCardChosen);
+    }
+    /*
+    after selecting your secret objective this method places it at the center of your board (position #0|0)
+    */
+    public void startingTable(){
+       placeCard(this.secretObjectiveCard,"#0|0");
     }
    public CodexNaturalis createCodex() {
        this.board = this.game.getBoard();
