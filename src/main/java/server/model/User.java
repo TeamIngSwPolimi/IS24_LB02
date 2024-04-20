@@ -121,7 +121,7 @@ public class User {
             corners[2].setBLCorner(placingCard.getId());
 
         if (corners[3] != null)
-            corners[3].setBLCorner(placingCard.getId());
+            corners[3].setBRCorner(placingCard.getId());
 
     }
 

@@ -30,17 +30,20 @@ public class GameCard extends Card {
         return type;
     }
 
+    public void setTLCorner(String cardId) {
+        this.corners[0] = cardId;
+    }
+
+    public void setTRCorner(String cardId) {
+        this.corners[1] = cardId;
+    }
+
+    public void setBLCorner(String cardId) {
+        this.corners[2] = cardId;
+    }
+
     public void setBRCorner(String cardId) {
-
-    }
-
-    public void setTRCorner(String id) {
-    }
-
-    public void setBLCorner(String id) {
-    }
-
-    public void setTLCorner(String id) {
+        this.corners[3] = cardId;
     }
 }
 

@@ -3,16 +3,21 @@ package server;
 import server.model.User;
 import client.view.View;
 import server.model.utils.card.Card;
+import server.model.utils.card.GoldCard;
+import server.model.utils.card.ObjectiveCard;
+import server.model.utils.card.ResourceCard;
+
+import java.util.List;
 
 public class GameController {
     private User player;
     private View view;
-    private Card[] resourceDeck;
-    private Card[] goldDeck;
-    private Card[] objectiveDeck;
-    private int[] shuffledIndexes;
+    private List<ResourceCard> resourceDeck;
+    private List<GoldCard> goldDeck;
+    private List<ObjectiveCard> objectiveDeck;
 
-    public GameController(User player, View view, Card[] resourceDeck, Card[] goldDeck, Card[] objectiveDeck) {
+
+    public GameController(User player, View view, List<ResourceCard> resourceDeck, List<GoldCard> goldDeck, List<ObjectiveCard> objectiveDeck) {
         this.player = player;
         this.view = view;
         this.resourceDeck = resourceDeck;
@@ -36,47 +41,29 @@ public class GameController {
         this.view = view;
     }
 
-    public Card[] getResourceDeck() {
+    public List<ResourceCard> getResourceDeck() {
         return resourceDeck;
     }
 
-    public void setResourceDeck(Card[] resourceDeck) {
+    public void setResourceDeck(List<ResourceCard> resourceDeck) {
         this.resourceDeck = resourceDeck;
     }
 
-    public Card[] getGoldDeck() {
+    public List<GoldCard> getGoldDeck() {
         return goldDeck;
     }
 
-    public void setGoldDeck(Card[] goldDeck) {
+    public void setGoldDeck(List<GoldCard> goldDeck) {
         this.goldDeck = goldDeck;
     }
 
-    public Card[] getObjectiveDeck() {
+    public List<ObjectiveCard> getObjectiveDeck() {
         return objectiveDeck;
     }
 
-    public void setObjectiveDeck(Card[] objectiveDeck) {
+    public void setObjectiveDeck(List<ObjectiveCard> objectiveDeck) {
         this.objectiveDeck = objectiveDeck;
     }
 
-    public int[] getShuffledIndexes() {
-        return shuffledIndexes;
-    }
 
-    public int[] shuffle() {
-        shuffledIndexes = new int[20]; //to be changed
-        // creation shuffledIndexes
-        return shuffledIndexes;
-    }
-
-    public void distribute() {
-    }
-
-    public void placeCard() {
-    }
-
-    public Card drawFromDeck(Card[] deck) {
-        return deck[0];
-    }
 }

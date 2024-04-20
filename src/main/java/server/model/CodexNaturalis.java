@@ -81,7 +81,7 @@ public class CodexNaturalis {
      *
      * @param resourceValue the value of the corner
      */
-    private void updateResourceCount(String resourceValue) { // -------------- test needed
+    private void updateResourceCount(@NotNull String resourceValue) { // -------------- test needed
         switch (resourceValue) {
             case "M":
                 resources[0]++;

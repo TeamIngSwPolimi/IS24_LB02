@@ -56,8 +56,18 @@ public class Card {
         this.position = newPosition;
     }
 
-    public static boolean equals(@NotNull Card cardA, @NotNull Card cardB) {
-        return Objects.equals(cardA.getId(), cardB.getId());
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass())
+            return false;
+
+        Card card = (Card) o;
+        return Objects.equals(id, card.id);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id);
     }
 
 
