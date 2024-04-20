@@ -8,8 +8,10 @@ public class Card {
     protected boolean flipped = true; // Card.getFlipped() == true means that you see its back
     protected boolean placed = false;
     protected boolean canBePlaced = false;
-    protected  String position;
+    protected String position;
     protected String id;
+
+
     public boolean getFlipped() {
         return this.flipped;
     }
@@ -17,12 +19,15 @@ public class Card {
     public void setFlipped(boolean flip) {
         this.flipped = flip;
     }
-    public void flip(){
-        this.flipped= !this.flipped;
+
+    public void flip() {
+        this.flipped = !this.flipped;
     }
+
     public boolean getPlaced() {
         return placed;
     }
+
     public String getId() {
         return this.id;
     }
@@ -30,8 +35,9 @@ public class Card {
     public void setId(String newId) {
         this.id = newId;
     }
+
     public void setPlaced(boolean place) {
-        this.placed =place;
+        this.placed = place;
     }
 
     public boolean getCanBePlaced() {
@@ -41,6 +47,7 @@ public class Card {
     public void setCanBePlaced(boolean canBe) {
         this.canBePlaced = canBe;
     }
+
     public String getPosition() {
         return this.position;
     }
@@ -52,4 +59,6 @@ public class Card {
     public static boolean equals(@NotNull Card cardA, @NotNull Card cardB) {
         return Objects.equals(cardA.getId(), cardB.getId());
     }
+
+
 }
