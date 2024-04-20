@@ -1,4 +1,4 @@
-package utils.mission;
+package server.model.utils.mission;
 
 import java.util.List;
 public abstract class Mission {

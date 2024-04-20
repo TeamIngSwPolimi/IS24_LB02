@@ -1,6 +1,6 @@
-package utils.card;
+package server.model.utils.card;
 
-import utils.mission.Mission;
+import server.model.utils.mission.Mission;
 
 public class ObjectiveCard extends Card {
     private final Mission mission;
