@@ -14,7 +14,7 @@ import java.util.List;
 public class CodexNaturalis {
     private boolean isEnded;
     private int objectivePoints;
-    private int secretCard;
+    private int secretPoints;
     int[] resources;
     private List<GameCard> field;
     private User user;
@@ -52,17 +52,17 @@ public class CodexNaturalis {
     }
 
     /**
-     * Checks if we made more point (via objectives) and in case we did it adds them
+     * Checks if we made more point (via objectives)
      */
     public void publicObjectivePointsUpdater(Card publicObjectiveCard) {
-        // Needs Mission section developed
+        this.objectivePoints = user.getObjectiveCard().getMission().getPoints();
     }
 
     /**
-     * Checks if we made more point (via secret objectives) and in case we did it adds them to our secret point total
+     * Checks if we made more point (via secret objectives)
      */
     public void secretObjectivePointsCounter(Card secretObjectiveCard) {
-        // Needs Mission section developed
+        this.secretPoints = user.getSecretObjectiveCard().getMission().getPoints();
     }
 
 
@@ -137,20 +137,20 @@ public class CodexNaturalis {
     }
 
     /**
-     * Retrieves the number of leafs.
+     * Retrieves the number of leaves.
      *
-     * @return The number of leafs.
+     * @return The number of leaves.
      */
-    public int getLeafs() {
+    public int getLeaves() {
         return this.resources[1];
     }
 
     /**
-     * Retrieves the number of wolfs.
+     * Retrieves the number of wolves.
      *
-     * @return The number of wolfs.
+     * @return The number of wolves.
      */
-    public int getWolfs() {
+    public int getWolves() {
         return this.resources[2];
     }
 
@@ -225,27 +225,98 @@ public class CodexNaturalis {
      * @return true if the position is valid, false otherwise
      */
     private boolean isValidPosition(@NotNull GameCard card, int cornerNumber) { // -------------- test needed
-        GameCard cardTop = searchCardWithPosition(GameCard.updatePosition(card.getPosition(), 0, 2));
-        GameCard cardBottom = searchCardWithPosition(GameCard.updatePosition(card.getPosition(), 0, -2));
-        GameCard cardLeft = searchCardWithPosition(GameCard.updatePosition(card.getPosition(), -2, 0));
-        GameCard cardRight = searchCardWithPosition(GameCard.updatePosition(card.getPosition(), 2, 0));
+        GameCard cardTop = getCardAtRelativePosition(card, 0, 2);
+        GameCard cardBottom = getCardAtRelativePosition(card, 0, -2);
+        GameCard cardLeft = getCardAtRelativePosition(card, -2, 0);
+        GameCard cardRight = getCardAtRelativePosition(card, 2, 0);
 
-        String cardTopLeft = cardTop.getCorners()[3];
-        String cardTopRight = cardTop.getCorners()[2];
-        String cardBottomLeft = cardBottom.getCorners()[1];
-        String cardBottomRight = cardBottom.getCorners()[0];
+        String cardTopLeft = getCardAtRelativePosition(card, -2, 2).getCorners()[3];
+        String cardTopRight = getCardAtRelativePosition(card, 2, 2).getCorners()[2];
+        String cardBottomLeft = getCardAtRelativePosition(card, -2, -2).getCorners()[1];
+        String cardBottomRight = getCardAtRelativePosition(card, 2, -2).getCorners()[0];
 
         return switch (cornerNumber) {
             case 0 ->
-                    !"N".equals(cardTop.getCorners()[2]) && cardTopLeft.length() <= 1 && !"N".equals(cardLeft.getCorners()[1]) && cardLeft.getCorners()[1].length() <= 1;
+                    !"N".equals(cardTop.getCorners()[2]) && !"N".equals(cardTopLeft) && !"N".equals(cardLeft.getCorners()[1]) && cardTop.getCorners()[2].length() == 1 && cardTopLeft.length() == 1 && cardLeft.getCorners()[1].length() == 1;
             case 1 ->
-                    !"N".equals(cardTop.getCorners()[3]) && cardTopRight.length() <= 1 && !"N".equals(cardRight.getCorners()[0]) && cardRight.getCorners()[0].length() <= 1;
+                    !"N".equals(cardTop.getCorners()[3]) && !"N".equals(cardTopRight) && !"N".equals(cardRight.getCorners()[0]) && cardTop.getCorners()[3].length() == 1 && cardTopRight.length() == 1 && cardRight.getCorners()[0].length() == 1;
             case 2 ->
-                    !"N".equals(cardBottom.getCorners()[0]) && cardBottomLeft.length() <= 1 && !"N".equals(cardLeft.getCorners()[3]) && cardLeft.getCorners()[3].length() <= 1;
+                    !"N".equals(cardBottom.getCorners()[0]) && !"N".equals(cardBottomLeft) && !"N".equals(cardLeft.getCorners()[3]) && cardBottom.getCorners()[0].length() == 1 && cardBottomLeft.length() == 1 && cardLeft.getCorners()[3].length() == 1;
             case 3 ->
-                    !"N".equals(cardBottom.getCorners()[1]) && cardBottomRight.length() <= 1 && !"N".equals(cardRight.getCorners()[2]) && cardRight.getCorners()[2].length() <= 1;
+                    !"N".equals(cardBottom.getCorners()[1]) && !"N".equals(cardBottomRight) && !"N".equals(cardRight.getCorners()[2]) && cardBottom.getCorners()[1].length() == 1 && cardBottomRight.length() == 1 && cardRight.getCorners()[2].length() == 1;
             default -> false;
         };
+    }
+
+    /**
+     * Retrieves the card at a relative position to the base card.
+     *
+     * @param baseCard The base card to start from.
+     * @param offsetX  The offset in the x-direction.
+     * @param offsetY  The offset in the y-direction.
+     * @return The card at the relative position, or null if not found.
+     */
+    private GameCard getCardAtRelativePosition(@NotNull GameCard baseCard, int offsetX, int offsetY) {
+        int newX = baseCard.getX() + offsetX;
+        int newY = baseCard.getY() + offsetY;
+        return searchCardWithPosition(STR."#\{newX}|\{newY}");
+    }
+
+    /**
+     * Counts the number of cards touched by the given card's corner.
+     *
+     * @param card         The card to check.
+     * @param cornerNumber The corner number to check (0-3).
+     * @return The count of touched cards.
+     */
+    public int countTouchedCards(@NotNull GameCard card, int cornerNumber) { // -------------- test needed
+        int countTouched = 1;
+        GameCard cardTop = getCardAtRelativePosition(card, 0, 2);
+        GameCard cardBottom = getCardAtRelativePosition(card, 0, -2);
+        GameCard cardLeft = getCardAtRelativePosition(card, -2, 0);
+        GameCard cardRight = getCardAtRelativePosition(card, 2, 0);
+
+        GameCard cardTopLeft = getCardAtRelativePosition(card, -2, 2);
+        GameCard cardTopRight = getCardAtRelativePosition(card, 2, 2);
+        GameCard cardBottomLeft = getCardAtRelativePosition(card, -2, -2);
+        GameCard cardBottomRight = getCardAtRelativePosition(card, 2, -2);
+
+
+        switch (cornerNumber) {
+            case 0:
+                if (cardTop != null)
+                    countTouched++;
+                if (cardTopLeft != null)
+                    countTouched++;
+                if (cardLeft != null)
+                    countTouched++;
+                break;
+            case 1:
+                if (cardTop != null)
+                    countTouched++;
+                if (cardTopRight != null)
+                    countTouched++;
+                if (cardRight != null)
+                    countTouched++;
+                break;
+            case 2:
+                if (cardBottom != null)
+                    countTouched++;
+                if (cardBottomLeft != null)
+                    countTouched++;
+                if (cardLeft != null)
+                    countTouched++;
+                break;
+            case 3:
+                if (cardBottom != null)
+                    countTouched++;
+                if (cardBottomRight != null)
+                    countTouched++;
+                if (cardRight != null)
+                    countTouched++;
+                break;
+        }
+        return countTouched;
     }
 
     /**
@@ -278,5 +349,9 @@ public class CodexNaturalis {
      */
     public int getObjectivePoints() {
         return this.objectivePoints;
+    }
+
+    public int[] getResources() {
+        return this.resources;
     }
 }

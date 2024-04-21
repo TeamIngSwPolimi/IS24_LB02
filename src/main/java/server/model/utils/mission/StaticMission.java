@@ -9,7 +9,7 @@ public class StaticMission extends Mission {
      * @param points       The points associated with the mission.
      * @param requirements The requirements of the mission.
      */
-    public StaticMission(String id, int points, List<String> requirements) {
+    public StaticMission(String id, int points, int[] requirements) {
         this.id = id;
         this.points = points;
         this.requirements = requirements;

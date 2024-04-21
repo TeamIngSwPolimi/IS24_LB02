@@ -33,16 +33,26 @@ public class GameCard extends Card {
     /**
      * Updates the position of a card based on the provided differences.
      *
-     * @param position    The current position of the card.
-     * @param xDifference The difference in the x-coordinate.
-     * @param yDifference The difference in the y-coordinate.
+     * @param startingPosition The current position of the card.
+     * @param xDifference      The difference in the x-coordinate.
+     * @param yDifference      The difference in the y-coordinate.
      * @return The updated position of the card.
      */
-    public static String updatePosition(@NotNull String position, int xDifference, int yDifference) {
-        String[] parts = position.split("\\|");
+    public static String updatePosition(@NotNull String startingPosition, int xDifference, int yDifference) {
+        String[] parts = startingPosition.split("\\|");
         int x = Integer.parseInt(parts[0].substring(1)) + xDifference;
         int y = Integer.parseInt(parts[1]) + yDifference;
         return STR."#\{x}|\{y}";
+    }
+
+    public int getX() {
+        String[] parts = this.position.split("\\|");
+        return Integer.parseInt(parts[0].substring(1));
+    }
+
+    public int getY() {
+        String[] parts = this.position.split("\\|");
+        return Integer.parseInt(parts[1]);
     }
 
     /**
