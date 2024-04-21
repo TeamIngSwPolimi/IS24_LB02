@@ -1,7 +1,7 @@
 package server;
 
+import server.model.Game;
 import server.model.User;
-import client.view.View;
 import server.model.utils.card.Card;
 import server.model.utils.card.GoldCard;
 import server.model.utils.card.ObjectiveCard;
@@ -10,35 +10,21 @@ import server.model.utils.card.ResourceCard;
 import java.util.List;
 
 public class GameController {
-    private User player;
-    private View view;
+    private Game game;
     private List<ResourceCard> resourceDeck;
     private List<GoldCard> goldDeck;
     private List<ObjectiveCard> objectiveDeck;
 
 
-    public GameController(User player, View view, List<ResourceCard> resourceDeck, List<GoldCard> goldDeck, List<ObjectiveCard> objectiveDeck) {
-        this.player = player;
-        this.view = view;
+    public GameController(int playerNum, User host, int gameId, List<ResourceCard> resourceDeck, List<GoldCard> goldDeck, List<ObjectiveCard> objectiveDeck) {
+        this.game = new Game(playerNum, host, gameId);
         this.resourceDeck = resourceDeck;
         this.goldDeck = goldDeck;
         this.objectiveDeck = objectiveDeck;
     }
 
-    public User getPlayer() {
-        return player;
-    }
-
-    public void setPlayer(User player) {
-        this.player = player;
-    }
-
-    public View getView() {
-        return view;
-    }
-
-    public void setView(View view) {
-        this.view = view;
+    public void startGame() {
+        // WIP
     }
 
     public List<ResourceCard> getResourceDeck() {
