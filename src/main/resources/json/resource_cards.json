@@ -1,0 +1,296 @@
+{
+  "resource": [
+    {
+      "name": "mr0",
+      "type": "resource",
+      "front_url": "../../images/cards/resource/Front%20resource%20cards%20(1).png",
+      "back_url": "../../images/cards/resource/Back%20resource%20cards%20(1).png",
+      "resource": ["M","V","M","N"]
+    },
+    {
+      "name": "mr1",
+      "type": "resource",
+      "front_url": "../../images/cards/resource/Front%20resource%20cards%20(2).png",
+      "back_url": "../../images/cards/resource/Back%20resource%20cards%20(1).png",
+      "resource": ["M","M","N","V"]
+    },
+    {
+      "name": "mr2",
+      "type": "resource",
+      "front_url": "../../images/cards/resource/Front%20resource%20cards%20(3).png",
+      "back_url": "../../images/cards/resource/Back%20resource%20cards%20(1).png",
+      "resource": ["V","N","M","M"]
+    },
+    {
+      "name": "mr3",
+      "type": "resource",
+      "front_url": "../../images/cards/resource/Front%20resource%20cards%20(4).png",
+      "back_url": "../../images/cards/resource/Back%20resource%20cards%20(1).png",
+      "resource": ["N","M","V","M"]
+    },
+    {
+      "name": "mr4",
+      "type": "resource",
+      "front_url": "../../images/cards/resource/Front%20resource%20cards%20(5).png",
+      "back_url": "../../images/cards/resource/Back%20resource%20cards%20(1).png",
+      "resource": ["N","Q","L","M"]
+    },
+    {
+      "name": "mr5",
+      "type": "resource",
+      "front_url": "../../images/cards/resource/Front%20resource%20cards%20(6).png",
+      "back_url": "../../images/cards/resource/Back%20resource%20cards%20(1).png",
+      "resource": ["I","M","N","W"]
+    },
+    {
+      "name": "mr6",
+      "type": "resource",
+      "front_url": "../../images/cards/resource/Front%20resource%20cards%20(7).png",
+      "back_url": "../../images/cards/resource/Back%20resource%20cards%20(1).png",
+      "resource": ["M","B","P","V"]
+    },
+    {
+      "name": "mr7",
+      "type": "resource",
+      "front_url": "../../images/cards/resource/Front%20resource%20cards%20(8).png",
+      "back_url": "../../images/cards/resource/Back%20resource%20cards%20(1).png",
+      "resource": ["V","M","V","N"],
+      "mission_id": "sm0"
+    },
+    {
+      "name": "mr8",
+      "type": "resource",
+      "front_url": "../../images/cards/resource/Front%20resource%20cards%20(9).png",
+      "back_url": "../../images/cards/resource/Back%20resource%20cards%20(1).png",
+      "resource": ["M","N","V","V"],
+      "mission_id": "sm1"
+    },
+    {
+      "name": "mr9",
+      "type": "resource",
+      "front_url": "../../images/cards/resource/Front%20resource%20cards%20(10).png",
+      "back_url": "../../images/cards/resource/Back%20resource%20cards%20(1).png",
+      "resource": ["N","V","M","V"],
+      "mission_id": "sm2"
+    },
+    {
+      "name": "lr0",
+      "type": "resource",
+      "front_url": "../../images/cards/resource/Front%20resource%20cards%20(11).png",
+      "back_url": "../../images/cards/resource/Back%20resource%20cards%20(2).png",
+      "resource": ["L","V","L","N"]
+    },
+    {
+      "name": "lr1",
+      "type": "resource",
+      "front_url": "../../images/cards/resource/Front%20resource%20cards%20(12).png",
+      "back_url": "../../images/cards/resource/Back%20resource%20cards%20(2).png",
+      "resource": ["L","L","N","V"]
+    },
+    {
+      "name": "lr2",
+      "type": "resource",
+      "front_url": "../../images/cards/resource/Front%20resource%20cards%20(13).png",
+      "back_url": "../../images/cards/resource/Back%20resource%20cards%20(2).png",
+      "resource": ["V","N","L","L"]
+    },
+    {
+      "name": "lr3",
+      "type": "resource",
+      "front_url": "../../images/cards/resource/Front%20resource%20cards%20(14).png",
+      "back_url": "../../images/cards/resource/Back%20resource%20cards%20(2).png",
+      "resource": ["N","L","V","L"]
+    },
+    {
+      "name": "lr4",
+      "type": "resource",
+      "front_url": "../../images/cards/resource/Front%20resource%20cards%20(15).png",
+      "back_url": "../../images/cards/resource/Back%20resource%20cards%20(2).png",
+      "resource": ["N","B","Q","L"]
+    },
+    {
+      "name": "lr5",
+      "type": "resource",
+      "front_url": "../../images/cards/resource/Front%20resource%20cards%20(16).png",
+      "back_url": "../../images/cards/resource/Back%20resource%20cards%20(2).png",
+      "resource": ["M","L","N","I"]
+    },
+    {
+      "name": "lr6",
+      "type": "resource",
+      "front_url": "../../images/cards/resource/Front%20resource%20cards%20(17).png",
+      "back_url": "../../images/cards/resource/Back%20resource%20cards%20(2).png",
+      "resource": ["P","N","L","W"]
+    },
+    {
+      "name": "lr7",
+      "type": "resource",
+      "front_url": "../../images/cards/resource/Front%20resource%20cards%20(18).png",
+      "back_url": "../../images/cards/resource/Back%20resource%20cards%20(2).png",
+      "resource": ["V","V","L","N"],
+      "mission_id": "sm3"
+    },
+    {
+      "name": "lr8",
+      "type": "resource",
+      "front_url": "../../images/cards/resource/Front%20resource%20cards%20(19).png",
+      "back_url": "../../images/cards/resource/Back%20resource%20cards%20(2).png",
+      "resource": ["V","V","N","L"],
+      "mission_id": "sm4"
+    },
+    {
+      "name": "lr9",
+      "type": "resource",
+      "front_url": "../../images/cards/resource/Front%20resource%20cards%20(20).png",
+      "back_url": "../../images/cards/resource/Back%20resource%20cards%20(2).png",
+      "resource": ["N","L","V","V"],
+      "mission_id": "sm5"
+    },
+    {
+      "name": "wr0",
+      "type": "resource",
+      "front_url": "../../images/cards/resource/Front%20resource%20cards%20(21).png",
+      "back_url": "../../images/cards/resource/Back%20resource%20cards%20(3).png",
+      "resource": ["W","W","V","N"]
+    },
+    {
+      "name": "wr1",
+      "type": "resource",
+      "front_url": "../../images/cards/resource/Front%20resource%20cards%20(22).png",
+      "back_url": "../../images/cards/resource/Back%20resource%20cards%20(3).png",
+      "resource": ["N","V","W","W"]
+    },
+    {
+      "name": "wr2",
+      "type": "resource",
+      "front_url": "../../images/cards/resource/Front%20resource%20cards%20(23).png",
+      "back_url": "../../images/cards/resource/Back%20resource%20cards%20(3).png",
+      "resource": ["W","N","W","V"]
+    },
+    {
+      "name": "wr3",
+      "type": "resource",
+      "front_url": "../../images/cards/resource/Front%20resource%20cards%20(24).png",
+      "back_url": "../../images/cards/resource/Back%20resource%20cards%20(3).png",
+      "resource": ["V","W","N","W"]
+    },
+    {
+      "name": "wr4",
+      "type": "resource",
+      "front_url": "../../images/cards/resource/Front%20resource%20cards%20(25).png",
+      "back_url": "../../images/cards/resource/Back%20resource%20cards%20(3).png",
+      "resource": ["N","B","I","W"]
+    },
+    {
+      "name": "wr5",
+      "type": "resource",
+      "front_url": "../../images/cards/resource/Front%20resource%20cards%20(26).png",
+      "back_url": "../../images/cards/resource/Back%20resource%20cards%20(3).png",
+      "resource": ["L","W","N","P"]
+    },
+    {
+      "name": "wr6",
+      "type": "resource",
+      "front_url": "../../images/cards/resource/Front%20resource%20cards%20(27).png",
+      "back_url": "../../images/cards/resource/Back%20resource%20cards%20(3).png",
+      "resource": ["Q","N","W","M"]
+    },
+    {
+      "name": "wr7",
+      "type": "resource",
+      "front_url": "../../images/cards/resource/Front%20resource%20cards%20(28).png",
+      "back_url": "../../images/cards/resource/Back%20resource%20cards%20(3).png",
+      "resource": ["N","V","W","V"],
+      "mission_id": "sm6"
+    },
+    {
+      "name": "wr8",
+      "type": "resource",
+      "front_url": "../../images/cards/resource/Front%20resource%20cards%20(29).png",
+      "back_url": "../../images/cards/resource/Back%20resource%20cards%20(3).png",
+      "resource": ["N","V","W","V"],
+      "mission_id": "sm7"
+    },
+    {
+      "name": "wr9",
+      "type": "resource",
+      "front_url": "../../images/cards/resource/Front%20resource%20cards%20(30).png",
+      "back_url": "../../images/cards/resource/Back%20resource%20cards%20(3).png",
+      "resource": ["V","W","V","N"],
+      "mission_id": "sm8"
+    },
+    {
+      "name": "br0",
+      "type": "resource",
+      "front_url": "../../images/cards/resource/Front%20resource%20cards%20(31).png",
+      "back_url": "../../images/cards/resource/Back%20resource%20cards%20(4).png",
+      "resource": ["B","B","V","N"]
+    },
+    {
+      "name": "br1",
+      "type": "resource",
+      "front_url": "../../images/cards/resource/Front%20resource%20cards%20(32).png",
+      "back_url": "../../images/cards/resource/Back%20resource%20cards%20(4).png",
+      "resource": ["N","V","B","B"]
+    },
+    {
+      "name": "br2",
+      "type": "resource",
+      "front_url": "../../images/cards/resource/Front%20resource%20cards%20(33).png",
+      "back_url": "../../images/cards/resource/Back%20resource%20cards%20(4).png",
+      "resource": ["B","B","V","N"]
+    },
+    {
+      "name": "br3",
+      "type": "resource",
+      "front_url": "../../images/cards/resource/Front%20resource%20cards%20(34).png",
+      "back_url": "../../images/cards/resource/Back%20resource%20cards%20(4).png",
+      "resource": ["V","B","N","B"]
+    },
+    {
+      "name": "br4",
+      "type": "resource",
+      "front_url": "../../images/cards/resource/Front%20resource%20cards%20(35).png",
+      "back_url": "../../images/cards/resource/Back%20resource%20cards%20(4).png",
+      "resource": ["N","Q","W","B"]
+    },
+    {
+      "name": "br5",
+      "type": "resource",
+      "front_url": "../../images/cards/resource/Front%20resource%20cards%20(36).png",
+      "back_url": "../../images/cards/resource/Back%20resource%20cards%20(4).png",
+      "resource": ["P","B","N","M"]
+    },
+    {
+      "name": "br6",
+      "type": "resource",
+      "front_url": "../../images/cards/resource/Front%20resource%20cards%20(37).png",
+      "back_url": "../../images/cards/resource/Back%20resource%20cards%20(4).png",
+      "resource": ["B","L","I","N"]
+    },
+    {
+      "name": "br7",
+      "type": "resource",
+      "front_url": "../../images/cards/resource/Front%20resource%20cards%20(38).png",
+      "back_url": "../../images/cards/resource/Back%20resource%20cards%20(4).png",
+      "resource": ["B","N","V","V"],
+      "mission_id": "sm9"
+    },
+    {
+      "name": "br8",
+      "type": "resource",
+      "front_url": "../../images/cards/resource/Front%20resource%20cards%20(39).png",
+      "back_url": "../../images/cards/resource/Back%20resource%20cards%20(4).png",
+      "resource": ["V","V","N","B"],
+      "mission_id": "sm10"
+    },
+    {
+      "name": "br9",
+      "type": "resource",
+      "front_url": "../../images/cards/resource/Front%20resource%20cards%20(40).png",
+      "back_url": "../../images/cards/resource/Back%20resource%20cards%20(4).png",
+      "resource": ["N","B","V","V"],
+      "mission_id": "sm11"
+    }
+  ]
+}

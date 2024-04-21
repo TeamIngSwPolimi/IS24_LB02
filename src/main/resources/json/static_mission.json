@@ -1,0 +1,273 @@
+{
+  "static_mission": [
+    {
+      "id": "sm0",
+      "point": 1,
+      "requirement": ["N"]
+    },
+    {
+      "id": "sm1",
+      "point": 1,
+      "requirement": ["N"]
+    },
+    {
+      "id": "sm2",
+      "point": 1,
+      "requirement": ["N"]
+    },
+    {
+      "id": "sm3",
+      "point": 1,
+      "requirement": ["N"]
+    },
+    {
+      "id": "sm4",
+      "point": 1,
+      "requirement": ["N"]
+    },
+    {
+      "id": "sm5",
+      "point": 1,
+      "requirement": ["N"]
+    },
+    {
+      "id": "sm6",
+      "point": 1,
+      "requirement": ["N"]
+    },
+    {
+      "id": "sm7",
+      "point": 1,
+      "requirement": ["N"]
+    },
+    {
+      "id": "sm8",
+      "point": 1,
+      "requirement": ["N"]
+    },
+    {
+      "id": "sm9",
+      "point": 1,
+      "requirement": ["N"]
+    },
+    {
+      "id": "sm10",
+      "point": 1,
+      "requirement": ["N"]
+    },
+    {
+      "id": "sm11",
+      "point": 1,
+      "requirement": ["N"]
+    },
+    {
+      "id": "sm12",
+      "point": 3,
+      "requirement": {
+        "mushroom": 3,
+        "leaf": 0,
+        "wolf": 0,
+        "butterfly": 0,
+        "quill": 0,
+        "parchment": 0,
+        "inkwell": 0
+      }
+    },
+    {
+      "id": "sm13",
+      "point": 3,
+      "requirement": {
+        "mushroom": 3,
+        "leaf": 0,
+        "wolf": 0,
+        "butterfly": 0,
+        "quill": 0,
+        "parchment": 0,
+        "inkwell": 0
+      }
+    },
+    {
+      "id": "sm14",
+      "point": 3,
+      "requirement": {
+        "mushroom": 3,
+        "leaf": 0,
+        "wolf": 0,
+        "butterfly": 0,
+        "quill": 0,
+        "parchment": 0,
+        "inkwell": 0
+      }
+    },
+    {
+      "id": "sm15",
+      "point": 5,
+      "requirement": {
+        "mushroom": 5,
+        "leaf": 0,
+        "wolf": 0,
+        "butterfly": 0,
+        "quill": 0,
+        "parchment": 0,
+        "inkwell": 0
+      },
+      "card_reference": "mg9"
+    },
+    {
+      "id": "sm16",
+      "point": 3,
+      "requirement": {
+        "mushroom": 0,
+        "leaf": 3,
+        "wolf": 0,
+        "butterfly": 0,
+        "quill": 0,
+        "parchment": 0,
+        "inkwell": 0
+      }
+    },
+    {
+      "id": "sm17",
+      "point": 3,
+      "requirement": {
+        "mushroom": 0,
+        "leaf": 3,
+        "wolf": 0,
+        "butterfly": 0,
+        "quill": 0,
+        "parchment": 0,
+        "inkwell": 0
+      }
+    },
+    {
+      "id": "sm18",
+      "point": 3,
+      "requirement": {
+        "mushroom": 0,
+        "leaf": 3,
+        "wolf": 0,
+        "butterfly": 0,
+        "quill": 0,
+        "parchment": 0,
+        "inkwell": 0
+      }
+    },
+    {
+      "id": "sm19",
+      "point": 5,
+      "requirement": {
+        "mushroom": 0,
+        "leaf": 5,
+        "wolf": 0,
+        "butterfly": 0,
+        "quill": 0,
+        "parchment": 0,
+        "inkwell": 0
+      }
+    },
+    {
+      "id": "sm20",
+      "point": 3,
+      "requirement": {
+        "mushroom": 0,
+        "leaf": 0,
+        "wolf": 3,
+        "butterfly": 0,
+        "quill": 0,
+        "parchment": 0,
+        "inkwell": 0
+      }
+    },
+    {
+      "id": "sm21",
+      "point": 3,
+      "requirement": {
+        "mushroom": 0,
+        "leaf": 0,
+        "wolf": 3,
+        "butterfly": 0,
+        "quill": 0,
+        "parchment": 0,
+        "inkwell": 0
+      }
+    },
+    {
+      "id": "sm22",
+      "point": 3,
+      "requirement": {
+        "mushroom": 0,
+        "leaf": 0,
+        "wolf": 3,
+        "butterfly": 0,
+        "quill": 0,
+        "parchment": 0,
+        "inkwell": 0
+      }
+    },
+    {
+      "id": "sm23",
+      "point": 5,
+      "requirement": {
+        "mushroom": 0,
+        "leaf": 0,
+        "wolf": 5,
+        "butterfly": 0,
+        "quill": 0,
+        "parchment": 0,
+        "inkwell": 0
+      }
+    },
+    {
+      "id": "sm24",
+      "point": 3,
+      "requirement": {
+        "mushroom": 0,
+        "leaf": 0,
+        "wolf": 0,
+        "butterfly": 3,
+        "quill": 0,
+        "parchment": 0,
+        "inkwell": 0
+      }
+    },
+    {
+      "id": "sm25",
+      "point": 3,
+      "requirement": {
+        "mushroom": 0,
+        "leaf": 0,
+        "wolf": 0,
+        "butterfly": 3,
+        "quill": 0,
+        "parchment": 0,
+        "inkwell": 0
+      }
+    },
+    {
+      "id": "sm26",
+      "point": 3,
+      "requirement": {
+        "mushroom": 0,
+        "leaf": 0,
+        "wolf": 0,
+        "butterfly": 3,
+        "quill": 0,
+        "parchment": 0,
+        "inkwell": 0
+      }
+    },
+    {
+      "id": "sm27",
+      "point": 5,
+      "requirement": {
+        "mushroom": 0,
+        "leaf": 0,
+        "wolf": 0,
+        "butterfly": 5,
+        "quill": 0,
+        "parchment": 0,
+        "inkwell": 0
+      }
+    }
+  ]
+}
