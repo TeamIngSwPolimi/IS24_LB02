@@ -5,6 +5,7 @@ import org.jetbrains.annotations.NotNull;
 import server.model.utils.board.Board;
 import server.model.utils.card.Card;
 import server.model.utils.card.GameCard;
+import server.model.utils.card.ObjectiveCard;
 import server.model.utils.card.TerrainCard;
 
 import java.util.ArrayList;
@@ -16,9 +17,9 @@ import java.util.List;
 public class User {
     private String username;
     private int score;
-    private Card secretObjectiveCard;
+    private ObjectiveCard secretObjectiveCard;
     private ArrayList<GameCard> hand;
-    private Card objectiveCard;
+    private ObjectiveCard objectiveCard;
     private TerrainCard terrainCard;
     private boolean isInGame;
     private Board board;
@@ -116,7 +117,7 @@ public class User {
      * @param secretObjectiveCards The list of secret objective cards to choose from.
      * @param indexCardChosen      The index of the card to select.
      */
-    public void selectSecretObjectiveCard(@NotNull ArrayList<Card> secretObjectiveCards, int indexCardChosen) {
+    public void selectSecretObjectiveCard(@NotNull ArrayList<ObjectiveCard> secretObjectiveCards, int indexCardChosen) {
         this.secretObjectiveCard = secretObjectiveCards.get(indexCardChosen);
     }
 
@@ -279,7 +280,7 @@ public class User {
      *
      * @param newObjectiveCard The new objective card.
      */
-    public void setObjectiveCard(Card newObjectiveCard) {
+    public void setObjectiveCard(ObjectiveCard newObjectiveCard) {
         this.objectiveCard = newObjectiveCard;
     }
 
@@ -299,5 +300,9 @@ public class User {
      */
     public TerrainCard getTerrainCard() {
         return this.terrainCard;
+    }
+
+    public ObjectiveCard getSecretObjectiveCard() {
+        return this.secretObjectiveCard;
     }
 }

@@ -1,7 +1,7 @@
 package server.model.utils.card;
 
 import org.jetbrains.annotations.NotNull;
-import server.model.utils.mission.Mission;
+import server.model.utils.mission.*;
 
 import java.util.Objects;
 
@@ -114,19 +114,20 @@ public class Card {
 
     // WIP
     public Mission getMission() {
-        Mission mission = new Mission();
         switch (this.missionId.charAt(0)) {
             case 's':
-                break;
+                // return new StaticMission();
             case 'o':
-                break;
+                // return new ObjectMission();
             case 'p':
-                break;
+                //  return new SimplePositionMission();
             case 'h':
-                break;
+                // return new HardPositionMission();
+            default:
+                return new Mission();
         }
-        return mission;
     }
+
 
     /**
      * Retrieves the URL for the front image of the card.

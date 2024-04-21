@@ -5,7 +5,7 @@ import java.util.List;
 public class Mission {
     protected int points;
     protected String id;
-    protected List<String> requirements;
+    protected int[] requirements;
 
     /**
      * Default constructor for the Mission class.
@@ -36,7 +36,43 @@ public class Mission {
      *
      * @return The list of requirements.
      */
-    public List<String> getRequirements() {
-        return requirements;
+    public int[] getRequirements() {
+        return this.requirements;
+    }
+
+    /**
+     * Retrieves the number of mushrooms required.
+     *
+     * @return The number of mushrooms required.
+     */
+    public int getMushroomsRequired() {
+        return this.requirements[0];
+    }
+
+    /**
+     * Retrieves the number of leaves required.
+     *
+     * @return The number of leaves required.
+     */
+    public int getLeavesRequired() {
+        return this.requirements[1];
+    }
+
+    /**
+     * Retrieves the number of wolves required.
+     *
+     * @return The number of wolves required.
+     */
+    public int getWolvesRequired() {
+        return this.requirements[2];
+    }
+
+    /**
+     * Retrieves the number of butterflies required.
+     *
+     * @return The number of butterflies required.
+     */
+    public int getButterfliesRequired() {
+        return this.requirements[3];
     }
 }
