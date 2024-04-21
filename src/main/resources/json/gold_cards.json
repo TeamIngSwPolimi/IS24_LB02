@@ -1,0 +1,324 @@
+{
+  "gold": [
+    {
+      "name": "mg0",
+      "type": "gold",
+      "front_url": "../../images/cards/gold/Front%20gold%20cards%20(1).png",
+      "back_url": "../../images/cards/gold/Back%20gold%20cards%20(1).png",
+      "resource": ["N","V","V","I"],
+      "mission_id": "om0"
+    },
+    {
+      "name": "mg1",
+      "type": "gold",
+      "front_url": "../../images/cards/gold/Front%20gold%20cards%20(2).png",
+      "back_url": "../../images/cards/gold/Back%20gold%20cards%20(1).png",
+      "resource": ["V","I","N","V"],
+      "mission_id": "om1"
+    },
+    {
+      "name": "mg2",
+      "type": "gold",
+      "front_url": "../../images/cards/gold/Front%20gold%20cards%20(3).png",
+      "back_url": "../../images/cards/gold/Back%20gold%20cards%20(1).png",
+      "resource": ["P","V","V","N"],
+      "mission_id": "om2"
+    },
+    {
+      "name": "mg3",
+      "type": "gold",
+      "front_url": "../../images/cards/gold/Front%20gold%20cards%20(4).png",
+      "back_url": "../../images/cards/gold/Back%20gold%20cards%20(1).png",
+      "resource": ["V","V","N","V"],
+      "mission_id": "pm9"
+    },
+    {
+      "name": "mg4",
+      "type": "gold",
+      "front_url": "../../images/cards/gold/Front%20gold%20cards%20(5).png",
+      "back_url": "../../images/cards/gold/Back%20gold%20cards%20(1).png",
+      "resource": ["V","V","V","N"],
+      "mission_id": "pm10"
+    },
+    {
+      "name": "mg5",
+      "type": "gold",
+      "front_url": "../../images/cards/gold/Front%20gold%20cards%20(6).png",
+      "back_url": "../../images/cards/gold/Back%20gold%20cards%20(1).png",
+      "resource": ["V","N","V","V"],
+      "mission_id": "pm11"
+    },
+    {
+      "name": "mg6",
+      "type": "gold",
+      "front_url": "../../images/cards/gold/Front%20gold%20cards%20(7).png",
+      "back_url": "../../images/cards/gold/Back%20gold%20cards%20(1).png",
+      "resource": ["V","N","I","N"],
+      "mission_id": "sm12"
+    },
+    {
+      "name": "mg7",
+      "type": "gold",
+      "front_url": "../../images/cards/gold/Front%20gold%20cards%20(8).png",
+      "back_url": "../../images/cards/gold/Back%20gold%20cards%20(1).png",
+      "resource": ["Q","V","N","N"],
+      "mission_id": "sm13"
+    },
+    {
+      "name": "mg8",
+      "type": "gold",
+      "front_url": "../../images/cards/gold/Front%20gold%20cards%20(9).png",
+      "back_url": "../../images/cards/gold/Back%20gold%20cards%20(1).png",
+      "resource": ["N","P","N","V"],
+      "mission_id": "sm14"
+    },
+    {
+      "name": "mg9",
+      "type": "gold",
+      "front_url": "../../images/cards/gold/Front%20gold%20cards%20(10).png",
+      "back_url": "../../images/cards/gold/Back%20gold%20cards%20(1).png",
+      "resource": ["V","N","V","N"],
+      "mission_id": "sm15"
+    },
+    {
+      "name": "lg0",
+      "type": "gold",
+      "front_url": "../../images/cards/gold/Front%20gold%20cards%20(11).png",
+      "back_url": "../../images/cards/gold/Back%20gold%20cards%20(2).png",
+      "resource": ["Q","V","V","N"],
+      "mission_id": "om3"
+    },
+    {
+      "name": "lg1",
+      "type": "gold",
+      "front_url": "../../images/cards/gold/Front%20gold%20cards%20(12).png",
+      "back_url": "../../images/cards/gold/Back%20gold%20cards%20(2).png",
+      "resource": ["V","P","N","V"],
+      "mission_id": "om4"
+    },
+    {
+      "name": "lg2",
+      "type": "gold",
+      "front_url": "../../images/cards/gold/Front%20gold%20cards%20(13).png",
+      "back_url": "../../images/cards/gold/Back%20gold%20cards%20(2).png",
+      "resource": ["V","N","I","V"],
+      "mission_id": "om5"
+    },
+    {
+      "name": "lg3",
+      "type": "gold",
+      "front_url": "../../images/cards/gold/Front%20gold%20cards%20(14).png",
+      "back_url": "../../images/cards/gold/Back%20gold%20cards%20(2).png",
+      "resource": ["N","V","N","V"],
+      "mission_id": "pm6"
+    },
+    {
+      "name": "lg4",
+      "type": "gold",
+      "front_url": "../../images/cards/gold/Front%20gold%20cards%20(15).png",
+      "back_url": "../../images/cards/gold/Back%20gold%20cards%20(2).png",
+      "resource": ["V","V","V","N"],
+      "mission_id": "pm7"
+    },
+    {
+      "name": "lg5",
+      "type": "gold",
+      "front_url": "../../images/cards/gold/Front%20gold%20cards%20(16).png",
+      "back_url": "../../images/cards/gold/Back%20gold%20cards%20(2).png",
+      "resource": ["V","N","V","V"],
+      "mission_id": "pm8"
+    },
+    {
+      "name": "lg6",
+      "type": "gold",
+      "front_url": "../../images/cards/gold/Front%20gold%20cards%20(17).png",
+      "back_url": "../../images/cards/gold/Back%20gold%20cards%20(2).png",
+      "resource": ["P","V","V","N"],
+      "mission_id": "sm7"
+    },
+    {
+      "name": "lg7",
+      "type": "gold",
+      "front_url": "../../images/cards/gold/Front%20gold%20cards%20(18).png",
+      "back_url": "../../images/cards/gold/Back%20gold%20cards%20(2).png",
+      "resource": ["Q","V","N","V"],
+      "mission_id": "sm8"
+    },
+    {
+      "name": "lg8",
+      "type": "gold",
+      "front_url": "../../images/cards/gold/Front%20gold%20cards%20(19).png",
+      "back_url": "../../images/cards/gold/Back%20gold%20cards%20(2).png",
+      "resource": ["V","V","V","N"],
+      "mission_id": "sm9"
+    },
+    {
+      "name": "lg9",
+      "type": "gold",
+      "front_url": "../../images/cards/gold/Front%20gold%20cards%20(20).png",
+      "back_url": "../../images/cards/gold/Back%20gold%20cards%20(2).png",
+      "resource": ["V","N","I","V"],
+      "mission_id": "sm10"
+    },
+    {
+      "name": "wg0",
+      "type": "gold",
+      "front_url": "../../images/cards/gold/Front%20gold%20cards%20(21).png",
+      "back_url": "../../images/cards/gold/Back%20gold%20cards%20(3).png",
+      "resource": ["I","V","V","N"],
+      "mission_id": "om6"
+    },
+    {
+      "name": "wg1",
+      "type": "gold",
+      "front_url": "../../images/cards/gold/Front%20gold%20cards%20(22).png",
+      "back_url": "../../images/cards/gold/Back%20gold%20cards%20(3).png",
+      "resource": ["N","V","V","P"],
+      "mission_id": "om7"
+    },
+    {
+      "name": "wg2",
+      "type": "gold",
+      "front_url": "../../images/cards/gold/Front%20gold%20cards%20(23).png",
+      "back_url": "../../images/cards/gold/Back%20gold%20cards%20(3).png",
+      "resource": ["V","N","Q","V"],
+      "mission_id": "om8"
+    },
+    {
+      "name": "wg3",
+      "type": "gold",
+      "front_url": "../../images/cards/gold/Front%20gold%20cards%20(24).png",
+      "back_url": "../../images/cards/gold/Back%20gold%20cards%20(3).png",
+      "resource": ["V","V","N","V"],
+      "mission_id": "pm3"
+    },
+    {
+      "name": "wg4",
+      "type": "gold",
+      "front_url": "../../images/cards/gold/Front%20gold%20cards%20(25).png",
+      "back_url": "../../images/cards/gold/Back%20gold%20cards%20(3).png",
+      "resource": ["V","N","V","V"],
+      "mission_id": "pm4"
+    },
+    {
+      "name": "wg5",
+      "type": "gold",
+      "front_url": "../../images/cards/gold/Front%20gold%20cards%20(26).png",
+      "back_url": "../../images/cards/gold/Back%20gold%20cards%20(3).png",
+      "resource": ["N","V","V","V"],
+      "mission_id": "pm5"
+    },
+    {
+      "name": "wg6",
+      "type": "gold",
+      "front_url": "../../images/cards/gold/Front%20gold%20cards%20(27).png",
+      "back_url": "../../images/cards/gold/Back%20gold%20cards%20(3).png",
+      "resource": ["V","N","P","N"],
+      "mission_id": "sm20"
+    },
+    {
+      "name": "wg7",
+      "type": "gold",
+      "front_url": "../../images/cards/gold/Front%20gold%20cards%20(28).png",
+      "back_url": "../../images/cards/gold/Back%20gold%20cards%20(3).png",
+      "resource": ["V","I","N","N"],
+      "mission_id": "sm21"
+    },
+    {
+      "name": "wg8",
+      "type": "gold",
+      "front_url": "../../images/cards/gold/Front%20gold%20cards%20(29).png",
+      "back_url": "../../images/cards/gold/Back%20gold%20cards%20(3).png",
+      "resource": ["N","V","N","Q"],
+      "mission_id": "sm22"
+    },
+    {
+      "name": "wg9",
+      "type": "gold",
+      "front_url": "../../images/cards/gold/Front%20gold%20cards%20(30).png",
+      "back_url": "../../images/cards/gold/Back%20gold%20cards%20(3).png",
+      "resource": ["N","V","N","V"],
+      "mission_id": "sm23"
+    },
+    {
+      "name": "bg0",
+      "type": "gold",
+      "front_url": "../../images/cards/gold/Front%20gold%20cards%20(31).png",
+      "back_url": "../../images/cards/gold/Back%20gold%20cards%20(4).png",
+      "resource": ["V","Q","N","V"],
+      "mission_id": "om9"
+    },
+    {
+      "name": "bg1",
+      "type": "gold",
+      "front_url": "../../images/cards/gold/Front%20gold%20cards%20(32).png",
+      "back_url": "../../images/cards/gold/Back%20gold%20cards%20(4).png",
+      "resource": ["V","N","P","V"],
+      "mission_id": "om10"
+    },
+    {
+      "name": "bg2",
+      "type": "gold",
+      "front_url": "../../images/cards/gold/Front%20gold%20cards%20(33).png",
+      "back_url": "../../images/cards/gold/Back%20gold%20cards%20(4).png",
+      "resource": ["N","V","V","I"],
+      "mission_id": "om11"
+    },
+    {
+      "name": "bg3",
+      "type": "gold",
+      "front_url": "../../images/cards/gold/Front%20gold%20cards%20(34).png",
+      "back_url": "../../images/cards/gold/Back%20gold%20cards%20(4).png",
+      "resource": ["V","V","N","V"],
+      "mission_id": "pm0"
+    },
+    {
+      "name": "bg4",
+      "type": "gold",
+      "front_url": "../../images/cards/gold/Front%20gold%20cards%20(35).png",
+      "back_url": "../../images/cards/gold/Back%20gold%20cards%20(4).png",
+      "resource": ["V","V","V","N"],
+      "mission_id": "pm1"
+    },
+    {
+      "name": "bg5",
+      "type": "gold",
+      "front_url": "../../images/cards/gold/Front%20gold%20cards%20(36).png",
+      "back_url": "../../images/cards/gold/Back%20gold%20cards%20(4).png",
+      "resource": ["V","N","V","V"],
+      "mission_id": "pm2"
+    },
+    {
+      "name": "bg6",
+      "type": "gold",
+      "front_url": "../../images/cards/gold/Front%20gold%20cards%20(37).png",
+      "back_url": "../../images/cards/gold/Back%20gold%20cards%20(4).png",
+      "resource": ["I","N","V","N"],
+      "mission_id": "sm24"
+    },
+    {
+      "name": "bg7",
+      "type": "gold",
+      "front_url": "../../images/cards/gold/Front%20gold%20cards%20(38).png",
+      "back_url": "../../images/cards/gold/Back%20gold%20cards%20(4).png",
+      "resource": ["V","P","N","N"],
+      "mission_id": "sm25"
+    },
+    {
+      "name": "bg8",
+      "type": "gold",
+      "front_url": "../../images/cards/gold/Front%20gold%20cards%20(39).png",
+      "back_url": "../../images/cards/gold/Back%20gold%20cards%20(4).png",
+      "resource": ["N","N","Q","V"],
+      "mission_id": "sm26"
+    },
+    {
+      "name": "bg9",
+      "type": "gold",
+      "front_url": "../../images/cards/gold/Front%20gold%20cards%20(40).png",
+      "back_url": "../../images/cards/gold/Back%20gold%20cards%20(4).png",
+      "resource": ["V","V","N","N"],
+      "mission_id": "sm27"
+    }
+  ]
+}
