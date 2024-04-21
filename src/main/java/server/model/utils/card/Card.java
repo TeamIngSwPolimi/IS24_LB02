@@ -116,7 +116,6 @@ public class Card {
     public Mission getMission() {
         Mission mission = new Mission();
         switch (this.missionId.charAt(0)) {
-
             case 's':
                 break;
             case 'o':
