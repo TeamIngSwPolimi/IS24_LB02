@@ -1,0 +1,344 @@
+{
+  "object_mission": [
+    {
+      "id": "om0",
+      "point": 1,
+      "requirement": [
+        2,
+        0,
+        1,
+        0
+      ],
+      "seed": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "mission_id": "om1",
+      "point": 1,
+      "requirement": [
+        2,
+        1,
+        0,
+        0
+      ],
+      "seed": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "mission_id": "om2",
+      "point": 1,
+      "requirement": [
+        2,
+        0,
+        0,
+        1
+      ],
+      "seed": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "om3",
+      "point": 1,
+      "requirement": [
+        0,
+        2,
+        0,
+        1
+      ],
+      "seed": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "om4",
+      "point": 1,
+      "requirement": [
+        1,
+        2,
+        0,
+        0
+      ],
+      "seed": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "om5",
+      "point": 1,
+      "requirement": [
+        0,
+        2,
+        1,
+        0
+      ],
+      "seed": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "om6",
+      "point": 1,
+      "requirement": [
+        0,
+        0,
+        2,
+        1
+      ],
+      "seed": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "om7",
+      "point": 1,
+      "requirement": [
+        0,
+        1,
+        2,
+        0
+      ],
+      "seed": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "om8",
+      "point": 1,
+      "requirement": [
+        1,
+        0,
+        2,
+        0
+      ],
+      "seed": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "om9",
+      "point": 1,
+      "requirement": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "seed": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "om10",
+      "point": 1,
+      "requirement": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "seed": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "om11",
+      "point": 1,
+      "requirement": [
+        1,
+        0,
+        0,
+        2
+      ],
+      "seed": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "om12",
+      "point": 2,
+      "requirement": null,
+      "seed": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "om13",
+      "point": 2,
+      "requirement": null,
+      "seed": [
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "om14",
+      "point": 2,
+      "requirement": null,
+      "seed": [
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "om15",
+      "point": 2,
+      "requirement": null,
+      "seed": [
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "om16",
+      "point": 3,
+      "requirement": null,
+      "seed": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "om17",
+      "point": 2,
+      "requirement": null,
+      "seed": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "id": "om18",
+      "point": 2,
+      "requirement": null,
+      "seed": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ]
+    },
+    {
+      "id": "om19",
+      "point": 2,
+      "requirement": null,
+      "seed": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0
+      ]
+    }
+  ]
+}

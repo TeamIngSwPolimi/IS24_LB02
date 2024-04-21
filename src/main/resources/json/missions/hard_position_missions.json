@@ -1,7 +1,7 @@
 {
   "hard_position_mission": [
     {
-      "id": "pm12",
+      "id": "hm0",
       "point": 2,
       "middle": "M",
       "first_requirement_type": "M",
@@ -16,7 +16,7 @@
       }
     },
     {
-      "id": "pm13",
+      "id": "hm1",
       "point": 2,
       "middle": "L",
       "first_requirement_type": "L",
@@ -31,7 +31,7 @@
       }
     },
     {
-      "id": "pm14",
+      "id": "hm2",
       "point": 2,
       "middle": "W",
       "first_requirement_type": "W",
@@ -46,7 +46,7 @@
       }
     },
     {
-      "id": "pm15",
+      "id": "hm3",
       "point": 2,
       "middle": "B",
       "first_requirement_type": "B",
@@ -61,7 +61,7 @@
       }
     },
     {
-      "id": "pm16",
+      "id": "hm4",
       "point": 2,
       "middle": "M",
       "first_requirement_type": "L",
@@ -76,7 +76,7 @@
       }
     },
     {
-      "id": "pm17",
+      "id": "hm5",
       "point": 2,
       "middle": "L",
       "first_requirement_type": "B",
@@ -91,7 +91,7 @@
       }
     },
     {
-      "id": "pm18",
+      "id": "hm6",
       "point": 2,
       "middle": "W",
       "first_requirement_type": "M",
@@ -106,7 +106,7 @@
       }
     },
     {
-      "id": "pm19",
+      "id": "hm7",
       "point": 2,
       "middle": "B",
       "first_requirement_type": "W",

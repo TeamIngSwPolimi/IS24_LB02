@@ -11,9 +11,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
-/*
-  It's the actual game with the rules
-   */
+/**
+ * It's the actual game with the rules
+ */
 public class Game {
     // WIP
 
@@ -50,8 +50,10 @@ public class Game {
 
     }
 
-    /*
-      Method that makes random the order of the players
+    /**
+     * Generates a random order of players.
+     *
+     * @return An ArrayList containing the players in random order.
      */
     public ArrayList<User> randomPlayers() {
         ArrayList<User> order = new ArrayList<>(this.numPlayers);
@@ -71,6 +73,11 @@ public class Game {
         return order;
     }
 
+    /**
+     * Retrieves the game board.
+     *
+     * @return The game board.
+     */
     public Board getBoard() {
         return this.board;
     }
