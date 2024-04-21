@@ -5,7 +5,6 @@ import org.jetbrains.annotations.NotNull;
 import server.model.utils.board.Board;
 import server.model.utils.card.Card;
 import server.model.utils.card.GameCard;
-import server.model.utils.card.GoldCard;
 import server.model.utils.card.TerrainCard;
 
 import java.util.ArrayList;
@@ -76,13 +75,12 @@ public class User {
     /*
     places a card from the hand inside the board
     */
-    public void placeCard(int index, String position) {
+    public void placeCard(int index, String position) { // test needed
         GameCard card = this.hand.get(index);
         removeCardFromHand(index);
         updateCorners(position, card);
         placeCard(card, position);
-        if (card instanceof GoldCard)
-            this.score += ((GoldCard) card).getMission().getPoints();
+        if (card.getMission() != null) this.score += card.getMission().getPoints();
     }
 
     /*

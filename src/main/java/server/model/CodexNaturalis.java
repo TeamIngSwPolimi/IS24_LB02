@@ -3,7 +3,6 @@ package server.model;
 import org.jetbrains.annotations.NotNull;
 import server.model.utils.card.Card;
 import server.model.utils.card.GameCard;
-import server.model.utils.card.GoldCard;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -161,7 +160,6 @@ public class CodexNaturalis {
 
                 if ("N".equals(cornerValue) || cornerValue.length() > 1)
                     continue;
-
 
                 if (isValidPosition(card, cornerNumber))
                     availablePositions.add(card.getPosition());

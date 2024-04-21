@@ -6,6 +6,17 @@ public class GameCard extends Card {
     protected String[] corners;
     protected String type;
 
+    public GameCard() {
+    }
+
+    public GameCard(@NotNull String id, String frontUrl, String backUrl, String missionId) {
+
+        this.id = id;
+        this.type = String.valueOf(id.charAt(0)).toUpperCase();
+        this.frontUrl = frontUrl;
+        this.backUrl = backUrl;
+        this.missionId = missionId;
+    }
     /*
     Updates the position given doing the sum of its coordinates with given values
     */

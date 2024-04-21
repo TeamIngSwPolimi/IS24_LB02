@@ -1,0 +1,94 @@
+{
+  "static_mission": [
+    {
+      "id": "sm0",
+      "point": 0,
+      "requirement": null
+    },
+    {
+      "id": "sm1",
+      "point": 1,
+      "requirement": null
+    },
+    {
+      "id": "sm2",
+      "point": 3,
+      "requirement": [
+        3,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "sm3",
+      "point": 5,
+      "requirement": [
+        5,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "sm4",
+      "point": 3,
+      "requirement": [
+        0,
+        3,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "sm5",
+      "point": 5,
+      "requirement": [
+        0,
+        5,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "sm6",
+      "point": 3,
+      "requirement": [
+        0,
+        0,
+        3,
+        0
+      ]
+    },
+    {
+      "id": "sm7",
+      "point": 5,
+      "requirement": [
+        0,
+        0,
+        5,
+        0
+      ]
+    },
+    {
+      "id": "sm8",
+      "point": 3,
+      "requirement": [
+        0,
+        0,
+        0,
+        3
+      ]
+    },
+    {
+      "id": "sm9",
+      "point": 5,
+      "requirement": [
+        0,
+        0,
+        0,
+        5
+      ]
+    }
+  ]
+}
