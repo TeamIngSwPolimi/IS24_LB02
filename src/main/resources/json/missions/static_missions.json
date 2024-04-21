@@ -2,18 +2,18 @@
   "static_mission": [
     {
       "id": "sm0",
-      "point": 0,
-      "requirement": null
+      "points": 0,
+      "requirements": null
     },
     {
       "id": "sm1",
-      "point": 1,
-      "requirement": null
+      "points": 1,
+      "requirements": null
     },
     {
       "id": "sm2",
-      "point": 3,
-      "requirement": [
+      "points": 3,
+      "requirements": [
         3,
         0,
         0,
@@ -22,8 +22,8 @@
     },
     {
       "id": "sm3",
-      "point": 5,
-      "requirement": [
+      "points": 5,
+      "requirements": [
         5,
         0,
         0,
@@ -32,8 +32,8 @@
     },
     {
       "id": "sm4",
-      "point": 3,
-      "requirement": [
+      "points": 3,
+      "requirements": [
         0,
         3,
         0,
@@ -42,8 +42,8 @@
     },
     {
       "id": "sm5",
-      "point": 5,
-      "requirement": [
+      "points": 5,
+      "requirements": [
         0,
         5,
         0,
@@ -52,8 +52,8 @@
     },
     {
       "id": "sm6",
-      "point": 3,
-      "requirement": [
+      "points": 3,
+      "requirements": [
         0,
         0,
         3,
@@ -62,8 +62,8 @@
     },
     {
       "id": "sm7",
-      "point": 5,
-      "requirement": [
+      "points": 5,
+      "requirements": [
         0,
         0,
         5,
@@ -72,8 +72,8 @@
     },
     {
       "id": "sm8",
-      "point": 3,
-      "requirement": [
+      "points": 3,
+      "requirements": [
         0,
         0,
         0,
@@ -82,8 +82,8 @@
     },
     {
       "id": "sm9",
-      "point": 5,
-      "requirement": [
+      "points": 5,
+      "requirements": [
         0,
         0,
         0,

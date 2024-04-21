@@ -2,7 +2,7 @@
   "hard_position_mission": [
     {
       "id": "hm0",
-      "point": 2,
+      "points": 2,
       "middle": "M",
       "first_requirement_type": "M",
       "first_requirement_position": {
@@ -17,7 +17,7 @@
     },
     {
       "id": "hm1",
-      "point": 2,
+      "points": 2,
       "middle": "L",
       "first_requirement_type": "L",
       "first_requirement_position": {
@@ -32,7 +32,7 @@
     },
     {
       "id": "hm2",
-      "point": 2,
+      "points": 2,
       "middle": "W",
       "first_requirement_type": "W",
       "first_requirement_position": {
@@ -47,7 +47,7 @@
     },
     {
       "id": "hm3",
-      "point": 2,
+      "points": 2,
       "middle": "B",
       "first_requirement_type": "B",
       "first_requirement_position": {
@@ -62,7 +62,7 @@
     },
     {
       "id": "hm4",
-      "point": 2,
+      "points": 2,
       "middle": "M",
       "first_requirement_type": "L",
       "first_requirement_position": {
@@ -77,7 +77,7 @@
     },
     {
       "id": "hm5",
-      "point": 2,
+      "points": 2,
       "middle": "L",
       "first_requirement_type": "B",
       "first_requirement_position": {
@@ -92,7 +92,7 @@
     },
     {
       "id": "hm6",
-      "point": 2,
+      "points": 2,
       "middle": "W",
       "first_requirement_type": "M",
       "first_requirement_position": {
@@ -107,7 +107,7 @@
     },
     {
       "id": "hm7",
-      "point": 2,
+      "points": 2,
       "middle": "B",
       "first_requirement_type": "W",
       "first_requirement_position": {
