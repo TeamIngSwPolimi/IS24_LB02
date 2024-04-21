@@ -8,8 +8,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-/*
-there will be a CodexNaturalis per User since its basically it's gaming field
+/**
+ * There will be a CodexNaturalis per User since its basically it's gaming field
  */
 public class CodexNaturalis {
     private boolean isEnded;
@@ -19,6 +19,11 @@ public class CodexNaturalis {
     private List<GameCard> field;
     private User user;
 
+    /**
+     * Constructor for the CodexNaturalis class. Initializes the game field, user, and resources.
+     *
+     * @param user The user associated with the game.
+     */
     public CodexNaturalis(User user) {
         this.field = new ArrayList<>();
         this.isEnded = false;
@@ -26,36 +31,43 @@ public class CodexNaturalis {
         this.resources = new int[]{0, 0, 0, 0, 0, 0, 0};
     }
 
+    /**
+     * Retrieves the current field of game cards.
+     *
+     * @return The list of game cards representing the current field.
+     */
     public List<GameCard> getField() {
         return field;
     }
 
-    /*
-        Checks if this field ended the game
-    */
+    /**
+     * Checks if the game has ended based on the user's score.
+     *
+     * @return {@code true} if the game has ended, {@code false} otherwise.
+     */
     public boolean checkEnd() {
         if (this.user.getScore() < 20)
             return this.isEnded = false;
         return this.isEnded = true;
     }
 
-    /*
-        Checks if we made more point (via objectives) and in case we did it adds them
-    */
+    /**
+     * Checks if we made more point (via objectives) and in case we did it adds them
+     */
     public void publicObjectivePointsUpdater(Card publicObjectiveCard) {
         // Needs Mission section developed
     }
 
-    /*
-        Checks if we made more point (via secret objectives) and in case we did it adds them to our secret point total
-    */
+    /**
+     * Checks if we made more point (via secret objectives) and in case we did it adds them to our secret point total
+     */
     public void secretObjectivePointsCounter(Card secretObjectiveCard) {
         // Needs Mission section developed
     }
 
 
     /**
-     * Resets all resources to zero.
+     * Resets the resources array to all zeros.
      */
     public void resourceResetter() {
         Arrays.fill(resources, 0);
@@ -107,7 +119,7 @@ public class CodexNaturalis {
     }
 
     /**
-     * Adds resources based on the terrain of the user's terrain card.
+     * Adds resources based on the terrain values of the user's terrain card.
      */
     public void addTerrainResources() {
         for (String value : user.getTerrainCard().getTerrain()) {
@@ -115,31 +127,65 @@ public class CodexNaturalis {
         }
     }
 
-
+    /**
+     * Retrieves the number of mushrooms.
+     *
+     * @return The number of mushrooms.
+     */
     public int getMushrooms() {
         return this.resources[0];
     }
 
+    /**
+     * Retrieves the number of leafs.
+     *
+     * @return The number of leafs.
+     */
     public int getLeafs() {
         return this.resources[1];
     }
 
+    /**
+     * Retrieves the number of wolfs.
+     *
+     * @return The number of wolfs.
+     */
     public int getWolfs() {
         return this.resources[2];
     }
 
+    /**
+     * Retrieves the number of butterflies.
+     *
+     * @return The number of butterflies.
+     */
     public int getButterflies() {
         return this.resources[3];
     }
 
+    /**
+     * Retrieves the number of quills.
+     *
+     * @return The number of quills.
+     */
     public int getQuills() {
         return this.resources[4];
     }
 
+    /**
+     * Retrieves the number of parchments.
+     *
+     * @return The number of parchments.
+     */
     public int getParchments() {
         return this.resources[5];
     }
 
+    /**
+     * Retrieves the number of inkwells.
+     *
+     * @return The number of inkwells.
+     */
     public int getInkwells() {
         return this.resources[6];
     }
@@ -202,6 +248,13 @@ public class CodexNaturalis {
         };
     }
 
+    /**
+     * Searches for a game card with the specified position.
+     *
+     * @param position The position of the card to search for.
+     * @return The game card with the specified position, or {@code null} if not found.
+     */
+
     public GameCard searchCardWithPosition(String position) {
         return field.stream()
                 .filter(card -> card.getPosition().equals(position))
@@ -209,10 +262,20 @@ public class CodexNaturalis {
                 .orElse(null);
     }
 
+    /**
+     * Adds a game card to the table field.
+     *
+     * @param card The game card to add.
+     */
     public void addCardTable(GameCard card) {
         field.add(card);
     }
 
+    /**
+     * Retrieves the objective points.
+     *
+     * @return The objective points.
+     */
     public int getObjectivePoints() {
         return this.objectivePoints;
     }

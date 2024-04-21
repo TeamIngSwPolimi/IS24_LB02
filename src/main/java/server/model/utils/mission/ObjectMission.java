@@ -2,11 +2,12 @@ package server.model.utils.mission;
 
 import java.util.List;
 
-public class ObjectPointMission extends Mission {
+public class ObjectMission extends Mission {
     private final int points;
     private String sign;
 
-    public ObjectPointMission(int points, List<String> requirements) {
+    public ObjectMission(String id, int points, List<String> requirements) {
+        this.id = id;
         this.points = points;
         this.requirements = requirements;
     }
