@@ -4,9 +4,13 @@ import java.util.List;
 
 public class TerrainCard extends GameCard {
     List<String> terrain;
+    protected String[] back;
 
-    public TerrainCard(String[] corners, List<String> terrain) {
+    public TerrainCard(String id, String[] corners, String[] back, List<String> terrain) {
+        this.id = id;
+
         this.corners = corners;
+        this.back = back;
         this.terrain = terrain;
     }
 

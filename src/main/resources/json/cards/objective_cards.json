@@ -1,113 +1,97 @@
 {
   "objective": [
     {
-      "name": "ob0",
-      "type": "objective",
+      "id": "ob0",
       "front_url": "../../images/cards/objective/Front-facing%20objective%20cards%20(1).png",
       "back_url": "../../images/cards/objective/back%20objective%20cards%20(1).png",
       "mission_id": "pm12"
     },
     {
-      "name": "ob1",
-      "type": "objective",
+      "id": "ob1",
       "front_url": "../../images/cards/objective/Front-facing%20objective%20cards%20(2).png",
       "back_url": "../../images/cards/objective/back%20objective%20cards%20(1).png",
       "mission_id": "pm13"
     },
     {
-      "name": "ob2",
-      "type": "objective",
+      "id": "ob2",
       "front_url": "../../images/cards/objective/Front-facing%20objective%20cards%20(3).png",
       "back_url": "../../images/cards/objective/back%20objective%20cards%20(1).png",
       "mission_id": "pm14"
     },
     {
-      "name": "ob3",
-      "type": "objective",
+      "id": "ob3",
       "front_url": "../../images/cards/objective/Front-facing%20objective%20cards%20(4).png",
       "back_url": "../../images/cards/objective/back%20objective%20cards%20(1).png",
       "mission_id": "pm15"
     },
     {
-      "name": "ob4",
-      "type": "objective",
+      "id": "ob4",
       "front_url": "../../images/cards/objective/Front-facing%20objective%20cards%20(5).png",
       "back_url": "../../images/cards/objective/back%20objective%20cards%20(1).png",
       "mission_id": "pm16"
     },
     {
-      "name": "ob5",
-      "type": "objective",
+      "id": "ob5",
       "front_url": "../../images/cards/objective/Front-facing%20objective%20cards%20(6).png",
       "back_url": "../../images/cards/objective/back%20objective%20cards%20(1).png",
       "mission_id": "pm17"
     },
     {
-      "name": "ob6",
-      "type": "objective",
+      "id": "ob6",
       "front_url": "../../images/cards/objective/Front-facing%20objective%20cards%20(7).png",
       "back_url": "../../images/cards/objective/back%20objective%20cards%20(1).png",
       "mission_id": "pm18"
     },
     {
-      "name": "ob7",
-      "type": "objective",
+      "id": "ob7",
       "front_url": "../../images/cards/objective/Front-facing%20objective%20cards%20(8).png",
       "back_url": "../../images/cards/objective/back%20objective%20cards%20(1).png",
       "mission_id": "pm19"
     },
     {
-      "name": "ob8",
-      "type": "objective",
+      "id": "ob8",
       "front_url": "../../images/cards/objective/Front-facing%20objective%20cards%20(9).png",
       "back_url": "../../images/cards/objective/back%20objective%20cards%20(1).png",
       "mission_id": "om12"
     },
     {
-      "name": "ob9",
-      "type": "objective",
+      "id": "ob9",
       "front_url": "../../images/cards/objective/Front-facing%20objective%20cards%20(10).png",
       "back_url": "../../images/cards/objective/back%20objective%20cards%20(1).png",
       "mission_id": "om13"
     },
     {
-      "name": "ob10",
-      "type": "objective",
+      "id": "ob10",
       "front_url": "../../images/cards/objective/Front-facing%20objective%20cards%20(11).png",
       "back_url": "../../images/cards/objective/back%20objective%20cards%20(1).png",
       "mission_id": "om14"
     },
     {
-      "name": "ob11",
-      "type": "objective",
+      "id": "ob11",
       "front_url": "../../images/cards/objective/Front-facing%20objective%20cards%20(12).png",
       "back_url": "../../images/cards/objective/back%20objective%20cards%20(1).png",
       "mission_id": "om15"
     },
     {
-      "name": "ob12",
-      "type": "objective",
+      "id": "ob12",
       "front_url": "../../images/cards/objective/Front-facing%20objective%20cards%20(13).png",
       "back_url": "../../images/cards/objective/back%20objective%20cards%20(1).png",
       "mission_id": "om16"
     },
     {
-      "name": "ob13",
-      "type": "objective",
+      "id": "ob13",
       "front_url": "../../images/cards/objective/Front-facing%20objective%20cards%20(14).png",
       "back_url": "../../images/cards/objective/back%20objective%20cards%20(1).png",
       "mission_id": "om17"
     },
     {
-      "name": "ob14",
-      "type": "objective",
+      "id": "ob14",
       "front_url": "../../images/cards/objective/Front-facing%20objective%20cards%20(15).png",
       "back_url": "../../images/cards/objective/back%20objective%20cards%20(1).png",
       "mission_id": "om18"
     },
     {
-      "name": "ob15",
-      "type": "objective",
+      "id": "ob15",
       "front_url": "../../images/cards/objective/Front-facing%20objective%20cards%20(16).png",
       "back_url": "../../images/cards/objective/back%20objective%20cards%20(2).png",
       "mission_id": "om19"

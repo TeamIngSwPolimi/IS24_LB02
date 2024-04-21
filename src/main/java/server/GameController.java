@@ -2,22 +2,20 @@ package server;
 
 import server.model.Game;
 import server.model.User;
-import server.model.utils.card.Card;
-import server.model.utils.card.GoldCard;
+import server.model.utils.card.GameCard;
 import server.model.utils.card.ObjectiveCard;
-import server.model.utils.card.ResourceCard;
 
 import java.util.List;
 
 public class GameController {
     private Game game;
-    private List<ResourceCard> resourceDeck;
-    private List<GoldCard> goldDeck;
+    private List<GameCard> resourceDeck;
+    private List<GameCard> goldDeck;
     private List<ObjectiveCard> objectiveDeck;
 
 
-    public GameController(int playerNum, User host, int gameId, List<ResourceCard> resourceDeck, List<GoldCard> goldDeck, List<ObjectiveCard> objectiveDeck) {
-        this.game = new Game(playerNum, host, gameId);
+    public GameController(int playerNum, List<User> players, User host, int gameId, List<GameCard> resourceDeck, List<GameCard> goldDeck, List<ObjectiveCard> objectiveDeck) {
+        this.game = new Game(playerNum, players, host, gameId);
         this.resourceDeck = resourceDeck;
         this.goldDeck = goldDeck;
         this.objectiveDeck = objectiveDeck;
@@ -27,19 +25,19 @@ public class GameController {
         // WIP
     }
 
-    public List<ResourceCard> getResourceDeck() {
+    public List<GameCard> getResourceDeck() {
         return resourceDeck;
     }
 
-    public void setResourceDeck(List<ResourceCard> resourceDeck) {
+    public void setResourceDeck(List<GameCard> resourceDeck) {
         this.resourceDeck = resourceDeck;
     }
 
-    public List<GoldCard> getGoldDeck() {
+    public List<GameCard> getGoldDeck() {
         return goldDeck;
     }
 
-    public void setGoldDeck(List<GoldCard> goldDeck) {
+    public void setGoldDeck(List<GameCard> goldDeck) {
         this.goldDeck = goldDeck;
     }
 
