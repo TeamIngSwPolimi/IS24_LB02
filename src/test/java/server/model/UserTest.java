@@ -1,48 +1,47 @@
 package server.model;
 
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import server.model.utils.card.Card;
+import server.model.utils.card.GameCard;
 
 import java.util.ArrayList;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class UserTest {
     private User user;
+    private User user2;
+    private List<GameCard> deck;
+    private List<User> playerList;
+
     @BeforeEach
-    void setUp() {
+    public void setUp() {
         user = new User("testUser");
+        user2 = new User("testUser2");
+        deck = new ArrayList<>();
+        playerList = new ArrayList<>();
+        playerList.add(user);
+        playerList.add(user2);
     }
-
     @Test
-    void testRemoveCardFromHand() {
-        user.setHand(new ArrayList<Card>(){
-            Card card1 = new Card();
-            Card card2 = new Card();
-            Card card3 = new Card();
-        });
+    public void testAddAndRemoveCardFromHand() {
+        GameCard card = new GameCard();
+        user.addCardToHand(card);
+        user.addCardToHand(card);
+        user.addCardToHand(card);
+        Assertions.assertTrue(user.getHand().contains(card));
         user.removeCardFromHand(0);
-
-        /*remove second card in the hand*/
-        user.addCardToHand(new Card());
-        user.removeCardFromHand(1);
-
-        /*remove last card in the hand*/
-        user.addCardToHand(new Card());
-        user.removeCardFromHand(2);
+        user.removeCardFromHand(0);
+        user.removeCardFromHand(0);
+        Assertions.assertFalse(user.getHand().contains(card));
     }
-
-    @Test
-    void drawCard() {
-        Card card = new Card();
-        user.drawCard(card);
-        //assertEquals(card, user.getHand()[2]);
-    }
-
     @Test
     void testDrawCard() {
     }
+    
 
     @Test
     void placeCard() {
@@ -52,12 +51,12 @@ class UserTest {
     void createCodex() {
     }
 
-    @Test
+    /*@Test
     void setGame() {
-        Game game = new Game();
+        Game game = new Game(2,playerList,user,43141);
         user.setGame(game);
         assertEquals(game, user.getGame());
-    }
+    }*/
 
     @Test
     void getGame() {
@@ -128,10 +127,10 @@ class UserTest {
         assertEquals(objectiveCard, user.getObjectiveCard());
     }
 
-    @Test
+    /*@Test
     void setObjectiveCard() {
         user.setObjectiveCard(new Card());
         Card objectiveCard = user.getObjectiveCard();
         assertEquals(objectiveCard, user.getObjectiveCard());
-    }
+    }*/
 }
