@@ -11,6 +11,14 @@ public class ObjectMission extends Mission {
     private String sign;
     int[] seed;
 
+    /**
+     * Constructor for the ObjectMission class.
+     *
+     * @param id           The ID of the mission.
+     * @param points       The points associated with the mission.
+     * @param requirements The array of requirements.
+     * @param seed         The seed array.
+     */
     public ObjectMission(String id, int points, int[] requirements, int[] seed) {
         this.id = id;
         this.points = points;
@@ -18,6 +26,11 @@ public class ObjectMission extends Mission {
         this.seed = seed;
     }
 
+    /**
+     * Retrieves the type of the mission.
+     *
+     * @return The type of the mission.
+     */
     public String getType() {
         if (id != null && !id.isEmpty()) {
             return id.substring(0, 1);
@@ -104,7 +117,6 @@ public class ObjectMission extends Mission {
      * @param seeds            The array of seeds.
      * @return The LCD of the arrays.
      */
-
     public static int lcdOfArrays(int[] resourcesPlanted, int @NotNull [] seeds) {
         int lcd = Integer.MAX_VALUE;
         boolean validLCDExists = false;

@@ -351,6 +351,11 @@ public class CodexNaturalis {
         return this.objectivePoints;
     }
 
+    /**
+     * Retrieves the array of resources.
+     *
+     * @return The array of resources.
+     */
     public int[] getResources() {
         return this.resources;
     }

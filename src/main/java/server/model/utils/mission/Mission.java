@@ -76,6 +76,11 @@ public class Mission {
         return this.requirements[3];
     }
 
+    /**
+     * Retrieves the ID of the mission.
+     *
+     * @return The ID of the mission.
+     */
     public String getId() {
         return this.id;
     }

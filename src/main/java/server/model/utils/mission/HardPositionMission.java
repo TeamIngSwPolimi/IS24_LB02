@@ -97,7 +97,7 @@ public class HardPositionMission extends Mission {
      * @param codex The CodexNaturalis containing the game state.
      * @return The calculated points for the mission.
      */
-    public int getPoints(@NotNull CodexNaturalis codex) {
+    public int getPoints(@NotNull CodexNaturalis codex) { // needs testing
         int missionPoints = 0;
         for (Card card : codex.getField()) {
             if (Character.toUpperCase(card.getId().charAt(0)) == middle) {

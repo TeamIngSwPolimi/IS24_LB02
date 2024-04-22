@@ -21,9 +21,20 @@ public class Card {
     protected Mission mission;
     protected String position;
 
+    /**
+     * Default constructor for the Card class.
+     */
     public Card() {
     }
 
+    /**
+     * Constructor for the Card class.
+     *
+     * @param id        The ID of the card.
+     * @param frontUrl  The URL of the front image.
+     * @param backUrl   The URL of the back image.
+     * @param missionId The ID of the associated mission.
+     */
     public Card(@NotNull String id, String frontUrl, String backUrl, @NotNull String missionId) {
         this.id = id;
         this.frontUrl = frontUrl;
@@ -31,6 +42,12 @@ public class Card {
         this.mission = (Mission) missionSearch(missionId);
     }
 
+    /**
+     * Searches for a mission object based on its ID.
+     *
+     * @param missionId The ID of the mission.
+     * @return The mission object found, or null if not found.
+     */
     protected Object missionSearch(@NotNull String missionId) { // needs testing
         Gson gson = new Gson();
         try {

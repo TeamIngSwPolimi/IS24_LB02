@@ -58,19 +58,50 @@ public class GameCard extends Card {
      * @return The updated position of the card.
      */
     public static String updatePosition(@NotNull String startingPosition, int xDifference, int yDifference) {
-        String[] parts = startingPosition.split("\\|");
-        int x = Integer.parseInt(parts[0].substring(1)) + xDifference;
-        int y = Integer.parseInt(parts[1]) + yDifference;
+        int x = getX(startingPosition) + xDifference;
+        int y = getY(startingPosition) + yDifference;
         return STR."#\{x}|\{y}";
     }
 
+    /**
+     * Retrieves the x-coordinate from the current position string.
+     *
+     * @return The x-coordinate.
+     */
     public int getX() {
         String[] parts = this.position.split("\\|");
         return Integer.parseInt(parts[0].substring(1));
     }
 
+    /**
+     * Retrieves the y-coordinate from the current position string.
+     *
+     * @return The y-coordinate.
+     */
     public int getY() {
         String[] parts = this.position.split("\\|");
+        return Integer.parseInt(parts[1]);
+    }
+
+    /**
+     * Retrieves the x-coordinate from a given position string.
+     *
+     * @param position The position string.
+     * @return The x-coordinate.
+     */
+    public static int getX(@NotNull String position) {
+        String[] parts = position.split("\\|");
+        return Integer.parseInt(parts[0].substring(1));
+    }
+
+    /**
+     * Retrieves the y-coordinate from a given position string.
+     *
+     * @param position The position string.
+     * @return The y-coordinate.
+     */
+    public static int getY(@NotNull String position) {
+        String[] parts = position.split("\\|");
         return Integer.parseInt(parts[1]);
     }
 

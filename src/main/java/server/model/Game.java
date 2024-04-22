@@ -15,8 +15,6 @@ import java.util.Random;
  * It's the actual game with the rules
  */
 public class Game {
-    // WIP
-
     private int numPlayers;
     private ArrayList<User> players;
     private ArrayList<User> playersOrder;

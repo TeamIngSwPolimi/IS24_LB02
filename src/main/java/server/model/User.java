@@ -302,6 +302,11 @@ public class User {
         return this.terrainCard;
     }
 
+    /**
+     * Retrieves the secret objective card.
+     *
+     * @return The secret objective card.
+     */
     public ObjectiveCard getSecretObjectiveCard() {
         return this.secretObjectiveCard;
     }
