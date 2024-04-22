@@ -33,12 +33,12 @@ public class Board {
      * Needs testing for proper functionality.
      */
     public Board() { // -------------- needs testing
-        this.resourceDeck = createGameCardDeck("resource_cards.json");
+        this.resourceDeck = createGameCardDeck("../../../../resources/json/cards/resource_cards.json");
         this.flippedResources = createFlippedCardsBoard(this.resourceDeck);
-        this.goldDeck = createGameCardDeck("gold_cards.json");
+        this.goldDeck = createGameCardDeck("../../../../resources/json/cards/gold_cards.json");
         this.flippedGolds = createFlippedCardsBoard(this.goldDeck);
-        this.objectiveDeck = createObjectiveCardDeck("objective_cards.json");
-        this.terrainDeck = createTerrainCardDeck("terrain_cards.json");
+        this.objectiveDeck = createObjectiveCardDeck("../../../../resources/json/cards/objective_cards.json");
+        this.terrainDeck = createTerrainCardDeck("../../../../resources/json/cards/terrain_cards.json");
     }
 
     /**
@@ -156,5 +156,21 @@ public class Board {
      */
     public List<GameCard> getPlayerField(int playerIndex) {
         return this.arena.get(playerIndex);
+    }
+
+    public ArrayList<GameCard> getResourceDeck() {
+        return this.resourceDeck;
+    }
+
+    public ArrayList<GameCard> getGoldDeck() {
+        return this.goldDeck;
+    }
+
+    public ArrayList<ObjectiveCard> getObjectiveDeck() {
+        return this.objectiveDeck;
+    }
+
+    public ArrayList<TerrainCard> getTerrainDeckDeck() {
+        return this.terrainDeck;
     }
 }
