@@ -1,6 +1,12 @@
 package server.model.utils.card;
 
+import com.google.gson.stream.JsonReader;
 import org.jetbrains.annotations.NotNull;
+import server.model.utils.mission.ObjectMission;
+import server.model.utils.mission.SimplePositionMission;
+import server.model.utils.mission.StaticMission;
+
+import java.io.FileReader;
 
 public class GameCard extends Card {
     protected String[] corners;
@@ -21,13 +27,26 @@ public class GameCard extends Card {
      * @param corners   The corner values of the card.
      * @param missionId The mission ID associated with the card.
      */
-    public GameCard(@NotNull String id, String frontUrl, String backUrl, String[] corners, String missionId) {
+    public GameCard(@NotNull String id, String frontUrl, String backUrl, String[] corners, @NotNull String missionId) {
         this.id = id;
         this.type = String.valueOf(id.charAt(0)).toUpperCase();
         this.frontUrl = frontUrl;
         this.backUrl = backUrl;
         this.corners = corners;
-        this.missionId = missionId;
+        switch (missionId.charAt(0)) {
+            case 's': {
+                this.mission = (StaticMission) missionSearch(missionId);
+                break;
+            }
+            case 'o': {
+                this.mission = (ObjectMission) missionSearch(missionId);
+                break;
+            }
+            case 'p': {
+                this.mission = (SimplePositionMission) missionSearch(missionId);
+                break;
+            }
+        }
     }
 
     /**
