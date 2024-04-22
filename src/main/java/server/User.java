@@ -1,7 +1,7 @@
 package server;
 
 
-import utils.card.Card;
+import server.model.utils.card.Card;
 import java.util.List;
 
 public class User {

@@ -1,7 +1,7 @@
 package server;
 
 import client.view.View;
-import utils.card.Card;
+import server.model.utils.card.Card;
 
 public class GameController {
     private User player;
