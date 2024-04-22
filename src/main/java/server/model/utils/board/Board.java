@@ -13,7 +13,6 @@ import com.google.gson.reflect.TypeToken;
 
 
 import java.lang.reflect.Type;
-import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -64,7 +63,7 @@ public class Board {
      * @param fileName The name of the JSON file containing the game cards.
      * @return A deck of game cards.
      */
-    private @NotNull ArrayList<GameCard> createGameCardDeck(String fileName) {
+    private @NotNull ArrayList<GameCard> createGameCardDeck(String fileName) { // needs testing
         ArrayList<GameCard> deck = new ArrayList<>();
         Gson gson = new Gson();
         try (FileReader reader = new FileReader(fileName)) {
@@ -94,7 +93,7 @@ public class Board {
      * @param fileName The name of the JSON file containing the objective cards.
      * @return A deck of objective cards.
      */
-    private @NotNull ArrayList<ObjectiveCard> createObjectiveCardDeck(String fileName) {
+    private @NotNull ArrayList<ObjectiveCard> createObjectiveCardDeck(String fileName) { // needs testing
         ArrayList<ObjectiveCard> deck = new ArrayList<>();
         Gson gson = new Gson();
         try (FileReader reader = new FileReader(fileName)) {
@@ -123,7 +122,7 @@ public class Board {
      * @param fileName The name of the JSON file containing the terrain cards.
      * @return A deck of terrain cards.
      */
-    private @NotNull ArrayList<TerrainCard> createTerrainCardDeck(String fileName) {
+    private @NotNull ArrayList<TerrainCard> createTerrainCardDeck(String fileName) { // needs testing
         ArrayList<TerrainCard> deck = new ArrayList<>();
         Gson gson = new Gson();
         try (FileReader reader = new FileReader(fileName)) {
@@ -146,6 +145,26 @@ public class Board {
         }
 
         return deck;
+    }
+
+    public <T extends Card> ArrayList<T> shuffleDeck(ArrayList<T> deck) {
+        ArrayList<T> shuffledDeck = new ArrayList<>(deck);
+
+        for (int i = shuffledDeck.size() - 1; i > 0; i--) {
+            int j = (int) (Math.random() * (i + 1));
+
+            T temp = shuffledDeck.get(i);
+            shuffledDeck.set(i, shuffledDeck.get(j));
+            shuffledDeck.set(j, temp);
+        }
+
+        return shuffledDeck;
+    }
+
+    public ObjectiveCard drawObjectiveCard(@NotNull List<ObjectiveCard> objectiveDeck) {
+        ObjectiveCard drawnCard = objectiveDeck.getFirst();
+        objectiveDeck.removeFirst();
+        return drawnCard;
     }
 
     /**

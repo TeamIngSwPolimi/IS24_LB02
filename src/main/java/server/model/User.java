@@ -75,7 +75,7 @@ public class User {
         this.hand.add(card);
     }
 
-    public void firstDrawResource(@NotNull ArrayList<GameCard> resourceDeck) {
+    private void firstDrawResource(@NotNull ArrayList<GameCard> resourceDeck) {
         this.hand.add(resourceDeck.getFirst());
         resourceDeck.removeFirst();
         this.hand.add(resourceDeck.getFirst());

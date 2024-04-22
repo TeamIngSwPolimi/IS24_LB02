@@ -5,25 +5,20 @@ import server.model.User;
 import server.model.utils.card.GameCard;
 import server.model.utils.card.ObjectiveCard;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class GameController {
     private Game game;
-    private List<GameCard> resourceDeck;
-    private List<GameCard> goldDeck;
-    private List<ObjectiveCard> objectiveDeck;
+    private ArrayList<GameCard> resourceDeck;
+    private ArrayList<GameCard> goldDeck;
+    private ArrayList<ObjectiveCard> objectiveDeck;
+    private ArrayList<User> randomOrderPlayers;
 
-
-    public GameController(int playerNum, List<User> players, User host, int gameId, List<GameCard> resourceDeck, List<GameCard> goldDeck, List<ObjectiveCard> objectiveDeck) {
+    public GameController(int playerNum, List<User> players, User host, int gameId) {
         this.game = new Game(playerNum, players, host, gameId);
-        this.resourceDeck = resourceDeck;
-        this.goldDeck = goldDeck;
-        this.objectiveDeck = objectiveDeck;
     }
 
-    public void startGame() {
-        // WIP
-    }
 
     //Lobby & Pregame
     //// IF LOAD START -> LOAD GAME
@@ -40,14 +35,37 @@ public class GameController {
     // Sets currentPlayer START -> NORMAL TURNs
 
     // Game Started
-    // PointTable spawns with one token for each player
-    // Shuffle resourceDeck and goldDeck
-    // Gives 2 ResourceCard and 1 GoldCard to each player
-    // Shuffle objectiveDeck
-    // Gives 2 ObjectiveCard to the board
-    // Gives 2 ObjectiveCard to each player who chooses one secretObjective out of the two
-    // Players order is randomized
-    // START -> NORMAL TURNs
+
+
+    public void startGame() {
+        // PointTable spawns with one token for each player
+        // HOW TO
+
+        // Shuffle resourceDeck and goldDeck
+        this.resourceDeck = this.game.getBoard().shuffleDeck(this.game.getBoard().getResourceDeck());
+        this.goldDeck = this.game.getBoard().shuffleDeck(this.game.getBoard().getGoldDeck());
+
+        // Gives 2 ResourceCard and 1 GoldCard to each player
+        for (User player : game.getPlayers())
+            player.firstDraw(resourceDeck, goldDeck);
+
+        // Shuffle objectiveDeck
+        this.objectiveDeck = this.game.getBoard().shuffleDeck(this.game.getBoard().getObjectiveDeck());
+
+        // Gives 2 ObjectiveCard to the game
+        game.setFirstObjective(objectiveDeck.getFirst());
+        objectiveDeck.removeFirst();
+        game.setSecondObjective(objectiveDeck.getFirst());
+        objectiveDeck.removeFirst();
+
+        // Gives 2 ObjectiveCard to each player who chooses one secretObjective out of the two
+
+        // Players order is randomized
+
+        // START -> NORMAL TURNs
+
+    }
+
 
     //// IF AT ANY TIME ACTION "SAVE" creates gameDateTime.json
 
@@ -81,27 +99,27 @@ public class GameController {
     // Order players by player.getPoints()
 
 
-    public List<GameCard> getResourceDeck() {
+    public ArrayList<GameCard> getResourceDeck() {
         return resourceDeck;
     }
 
-    public void setResourceDeck(List<GameCard> resourceDeck) {
+    public void setResourceDeck(ArrayList<GameCard> resourceDeck) {
         this.resourceDeck = resourceDeck;
     }
 
-    public List<GameCard> getGoldDeck() {
+    public ArrayList<GameCard> getGoldDeck() {
         return goldDeck;
     }
 
-    public void setGoldDeck(List<GameCard> goldDeck) {
+    public void setGoldDeck(ArrayList<GameCard> goldDeck) {
         this.goldDeck = goldDeck;
     }
 
-    public List<ObjectiveCard> getObjectiveDeck() {
+    public ArrayList<ObjectiveCard> getObjectiveDeck() {
         return objectiveDeck;
     }
 
-    public void setObjectiveDeck(List<ObjectiveCard> objectiveDeck) {
+    public void setObjectiveDeck(ArrayList<ObjectiveCard> objectiveDeck) {
         this.objectiveDeck = objectiveDeck;
     }
 
