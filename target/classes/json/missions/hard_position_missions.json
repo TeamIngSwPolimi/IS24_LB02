@@ -1,0 +1,124 @@
+{
+  "hard_position_mission": [
+    {
+      "id": "pm12",
+      "point": 2,
+      "middle": "M",
+      "first_requirement_type": "M",
+      "first_requirement_position": {
+        "x": 1,
+        "y": 1
+      },
+      "second_requirement_type": "M",
+      "second_requirement_position": {
+        "x": -1,
+        "y": -1
+      }
+    },
+    {
+      "id": "pm13",
+      "point": 2,
+      "middle": "L",
+      "first_requirement_type": "L",
+      "first_requirement_position": {
+        "x": -1,
+        "y": 1
+      },
+      "second_requirement_type": "L",
+      "second_requirement_position": {
+        "x": 1,
+        "y": -1
+      }
+    },
+    {
+      "id": "pm14",
+      "point": 2,
+      "middle": "W",
+      "first_requirement_type": "W",
+      "first_requirement_position": {
+        "x": 1,
+        "y": 1
+      },
+      "second_requirement_type": "W",
+      "second_requirement_position": {
+        "x": -1,
+        "y": -1
+      }
+    },
+    {
+      "id": "pm15",
+      "point": 2,
+      "middle": "B",
+      "first_requirement_type": "B",
+      "first_requirement_position": {
+        "x": -1,
+        "y": 1
+      },
+      "second_requirement_type": "B",
+      "second_requirement_position": {
+        "x": 1,
+        "y": -1
+      }
+    },
+    {
+      "id": "pm16",
+      "point": 2,
+      "middle": "M",
+      "first_requirement_type": "L",
+      "first_requirement_position": {
+        "x": 1,
+        "y": -1
+      },
+      "second_requirement_type": "M",
+      "second_requirement_position": {
+        "x": 0,
+        "y": 2
+      }
+    },
+    {
+      "id": "pm17",
+      "point": 2,
+      "middle": "L",
+      "first_requirement_type": "B",
+      "first_requirement_position": {
+        "x": -1,
+        "y": -1
+      },
+      "second_requirement_type": "L",
+      "second_requirement_position": {
+        "x": 0,
+        "y": 2
+      }
+    },
+    {
+      "id": "pm18",
+      "point": 2,
+      "middle": "W",
+      "first_requirement_type": "M",
+      "first_requirement_position": {
+        "x": 1,
+        "y": 1
+      },
+      "second_requirement_type": "W",
+      "second_requirement_position": {
+        "x": 0,
+        "y": -2
+      }
+    },
+    {
+      "id": "pm19",
+      "point": 2,
+      "middle": "B",
+      "first_requirement_type": "W",
+      "first_requirement_position": {
+        "x": -1,
+        "y": 1
+      },
+      "second_requirement_type": "B",
+      "second_requirement_position": {
+        "x": 0,
+        "y": -2
+      }
+    }
+  ]
+}

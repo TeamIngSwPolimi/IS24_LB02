@@ -1,81 +1,53 @@
 package server;
 
-import client.view.View;
-import utils.card.Card;
+import server.model.Game;
+import server.model.User;
+import server.model.utils.card.GameCard;
+import server.model.utils.card.ObjectiveCard;
+
+import java.util.List;
 
 public class GameController {
-    private User player;
-    private View view;
-    private Card[] resourceDeck;
-    private Card[] goldDeck;
-    private Card[] objectiveDeck;
-    private int[] shuffledIndexes;
+    private Game game;
+    private List<GameCard> resourceDeck;
+    private List<GameCard> goldDeck;
+    private List<ObjectiveCard> objectiveDeck;
 
-    public GameController(User player, View view, Card[] resourceDeck, Card[] goldDeck, Card[] objectiveDeck) {
-        this.player = player;
-        this.view = view;
+
+    public GameController(int playerNum, List<User> players, User host, int gameId, List<GameCard> resourceDeck, List<GameCard> goldDeck, List<ObjectiveCard> objectiveDeck) {
+        this.game = new Game(playerNum, players, host, gameId);
         this.resourceDeck = resourceDeck;
         this.goldDeck = goldDeck;
         this.objectiveDeck = objectiveDeck;
     }
 
-    public User getPlayer() {
-        return player;
+    public void startGame() {
+        // WIP
     }
 
-    public void setPlayer(User player) {
-        this.player = player;
-    }
-
-    public View getView() {
-        return view;
-    }
-
-    public void setView(View view) {
-        this.view = view;
-    }
-
-    public Card[] getResourceDeck() {
+    public List<GameCard> getResourceDeck() {
         return resourceDeck;
     }
 
-    public void setResourceDeck(Card[] resourceDeck) {
+    public void setResourceDeck(List<GameCard> resourceDeck) {
         this.resourceDeck = resourceDeck;
     }
 
-    public Card[] getGoldDeck() {
+    public List<GameCard> getGoldDeck() {
         return goldDeck;
     }
 
-    public void setGoldDeck(Card[] goldDeck) {
+    public void setGoldDeck(List<GameCard> goldDeck) {
         this.goldDeck = goldDeck;
     }
 
-    public Card[] getObjectiveDeck() {
+    public List<ObjectiveCard> getObjectiveDeck() {
         return objectiveDeck;
     }
 
-    public void setObjectiveDeck(Card[] objectiveDeck) {
+    public void setObjectiveDeck(List<ObjectiveCard> objectiveDeck) {
         this.objectiveDeck = objectiveDeck;
     }
 
-    public int[] getShuffledIndexes() {
-        return shuffledIndexes;
-    }
 
-    public int[] shuffle() {
-        shuffledIndexes = new int[20]; //to be changed
-        // creation shuffledIndexes
-        return shuffledIndexes;
-    }
-
-    public void distribute() {
-    }
-
-    public void placeCard() {
-    }
-
-    public Card drawFromDeck(Card[] deck) {
-        return deck[0];
-    }
 }
