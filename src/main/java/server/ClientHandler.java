@@ -45,7 +45,8 @@ public class ClientHandler implements Runnable {
                 disconnection = true;
             }
 
-            /*if(request == null) {
+            /*
+            if(request == null) {
                 request = "CLOSE";
             }*/
 

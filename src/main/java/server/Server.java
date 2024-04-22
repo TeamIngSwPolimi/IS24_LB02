@@ -40,7 +40,7 @@ public class Server implements Runnable
     /**
      * create server and thread assignment to server
      */
-    public static void main(String[] args) {
+    public static void launch() {
         Server server = new Server();
         clientList = new ArrayList<>();
         lobby = new Lobby();

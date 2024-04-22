@@ -1,11 +1,13 @@
 package client;
 
+import client.view.GUI.GUIApplication;
 import javafx.application.Application;
 import javafx.stage.Stage;
 import server.ConnectionUtil;
 
 import java.io.*;
 import java.net.Socket;
+import java.util.Objects;
 import java.util.Timer;
 import java.util.TimerTask;
 
@@ -67,9 +69,14 @@ public class Client implements Runnable
         }
     }
 
-    public static void main( String[] args )
+    public static void launch(String mode, String[] args)
     {
         ConnectionUtil conn = new ConnectionUtil();
+        if(Objects.equals(mode, "GUI")) {
+            GUIApplication.main(args);
+        } else {
+            //CLIApplication.main(args)
+        }
         try {
             Socket socket = new Socket(conn.host, conn.port);
             Client client = new Client(socket);
