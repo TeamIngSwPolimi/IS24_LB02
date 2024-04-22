@@ -1,5 +1,7 @@
 package server.model.utils.card;
 
+import server.model.utils.mission.StaticMission;
+
 import java.util.List;
 
 public class TerrainCard extends GameCard {
@@ -23,6 +25,7 @@ public class TerrainCard extends GameCard {
         this.corners = corners;
         this.back = back;
         this.terrain = terrain;
+        this.mission = new StaticMission("sm0", 0, null);
     }
 
     /**

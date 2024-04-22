@@ -5,6 +5,12 @@ import server.model.utils.mission.*;
 
 import java.util.Objects;
 
+import com.google.gson.Gson;
+import com.google.gson.stream.JsonReader;
+
+import java.io.FileReader;
+import java.io.IOException;
+
 public class Card {
     protected boolean flipped = true; // Card.getFlipped() == true means that you see its back
     protected boolean placed = false;
@@ -12,8 +18,69 @@ public class Card {
     protected String id;
     protected String frontUrl;
     protected String backUrl;
-    protected String missionId;
+    protected Mission mission;
     protected String position;
+
+    public Card() {
+    }
+
+    public Card(@NotNull String id, String frontUrl, String backUrl, @NotNull String missionId) {
+        this.id = id;
+        this.frontUrl = frontUrl;
+        this.backUrl = backUrl;
+        this.mission = (Mission) missionSearch(missionId);
+    }
+
+    protected Object missionSearch(@NotNull String missionId) { // needs testing
+        Gson gson = new Gson();
+        try {
+            switch (missionId.charAt(0)) {
+                case 's': {
+                    JsonReader reader = new JsonReader(new FileReader("static_missions.json"));
+                    StaticMission[] missions = gson.fromJson(reader, StaticMission[].class);
+                    for (StaticMission mission : missions) {
+                        if (mission.getId().equals(missionId)) {
+                            return mission;
+                        }
+                    }
+                    break;
+                }
+                case 'o': {
+                    JsonReader reader = new JsonReader(new FileReader("object_missions.json"));
+                    ObjectMission[] missions = gson.fromJson(reader, ObjectMission[].class);
+                    for (ObjectMission mission : missions) {
+                        if (mission.getId().equals(missionId)) {
+                            return mission;
+                        }
+                    }
+                    break;
+                }
+                case 'p': {
+                    JsonReader reader = new JsonReader(new FileReader("simple_position_missions.json"));
+                    SimplePositionMission[] missions = gson.fromJson(reader, SimplePositionMission[].class);
+                    for (SimplePositionMission mission : missions) {
+                        if (mission.getId().equals(missionId)) {
+                            return mission;
+                        }
+                    }
+                    break;
+                }
+                case 'h': {
+                    JsonReader reader = new JsonReader(new FileReader("hard_position_missions.json"));
+                    HardPositionMission[] missions = gson.fromJson(reader, HardPositionMission[].class);
+                    for (HardPositionMission mission : missions) {
+                        if (mission.getId().equals(missionId)) {
+                            return mission;
+                        }
+                    }
+                    break;
+                }
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
 
     /**
      * Retrieves the flipped status of the card.
@@ -114,18 +181,7 @@ public class Card {
 
     // WIP
     public Mission getMission() {
-        switch (this.missionId.charAt(0)) {
-            case 's':
-                // return new StaticMission();
-            case 'o':
-                // return new ObjectMission();
-            case 'p':
-                //  return new SimplePositionMission();
-            case 'h':
-                // return new HardPositionMission();
-            default:
-                return new Mission();
-        }
+        return this.mission;
     }
 
 
@@ -153,7 +209,7 @@ public class Card {
      * @return The mission ID.
      */
     public String getMissionId() {
-        return this.missionId;
+        return this.mission.getId();
     }
 
     /**
@@ -168,7 +224,7 @@ public class Card {
             return false;
 
         Card card = (Card) o;
-        return Objects.equals(id, card.id);
+        return Objects.equals(this.id, card.id);
     }
 
     /**
@@ -178,7 +234,7 @@ public class Card {
      */
     @Override
     public int hashCode() {
-        return Objects.hash(id);
+        return Objects.hash(this.id);
     }
 
 

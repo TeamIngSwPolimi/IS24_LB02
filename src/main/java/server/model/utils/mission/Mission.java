@@ -75,4 +75,8 @@ public class Mission {
     public int getButterfliesRequired() {
         return this.requirements[3];
     }
+
+    public String getId() {
+        return this.id;
+    }
 }

@@ -104,7 +104,7 @@ public class ObjectMission extends Mission {
      * @param seeds            The array of seeds.
      * @return The LCD of the arrays.
      */
-    @Contract(pure = true)
+
     public static int lcdOfArrays(int[] resourcesPlanted, int @NotNull [] seeds) {
         int lcd = Integer.MAX_VALUE;
         boolean validLCDExists = false;
