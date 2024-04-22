@@ -20,6 +20,7 @@ public class User {
     private ObjectiveCard secretObjectiveCard;
     private ArrayList<GameCard> hand;
     private ObjectiveCard objectiveCard;
+    private List<ObjectiveCard> secretObjective;
     private TerrainCard terrainCard;
     private boolean isInGame;
     private Board board;
@@ -168,6 +169,15 @@ public class User {
     public CodexNaturalis createCodex() {
         this.board = this.game.getBoard();
         return this.codex = new CodexNaturalis(this);
+    }
+
+    public void drawSecretObjective(@NotNull ArrayList<ObjectiveCard> objectiveDeck) {
+        ArrayList<ObjectiveCard> secretObjectives = new ArrayList<>(2);
+        secretObjectives.add(objectiveDeck.getFirst());
+        objectiveDeck.removeFirst();
+        secretObjectives.add(objectiveDeck.getFirst());
+        objectiveDeck.removeFirst();
+        this.secretObjective = secretObjectives;
     }
 
     /**

@@ -58,17 +58,27 @@ public class GameController {
         game.setSecondObjective(objectiveDeck.getFirst());
         objectiveDeck.removeFirst();
 
-        // Gives 2 ObjectiveCard to each player who chooses one secretObjective out of the two
+        // Gives 2 ObjectiveCard to each player
+        for (User player : game.getPlayers())
+            player.drawSecretObjective(objectiveDeck);
 
         // Players order is randomized
+        randomOrderPlayers = game.randomPlayers();
 
         // START -> NORMAL TURNs
+        // HOW TO
 
     }
 
+    // Player chooses one secretObjective out of the two
+    public void secretObjectiveSelection(User player) {
+
+    }
 
     //// IF AT ANY TIME ACTION "SAVE" creates gameDateTime.json
+    public void serializeJSON() {
 
+    }
     // Normal Turn
     // Check your hand to see if you can place each card
     // Check your CodexNaturalis to see all the available spaces
