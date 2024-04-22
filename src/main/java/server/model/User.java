@@ -75,16 +75,20 @@ public class User {
         this.hand.add(card);
     }
 
-    /**
-     * Draws the first three cards from the deck and adds them to the player's hand.
-     *
-     * @param deck The deck from which to draw the cards.
-     */
-    public void firstDraw(@NotNull ArrayList<GameCard> deck) {
-        for (int cardHandPosition = 0; cardHandPosition < 3; cardHandPosition++)
-            this.hand.add(deck.getFirst());
+    public void firstDrawResource(@NotNull ArrayList<GameCard> resourceDeck) {
+        this.hand.add(resourceDeck.getFirst());
+        resourceDeck.removeFirst();
+        this.hand.add(resourceDeck.getFirst());
+        resourceDeck.removeFirst();
 
     }
+
+    public void firstDraw(@NotNull ArrayList<GameCard> resourceDeck, @NotNull ArrayList<GameCard> goldDeck) {
+        firstDrawResource(resourceDeck);
+        this.hand.add(goldDeck.getFirst());
+        goldDeck.removeFirst();
+    }
+
 
     /**
      * Places a game card at the specified position on the table.
