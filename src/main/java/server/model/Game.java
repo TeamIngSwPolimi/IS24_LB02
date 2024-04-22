@@ -5,7 +5,7 @@ import server.model.utils.board.Board;
 import server.model.utils.board.B2P;
 import server.model.utils.board.B3P;
 import server.model.utils.board.B4P;
-import server.model.utils.card.Card;
+import server.model.utils.card.ObjectiveCard;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -20,6 +20,7 @@ public class Game {
     private ArrayList<User> playersOrder;
     private int gameID;
     private boolean isEnded;
+    private ObjectiveCard[] objectives;
 
     private Board board;
 
@@ -27,6 +28,7 @@ public class Game {
         this.isEnded = false;
         this.numPlayers = playersNum;
         this.gameID = gameID;
+        this.objectives = new ObjectiveCard[2];
 
         this.playersOrder = new ArrayList<>(playersNum);
 
@@ -78,5 +80,17 @@ public class Game {
      */
     public Board getBoard() {
         return this.board;
+    }
+
+    public ArrayList<User> getPlayers() {
+        return this.players;
+    }
+
+    public void setFirstObjective(ObjectiveCard objectiveCard) {
+        objectives[0] = objectiveCard;
+    }
+
+    public void setSecondObjective(ObjectiveCard objectiveCard) {
+        objectives[1] = objectiveCard;
     }
 }
