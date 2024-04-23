@@ -20,7 +20,6 @@ public class Game {
     private ArrayList<User> playersOrder;
     private int gameID;
     private boolean isEnded;
-    private ObjectiveCard[] objectives;
 
     private Board board;
 
@@ -28,7 +27,6 @@ public class Game {
         this.isEnded = false;
         this.numPlayers = playersNum;
         this.gameID = gameID;
-        this.objectives = new ObjectiveCard[2];
 
         this.playersOrder = new ArrayList<>(playersNum);
 
@@ -50,11 +48,14 @@ public class Game {
 
     }
 
-    /**
-     * Generates a random order of players.
-     *
-     * @return An ArrayList containing the players in random order.
-     */
+    public int getGameID() {
+        return this.gameID;
+    }
+
+    public boolean isEnded() {
+        return this.isEnded;
+    }
+
     public ArrayList<User> randomPlayers() {
         ArrayList<User> order = new ArrayList<>(this.numPlayers);
         Random rdn = new Random();
@@ -73,11 +74,7 @@ public class Game {
         return order;
     }
 
-    /**
-     * Retrieves the game board.
-     *
-     * @return The game board.
-     */
+
     public Board getBoard() {
         return this.board;
     }
@@ -86,11 +83,18 @@ public class Game {
         return this.players;
     }
 
-    public void setFirstObjective(ObjectiveCard objectiveCard) {
-        objectives[0] = objectiveCard;
+
+    public CodexNaturalis getPlayerField(int playerIndex) {
+        return this.players.get(playerIndex).getField();
     }
 
-    public void setSecondObjective(ObjectiveCard objectiveCard) {
-        objectives[1] = objectiveCard;
+    public CodexNaturalis getPlayerField(User player) {
+        return this.players.stream()
+                .filter(p -> p.equals(player))
+                .findFirst()
+                .map(User::getField)
+                .orElseThrow(() -> new RuntimeException("Player field not found for the specified player"));
     }
+
+
 }
