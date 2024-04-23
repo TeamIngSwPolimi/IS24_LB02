@@ -46,10 +46,9 @@ public class ClientHandler implements Runnable {
                 disconnection = true;
             }
 
-            /*
             if(request == null) {
                 request = "CLOSE";
-            }*/
+            }
 
             switch(request) {
                 case "CONNECTION":
@@ -60,13 +59,14 @@ public class ClientHandler implements Runnable {
                     sendMessage("OK");
                     break;
                 case "JOINLOBBY":
+                    String username = "";
                     try {
-                        request = in.readLine(); //player's username
+                        username = in.readLine(); //player's username
                     } catch (IOException e) {
                         System.out.println("client disconnected");
                         disconnection = true;
                     }
-                    this.player = new User(request);
+                    this.player = new User(username);
                     try {
                         this.lobby.setLobbySize(1);
                     } catch (TooSpaciousLobbyException | NegativeOrNullSizeLobbyException e) {
@@ -76,8 +76,11 @@ public class ClientHandler implements Runnable {
                         lobby.addPlayerToLobby(this.player);
                     } catch (TooManyPlayerException e) {
                         System.out.println(this.player.getUsername() + " can't join lobby: the lobby is full");
+                        break;
                     }
+                    System.out.println(this.player.getUsername() + " join lobby");
                     System.out.println(lobby.getNumOfPlayes());
+                    break;
                 case "CLOSE":
                     disconnection = true;
                     System.out.println("client disconnected");
