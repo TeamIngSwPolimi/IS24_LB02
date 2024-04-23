@@ -54,9 +54,9 @@
                   <Insets />
                </GridPane.margin>
                </Button>
-             <Label fx:id="usernameWarning" contentDisplay="CENTER" prefHeight="40.0" prefWidth="276.0" style="-fx-background-color: white;" text="- Max 12 characters&#10;- Cannot include &quot;*&quot; &quot;/&quot; &quot;)&quot; &quot;(&quot;" textFill="#e81212" GridPane.columnIndex="2" GridPane.halignment="LEFT" GridPane.hgrow="NEVER" GridPane.rowIndex="1" GridPane.valignment="BOTTOM">
+             <Label fx:id="usernameWarning" contentDisplay="CENTER" prefHeight="40.0" prefWidth="276.0" style="-fx-background-color: white;" text="- Min 3 and Max 12 characters&#10;- Cannot include &quot;*&quot; &quot;/&quot; &quot;)&quot; &quot;(&quot;" textFill="#e81212" GridPane.columnIndex="2" GridPane.halignment="LEFT" GridPane.hgrow="NEVER" GridPane.rowIndex="1" GridPane.valignment="BOTTOM">
                  <font>
-                     <Font name="FreeMono Bold Oblique" size="14.0" />
+                     <Font name="FreeMono Oblique" size="14.0" />
                  </font>
                <effect>
                   <DropShadow />

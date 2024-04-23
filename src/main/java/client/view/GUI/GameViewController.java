@@ -26,22 +26,22 @@ public class GameViewController extends GUIApplication {
     /**
      * Sets the "Play game" button to DISABLED in the start screen, if username:
      * - is empty;
+     * - contains at least 3 characters;
      * - contains more than 12 characters;
-     * - contains characters such as -> "*" "/" "(" ")".
+     * - contains characters such as -> "*" "/" "(" ")" " ".
      */
     public void initialize() {
-
         playGameButton.setDisable(true);
         usernameWarning.setVisible(false);
 
-        usernameField.textProperty().addListener((_, _, newValue) -> {
+        usernameField.textProperty().addListener((_, oldValue, newValue) -> {
             if (newValue.length() > 12) {
-                playGameButton.setDisable(true);
+                usernameField.setText(oldValue);
                 usernameWarning.setVisible(true);
-                usernameField.setText(newValue.substring(0, 12));
             } else {
-                playGameButton.setDisable(newValue.isEmpty() || !newValue.matches("[^*/()]*"));
-                usernameWarning.setVisible(true);
+                boolean isValid = newValue.matches("^[a-zA-Z0-9_-]{3,12}$");
+                playGameButton.setDisable(newValue.isEmpty() || !isValid);
+                usernameWarning.setVisible(!isValid);
             }
         });
     }
