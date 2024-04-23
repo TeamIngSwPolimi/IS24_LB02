@@ -1,13 +1,19 @@
 import client.Client;
 import server.Server;
 
+import java.util.Scanner;
+
 public class Launcher {
     public static void main(String[] args) {
-        if(args[0].equalsIgnoreCase("server")){
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Mode: ");
+        String mode = scanner.next();
+        scanner.close();
+        if(mode.equalsIgnoreCase("server")){
             Server.launch();
-        }else if(args[0].equalsIgnoreCase("GUI")){
+        }else if(mode.equalsIgnoreCase("GUI")){
             Client.launch("GUI", args); //start client on GUI mode
-        } else if(args[0].equalsIgnoreCase("CLI")) {
+        } else if(mode.equalsIgnoreCase("CLI")) {
             //start client on CLI mode
         }
     }
