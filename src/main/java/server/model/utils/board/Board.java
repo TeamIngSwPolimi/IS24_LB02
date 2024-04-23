@@ -27,23 +27,15 @@ public class Board {
     protected ArrayList<TerrainCard> terrainDeck;
     private ObjectiveCard[] objectives;
 
-    public Board() { // -------------- needs testing
-        String currentDir = System.getProperty("user.dir");
-
-        String resourceDeckPath = Paths.get(currentDir, "resources", "json", "cards", "resource_cards.json").toString();
-        String goldDeckPath = Paths.get(currentDir, "resources", "json", "cards", "gold_cards.json").toString();
-        String objectiveDeckPath = Paths.get(currentDir, "resources", "json", "cards", "objective_cards.json").toString();
-        String terrainDeckPath = Paths.get(currentDir, "resources", "json", "cards", "terrain_cards.json").toString();
-
-        this.resourceDeck = createGameCardDeck(resourceDeckPath);
+    public Board() { // needs testing
+        this.resourceDeck = createGameCardDeck("resources/json/cards/resource_cards.json");
         this.flippedResources = createFlippedCardsBoard(this.resourceDeck);
-        this.goldDeck = createGameCardDeck(goldDeckPath);
+        this.goldDeck = createGameCardDeck("resources/json/cards/gold_cards.json");
         this.flippedGolds = createFlippedCardsBoard(this.goldDeck);
-        this.objectiveDeck = createObjectiveCardDeck(objectiveDeckPath);
-        this.terrainDeck = createTerrainCardDeck(terrainDeckPath);
+        this.objectiveDeck = createObjectiveCardDeck("resources/json/cards/objective_cards.json");
+        this.terrainDeck = createTerrainCardDeck("resources/json/cards/terrain_cards.json");
         this.objectives = new ObjectiveCard[2];
     }
-
 
     private @NotNull ArrayList<GameCard> createFlippedCardsBoard(@NotNull ArrayList<GameCard> deck) {
         ArrayList<GameCard> flippedDeck = new ArrayList<>();
