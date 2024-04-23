@@ -3,6 +3,7 @@ package server.model.utils.card;
 import org.jetbrains.annotations.NotNull;
 import server.model.utils.mission.*;
 
+import java.nio.file.Paths;
 import java.util.Objects;
 
 import com.google.gson.Gson;
@@ -24,12 +25,16 @@ public class Card {
     public Card() {
     }
 
+
     protected Object missionSearch(@NotNull String missionId) { // needs testing
         Gson gson = new Gson();
         try {
+            String currentDir = System.getProperty("user.dir");
+
             switch (missionId.charAt(0)) {
                 case 's': {
-                    JsonReader reader = new JsonReader(new FileReader("../../../../resources/json/missions/static_missions.json"));
+                    String path = Paths.get(currentDir, "resources", "json", "missions", "static_missions.json").toString();
+                    JsonReader reader = new JsonReader(new FileReader(path));
                     StaticMission[] missions = gson.fromJson(reader, StaticMission[].class);
                     for (StaticMission mission : missions) {
                         if (mission.getId().equals(missionId)) {
@@ -39,7 +44,8 @@ public class Card {
                     break;
                 }
                 case 'o': {
-                    JsonReader reader = new JsonReader(new FileReader("../../../../resources/json/missions/object_missions.json"));
+                    String path = Paths.get(currentDir, "resources", "json", "missions", "object_missions.json").toString();
+                    JsonReader reader = new JsonReader(new FileReader(path));
                     ObjectMission[] missions = gson.fromJson(reader, ObjectMission[].class);
                     for (ObjectMission mission : missions) {
                         if (mission.getId().equals(missionId)) {
@@ -49,7 +55,8 @@ public class Card {
                     break;
                 }
                 case 'p': {
-                    JsonReader reader = new JsonReader(new FileReader("../../../../resources/json/missions/simple_position_missions.json"));
+                    String path = Paths.get(currentDir, "resources", "json", "missions", "simple_position_missions.json").toString();
+                    JsonReader reader = new JsonReader(new FileReader(path));
                     SimplePositionMission[] missions = gson.fromJson(reader, SimplePositionMission[].class);
                     for (SimplePositionMission mission : missions) {
                         if (mission.getId().equals(missionId)) {
@@ -59,7 +66,8 @@ public class Card {
                     break;
                 }
                 case 'h': {
-                    JsonReader reader = new JsonReader(new FileReader("../../../../resources/json/missions/hard_position_missions.json"));
+                    String path = Paths.get(currentDir, "resources", "json", "missions", "hard_position_missions.json").toString();
+                    JsonReader reader = new JsonReader(new FileReader(path));
                     HardPositionMission[] missions = gson.fromJson(reader, HardPositionMission[].class);
                     for (HardPositionMission mission : missions) {
                         if (mission.getId().equals(missionId)) {
