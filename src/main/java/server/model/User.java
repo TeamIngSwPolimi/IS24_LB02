@@ -10,22 +10,21 @@ import server.model.utils.card.TerrainCard;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
+import java.util.stream.IntStream;
 
 /**
- * User class, in a game there will multiple users
+ * User class representing a player in the game.
  */
 public class User {
     private String username;
     private int score;
-    private ObjectiveCard secretObjectiveCard;
-    private ArrayList<GameCard> hand;
-    private ObjectiveCard objectiveCard;
-    private List<ObjectiveCard> secretObjective;
-    private TerrainCard terrainCard;
     private boolean isInGame;
-    private Board board;
-    private Game game;
+    private ArrayList<GameCard> hand;
     private CodexNaturalis codex;
+    private Game game;
+    private boolean turnToken;
+    private boolean turnStartToken;
 
     /**
      * Constructor for the User class.
@@ -41,39 +40,56 @@ public class User {
     }
 
     /**
-     * Removes a game card from the player's hand based on its index.
+     * Removes a card from the user's hand.
      *
-     * @param index The index of the card to remove from the hand.
+     * @param card The card to be removed.
      */
-    public void removeCardFromHand(int index) {
+    public void removeCardFromHand(GameCard card) {
+        int index = IntStream.range(0, this.hand.size())
+                .filter(i -> this.hand.get(i).getId().equals(card.getId()))
+                .findFirst()
+                .orElseThrow(() -> new RuntimeException(STR."Card not found with the specified ID: \{card.getId()}"));
         this.hand.remove(index);
     }
 
     /**
-     * Adds a game card to the player's hand.
+     * Adds a card to the user's hand.
      *
-     * @param card The game card to add to the hand.
+     * @param card The card to be added.
      */
+
     public void addCardToHand(GameCard card) {
         this.hand.add(card);
     }
 
     /**
-     * Draws a card from the deck and adds it to the player's hand.
+     * Draws a card from the given deck and adds it to the user's hand.
      *
-     * @param deck The deck from which to draw the card.
+     * @param deck The deck from which the card is drawn.
      */
     public void drawCard(@NotNull List<GameCard> deck) {
         this.hand.add(deck.getFirst());
     }
 
     /**
-     * Adds a game card to the player's hand.
+     * Draws a specific card and adds it to the user's hand.
      *
-     * @param card The game card to add to the hand.
+     * @param card The card to be added.
      */
     public void drawCard(GameCard card) {
         this.hand.add(card);
+    }
+
+    /**
+     * Draws the initial set of cards from the resource and gold decks.
+     *
+     * @param resourceDeck The resource deck.
+     * @param goldDeck     The gold deck.
+     */
+    public void firstDraw(@NotNull ArrayList<GameCard> resourceDeck, @NotNull ArrayList<GameCard> goldDeck) {
+        firstDrawResource(resourceDeck);
+        this.hand.add(goldDeck.getFirst());
+        goldDeck.removeFirst();
     }
 
     private void firstDrawResource(@NotNull ArrayList<GameCard> resourceDeck) {
@@ -84,59 +100,36 @@ public class User {
 
     }
 
-    public void firstDraw(@NotNull ArrayList<GameCard> resourceDeck, @NotNull ArrayList<GameCard> goldDeck) {
-        firstDrawResource(resourceDeck);
-        this.hand.add(goldDeck.getFirst());
-        goldDeck.removeFirst();
-    }
-
-
     /**
-     * Places a game card at the specified position on the table.
+     * Places a card on the board.
      *
-     * @param card     The game card to place.
-     * @param position The position to place the card.
+     * @param card     The card to be placed.
+     * @param position The position where the card is to be placed.
      */
-    public void placeCard(@NotNull GameCard card, String position) {
-        card.setPosition(position);
-        this.codex.addCardTable(card);
-    }
-
-    /**
-     * Places a card from the hand at the specified position on the table.
-     *
-     * @param index    The index of the card in the hand to place.
-     * @param position The position to place the card.
-     */
-    public void placeCard(int index, String position) { // test needed
-        GameCard card = this.hand.get(index);
-        removeCardFromHand(index);
+    public void placeCard(GameCard card, String position) { // test needed
+        removeCardFromHand(card);
         updateCorners(position, card);
-        placeCard(card, position);
+        this.codex.placeCard(card, position);
         if (card.getMission() != null) this.score += card.getMission().getPoints();
     }
 
     /**
-     * Selects a secret objective card from the provided list based on the given index.
+     * Selects a secret objective card.
      *
-     * @param secretObjectiveCards The list of secret objective cards to choose from.
-     * @param indexCardChosen      The index of the card to select.
+     * @param secretObjectiveCards The list of secret objective cards.
+     * @param idCard               The ID of the card to be selected.
      */
-    public void selectSecretObjectiveCard(@NotNull ArrayList<ObjectiveCard> secretObjectiveCards, int indexCardChosen) {
-        this.secretObjectiveCard = secretObjectiveCards.get(indexCardChosen);
+    public void selectSecretObjectiveCard(@NotNull ArrayList<ObjectiveCard> secretObjectiveCards, String idCard) {
+        this.codex.setSecretObjective(secretObjectiveCards.stream()
+                .filter(card -> card.getId().equals(idCard))
+                .findFirst()
+                .orElse(null));
     }
 
     /**
-     * Sets up the starting table by placing the terrain card in the grid's origin.
-     */
-    public void startingTable() {
-        placeCard(this.terrainCard, "#0|0");
-    }
-
-    /**
-     * Updates the corners of adjacent cards based on the given position and placing card.
+     * Updates the corner information for the placing card.
      *
-     * @param position    The position of the placing card.
+     * @param position    The position of the card.
      * @param placingCard The card being placed.
      */
     public void updateCorners(String position, GameCard placingCard) { // ---------- test needed
@@ -161,29 +154,67 @@ public class User {
     }
 
     /**
-     * Creates a CodexNaturalis object based on the current state.
-     * Associates the game board with the codex.
+     * Draws two secret objective cards.
      *
-     * @return The newly created CodexNaturalis object.
+     * @param objectiveDeck The deck containing the objective cards.
      */
-    public CodexNaturalis createCodex() {
-        this.board = this.game.getBoard();
-        return this.codex = new CodexNaturalis(this);
-    }
-
     public void drawSecretObjective(@NotNull ArrayList<ObjectiveCard> objectiveDeck) {
         ArrayList<ObjectiveCard> secretObjectives = new ArrayList<>(2);
-        secretObjectives.add(objectiveDeck.getFirst());
-        objectiveDeck.removeFirst();
-        secretObjectives.add(objectiveDeck.getFirst());
-        objectiveDeck.removeFirst();
-        this.secretObjective = secretObjectives;
+        for (int secretObjectiveIndex = 0; secretObjectiveIndex < 2; secretObjectiveIndex++) {
+            secretObjectives.add(objectiveDeck.getFirst());
+            objectiveDeck.removeFirst();
+        }
+        this.codex.setSecretObjectives(secretObjectives);
     }
 
     /**
-     * Sets the current game and updates the in-game status to true.
+     * Checks the requirements of a specific card.
      *
-     * @param game The new game to set.
+     * @param card The card to check.
+     */
+    public void checkCardRequirements(@NotNull GameCard card) {
+        card.setCanBePlaced(card.checkRequirements(this.codex.getRequirementResources()));
+    }
+
+    /**
+     * Checks the requirements for all cards in the user's hand.
+     */
+    public void checkHandRequirements() {
+        for (GameCard card : this.hand)
+            checkCardRequirements(card);
+    }
+
+    /**
+     * Retrieves the codex (board) associated with the user.
+     *
+     * @return The user's codex.
+     */
+    public CodexNaturalis getField() {
+        return this.codex;
+    }
+
+    /**
+     * Sets the codex (board) for the user.
+     *
+     * @param codex The new codex.
+     */
+    public void setField(CodexNaturalis codex) {
+        this.codex = codex;
+    }
+
+    /**
+     * Retrieves the game associated with the user.
+     *
+     * @return The user's game.
+     */
+    public Game getGame() {
+        return this.game;
+    }
+
+    /**
+     * Sets the game for the user.
+     *
+     * @param game The new game.
      */
     public void setGame(Game game) {
         this.game = game;
@@ -191,43 +222,26 @@ public class User {
     }
 
     /**
-     * Retrieves the current game.
+     * Checks if the user is in a game.
      *
-     * @return The current game.
-     */
-    public Game getGame() {
-        return this.game;
-    }
-
-    /**
-     * Retrieves the in-game status.
-     *
-     * @return {@code true} if the player is in a game, {@code false} otherwise.
+     * @return True if the user is in a game, otherwise false.
      */
     public boolean getInGame() {
         return this.isInGame;
     }
 
     /**
-     * Sets the in-game status.
+     * Sets the user's game status.
      *
-     * @param state The new in-game status.
+     * @param state The new game status.
      */
+
     public void setInGame(boolean state) {
         this.isInGame = state;
     }
 
     /**
-     * Sets the game board.
-     *
-     * @param board The new game board.
-     */
-    public void setBoard(Board board) {
-        this.board = board;
-    }
-
-    /**
-     * Retrieves the username.
+     * Retrieves the username of the user.
      *
      * @return The username.
      */
@@ -236,7 +250,7 @@ public class User {
     }
 
     /**
-     * Sets the username.
+     * Sets the username for the user.
      *
      * @param username The new username.
      */
@@ -245,16 +259,16 @@ public class User {
     }
 
     /**
-     * Retrieves the player's score, including objective points.
+     * Retrieves the user's score.
      *
-     * @return The player's score.
+     * @return The user's score.
      */
     public int getScore() {
-        return this.score + codex.getObjectivePoints();
+        return this.score;
     }
 
     /**
-     * Sets the player's score.
+     * Sets the user's score.
      *
      * @param newScore The new score.
      */
@@ -263,65 +277,73 @@ public class User {
     }
 
     /**
-     * Retrieves the player's hand of game cards.
+     * Retrieves the user's hand.
      *
-     * @return The player's hand.
+     * @return The user's hand.
      */
     public ArrayList<GameCard> getHand() {
         return this.hand;
     }
 
     /**
-     * Sets the player's hand of game cards.
+     * Sets the user's hand.
      *
-     * @param hand The new hand of game cards.
+     * @param hand The new hand.
      */
     public void setHand(ArrayList<GameCard> hand) {
         this.hand = hand;
     }
 
     /**
-     * Retrieves the player's objective card.
+     * Sets the turn token for the user.
      *
-     * @return The player's objective card.
+     * @param tokenValue The new turn token value.
      */
-    public Card getObjectiveCard() {
-        return this.objectiveCard;
+    public void setTurnToken(boolean tokenValue) {
+        this.turnToken = tokenValue;
     }
 
     /**
-     * Sets the player's objective card.
+     * Retrieves the turn token for the user.
      *
-     * @param newObjectiveCard The new objective card.
+     * @return The turn token value.
      */
-    public void setObjectiveCard(ObjectiveCard newObjectiveCard) {
-        this.objectiveCard = newObjectiveCard;
+    public boolean getTurnToken() {
+        return turnToken;
     }
 
     /**
-     * Sets the player's terrain card.
+     * Sets the start turn token for the user.
      *
-     * @param terrainCard The new terrain card.
+     * @param tokenValue The new start turn token value.
      */
-    public void setTerrainCard(TerrainCard terrainCard) {
-        this.terrainCard = terrainCard;
+    public void setStartTurnToken(boolean tokenValue) {
+        this.turnStartToken = tokenValue;
     }
 
     /**
-     * Retrieves the player's terrain card.
+     * Retrieves the turn start token for the user.
      *
-     * @return The player's terrain card.
+     * @return The turn start token value.
      */
-    public TerrainCard getTerrainCard() {
-        return this.terrainCard;
+    public boolean getTurnStartToken() {
+        return turnStartToken;
     }
 
     /**
-     * Retrieves the secret objective card.
+     * Checks if the user is equal to another object.
      *
-     * @return The secret objective card.
+     * @param obj The object to compare with.
+     * @return True if the objects are equal, otherwise false.
      */
-    public ObjectiveCard getSecretObjectiveCard() {
-        return this.secretObjectiveCard;
+    @Override
+    public boolean equals(Object obj) {
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+
+        User user = (User) obj;
+        return Objects.equals(this.username, user.getUsername());
     }
+
 }

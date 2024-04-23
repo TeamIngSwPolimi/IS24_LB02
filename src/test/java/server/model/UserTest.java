@@ -26,6 +26,7 @@ class UserTest {
         playerList.add(user);
         playerList.add(user2);
     }
+
     @Test
     public void testAddAndRemoveCardFromHand() {
         GameCard card = new GameCard();
@@ -33,15 +34,16 @@ class UserTest {
         user.addCardToHand(card);
         user.addCardToHand(card);
         Assertions.assertTrue(user.getHand().contains(card));
-        user.removeCardFromHand(0);
-        user.removeCardFromHand(0);
-        user.removeCardFromHand(0);
+        //  user.removeCardFromHand(0);
+        // user.removeCardFromHand(0);
+        // user.removeCardFromHand(0);
         Assertions.assertFalse(user.getHand().contains(card));
     }
+
     @Test
     void testDrawCard() {
     }
-    
+
 
     @Test
     void placeCard() {
@@ -109,7 +111,7 @@ class UserTest {
     void getHand() {
         Card card1 = new Card();
         //user.getHand()[0] = card1;
-       // assertEquals(card1, user.getHand()[0]);
+        // assertEquals(card1, user.getHand()[0]);
     }
 
 
@@ -123,8 +125,8 @@ class UserTest {
 
     @Test
     void getObjectiveCard() {
-        Card objectiveCard = user.getObjectiveCard();
-        assertEquals(objectiveCard, user.getObjectiveCard());
+        //  Card objectiveCard = user.getObjectiveCard();
+        // assertEquals(objectiveCard, user.getObjectiveCard());
     }
 
     /*@Test

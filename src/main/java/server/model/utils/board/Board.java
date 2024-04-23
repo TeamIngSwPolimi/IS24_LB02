@@ -6,6 +6,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 
 import org.jetbrains.annotations.NotNull;
+import server.model.User;
 import server.model.utils.card.*;
 
 import com.google.gson.Gson;
@@ -14,23 +15,19 @@ import com.google.gson.reflect.TypeToken;
 
 import java.lang.reflect.Type;
 import java.util.List;
+import java.util.SequencedCollection;
 
-/**
- * the Board class is the mix of all 4 players' Gaming Field
- */
+
 public class Board {
-    protected List<List<GameCard>> arena;
     protected ArrayList<GameCard> resourceDeck;
     protected ArrayList<GameCard> flippedResources;
     protected ArrayList<GameCard> goldDeck;
     protected ArrayList<GameCard> flippedGolds;
     protected ArrayList<ObjectiveCard> objectiveDeck;
     protected ArrayList<TerrainCard> terrainDeck;
+    private ObjectiveCard[] objectives;
 
-    /**
-     * Constructor for the Board class. Initializes the game decks with cards from JSON files.
-     * Needs testing for proper functionality.
-     */
+
     public Board() { // -------------- needs testing
         this.resourceDeck = createGameCardDeck("../../../../resources/json/cards/resource_cards.json");
         this.flippedResources = createFlippedCardsBoard(this.resourceDeck);
@@ -38,14 +35,10 @@ public class Board {
         this.flippedGolds = createFlippedCardsBoard(this.goldDeck);
         this.objectiveDeck = createObjectiveCardDeck("../../../../resources/json/cards/objective_cards.json");
         this.terrainDeck = createTerrainCardDeck("../../../../resources/json/cards/terrain_cards.json");
+        this.objectives = new ObjectiveCard[2];
     }
 
-    /**
-     * Creates a flipped deck of game cards from the provided deck.
-     *
-     * @param deck The original deck of game cards.
-     * @return A flipped deck of game cards.
-     */
+
     private @NotNull ArrayList<GameCard> createFlippedCardsBoard(@NotNull ArrayList<GameCard> deck) {
         ArrayList<GameCard> flippedDeck = new ArrayList<>();
         flippedDeck.add(deck.getFirst());
@@ -57,12 +50,7 @@ public class Board {
         return flippedDeck;
     }
 
-    /**
-     * Creates a deck of game cards from a JSON file.
-     *
-     * @param fileName The name of the JSON file containing the game cards.
-     * @return A deck of game cards.
-     */
+
     private @NotNull ArrayList<GameCard> createGameCardDeck(String fileName) { // needs testing
         ArrayList<GameCard> deck = new ArrayList<>();
         Gson gson = new Gson();
@@ -87,12 +75,6 @@ public class Board {
         return deck;
     }
 
-    /**
-     * Creates a deck of objective cards from a JSON file.
-     *
-     * @param fileName The name of the JSON file containing the objective cards.
-     * @return A deck of objective cards.
-     */
     private @NotNull ArrayList<ObjectiveCard> createObjectiveCardDeck(String fileName) { // needs testing
         ArrayList<ObjectiveCard> deck = new ArrayList<>();
         Gson gson = new Gson();
@@ -116,12 +98,6 @@ public class Board {
         return deck;
     }
 
-    /**
-     * Creates a deck of terrain cards from a JSON file.
-     *
-     * @param fileName The name of the JSON file containing the terrain cards.
-     * @return A deck of terrain cards.
-     */
     private @NotNull ArrayList<TerrainCard> createTerrainCardDeck(String fileName) { // needs testing
         ArrayList<TerrainCard> deck = new ArrayList<>();
         Gson gson = new Gson();
@@ -167,15 +143,6 @@ public class Board {
         return drawnCard;
     }
 
-    /**
-     * Retrieves the player's field based on the provided player index.
-     *
-     * @param playerIndex The index of the player.
-     * @return The list of game cards representing the player's field.
-     */
-    public List<GameCard> getPlayerField(int playerIndex) {
-        return this.arena.get(playerIndex);
-    }
 
     public ArrayList<GameCard> getResourceDeck() {
         return this.resourceDeck;
@@ -191,5 +158,17 @@ public class Board {
 
     public ArrayList<TerrainCard> getTerrainDeckDeck() {
         return this.terrainDeck;
+    }
+
+    public ObjectiveCard[] getObjectives() {
+        return this.objectives;
+    }
+
+    public void setFirstObjective(ObjectiveCard objectiveCard) {
+        objectives[0] = objectiveCard;
+    }
+
+    public void setSecondObjective(ObjectiveCard objectiveCard) {
+        objectives[1] = objectiveCard;
     }
 }
