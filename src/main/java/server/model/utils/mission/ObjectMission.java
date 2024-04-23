@@ -1,14 +1,12 @@
 package server.model.utils.mission;
 
-import org.jetbrains.annotations.Contract;
+import com.google.gson.Gson;
 import org.jetbrains.annotations.NotNull;
 import server.model.CodexNaturalis;
 
-import java.util.List;
-
+@SuppressWarnings("SpellCheckingInspection")
 public class ObjectMission extends Mission {
-    private int points;
-    private String sign;
+    private final int points;
     int[] seed;
 
     /**
@@ -26,16 +24,9 @@ public class ObjectMission extends Mission {
         this.seed = seed;
     }
 
-    /**
-     * Retrieves the type of the mission.
-     *
-     * @return The type of the mission.
-     */
-    public String getType() {
-        if (id != null && !id.isEmpty()) {
-            return id.substring(0, 1);
-        }
-        return null;
+    public static ObjectMission deserialize(String json) {
+        Gson gson = new Gson();
+        return gson.fromJson(json, ObjectMission.class);
     }
 
     /**
@@ -43,6 +34,7 @@ public class ObjectMission extends Mission {
      *
      * @return The number of mushrooms seeds required.
      */
+    @SuppressWarnings("unused")
     public int getMushroomsSeed() {
         return this.seed[0];
     }
@@ -52,6 +44,7 @@ public class ObjectMission extends Mission {
      *
      * @return The number of leaves seeds required.
      */
+    @SuppressWarnings("unused")
     public int getLeavesSeed() {
         return this.seed[1];
     }
@@ -61,6 +54,7 @@ public class ObjectMission extends Mission {
      *
      * @return The number of wolves seeds required.
      */
+    @SuppressWarnings("unused")
     public int getWolvesSeed() {
         return this.seed[2];
     }
@@ -70,6 +64,7 @@ public class ObjectMission extends Mission {
      *
      * @return The number of butterflies seeds required.
      */
+    @SuppressWarnings("unused")
     public int getButterfliesSeed() {
         return this.seed[3];
     }
@@ -79,6 +74,7 @@ public class ObjectMission extends Mission {
      *
      * @return The number of quills seeds required.
      */
+    @SuppressWarnings("unused")
     public int getQuillsSeed() {
         return this.seed[4];
     }
@@ -88,6 +84,7 @@ public class ObjectMission extends Mission {
      *
      * @return The number of parchments seeds required.
      */
+    @SuppressWarnings("unused")
     public int getParchmentsSeed() {
         return this.seed[5];
     }
@@ -97,6 +94,7 @@ public class ObjectMission extends Mission {
      *
      * @return The number of inkwells seeds required.
      */
+    @SuppressWarnings("unused")
     public int getInkWellsSeed() {
         return this.seed[6];
     }
@@ -106,6 +104,7 @@ public class ObjectMission extends Mission {
      *
      * @return The seed array.
      */
+    @SuppressWarnings("unused")
     public int[] getSeed() {
         return this.seed;
     }

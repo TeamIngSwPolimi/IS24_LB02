@@ -1,4 +1,4 @@
-package server.model.utils.board;
+package server.model.utils;
 
 
 import java.io.FileReader;
@@ -6,7 +6,6 @@ import java.io.IOException;
 import java.util.ArrayList;
 
 import org.jetbrains.annotations.NotNull;
-import server.model.User;
 import server.model.utils.card.*;
 
 import com.google.gson.Gson;
@@ -14,9 +13,6 @@ import com.google.gson.reflect.TypeToken;
 
 
 import java.lang.reflect.Type;
-import java.util.List;
-import java.util.SequencedCollection;
-import java.nio.file.Paths;
 
 public class Board {
     protected ArrayList<GameCard> resourceDeck;
@@ -25,15 +21,15 @@ public class Board {
     protected ArrayList<GameCard> flippedGolds;
     protected ArrayList<ObjectiveCard> objectiveDeck;
     protected ArrayList<TerrainCard> terrainDeck;
-    private ObjectiveCard[] objectives;
+    private final ObjectiveCard[] objectives;
 
     public Board() { // needs testing
         this.resourceDeck = createGameCardDeck("resources/json/cards/resource_cards.json");
         this.flippedResources = createFlippedCardsBoard(this.resourceDeck);
         this.goldDeck = createGameCardDeck("resources/json/cards/gold_cards.json");
         this.flippedGolds = createFlippedCardsBoard(this.goldDeck);
-        this.objectiveDeck = createObjectiveCardDeck("resources/json/cards/objective_cards.json");
-        this.terrainDeck = createTerrainCardDeck("resources/json/cards/terrain_cards.json");
+        this.objectiveDeck = createObjectiveCardDeck();
+        this.terrainDeck = createTerrainCardDeck();
         this.objectives = new ObjectiveCard[2];
     }
 
@@ -73,10 +69,10 @@ public class Board {
         return deck;
     }
 
-    private @NotNull ArrayList<ObjectiveCard> createObjectiveCardDeck(String fileName) { // needs testing
+    private @NotNull ArrayList<ObjectiveCard> createObjectiveCardDeck() { // needs testing
         ArrayList<ObjectiveCard> deck = new ArrayList<>();
         Gson gson = new Gson();
-        try (FileReader reader = new FileReader(fileName)) {
+        try (FileReader reader = new FileReader("resources/json/cards/objective_cards.json")) {
             Type cardListType = new TypeToken<ArrayList<ObjectiveCard>>() {
             }.getType();
             ArrayList<ObjectiveCard> objectiveCards = gson.fromJson(reader, cardListType);
@@ -96,10 +92,10 @@ public class Board {
         return deck;
     }
 
-    private @NotNull ArrayList<TerrainCard> createTerrainCardDeck(String fileName) { // needs testing
+    private @NotNull ArrayList<TerrainCard> createTerrainCardDeck() { // needs testing
         ArrayList<TerrainCard> deck = new ArrayList<>();
         Gson gson = new Gson();
-        try (FileReader reader = new FileReader(fileName)) {
+        try (FileReader reader = new FileReader("resources/json/cards/terrain_cards.json")) {
             Type cardListType = new TypeToken<ArrayList<TerrainCard>>() {
             }.getType();
             ArrayList<TerrainCard> terrainCards = gson.fromJson(reader, cardListType);
@@ -135,12 +131,15 @@ public class Board {
         return shuffledDeck;
     }
 
-    public ObjectiveCard drawObjectiveCard(@NotNull List<ObjectiveCard> objectiveDeck) {
-        ObjectiveCard drawnCard = objectiveDeck.getFirst();
-        objectiveDeck.removeFirst();
-        return drawnCard;
+    public String serialize() {
+        Gson gson = new Gson();
+        return gson.toJson(this);
     }
 
+    public static Board deserialize(String json) {
+        Gson gson = new Gson();
+        return gson.fromJson(json, Board.class);
+    }
 
     public ArrayList<GameCard> getResourceDeck() {
         return this.resourceDeck;
@@ -154,7 +153,7 @@ public class Board {
         return this.objectiveDeck;
     }
 
-    public ArrayList<TerrainCard> getTerrainDeckDeck() {
+    public ArrayList<TerrainCard> getTerrainDeck() {
         return this.terrainDeck;
     }
 
@@ -168,5 +167,31 @@ public class Board {
 
     public void setSecondObjective(ObjectiveCard objectiveCard) {
         objectives[1] = objectiveCard;
+    }
+
+    public void setObjectiveCards(ObjectiveCard @NotNull [] objectiveCards) {
+        this.objectives[0] = objectiveCards[0];
+        this.objectives[1] = objectiveCards[1];
+    }
+
+    public ArrayList<GameCard> getFlippedResourceCards() {
+        return this.flippedResources;
+    }
+
+    public void setFlippedResourceCards(ArrayList<GameCard> gameCards) {
+        this.flippedResources = gameCards;
+    }
+
+    public ArrayList<GameCard> getFlippedGoldCards() {
+        return this.flippedGolds;
+    }
+
+    public void setFlippedGoldCards(ArrayList<GameCard> gameCards) {
+        this.flippedGolds = gameCards;
+    }
+
+
+    public ObjectiveCard[] getObjectiveCards() {
+        return this.objectives;
     }
 }

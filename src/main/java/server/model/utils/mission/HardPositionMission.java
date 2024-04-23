@@ -1,20 +1,17 @@
 package server.model.utils.mission;
 
+import com.google.gson.Gson;
 import org.jetbrains.annotations.NotNull;
 import server.model.CodexNaturalis;
 import server.model.utils.card.Card;
 import server.model.utils.card.GameCard;
 
-import java.util.List;
-
+@SuppressWarnings("SpellCheckingInspection")
 public class HardPositionMission extends Mission {
     /**
      * Represents a 2D position with x and y coordinates.
      */
-    public static class Position {
-        private int x;
-        private int y;
-
+    public record Position(int x, int y) {
         /**
          * Constructor for the Position class.
          *
@@ -22,9 +19,7 @@ public class HardPositionMission extends Mission {
          * @param y The y-coordinate.
          */
 
-        public Position(int x, int y) {
-            this.x = x;
-            this.y = y;
+        public Position {
         }
 
         /**
@@ -32,17 +27,9 @@ public class HardPositionMission extends Mission {
          *
          * @return The x-coordinate.
          */
-        public int getX() {
+        @Override
+        public int x() {
             return this.x;
-        }
-
-        /**
-         * Sets the x-coordinate.
-         *
-         * @param x The new x-coordinate.
-         */
-        public void setX(int x) {
-            this.x = x;
         }
 
         /**
@@ -50,17 +37,9 @@ public class HardPositionMission extends Mission {
          *
          * @return The y-coordinate.
          */
-        public int getY() {
+        @Override
+        public int y() {
             return this.y;
-        }
-
-        /**
-         * Sets the y-coordinate.
-         *
-         * @param y The new y-coordinate.
-         */
-        public void setY(int y) {
-            this.y = y;
         }
     }
 
@@ -91,6 +70,11 @@ public class HardPositionMission extends Mission {
         this.secondRequirementPosition = secondRequirementPosition;
     }
 
+    public static HardPositionMission deserialize(String json) {
+        Gson gson = new Gson();
+        return gson.fromJson(json, HardPositionMission.class);
+    }
+
     /**
      * Calculates the points for the mission based on the current state of the CodexNaturalis.
      *
@@ -101,10 +85,10 @@ public class HardPositionMission extends Mission {
         int missionPoints = 0;
         for (Card card : codex.getField()) {
             if (Character.toUpperCase(card.getId().charAt(0)) == middle) {
-                Card firstCard = codex.searchCardWithPosition(GameCard.updatePosition(card.getPosition(), this.firstRequirementPosition.x, this.firstRequirementPosition.y));
+                Card firstCard = codex.searchCardWithPosition(GameCard.updatePosition(card.getPosition(), this.firstRequirementPosition.x(), this.firstRequirementPosition.y()));
                 if (firstCard == null || Character.toUpperCase(firstCard.getId().charAt(0)) == Character.toUpperCase(firstRequirementType.charAt(0)))
                     continue;
-                Card secondCard = codex.searchCardWithPosition(GameCard.updatePosition(card.getPosition(), this.secondRequirementPosition.x, this.secondRequirementPosition.y));
+                Card secondCard = codex.searchCardWithPosition(GameCard.updatePosition(card.getPosition(), this.secondRequirementPosition.x(), this.secondRequirementPosition.y()));
                 if (secondCard == null || Character.toUpperCase(secondCard.getId().charAt(0)) == Character.toUpperCase(secondRequirementType.charAt(0)))
                     continue;
                 missionPoints += this.points;
@@ -112,4 +96,6 @@ public class HardPositionMission extends Mission {
         }
         return missionPoints;
     }
+
+
 }

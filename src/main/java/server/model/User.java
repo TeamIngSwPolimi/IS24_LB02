@@ -1,12 +1,10 @@
 package server.model;
 
+import com.google.gson.Gson;
 import org.jetbrains.annotations.NotNull;
 
-import server.model.utils.board.Board;
-import server.model.utils.card.Card;
 import server.model.utils.card.GameCard;
 import server.model.utils.card.ObjectiveCard;
-import server.model.utils.card.TerrainCard;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -20,8 +18,8 @@ public class User {
     private String username;
     private int score;
     private boolean isInGame;
-    private ArrayList<GameCard> hand;
-    private CodexNaturalis codex;
+    private final ArrayList<GameCard> hand;
+    private final CodexNaturalis codex;
     private Game game;
     private boolean turnToken;
     private boolean turnStartToken;
@@ -36,7 +34,7 @@ public class User {
         this.score = 0;
         this.isInGame = false;
         this.hand = new ArrayList<>();
-        this.codex = new CodexNaturalis(this);
+        this.codex = new CodexNaturalis();
     }
 
     /**
@@ -185,6 +183,27 @@ public class User {
     }
 
     /**
+     * Serializes the User object to JSON format.
+     *
+     * @return The serialized User object as a JSON string.
+     */
+    public String serialize() {
+        Gson gson = new Gson();
+        return gson.toJson(this);
+    }
+
+    /**
+     * Deserializes a JSON string to create a User object.
+     *
+     * @param json The JSON string to deserialize.
+     * @return The deserialized User object.
+     */
+    public static User deserialize(String json) {
+        Gson gson = new Gson();
+        return gson.fromJson(json, User.class);
+    }
+
+    /**
      * Retrieves the codex (board) associated with the user.
      *
      * @return The user's codex.
@@ -193,14 +212,6 @@ public class User {
         return this.codex;
     }
 
-    /**
-     * Sets the codex (board) for the user.
-     *
-     * @param codex The new codex.
-     */
-    public void setField(CodexNaturalis codex) {
-        this.codex = codex;
-    }
 
     /**
      * Retrieves the game associated with the user.
@@ -283,15 +294,6 @@ public class User {
      */
     public ArrayList<GameCard> getHand() {
         return this.hand;
-    }
-
-    /**
-     * Sets the user's hand.
-     *
-     * @param hand The new hand.
-     */
-    public void setHand(ArrayList<GameCard> hand) {
-        this.hand = hand;
     }
 
     /**

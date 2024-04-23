@@ -1,8 +1,8 @@
 package server.model;
 
+import com.google.gson.Gson;
 import org.jetbrains.annotations.NotNull;
-import server.model.utils.board.Board;
-import server.model.utils.card.Card;
+import server.model.utils.Board;
 import server.model.utils.card.GameCard;
 import server.model.utils.card.ObjectiveCard;
 import server.model.utils.card.TerrainCard;
@@ -14,36 +14,26 @@ import java.util.List;
 /**
  * There will be a CodexNaturalis per User since its basically it's gaming field
  */
+@SuppressWarnings("SpellCheckingInspection")
 public class CodexNaturalis {
-    private boolean isEnded;
     private int objectivePoints;
     private ArrayList<ObjectiveCard> secretObjectives;
     private ArrayList<String> availablePositions;
-    int[] resources;
-    private List<GameCard> field;
-    private User user;
+    private final int[] resources;
+    private final List<GameCard> field;
     private TerrainCard terrainCard;
     private Board board;
     private int secretObjectivePoints;
 
 
-    public CodexNaturalis(User user) {
+    public CodexNaturalis() {
         this.field = new ArrayList<>();
-        this.isEnded = false;
-        this.user = user;
         this.resources = new int[]{0, 0, 0, 0, 0, 0, 0};
     }
 
 
     public List<GameCard> getField() {
         return field;
-    }
-
-
-    public boolean checkEnd() {
-        if (this.user.getScore() < 20)
-            return this.isEnded = false;
-        return this.isEnded = true;
     }
 
 
@@ -107,43 +97,47 @@ public class CodexNaturalis {
             this.resources[resourceIndex] += this.terrainCard.getTerrain()[resourceIndex];
     }
 
-
+    @SuppressWarnings("unused")
     public int getMushrooms() {
         return this.resources[0];
     }
 
-
+    @SuppressWarnings("unused")
     public int getLeaves() {
         return this.resources[1];
     }
 
-
+    @SuppressWarnings("unused")
     public int getWolves() {
         return this.resources[2];
     }
 
-
+    @SuppressWarnings("unused")
     public int getButterflies() {
         return this.resources[3];
     }
 
-
+    @SuppressWarnings("unused")
     public int getQuills() {
         return this.resources[4];
     }
 
-
+    @SuppressWarnings("unused")
     public int getParchments() {
         return this.resources[5];
     }
 
-
+    @SuppressWarnings("unused")
     public int getInkwells() {
         return this.resources[6];
     }
 
     private Board getBoard() {
         return this.board;
+    }
+
+    public void setBoard(Board board) {
+        this.board = board;
     }
 
     public void updateAvailablePositions() {
@@ -266,11 +260,15 @@ public class CodexNaturalis {
         addCardTable(card);
     }
 
-
-    public void startingTable() {
-        placeCard(this.terrainCard, "#0|0");
+    public String serialize() {
+        Gson gson = new Gson();
+        return gson.toJson(this);
     }
 
+    public static CodexNaturalis deserialize(String json) {
+        Gson gson = new Gson();
+        return gson.fromJson(json, CodexNaturalis.class);
+    }
 
     public void addCardTable(GameCard card) {
         field.add(card);
@@ -298,6 +296,10 @@ public class CodexNaturalis {
         this.secretObjectives = secretObjectives;
     }
 
+    public void setTerrain(TerrainCard terrain) {
+        this.terrainCard = terrain;
+    }
+
     public void setSecretObjective(ObjectiveCard objectiveCard) {
         this.secretObjectives.remove(objectiveCard);
     }
@@ -306,13 +308,6 @@ public class CodexNaturalis {
         return availablePositions;
     }
 
-    public void setIsEnded(boolean end) {
-        this.isEnded = end;
-    }
-
-    public boolean isEnded() {
-        return this.isEnded;
-    }
 
     public int getSecretObjectivePoints() {
         return this.secretObjectivePoints;

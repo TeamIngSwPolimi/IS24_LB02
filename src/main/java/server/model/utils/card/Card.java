@@ -3,7 +3,6 @@ package server.model.utils.card;
 import org.jetbrains.annotations.NotNull;
 import server.model.utils.mission.*;
 
-import java.nio.file.Paths;
 import java.util.Objects;
 
 import com.google.gson.Gson;
@@ -14,8 +13,8 @@ import java.io.IOException;
 
 public class Card {
     protected boolean flipped = false; // Card.getFlipped() == false means that you see its back
-    protected boolean placed = false;
     protected boolean canBePlaced = false;
+
     protected String id;
     protected String frontUrl;
     protected String backUrl;
@@ -76,14 +75,18 @@ public class Card {
         return null;
     }
 
+    public String serialize() {
+        Gson gson = new Gson();
+        return gson.toJson(this);
+    }
+
+    public static Card deserialize(String json) {
+        Gson gson = new Gson();
+        return gson.fromJson(json, Card.class);
+    }
 
     public boolean getFlipped() {
         return this.flipped;
-    }
-
-
-    public void setFlipped(boolean flip) {
-        this.flipped = flip;
     }
 
 
@@ -92,10 +95,6 @@ public class Card {
     }
 
 
-    public boolean getPlaced() {
-        return placed;
-    }
-
     public String getId() {
         return this.id;
     }
@@ -103,15 +102,6 @@ public class Card {
 
     public void setId(String newId) {
         this.id = newId;
-    }
-
-
-    public void setPlaced(boolean place) {
-        this.placed = place;
-    }
-
-    public boolean getCanBePlaced() {
-        return canBePlaced;
     }
 
 

@@ -2,7 +2,8 @@ package server.model.utils.card;
 
 import server.model.utils.mission.StaticMission;
 
-import java.util.List;
+
+import com.google.gson.Gson;
 
 public class TerrainCard extends GameCard {
     protected int[] terrain;
@@ -16,6 +17,12 @@ public class TerrainCard extends GameCard {
         this.back = back;
         this.terrain = terrain;
         this.mission = new StaticMission("sm0", 0, null);
+    }
+
+
+    public static TerrainCard deserialize(String json) {
+        Gson gson = new Gson();
+        return gson.fromJson(json, TerrainCard.class);
     }
 
     public int[] getTerrain() {

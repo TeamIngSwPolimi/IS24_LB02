@@ -1,12 +1,10 @@
 package server.model.utils.card;
 
-import com.google.gson.stream.JsonReader;
+import com.google.gson.Gson;
 import org.jetbrains.annotations.NotNull;
 import server.model.utils.mission.ObjectMission;
 import server.model.utils.mission.SimplePositionMission;
 import server.model.utils.mission.StaticMission;
-
-import java.io.FileReader;
 
 public class GameCard extends Card {
     protected String[] corners;
@@ -46,6 +44,10 @@ public class GameCard extends Card {
         return STR."#\{x}|\{y}";
     }
 
+    public static GameCard deserialize(String json) {
+        Gson gson = new Gson();
+        return gson.fromJson(json, GameCard.class);
+    }
 
     public int getX() {
         String[] parts = this.position.split("\\|");
@@ -72,11 +74,6 @@ public class GameCard extends Card {
 
     public String[] getCorners() {
         return corners;
-    }
-
-
-    public void setCorners(String[] newCorners) {
-        this.corners = newCorners;
     }
 
 

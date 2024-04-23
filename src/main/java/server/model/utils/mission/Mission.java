@@ -1,6 +1,6 @@
 package server.model.utils.mission;
 
-import java.util.List;
+import com.google.gson.Gson;
 
 public class Mission {
     protected int points;
@@ -13,13 +13,15 @@ public class Mission {
     public Mission() {
     }
 
-    /**
-     * Constructor for the Mission class.
-     *
-     * @param id The ID of the mission.
-     */
-    public Mission(String id) {
-        this.id = id;
+    @SuppressWarnings("unused")
+    public String serialize() {
+        Gson gson = new Gson();
+        return gson.toJson(this);
+    }
+
+    public static Mission deserialize(String json) {
+        Gson gson = new Gson();
+        return gson.fromJson(json, Mission.class);
     }
 
     /**
@@ -45,6 +47,7 @@ public class Mission {
      *
      * @return The number of mushrooms required.
      */
+    @SuppressWarnings("unused")
     public int getMushroomsRequired() {
         return this.requirements[0];
     }
@@ -54,6 +57,7 @@ public class Mission {
      *
      * @return The number of leaves required.
      */
+    @SuppressWarnings("unused")
     public int getLeavesRequired() {
         return this.requirements[1];
     }
@@ -63,6 +67,7 @@ public class Mission {
      *
      * @return The number of wolves required.
      */
+    @SuppressWarnings("unused")
     public int getWolvesRequired() {
         return this.requirements[2];
     }
@@ -72,6 +77,7 @@ public class Mission {
      *
      * @return The number of butterflies required.
      */
+    @SuppressWarnings("unused")
     public int getButterfliesRequired() {
         return this.requirements[3];
     }

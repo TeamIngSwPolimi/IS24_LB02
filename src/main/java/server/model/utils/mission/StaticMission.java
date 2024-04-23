@@ -1,6 +1,7 @@
 package server.model.utils.mission;
 
-import java.util.List;
+import com.google.gson.Gson;
+
 
 public class StaticMission extends Mission {
     /**
@@ -13,5 +14,10 @@ public class StaticMission extends Mission {
         this.id = id;
         this.points = points;
         this.requirements = requirements;
+    }
+
+    public static StaticMission deserialize(String json) {
+        Gson gson = new Gson();
+        return gson.fromJson(json, StaticMission.class);
     }
 }

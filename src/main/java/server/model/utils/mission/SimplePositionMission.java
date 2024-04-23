@@ -1,9 +1,11 @@
 package server.model.utils.mission;
 
+import com.google.gson.Gson;
 import org.jetbrains.annotations.NotNull;
 import server.model.CodexNaturalis;
 import server.model.utils.card.GameCard;
 
+@SuppressWarnings("SpellCheckingInspection")
 public class SimplePositionMission extends Mission {
     /**
      * Constructor for the SimplePositionMission class.
@@ -16,6 +18,11 @@ public class SimplePositionMission extends Mission {
         this.id = id;
         this.points = points;
         this.requirements = requirements;
+    }
+
+    public static SimplePositionMission deserialize(String json) {
+        Gson gson = new Gson();
+        return gson.fromJson(json, SimplePositionMission.class);
     }
 
     /**

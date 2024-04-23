@@ -1,14 +1,24 @@
 package server;
 
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.reflect.TypeToken;
 import org.jetbrains.annotations.NotNull;
 import server.model.Game;
 import server.model.User;
-import server.model.utils.card.Card;
+import server.model.utils.Board;
 import server.model.utils.card.GameCard;
 import server.model.utils.card.ObjectiveCard;
+import server.model.utils.mission.HardPositionMission;
+import server.model.utils.mission.ObjectMission;
+import server.model.utils.mission.SimplePositionMission;
 
+import java.io.*;
+import java.lang.reflect.Type;
+import java.text.SimpleDateFormat;
 import java.util.*;
 
+@SuppressWarnings("SpellCheckingInspection")
 public class GameController {
     private Game game;
     private ArrayList<GameCard> resourceDeck;
@@ -18,8 +28,8 @@ public class GameController {
     private User currentPlayer;
     private boolean endToken;
 
-    public GameController(int playerNum, List<User> players, User host, int gameId) {
-        this.game = new Game(playerNum, players, host, gameId);
+    public GameController(int playerNum, List<User> players, User host) {
+        this.game = new Game(playerNum, players, host);
         endToken = false;
     }
 
@@ -29,9 +39,6 @@ public class GameController {
 
     // New Game
     public void newGame() {
-        // PointTable spawns with one token for each player
-        // WIP
-
         // Shuffle resourceDeck and goldDeck
         this.resourceDeck = this.game.getBoard().shuffleDeck(this.game.getBoard().getResourceDeck());
         this.goldDeck = this.game.getBoard().shuffleDeck(this.game.getBoard().getGoldDeck());
@@ -58,31 +65,126 @@ public class GameController {
         this.currentPlayer = this.orderedPlayers.getFirst();
         this.currentPlayer.setTurnToken(true);
 
+        // Each player gets a terrain
+        for (User player : this.game.getPlayers()) {
+            player.getField().setTerrain(this.game.getBoard().getTerrainDeck().getFirst());
+        }
+
         // START -> NORMAL TURNs
         startTurn();
     }
-
 
     // Player chooses one secretObjective out of the two
     public void secretObjectiveSelection(@NotNull User player, String cardId) {
         player.selectSecretObjectiveCard(game.getPlayerField(player).getSecretObjectiveCards(), cardId);
     }
 
-
     // Load Game
-    // Sets resourceDeck, goldDeck and flipped cards
-    // Sets EACH CodexNaturalis in the Board
-    // Sets objectiveCards
-    // Sets secretObjectiveCard for each player
-    // Sets Points
-    // Updates PointTable
-    // Sets Hands
-    // Sets playerOrder
-    // Sets currentPlayer START -> START TURNs
+    public void loadGame(String filePath) {
+        deserializeJSON(filePath);
+        turnOnLoadManager();
+    } // ------- needs testing
+
+    private void deserializeJSON(String filePath) {
+        Gson gson = new Gson();
+        Type listType = new TypeToken<ArrayList<GameCard>>() {
+        }.getType();
+        Type userType = new TypeToken<ArrayList<User>>() {
+        }.getType();
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
+            // Deserialize game
+            game = gson.fromJson(reader.readLine(), Game.class);
+
+            // Deserialize resourceDeck
+            resourceDeck = gson.fromJson(reader.readLine(), listType);
+
+            // Deserialize goldDeck
+            goldDeck = gson.fromJson(reader.readLine(), listType);
+
+            // Deserialize flipped cards
+            String flippedCardsJson = reader.readLine();
+            List<GameCard> flippedCards = gson.fromJson(flippedCardsJson, listType);
+            game.getBoard().setFlippedResourceCards(new ArrayList<>(flippedCards.subList(0, 2)));
+            game.getBoard().setFlippedGoldCards(new ArrayList<>(flippedCards.subList(2, 4)));
+
+            // Deserialize Board
+            String boardJson = reader.readLine();
+            game.setBoard(gson.fromJson(boardJson, Board.class));
+
+            // Deserialize objectiveCards
+            String objectiveCardsJson = reader.readLine();
+            game.getBoard().setObjectiveCards(gson.fromJson(objectiveCardsJson, listType));
+
+            // Deserialize playerOrder
+            String orderedPlayersJson = reader.readLine();
+            orderedPlayers = gson.fromJson(orderedPlayersJson, userType);
+
+            // Deserialize currentPlayer
+            String currentPlayerJson = reader.readLine();
+            currentPlayer = gson.fromJson(currentPlayerJson, User.class);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    } // ------- needs testing
+
 
     //// IF AT ANY TIME ACTION "SAVE" creates gameDateTime.json
-    public void serializeJSON() {
+    public void saveGame() {
+        // Formattazione della data e dell'ora corrente
+        SimpleDateFormat dateFormat = new SimpleDateFormat("yyyyMMdd_HHmmss");
+        String currentTimeStamp = dateFormat.format(new Date());
 
+        // Generazione del nome del file
+        String fileName = STR."game_\{currentTimeStamp}.json";
+
+        // Percorso completo del file
+        String filePath = STR."./\{fileName}"; // "./" indica la directory corrente, modifica il percorso se necessario
+
+        // Chiamata al metodo serializeJSON con il percorso del file
+        serializeJSON(filePath);
+    }
+
+    private void serializeJSON(String filePath) { // ------- needs testing
+        Gson gson = new GsonBuilder().setPrettyPrinting().create(); // Pretty print for better readability
+
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath))) {
+            // Serialize game
+            writer.write(gson.toJson(game));
+            writer.newLine();
+
+            // Serialize resourceDeck
+            writer.write(gson.toJson(resourceDeck));
+            writer.newLine();
+
+            // Serialize goldDeck
+            writer.write(gson.toJson(goldDeck));
+            writer.newLine();
+
+            // Serialize flipped cards
+            List<GameCard> flippedCards = new ArrayList<>();
+            flippedCards.addAll(game.getBoard().getFlippedResourceCards());
+            flippedCards.addAll(game.getBoard().getFlippedGoldCards());
+            writer.write(gson.toJson(flippedCards));
+            writer.newLine();
+
+            // Serialize Board
+            writer.write(gson.toJson(game.getBoard()));
+            writer.newLine();
+
+            // Serialize objectiveCards
+            writer.write(gson.toJson(game.getBoard().getObjectiveCards()));
+            writer.newLine();
+
+            // Serialize playerOrder
+            writer.write(gson.toJson(orderedPlayers));
+            writer.newLine();
+
+            // Serialize currentPlayer
+            writer.write(gson.toJson(currentPlayer));
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
 
@@ -107,7 +209,7 @@ public class GameController {
     }
 
     // Place a card
-    public void placeCard(@NotNull GameCard card, String position) {
+    public void placeCard(@NotNull GameCard card, String position, int corner) {
         card.flip();
 
         if (this.currentPlayer.getField().getAvailablePositions().contains(position))
@@ -115,8 +217,25 @@ public class GameController {
         else
             throw new RuntimeException(STR."Position is not available: \{position}");
 
-        // UPDATES PointTable
-        // WIP
+        currentPlayer.getField().resourcesUpdater();
+        switch (card.getMission().getId().charAt(0)) {
+            case 's': {
+                currentPlayer.setScore(currentPlayer.getScore() + card.getMission().getPoints());
+                break;
+            }
+            case 'o': {
+                currentPlayer.setScore(currentPlayer.getScore() + ((ObjectMission) card.getMission()).getPoints(this.currentPlayer.getField()));
+                break;
+            }
+            case 'p': {
+                currentPlayer.setScore(currentPlayer.getScore() + ((SimplePositionMission) card.getMission()).getPoints(this.currentPlayer.getField(), card, corner));
+                break;
+            }
+            case 'h': {
+                currentPlayer.setScore(currentPlayer.getScore() + ((HardPositionMission) card.getMission()).getPoints(this.currentPlayer.getField()));
+                break;
+            }
+        }
 
         if (this.game.isEnding())
             turnManager();
@@ -143,7 +262,6 @@ public class GameController {
             currentPlayer.drawCard(deck);
             deck.removeFirst();
         }
-
 
         // AFTER DRAWING AUTOMATICALLY END TURN
         // Next Player
@@ -178,6 +296,12 @@ public class GameController {
         }
     }
 
+    private void turnOnLoadManager() {
+        if (this.currentPlayer.getTurnStartToken())
+            return;
+        if (this.currentPlayer.getTurnToken()) startTurn();
+    }
+
     // End Game
     private void endGame() {
         for (User player : this.game.getPlayers()) {
@@ -188,9 +312,6 @@ public class GameController {
             // player.Points += secretPoints + objectivePoints
             player.setScore(player.getScore() + player.getField().getSecretObjectivePoints() + player.getField().getObjectivePoints());
         }
-
-        // UPDATES PointTable
-        // WIP
 
         // Order players by player.getScore()
         reorderPlayersByScore();

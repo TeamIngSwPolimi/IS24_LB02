@@ -1,10 +1,10 @@
 package server.model.utils.card;
 
 import org.jetbrains.annotations.NotNull;
-import server.model.utils.mission.Mission;
 import server.model.utils.mission.ObjectMission;
 import server.model.utils.mission.SimplePositionMission;
 import server.model.utils.mission.StaticMission;
+import com.google.gson.Gson;
 
 public class ObjectiveCard extends Card {
 
@@ -26,5 +26,11 @@ public class ObjectiveCard extends Card {
                 break;
             }
         }
+    }
+
+
+    public static ObjectiveCard deserialize(String json) {
+        Gson gson = new Gson();
+        return gson.fromJson(json, ObjectiveCard.class);
     }
 }
