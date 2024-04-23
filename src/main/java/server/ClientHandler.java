@@ -1,10 +1,15 @@
 package server;
 
 
+import server.exceptions.NegativeOrNullSizeLobbyException;
+import server.exceptions.TooManyPlayerException;
+import server.exceptions.TooSpaciousLobbyException;
+
 import java.io.*;
 import java.net.Socket;
 import java.util.Timer;
 import java.util.TimerTask;
+import server.model.User;
 
 public class ClientHandler implements Runnable {
     private final Socket clientSocket;
@@ -13,10 +18,13 @@ public class ClientHandler implements Runnable {
     private GameController controller;
     private boolean pong;
     private boolean disconnection;
+    private Lobby lobby;
+    User player;
 
-    public ClientHandler(Socket socket) {
+    public ClientHandler(Socket socket, Lobby lobby) {
         this.disconnection = false;
         this.clientSocket = socket;
+        this.lobby = lobby;
         pong = true;
         try {
             this.out = new PrintWriter(socket.getOutputStream());
@@ -38,9 +46,10 @@ public class ClientHandler implements Runnable {
                 disconnection = true;
             }
 
+            /*
             if(request == null) {
                 request = "CLOSE";
-            }
+            }*/
 
             switch(request) {
                 case "CONNECTION":
@@ -48,7 +57,27 @@ public class ClientHandler implements Runnable {
                     break;
                 case "PONG":
                     pong=true;
+                    sendMessage("OK");
                     break;
+                case "JOINLOBBY":
+                    try {
+                        request = in.readLine(); //player's username
+                    } catch (IOException e) {
+                        System.out.println("client disconnected");
+                        disconnection = true;
+                    }
+                    this.player = new User(request);
+                    try {
+                        this.lobby.setLobbySize(1);
+                    } catch (TooSpaciousLobbyException | NegativeOrNullSizeLobbyException e) {
+                        throw new RuntimeException(e);
+                    }
+                    try {
+                        lobby.addPlayerToLobby(this.player);
+                    } catch (TooManyPlayerException e) {
+                        System.out.println(this.player.getUsername() + " can't join lobby: the lobby is full");
+                    }
+                    System.out.println(lobby.getNumOfPlayes());
                 case "CLOSE":
                     disconnection = true;
                     System.out.println("client disconnected");

@@ -11,10 +11,12 @@ import java.util.List;
 // launcher
 public class Server implements Runnable
 {
-    List<ClientHandler> clientList = new ArrayList<ClientHandler>();
+    private static List<ClientHandler> clientList;
+    private static Lobby lobby;
 
     /**
      * open server on port 8001
+     * create lobby
      * and waits for connections from clients
      */
     @Override
@@ -26,7 +28,7 @@ public class Server implements Runnable
             System.out.println("Listening on port " + conn.port);
             while(true) {
                 Socket clientSocket = serverSocket.accept();
-                ClientHandler client = new ClientHandler(clientSocket);
+                ClientHandler client = new ClientHandler(clientSocket, lobby);
                 clientList.add(client);
                 new Thread(client).start();
             }
@@ -38,8 +40,10 @@ public class Server implements Runnable
     /**
      * create server and thread assignment to server
      */
-    public static void main(String[] args) {
+    public static void launch() {
         Server server = new Server();
+        clientList = new ArrayList<>();
+        lobby = new Lobby();
         Thread serverThread = new Thread(server);
         serverThread.start();
     }
