@@ -24,6 +24,7 @@ public class CodexNaturalis {
     private User user;
     private TerrainCard terrainCard;
     private Board board;
+    private int secretObjectivePoints;
 
 
     public CodexNaturalis(User user) {
@@ -46,13 +47,13 @@ public class CodexNaturalis {
     }
 
 
-    public int publicObjectivePointsCounter() {
-        return this.getBoard().getObjectives()[0].getMission().getPoints() + this.getBoard().getObjectives()[1].getMission().getPoints();
+    public void publicObjectivePointsUpdater() {
+        this.objectivePoints = this.getBoard().getObjectives()[0].getMission().getPoints() + this.getBoard().getObjectives()[1].getMission().getPoints();
     }
 
 
-    public int secretObjectivePointsCounter() {
-        return this.secretObjectives.getFirst().getMission().getPoints();
+    public void secretObjectivePointsUpdater() {
+        this.secretObjectivePoints = this.secretObjectives.getFirst().getMission().getPoints();
     }
 
 
@@ -311,5 +312,9 @@ public class CodexNaturalis {
 
     public boolean isEnded() {
         return this.isEnded;
+    }
+
+    public int getSecretObjectivePoints() {
+        return this.secretObjectivePoints;
     }
 }

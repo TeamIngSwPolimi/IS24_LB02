@@ -20,11 +20,13 @@ public class Game {
     private ArrayList<User> playersOrder;
     private int gameID;
     private boolean isEnded;
+    private boolean isEnding;
 
     private Board board;
 
     public Game(int playersNum, List<User> players, @NotNull User host, int gameID) {
         this.isEnded = false;
+        this.isEnding = false;
         this.numPlayers = playersNum;
         this.gameID = gameID;
 
@@ -97,4 +99,11 @@ public class Game {
     }
 
 
+    public void setIsEnding(boolean isEnding) {
+        this.isEnding = isEnding;
+    }
+
+    public boolean isEnding() {
+        return this.isEnding;
+    }
 }

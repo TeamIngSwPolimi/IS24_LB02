@@ -16,9 +16,11 @@ public class GameController {
     private ArrayList<ObjectiveCard> objectiveDeck;
     private ArrayList<User> orderedPlayers;
     private User currentPlayer;
+    private boolean endToken;
 
     public GameController(int playerNum, List<User> players, User host, int gameId) {
         this.game = new Game(playerNum, players, host, gameId);
+        endToken = false;
     }
 
     //Lobby & Pregame
@@ -57,7 +59,7 @@ public class GameController {
         this.currentPlayer.setTurnToken(true);
 
         // START -> NORMAL TURNs
-        normalTurns();
+        startTurn();
     }
 
 
@@ -76,7 +78,7 @@ public class GameController {
     // Updates PointTable
     // Sets Hands
     // Sets playerOrder
-    // Sets currentPlayer START -> NORMAL TURNs
+    // Sets currentPlayer START -> START TURNs
 
     //// IF AT ANY TIME ACTION "SAVE" creates gameDateTime.json
     public void serializeJSON() {
@@ -84,8 +86,8 @@ public class GameController {
     }
 
 
-    // Normal Turn
-    private void normalTurns() {
+    // Start Turn
+    private void startTurn() {
         // Check your hand to see if you can place each card
         this.currentPlayer.checkHandRequirements();
 
@@ -107,6 +109,7 @@ public class GameController {
     // Place a card
     public void placeCard(@NotNull GameCard card, String position) {
         card.flip();
+
         if (this.currentPlayer.getField().getAvailablePositions().contains(position))
             this.currentPlayer.placeCard(card, position);
         else
@@ -114,6 +117,9 @@ public class GameController {
 
         // UPDATES PointTable
         // WIP
+
+        if (this.game.isEnding())
+            turnManager();
     }
 
 
@@ -140,31 +146,57 @@ public class GameController {
 
 
         // AFTER DRAWING AUTOMATICALLY END TURN
+        // Next Player
+        turnManager();
+    }
+
+    private void turnManager() {
         this.currentPlayer.setStartTurnToken(false);
         this.currentPlayer.setTurnToken(false);
 
-        // Next Player
-        //// IF score >= 20 START -> END GAME TURNs
-        // if (currentPlayer.getScore() >= 20)
+        //// IF player is the last player AND THE GAME IS ENDING -> END GAME
+        if (this.endToken && this.game.isEnding() && this.currentPlayer == this.orderedPlayers.getLast())
+            endGame();
 
+        //// IF score >= 20 START && this.currentPlayer == this.orderedPlayers.getLast() -> END GAME TURNs
+        if (this.currentPlayer.getScore() >= 20)
+            this.endToken = true;
+
+        if (this.endToken && this.currentPlayer == this.orderedPlayers.getLast())
+            this.game.setIsEnding(true); // THIS DISABLES THE ABILITY TO DRAW AND ENDS THE ROUND AFTER PLACING A CARD
+
+        if (this.currentPlayer == this.orderedPlayers.getLast())
+            this.currentPlayer = this.orderedPlayers.getFirst();
+        else {
+            ListIterator<User> iterator = this.orderedPlayers.listIterator();
+            while (iterator.hasNext())
+                if (iterator.next() == this.currentPlayer) {
+                    this.currentPlayer = iterator.next();
+                    break;
+                }
+            startTurn();
+        }
+    }
+
+    // End Game
+    private void endGame() {
+        for (User player : this.game.getPlayers()) {
+            // Calculates secretPoints
+            player.getField().secretObjectivePointsUpdater();
+            // Calculates objectivePoints
+            player.getField().publicObjectivePointsUpdater();
+            // player.Points += secretPoints + objectivePoints
+            player.setScore(player.getScore() + player.getField().getSecretObjectivePoints() + player.getField().getObjectivePoints());
+        }
+
+        // UPDATES PointTable
+        // WIP
+
+        // Order players by player.getScore()
+        reorderPlayersByScore();
     }
 
 
-    // End Game Turn
-    // Check your hand to see if you can place each card
-    // Check your CodexNaturalis to see all the available spaces
-    //// IF you flip a card in your hand card.isPlaceable = true
-    // Place a card
-    // END TURN
-    // Calculates point given
-    // Calculates secretPoints
-    // Calculates objectivePoints
-    // player.Points += secretPoints + objectivePoints
-    // UPDATES PointTable
-    //// IF player is the last player -> END GAME
-
-    // End Game
-    // Order players by player.getScore()
     public void reorderPlayersByScore() {
         this.orderedPlayers.sort(Comparator.comparingInt(User::getScore).reversed());
     }
