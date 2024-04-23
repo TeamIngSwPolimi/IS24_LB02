@@ -7,6 +7,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.control.*;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 import javafx.scene.Scene;
@@ -25,7 +26,7 @@ public class PlayGameController extends GameViewController {
     @FXML
     public AnchorPane anchorPane;
     @FXML
-    public TextField usernameField;
+    public ImageView imageView;
     @FXML
     public Label playerMaster;
     @FXML
@@ -34,6 +35,7 @@ public class PlayGameController extends GameViewController {
     public Label playerThree;
     @FXML
     public Label playerFour;
+
 
 
     /**
@@ -47,9 +49,7 @@ public class PlayGameController extends GameViewController {
 
         if (usernameField.getText().isEmpty()) {
 
-            Alert usernameMissing = new Alert(Alert.AlertType.WARNING);
-            usernameMissing.setContentText("Please insert your username!");
-            usernameMissing.showAndWait();
+            playGameButton.setVisible(false);
 
         } else {
 
@@ -91,41 +91,32 @@ public class PlayGameController extends GameViewController {
      */
     public void switchToGameCreateScreen(ActionEvent event) throws IOException {
 
-        if (usernameField.getText().isEmpty()) {
+        String username = usernameField.getText();
 
-            Alert usernameMissing = new Alert(Alert.AlertType.WARNING);
-            usernameMissing.setContentText("Please insert your username!");
-            usernameMissing.showAndWait();
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/GameCreateScreen.fxml"));
+        Parent root = loader.load();
 
-        } else {
+        GameViewController gameViewController = loader.getController();
+        gameViewController.setFullScreenButtonText(fullScreenButton.getText());
 
-            String username = usernameField.getText();
+        GameCreateController gameCreateController = loader.getController();
+        gameCreateController.displayUsername(username);
 
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/GameCreateScreen.fxml"));
-            Parent root = loader.load();
+        stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
 
-            GameViewController gameViewController = loader.getController();
-            gameViewController.setFullScreenButtonText(fullScreenButton.getText());
+        boolean isFullScreenBefore = stage.isFullScreen();
 
-            GameCreateController gameCreateController = loader.getController();
-            gameCreateController.displayUsername(username);
+        scene = new Scene(root);
 
-            stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-
-            boolean isFullScreenBefore = stage.isFullScreen();
-
-            scene = new Scene(root);
-
-            FadeTransition effect = new FadeTransition(Duration.millis(850), root);
-            effect.setFromValue(0.0);
-            effect.setToValue(1.5);
-            effect.play();
-            stage.setScene(scene);
-            stage.setMinHeight(574);
-            stage.setMinWidth(1040);
-            stage.setFullScreen(isFullScreenBefore);
-            stage.show();
-
-        }
+        FadeTransition effect = new FadeTransition(Duration.millis(850), root);
+        effect.setFromValue(0.0);
+        effect.setToValue(1.5);
+        effect.play();
+        stage.setScene(scene);
+        stage.setMinHeight(574);
+        stage.setMinWidth(1040);
+        stage.setFullScreen(isFullScreenBefore);
+        stage.show();
     }
+
 }
