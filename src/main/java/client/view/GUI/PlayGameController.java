@@ -7,13 +7,16 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.control.*;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 import javafx.scene.Scene;
 import javafx.util.Duration;
 import java.io.IOException;
 
-
+/**
+ * Controller for start screen where the user chooses to play the game
+ */
 public class PlayGameController extends GameViewController {
 
     @FXML
@@ -23,13 +26,21 @@ public class PlayGameController extends GameViewController {
     @FXML
     public AnchorPane anchorPane;
     @FXML
-    public TextField usernameField;
+    public ImageView imageView;
+    @FXML
+    public Label playerMaster;
+    @FXML
+    public Label playerTwo;
+    @FXML
+    public Label playerThree;
+    @FXML
+    public Label playerFour;
+
 
 
     /**
-     * If you're not the creator of the match:
-     * switches the application to the waiting room screen when triggered by an event, the button "Play game".
-     * If the username field is empty, displays a warning alert prompting the user to insert their username.
+     * Method that if you're not the creator of the game:
+     * Switches the start screen to the waiting room screen when triggered the button "Play game".
      *
      * @param event the event that triggers this method is the button "Play game"
      * @throws IOException if an I/O exception occurs while loading the WaitingScreen.fxml file
@@ -38,18 +49,17 @@ public class PlayGameController extends GameViewController {
 
         if (usernameField.getText().isEmpty()) {
 
-            Alert usernameMissing = new Alert(Alert.AlertType.WARNING);
-            usernameMissing.setContentText("Please insert your username!");
-            usernameMissing.showAndWait();
+            playGameButton.setVisible(false);
 
         } else {
 
-
             String username = usernameField.getText();
 
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/WaitingScreen.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/WaitingRoomScreen.fxml"));
             Parent root = loader.load();
 
+            GameViewController gameViewController = loader.getController();
+            gameViewController.setFullScreenButtonText(fullScreenButton.getText());
 
             stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
 
@@ -57,7 +67,7 @@ public class PlayGameController extends GameViewController {
 
             scene = new Scene(root);
 
-            FadeTransition effect = new FadeTransition(Duration.millis(1100), root);
+            FadeTransition effect = new FadeTransition(Duration.millis(700), root);
             effect.setFromValue(0.0);
             effect.setToValue(1.5);
             effect.play();
@@ -73,49 +83,40 @@ public class PlayGameController extends GameViewController {
 
 
     /**
-     * Switches the application to the game creation screen when triggered by an event, typically a button click.
-     * If the username field is empty, displays a warning alert prompting the user to insert their username.
-     * Otherwise, loads the GameCreateScreen.fxml file, sets up the scene with the provided username displayed.
+     * Method that if you are the creator of a new game:
+     * Switches the start screen to the game creating room screen when triggered the button "Play game".
      *
      * @param event the event that triggers this method is the button "Play game"
      * @throws IOException if an I/O exception occurs while loading the GameCreateScreen.fxml file
      */
     public void switchToGameCreateScreen(ActionEvent event) throws IOException {
 
-        if (usernameField.getText().isEmpty()) {
+        String username = usernameField.getText();
 
-            Alert usernameMissing = new Alert(Alert.AlertType.WARNING);
-            usernameMissing.setContentText("Please insert your username!");
-            usernameMissing.showAndWait();
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/GameCreateScreen.fxml"));
+        Parent root = loader.load();
 
-        } else {
+        GameViewController gameViewController = loader.getController();
+        gameViewController.setFullScreenButtonText(fullScreenButton.getText());
 
-            String username = usernameField.getText();
+        GameCreateController gameCreateController = loader.getController();
+        gameCreateController.displayUsername(username);
 
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/GameCreateScreen.fxml"));
-            Parent root = loader.load();
+        stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
 
-            GameCreateController gameCreateController = loader.getController();
-            gameCreateController.displayUsername(username);
+        boolean isFullScreenBefore = stage.isFullScreen();
 
-            stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        scene = new Scene(root);
 
-            boolean isFullScreenBefore = stage.isFullScreen();
-
-            scene = new Scene(root);
-
-            FadeTransition effect = new FadeTransition(Duration.millis(850), root);
-            effect.setFromValue(0.0);
-            effect.setToValue(1.5);
-            effect.play();
-
-            stage.setScene(scene);
-            stage.setMinHeight(574);
-            stage.setMinWidth(900);
-
-            stage.setFullScreen(isFullScreenBefore);
-            stage.show();
-
-        }
+        FadeTransition effect = new FadeTransition(Duration.millis(850), root);
+        effect.setFromValue(0.0);
+        effect.setToValue(1.5);
+        effect.play();
+        stage.setScene(scene);
+        stage.setMinHeight(574);
+        stage.setMinWidth(1040);
+        stage.setFullScreen(isFullScreenBefore);
+        stage.show();
     }
+
 }
