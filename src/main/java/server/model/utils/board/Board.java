@@ -16,7 +16,7 @@ import com.google.gson.reflect.TypeToken;
 import java.lang.reflect.Type;
 import java.util.List;
 import java.util.SequencedCollection;
-
+import java.nio.file.Paths;
 
 public class Board {
     protected ArrayList<GameCard> resourceDeck;
@@ -27,14 +27,20 @@ public class Board {
     protected ArrayList<TerrainCard> terrainDeck;
     private ObjectiveCard[] objectives;
 
-
     public Board() { // -------------- needs testing
-        this.resourceDeck = createGameCardDeck("../../../../resources/json/cards/resource_cards.json");
+        String currentDir = System.getProperty("user.dir");
+
+        String resourceDeckPath = Paths.get(currentDir, "resources", "json", "cards", "resource_cards.json").toString();
+        String goldDeckPath = Paths.get(currentDir, "resources", "json", "cards", "gold_cards.json").toString();
+        String objectiveDeckPath = Paths.get(currentDir, "resources", "json", "cards", "objective_cards.json").toString();
+        String terrainDeckPath = Paths.get(currentDir, "resources", "json", "cards", "terrain_cards.json").toString();
+
+        this.resourceDeck = createGameCardDeck(resourceDeckPath);
         this.flippedResources = createFlippedCardsBoard(this.resourceDeck);
-        this.goldDeck = createGameCardDeck("../../../../resources/json/cards/gold_cards.json");
+        this.goldDeck = createGameCardDeck(goldDeckPath);
         this.flippedGolds = createFlippedCardsBoard(this.goldDeck);
-        this.objectiveDeck = createObjectiveCardDeck("../../../../resources/json/cards/objective_cards.json");
-        this.terrainDeck = createTerrainCardDeck("../../../../resources/json/cards/terrain_cards.json");
+        this.objectiveDeck = createObjectiveCardDeck(objectiveDeckPath);
+        this.terrainDeck = createTerrainCardDeck(terrainDeckPath);
         this.objectives = new ObjectiveCard[2];
     }
 

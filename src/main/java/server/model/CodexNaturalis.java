@@ -304,4 +304,12 @@ public class CodexNaturalis {
     public ArrayList<String> getAvailablePositions() {
         return availablePositions;
     }
+
+    public void setIsEnded(boolean end) {
+        this.isEnded = end;
+    }
+
+    public boolean isEnded() {
+        return this.isEnded;
+    }
 }

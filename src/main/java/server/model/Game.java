@@ -48,13 +48,6 @@ public class Game {
 
     }
 
-    public int getGameID() {
-        return this.gameID;
-    }
-
-    public boolean isEnded() {
-        return this.isEnded;
-    }
 
     public ArrayList<User> randomPlayers() {
         ArrayList<User> order = new ArrayList<>(this.numPlayers);
@@ -74,6 +67,9 @@ public class Game {
         return order;
     }
 
+    public boolean isEnded() {
+        return this.isEnded;
+    }
 
     public Board getBoard() {
         return this.board;
@@ -94,6 +90,10 @@ public class Game {
                 .findFirst()
                 .map(User::getField)
                 .orElseThrow(() -> new RuntimeException("Player field not found for the specified player"));
+    }
+
+    public int getGameID() {
+        return this.gameID;
     }
 
 

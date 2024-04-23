@@ -138,14 +138,15 @@ public class GameController {
             deck.removeFirst();
         }
 
-        //// IF score >= 20 START -> END GAME TURNs
-
 
         // AFTER DRAWING AUTOMATICALLY END TURN
         this.currentPlayer.setStartTurnToken(false);
         this.currentPlayer.setTurnToken(false);
 
         // Next Player
+        //// IF score >= 20 START -> END GAME TURNs
+        // if (currentPlayer.getScore() >= 20)
+
     }
 
 
