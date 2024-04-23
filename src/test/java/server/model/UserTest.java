@@ -5,6 +5,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import server.model.utils.card.Card;
 import server.model.utils.card.GameCard;
+import server.model.utils.card.ObjectiveCard;
+import server.model.utils.card.TerrainCard;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -13,36 +15,49 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class UserTest {
     private User user;
-    private User user2;
-    private List<GameCard> deck;
-    private List<User> playerList;
+    private GameCard testCard1;
+    private GameCard testCard2;
 
     @BeforeEach
     public void setUp() {
-        user = new User("testUser");
-        user2 = new User("testUser2");
-        deck = new ArrayList<>();
-        playerList = new ArrayList<>();
-        playerList.add(user);
-        playerList.add(user2);
+        user = new User("TestUser");
+        testCard1 = new GameCard("mg1","gafwegwerg","gsndfwoegbnep", new String[]{"W", "W", "L", "M"},"sm1");
+        testCard2 = new GameCard("mr1","gafwegwergf","gsndfwoegbnepf", new String[]{"W", "W", "M", "M"},"sm2");
     }
 
     @Test
-    public void testAddAndRemoveCardFromHand() {
-        GameCard card = new GameCard();
-        user.addCardToHand(card);
-        user.addCardToHand(card);
-        user.addCardToHand(card);
-        Assertions.assertTrue(user.getHand().contains(card));
-        //  user.removeCardFromHand(0);
-        // user.removeCardFromHand(0);
-        // user.removeCardFromHand(0);
-        Assertions.assertFalse(user.getHand().contains(card));
+    public void testAddCardToHand() {
+        user.addCardToHand(testCard1);
+        assertEquals(1, user.getHand().size());
+        assertTrue(user.getHand().contains(testCard1));
     }
 
     @Test
-    void testDrawCard() {
+    public void testRemoveCardFromHand() {
+        user.addCardToHand(testCard1);
+        user.addCardToHand(testCard2);
+        assertEquals(2, user.getHand().size());
+
+        user.removeCardFromHand(testCard1);
+        assertEquals(1, user.getHand().size());
+        assertFalse(user.getHand().contains(testCard1));
+        user.removeCardFromHand(testCard2);
+        assertEquals(0, user.getHand().size());
+        assertFalse(user.getHand().contains(testCard2));
     }
+
+    @Test
+    public void testDrawCard() {
+        List<GameCard> deck = new ArrayList<>();
+        deck.add(testCard1);
+        deck.add(testCard2);
+
+        user.drawCard(deck);
+        assertEquals(1, user.getHand().size());
+        assertTrue(user.getHand().contains(testCard1));
+    }
+
+
 
 
     @Test
@@ -53,7 +68,7 @@ class UserTest {
     void createCodex() {
     }
 
-    /*@Test
+   /* @Test
     void setGame() {
         Game game = new Game(2,playerList,user,43141);
         user.setGame(game);
@@ -82,12 +97,8 @@ class UserTest {
     }
 
     @Test
-    void setBoard() {
-    }
-
-    @Test
     void getUsername() {
-        assertEquals("testUser", user.getUsername());
+        assertEquals("TestUser", user.getUsername());
     }
 
     @Test
@@ -112,15 +123,6 @@ class UserTest {
         Card card1 = new Card();
         //user.getHand()[0] = card1;
         // assertEquals(card1, user.getHand()[0]);
-    }
-
-
-    @Test
-    void getTable() {
-    }
-
-    @Test
-    void setTable() {
     }
 
     @Test
