@@ -65,7 +65,7 @@
                   <Font name="Comfortaa Medium" size="20.0" />
                </font>
             </Button>
-            <ChoiceBox fx:id="numberOfPlayers" maxHeight="40.0" maxWidth="100.0" prefHeight="40.0" prefWidth="100.0" style="-fx-background-color: white;" stylesheets="@../css/ChoiceBox.css" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="TOP">
+            <ChoiceBox fx:id="numberOfPlayers" maxHeight="50.0" maxWidth="100.0" prefHeight="45.0" prefWidth="100.0" style="-fx-background-color: white;" stylesheets="@../css/ChoiceBox.css" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="TOP">
                <effect>
                   <DropShadow />
                </effect>
