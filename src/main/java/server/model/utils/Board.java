@@ -186,6 +186,18 @@ public class Board {
         return gson.fromJson(json, Board.class);
     }
 
+    public void removeFirstObjective() {
+        this.objectiveDeck.removeFirst();
+    }
+
+    public void removeFirstGold() {
+        this.goldDeck.removeFirst();
+    }
+
+    public void removeFirstResource() {
+        this.resourceDeck.removeFirst();
+    }
+
     /**
      * Retrieves the resource deck.
      *
@@ -303,4 +315,18 @@ public class Board {
     public ObjectiveCard[] getObjectiveCards() {
         return this.objectives;
     }
+
+    public void setResourceDeck(ArrayList<GameCard> resourceDeck) {
+        this.resourceDeck = resourceDeck;
+    }
+
+    public void setGoldDeck(ArrayList<GameCard> goldDeck) {
+        this.goldDeck = goldDeck;
+    }
+
+    public void setObjectiveDeck(ArrayList<ObjectiveCard> objectiveDeck) {
+        this.objectiveDeck = objectiveDeck;
+    }
+
+
 }

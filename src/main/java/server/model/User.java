@@ -151,19 +151,6 @@ public class User {
 
     }
 
-    /**
-     * Draws two secret objective cards.
-     *
-     * @param objectiveDeck The deck containing the objective cards.
-     */
-    public void drawSecretObjective(@NotNull ArrayList<ObjectiveCard> objectiveDeck) {
-        ArrayList<ObjectiveCard> secretObjectives = new ArrayList<>(2);
-        for (int secretObjectiveIndex = 0; secretObjectiveIndex < 2; secretObjectiveIndex++) {
-            secretObjectives.add(objectiveDeck.getFirst());
-            objectiveDeck.removeFirst();
-        }
-        this.codex.setSecretObjectives(secretObjectives);
-    }
 
     /**
      * Checks the requirements of a specific card.

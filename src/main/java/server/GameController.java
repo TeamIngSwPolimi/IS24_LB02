@@ -24,9 +24,6 @@ import java.util.*;
 @SuppressWarnings("SpellCheckingInspection")
 public class GameController {
     private Game game;
-    private ArrayList<GameCard> resourceDeck;
-    private ArrayList<GameCard> goldDeck;
-    private ArrayList<ObjectiveCard> objectiveDeck;
     private ArrayList<User> orderedPlayers;
     private User currentPlayer;
     private boolean endToken;
@@ -53,25 +50,31 @@ public class GameController {
     // New Game
     public void newGame() {
         // Shuffle resourceDeck and goldDeck
-        this.resourceDeck = this.game.getBoard().shuffleDeck(this.game.getBoard().getResourceDeck());
-        this.goldDeck = this.game.getBoard().shuffleDeck(this.game.getBoard().getGoldDeck());
+        this.game.getBoard().setResourceDeck(this.game.getBoard().shuffleDeck(this.game.getBoard().getResourceDeck()));
+        this.game.getBoard().setGoldDeck(this.game.getBoard().shuffleDeck(this.game.getBoard().getGoldDeck()));
 
         // Gives 2 ResourceCard and 1 GoldCard to each player
         for (User player : game.getPlayers())
-            player.firstDraw(resourceDeck, goldDeck);
+            player.firstDraw(this.game.getBoard().getResourceDeck(), this.game.getBoard().getGoldDeck());
 
         // Shuffle objectiveDeck
-        this.objectiveDeck = this.game.getBoard().shuffleDeck(this.game.getBoard().getObjectiveDeck());
+        this.game.getBoard().setObjectiveDeck(this.game.getBoard().shuffleDeck(this.game.getBoard().getObjectiveDeck()));
 
         // Gives 2 ObjectiveCard to the game
-        this.game.getBoard().setFirstObjective(this.objectiveDeck.getFirst());
-        this.objectiveDeck.removeFirst();
-        this.game.getBoard().setSecondObjective(this.objectiveDeck.getFirst());
-        this.objectiveDeck.removeFirst();
+        this.game.getBoard().setFirstObjective(this.game.getBoard().getObjectiveDeck().getFirst());
+        this.game.getBoard().removeFirstObjective();
+        this.game.getBoard().setSecondObjective(this.game.getBoard().getObjectiveDeck().getFirst());
+        this.game.getBoard().removeFirstObjective();
 
-        // Gives 2 ObjectiveCard to each player
-        for (User player : this.game.getPlayers())
-            player.drawSecretObjective(this.objectiveDeck);
+        // Gives 2 (Secret) ObjectiveCards to each player
+        for (User player : this.game.getPlayers()) {
+            ArrayList<ObjectiveCard> secretObjectives = new ArrayList<>(2);
+            secretObjectives.add(this.game.getBoard().getObjectiveDeck().getFirst());
+            this.game.getBoard().removeFirstObjective();
+            secretObjectives.add(this.game.getBoard().getObjectiveDeck().getFirst());
+            this.game.getBoard().removeFirstObjective();
+            player.getField().setSecretObjectives(secretObjectives);
+        }
 
         // Players order is randomized
         this.orderedPlayers = this.game.randomPlayers();
@@ -121,10 +124,10 @@ public class GameController {
             game = gson.fromJson(reader.readLine(), Game.class);
 
             // Deserialize resourceDeck
-            resourceDeck = gson.fromJson(reader.readLine(), listType);
+            this.game.getBoard().setResourceDeck(gson.fromJson(reader.readLine(), listType));
 
             // Deserialize goldDeck
-            goldDeck = gson.fromJson(reader.readLine(), listType);
+            this.game.getBoard().setGoldDeck(gson.fromJson(reader.readLine(), listType));
 
             // Deserialize flipped cards
             String flippedCardsJson = reader.readLine();
@@ -180,11 +183,11 @@ public class GameController {
             writer.newLine();
 
             // Serialize resourceDeck
-            writer.write(gson.toJson(resourceDeck));
+            writer.write(gson.toJson(this.game.getBoard().getResourceDeck()));
             writer.newLine();
 
             // Serialize goldDeck
-            writer.write(gson.toJson(goldDeck));
+            writer.write(gson.toJson(this.game.getBoard().getGoldDeck()));
             writer.newLine();
 
             // Serialize flipped cards
@@ -294,13 +297,14 @@ public class GameController {
             currentPlayer.drawCard(card);
             deck.remove(card);
             if (Objects.equals(card.getType(), "G")) {
-                GameCard newFlippedCard = goldDeck.getFirst();
+                GameCard newFlippedCard = this.game.getBoard().getGoldDeck().getFirst();
                 deck.add(newFlippedCard);
-                goldDeck.removeFirst();
+                this.game.getBoard().removeFirstGold();
             } else {
-                GameCard newFlippedCard = resourceDeck.getFirst();
+                GameCard newFlippedCard = this.game.getBoard().getResourceDeck().getFirst();
                 deck.add(newFlippedCard);
-                resourceDeck.removeFirst();
+                this.game.getBoard().removeFirstResource();
+
             }
         } else {
             currentPlayer.drawCard(deck);
@@ -376,60 +380,4 @@ public class GameController {
     public void reorderPlayersByScore() {
         this.orderedPlayers.sort(Comparator.comparingInt(User::getScore).reversed());
     }
-
-    /**
-     * Gets the resource deck.
-     *
-     * @return The resource deck.
-     */
-    public ArrayList<GameCard> getResourceDeck() {
-        return resourceDeck;
-    }
-
-    /**
-     * Sets the resource deck.
-     *
-     * @param resourceDeck The resource deck to set.
-     */
-    public void setResourceDeck(ArrayList<GameCard> resourceDeck) {
-        this.resourceDeck = resourceDeck;
-    }
-
-    /**
-     * Gets the gold deck.
-     *
-     * @return The gold deck.
-     */
-    public ArrayList<GameCard> getGoldDeck() {
-        return goldDeck;
-    }
-
-    /**
-     * Sets the gold deck.
-     *
-     * @param goldDeck The gold deck to set.
-     */
-    public void setGoldDeck(ArrayList<GameCard> goldDeck) {
-        this.goldDeck = goldDeck;
-    }
-
-    /**
-     * Gets the objective deck.
-     *
-     * @return The objective deck.
-     */
-    public ArrayList<ObjectiveCard> getObjectiveDeck() {
-        return objectiveDeck;
-    }
-
-    /**
-     * Sets the objective deck.
-     *
-     * @param objectiveDeck The objective deck to set.
-     */
-    public void setObjectiveDeck(ArrayList<ObjectiveCard> objectiveDeck) {
-        this.objectiveDeck = objectiveDeck;
-    }
-
-
 }
