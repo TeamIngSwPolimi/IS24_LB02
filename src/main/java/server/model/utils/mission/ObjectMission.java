@@ -4,6 +4,9 @@ import com.google.gson.Gson;
 import org.jetbrains.annotations.NotNull;
 import server.model.CodexNaturalis;
 
+/**
+ * Represents an object-based mission that calculates points based on the least common denominator (LCD) of the planted resources and seeds.
+ */
 @SuppressWarnings("SpellCheckingInspection")
 public class ObjectMission extends Mission {
     private final int points;
@@ -24,9 +27,37 @@ public class ObjectMission extends Mission {
         this.seed = seed;
     }
 
+    /**
+     * Deserializes a JSON string to an ObjectMission object.
+     *
+     * @param json The JSON string to deserialize.
+     * @return The deserialized ObjectMission object.
+     */
     public static ObjectMission deserialize(String json) {
         Gson gson = new Gson();
         return gson.fromJson(json, ObjectMission.class);
+    }
+
+    /**
+     * Calculates the least common denominator (LCD) of two arrays.
+     *
+     * @param resourcesPlanted The array of planted resources.
+     * @param seeds            The array of seeds.
+     * @return The LCD of the arrays.
+     */
+    private static int lcdOfArrays(int[] resourcesPlanted, int @NotNull [] seeds) {
+        int lcd = Integer.MAX_VALUE;
+        boolean validLCDExists = false;
+
+        for (int i = 0; i < seeds.length; i++) {
+            if (seeds[i] != 0) {
+                int tempLCD = resourcesPlanted[i] / seeds[i];
+                lcd = Math.min(lcd, tempLCD);
+                validLCDExists = true;
+            }
+        }
+
+        return validLCDExists ? lcd : 0;
     }
 
     /**
@@ -107,28 +138,6 @@ public class ObjectMission extends Mission {
     @SuppressWarnings("unused")
     public int[] getSeed() {
         return this.seed;
-    }
-
-    /**
-     * Calculates the least common denominator (LCD) of two arrays.
-     *
-     * @param resourcesPlanted The array of planted resources.
-     * @param seeds            The array of seeds.
-     * @return The LCD of the arrays.
-     */
-    public static int lcdOfArrays(int[] resourcesPlanted, int @NotNull [] seeds) {
-        int lcd = Integer.MAX_VALUE;
-        boolean validLCDExists = false;
-
-        for (int i = 0; i < seeds.length; i++) {
-            if (seeds[i] != 0) {
-                int tempLCD = resourcesPlanted[i] / seeds[i];
-                lcd = Math.min(lcd, tempLCD);
-                validLCDExists = true;
-            }
-        }
-
-        return validLCDExists ? lcd : 0;
     }
 
     /**

@@ -18,6 +18,9 @@ import java.lang.reflect.Type;
 import java.text.SimpleDateFormat;
 import java.util.*;
 
+/**
+ * GameController class handles the game logic and state transitions.
+ */
 @SuppressWarnings("SpellCheckingInspection")
 public class GameController {
     private Game game;
@@ -28,6 +31,13 @@ public class GameController {
     private User currentPlayer;
     private boolean endToken;
 
+    /**
+     * Constructor for GameController.
+     *
+     * @param playerNum Number of players.
+     * @param players   List of players.
+     * @param host      Host user.
+     */
     public GameController(int playerNum, List<User> players, User host) {
         this.game = new Game(playerNum, players, host);
         endToken = false;
@@ -37,6 +47,9 @@ public class GameController {
     //// IF NEW START -> NEW GAME
     //// IF LOAD START -> LOAD GAME
 
+    /**
+     * Starts a new game.
+     */
     // New Game
     public void newGame() {
         // Shuffle resourceDeck and goldDeck
@@ -74,11 +87,22 @@ public class GameController {
         startTurn();
     }
 
+    /**
+     * Player selects a secret objective.
+     *
+     * @param player Player selecting the objective.
+     * @param cardId ID of the selected card.
+     */
     // Player chooses one secretObjective out of the two
     public void secretObjectiveSelection(@NotNull User player, String cardId) {
         player.selectSecretObjectiveCard(game.getPlayerField(player).getSecretObjectiveCards(), cardId);
     }
 
+    /**
+     * Loads a game state from a file.
+     *
+     * @param filePath Path to the saved game file.
+     */
     // Load Game
     public void loadGame(String filePath) {
         deserializeJSON(filePath);
@@ -128,7 +152,9 @@ public class GameController {
         }
     } // ------- needs testing
 
-
+    /**
+     * Saves the current game state to a file.
+     */
     //// IF AT ANY TIME ACTION "SAVE" creates gameDateTime.json
     public void saveGame() {
         // Formattazione della data e dell'ora corrente
@@ -187,7 +213,9 @@ public class GameController {
         }
     }
 
-
+    /**
+     * Starts a player's turn.
+     */
     // Start Turn
     private void startTurn() {
         // Check your hand to see if you can place each card
@@ -200,6 +228,11 @@ public class GameController {
         this.currentPlayer.setStartTurnToken(true);
     }
 
+    /**
+     * Flips a card.
+     *
+     * @param card Card to flip.
+     */
     //// IF you flip a card in your hand card.isPlaceable = true
     public void flipCard(@NotNull GameCard card) {
         card.flip();
@@ -208,6 +241,13 @@ public class GameController {
         else this.currentPlayer.checkCardRequirements(card);
     }
 
+    /**
+     * Places a card on the board.
+     *
+     * @param card     Card to place.
+     * @param position Position to place the card.
+     * @param corner   Corner of the card.
+     */
     // Place a card
     public void placeCard(@NotNull GameCard card, String position, int corner) {
         card.flip();
@@ -236,12 +276,16 @@ public class GameController {
                 break;
             }
         }
-
         if (this.game.isEnding())
             turnManager();
     }
 
-
+    /**
+     * Draws a card from the deck.
+     *
+     * @param card Card to draw.
+     * @param deck Deck to draw from.
+     */
     // Draw a card
     public void drawCard(GameCard card, @NotNull ArrayList<GameCard> deck) { // There will be GameController.get for the deck in the caller
         //// IF you draw from one of the flipped cards => the Board draws one from the deck it flips it and places it on the same spot
@@ -268,6 +312,9 @@ public class GameController {
         turnManager();
     }
 
+    /**
+     * Manages turns during the game.
+     */
     private void turnManager() {
         this.currentPlayer.setStartTurnToken(false);
         this.currentPlayer.setTurnToken(false);
@@ -296,12 +343,18 @@ public class GameController {
         }
     }
 
+    /**
+     * Manages turns during game loading.
+     */
     private void turnOnLoadManager() {
         if (this.currentPlayer.getTurnStartToken())
             return;
         if (this.currentPlayer.getTurnToken()) startTurn();
     }
 
+    /**
+     * Ends the game and calculates scores.
+     */
     // End Game
     private void endGame() {
         for (User player : this.game.getPlayers()) {
@@ -317,32 +370,63 @@ public class GameController {
         reorderPlayersByScore();
     }
 
-
+    /**
+     * Reorders players based on their scores.
+     */
     public void reorderPlayersByScore() {
         this.orderedPlayers.sort(Comparator.comparingInt(User::getScore).reversed());
     }
 
-
+    /**
+     * Gets the resource deck.
+     *
+     * @return The resource deck.
+     */
     public ArrayList<GameCard> getResourceDeck() {
         return resourceDeck;
     }
 
+    /**
+     * Sets the resource deck.
+     *
+     * @param resourceDeck The resource deck to set.
+     */
     public void setResourceDeck(ArrayList<GameCard> resourceDeck) {
         this.resourceDeck = resourceDeck;
     }
 
+    /**
+     * Gets the gold deck.
+     *
+     * @return The gold deck.
+     */
     public ArrayList<GameCard> getGoldDeck() {
         return goldDeck;
     }
 
+    /**
+     * Sets the gold deck.
+     *
+     * @param goldDeck The gold deck to set.
+     */
     public void setGoldDeck(ArrayList<GameCard> goldDeck) {
         this.goldDeck = goldDeck;
     }
 
+    /**
+     * Gets the objective deck.
+     *
+     * @return The objective deck.
+     */
     public ArrayList<ObjectiveCard> getObjectiveDeck() {
         return objectiveDeck;
     }
 
+    /**
+     * Sets the objective deck.
+     *
+     * @param objectiveDeck The objective deck to set.
+     */
     public void setObjectiveDeck(ArrayList<ObjectiveCard> objectiveDeck) {
         this.objectiveDeck = objectiveDeck;
     }

@@ -212,7 +212,6 @@ public class User {
         return this.codex;
     }
 
-
     /**
      * Retrieves the game associated with the user.
      *

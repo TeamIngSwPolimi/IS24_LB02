@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.Random;
 
 /**
- * It's the actual game with the rules
+ * Represents the actual game with its rules and state.
  */
 public class Game {
     private final int numPlayers;
@@ -18,6 +18,13 @@ public class Game {
 
     private Board board;
 
+    /**
+     * Constructor for the Game class.
+     *
+     * @param playersNum The number of players in the game.
+     * @param players    The list of players.
+     * @param host       The host of the game.
+     */
     public Game(int playersNum, @NotNull List<User> players, @NotNull User host) {
         this.isEnding = false;
         this.numPlayers = playersNum;
@@ -31,7 +38,11 @@ public class Game {
             player.getField().setBoard(this.board);
     }
 
-
+    /**
+     * Randomizes the order of players.
+     *
+     * @return The randomized list of players.
+     */
     public ArrayList<User> randomPlayers() {
         ArrayList<User> order = new ArrayList<>(this.numPlayers);
         Random rdn = new Random();
@@ -49,24 +60,69 @@ public class Game {
         return order;
     }
 
+    /**
+     * Serializes the game object to JSON.
+     *
+     * @return The JSON representation of the game.
+     */
     public String serialize() {
         Gson gson = new Gson();
         return gson.toJson(this);
     }
 
+    /**
+     * Deserializes a JSON string to a Game object.
+     *
+     * @param json The JSON string to deserialize.
+     * @return The deserialized Game object.
+     */
     public static Game deserialize(String json) {
         Gson gson = new Gson();
         return gson.fromJson(json, Game.class);
     }
 
+    /**
+     * Checks if the game is ending.
+     *
+     * @return True if the game is ending, otherwise false.
+     */
+    public boolean isEnding() {
+        return this.isEnding;
+    }
+
+    /**
+     * Sets the ending state of the game.
+     *
+     * @param isEnding The new ending state.
+     */
+    public void setIsEnding(boolean isEnding) {
+        this.isEnding = isEnding;
+    }
+
+    /**
+     * Retrieves the game board.
+     *
+     * @return The game board.
+     */
     public Board getBoard() {
         return this.board;
     }
 
+    /**
+     * Retrieves the list of players.
+     *
+     * @return The list of players.
+     */
     public ArrayList<User> getPlayers() {
         return this.players;
     }
 
+    /**
+     * Retrieves the field (CodexNaturalis) for a specific player.
+     *
+     * @param player The player for whom to retrieve the field.
+     * @return The field of the specified player.
+     */
     public CodexNaturalis getPlayerField(User player) {
         return this.players.stream()
                 .filter(p -> p.equals(player))
@@ -75,14 +131,11 @@ public class Game {
                 .orElseThrow(() -> new RuntimeException("Player field not found for the specified player"));
     }
 
-    public void setIsEnding(boolean isEnding) {
-        this.isEnding = isEnding;
-    }
-
-    public boolean isEnding() {
-        return this.isEnding;
-    }
-
+    /**
+     * Sets the game board.
+     *
+     * @param board The new game board.
+     */
     public void setBoard(Board board) {
         this.board = board;
     }

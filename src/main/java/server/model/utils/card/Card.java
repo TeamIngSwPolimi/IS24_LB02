@@ -11,6 +11,9 @@ import com.google.gson.stream.JsonReader;
 import java.io.FileReader;
 import java.io.IOException;
 
+/**
+ * Represents a generic Card in the game.
+ */
 public class Card {
     protected boolean flipped = false; // Card.getFlipped() == false means that you see its back
     protected boolean canBePlaced = false;
@@ -21,9 +24,18 @@ public class Card {
     protected Mission mission;
     protected String position;
 
+    /**
+     * Default constructor for the Card class.
+     */
     public Card() {
     }
 
+    /**
+     * Searches for a mission based on the given mission ID.
+     *
+     * @param missionId The ID of the mission to search for.
+     * @return The corresponding mission object.
+     */
     protected Object missionSearch(@NotNull String missionId) { // needs testing
         Gson gson = new Gson();
         try {
@@ -75,69 +87,130 @@ public class Card {
         return null;
     }
 
+    /**
+     * Serializes the card object to a JSON string.
+     *
+     * @return The serialized JSON string.
+     */
     public String serialize() {
         Gson gson = new Gson();
         return gson.toJson(this);
     }
 
+    /**
+     * Deserializes a JSON string to a Card object.
+     *
+     * @param json The JSON string to deserialize.
+     * @return The deserialized Card object.
+     */
     public static Card deserialize(String json) {
         Gson gson = new Gson();
         return gson.fromJson(json, Card.class);
     }
 
+    /**
+     * Retrieves the flipped status of the card.
+     *
+     * @return True if the card is flipped, false otherwise.
+     */
     public boolean getFlipped() {
         return this.flipped;
     }
 
-
+    /**
+     * Flips the card.
+     */
     public void flip() {
         this.flipped = !this.flipped;
     }
 
-
+    /**
+     * Retrieves the ID of the card.
+     *
+     * @return The card ID.
+     */
     public String getId() {
         return this.id;
     }
 
-
+    /**
+     * Sets the ID of the card.
+     *
+     * @param newId The new ID to set.
+     */
     public void setId(String newId) {
         this.id = newId;
     }
 
-
+    /**
+     * Sets whether the card can be placed or not.
+     *
+     * @param canBe The flag indicating if the card can be placed.
+     */
     public void setCanBePlaced(boolean canBe) {
         this.canBePlaced = canBe;
     }
 
-
+    /**
+     * Retrieves the position of the card.
+     *
+     * @return The card position.
+     */
     public String getPosition() {
         return this.position;
     }
 
-
+    /**
+     * Sets the position of the card.
+     *
+     * @param newPosition The new position to set.
+     */
     public void setPosition(String newPosition) {
         this.position = newPosition;
     }
 
+    /**
+     * Retrieves the mission associated with the card.
+     *
+     * @return The mission.
+     */
     public Mission getMission() {
         return this.mission;
     }
 
-
+    /**
+     * Retrieves the URL of the front image of the card.
+     *
+     * @return The front image URL.
+     */
     public String getFrontUrl() {
         return this.frontUrl;
     }
 
-
+    /**
+     * Retrieves the URL of the back image of the card.
+     *
+     * @return The back image URL.
+     */
     public String getBackUrl() {
         return this.backUrl;
     }
 
-
+    /**
+     * Retrieves the ID of the associated mission.
+     *
+     * @return The mission ID.
+     */
     public String getMissionId() {
         return this.mission.getId();
     }
 
+    /**
+     * Checks if the card is equal to another object.
+     *
+     * @param o The object to compare with.
+     * @return True if the objects are equal, false otherwise.
+     */
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass())
@@ -147,7 +220,11 @@ public class Card {
         return Objects.equals(this.id, card.id);
     }
 
-
+    /**
+     * Calculates the hash code of the card.
+     *
+     * @return The hash code.
+     */
     @Override
     public int hashCode() {
         return Objects.hash(this.id);

@@ -6,6 +6,11 @@ import server.model.CodexNaturalis;
 import server.model.utils.card.Card;
 import server.model.utils.card.GameCard;
 
+/**
+ * Represents a mission where points are earned based on card positions and types.
+ * This mission requires specific cards to be in specific positions relative to a middle card.
+ * Points are awarded if the required cards are found in the correct positions and have the correct types.
+ */
 @SuppressWarnings("SpellCheckingInspection")
 public class HardPositionMission extends Mission {
     /**
@@ -70,6 +75,12 @@ public class HardPositionMission extends Mission {
         this.secondRequirementPosition = secondRequirementPosition;
     }
 
+    /**
+     * Deserializes a JSON string to a HardPositionMission object.
+     *
+     * @param json The JSON string to deserialize.
+     * @return The deserialized HardPositionMission object.
+     */
     public static HardPositionMission deserialize(String json) {
         Gson gson = new Gson();
         return gson.fromJson(json, HardPositionMission.class);
@@ -96,6 +107,4 @@ public class HardPositionMission extends Mission {
         }
         return missionPoints;
     }
-
-
 }
