@@ -292,7 +292,7 @@ public class GameController {
     // Draw a card
     public void drawCard(GameCard card, @NotNull ArrayList<GameCard> deck) { // There will be GameController.get for the deck in the caller
         //// IF you draw from one of the flipped cards => the Board draws one from the deck it flips it and places it on the same spot
-        if (deck.getFirst().getFlipped()) {
+        if (card.getFlipped()) {
             card.flip();
             currentPlayer.drawCard(card);
             deck.remove(card);

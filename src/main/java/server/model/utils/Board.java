@@ -186,14 +186,23 @@ public class Board {
         return gson.fromJson(json, Board.class);
     }
 
+    /**
+     * Removes the first objective card from the objective deck.
+     */
     public void removeFirstObjective() {
         this.objectiveDeck.removeFirst();
     }
 
+    /**
+     * Removes the first gold card from the gold deck.
+     */
     public void removeFirstGold() {
         this.goldDeck.removeFirst();
     }
 
+    /**
+     * Removes the first resource card from the resource deck.
+     */
     public void removeFirstResource() {
         this.resourceDeck.removeFirst();
     }
