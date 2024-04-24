@@ -23,8 +23,8 @@ Legend:
 |----------------|--------|
 | UML            | 🟢     | 
 | Network        | 🟢     |  
-| Model          | 🟡     |  
-| Controller     | 🔴     |
+| Model          | 🟢     |  
+| Controller     | 🟡     |
 | CLI            | 🔴     |
 | GUI            | 🟡     |
 | Persistence    | 🔴     |
