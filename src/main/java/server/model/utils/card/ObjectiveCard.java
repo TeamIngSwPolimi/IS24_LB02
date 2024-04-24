@@ -3,6 +3,7 @@ package server.model.utils.card;
 import org.jetbrains.annotations.NotNull;
 import server.model.utils.mission.ObjectMission;
 import server.model.utils.mission.SimplePositionMission;
+import server.model.utils.mission.HardPositionMission;
 import server.model.utils.mission.StaticMission;
 import com.google.gson.Gson;
 
@@ -33,6 +34,10 @@ public class ObjectiveCard extends Card {
             }
             case 'p': {
                 this.mission = (SimplePositionMission) missionSearch(missionId);
+                break;
+            }
+            case 'h': {
+                this.mission = (HardPositionMission) missionSearch(missionId);
                 break;
             }
         }
