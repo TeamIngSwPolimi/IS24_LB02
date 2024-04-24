@@ -1,101 +1,162 @@
 package client.view;
 
+@SuppressWarnings("SpellCheckingInspection")
 public class CLI implements View {
     // private List<String> chatMessages = new ArrayList<>();
  /*
  
- // CARD
-╔═══╤═════════════════╤═══╗
-║ W │                 │ L ║
-╟───┘                 └───╢
-║        ◄  mr  ►         ║ // m = Mushroom && r = Resource
-╟───┐                 ┌───╢
-║ B │                 │ M ║
-╚═══╧═════════════════╧═══╝
-
-//  TL corner with resource         //  TR corner with resource
-"╔═══╤════════"           +         "═════════╤═══╗"
-"║ " + res + " │        " + "        │ " + res +" ║"
-"╟───┘        "           +         "         └───╢
-
-//  TL void corner                  //  TR void corner
-"╔════════════"           +         "═════════════╗"
-
-// Void Line
-"║            "           +         "             ║"
-
-// Middle
-"║        ◄  " + id[0]   +   od[1] + "  ►         ║"
-
-
-
-//  BL corner with resource         //  BR corner with resource
-"╟───┐        "           +         "         ┌───╢"
-"║ " + res + " │        " + "        │ " + res +" ║"
-"╚═══╧════════"           +         "═════════╧═══╝"
-
-// BL void corner                   // BR void corner
-"╚════════════"           +         "═════════════╝"
-
+ // CARD HORIZONTAL
+╔═══╤═══════════════════╤═══╗
+║ W │                   │ L ║
+╟───┘                   └───╢
+║         ◄  m r  ►         ║ // m = Mushroom && r = Resource
+╟───┐                   ┌───╢
+║ B │                   │ M ║
+╚═══╧═══════════════════╧═══╝
 
 // INTERSECTION TR
-                      ╔═══╤═════════════════╤═══╗
-                      ║ W │                 │ L ║
-                      ╟───┘                 └───╢
-                      ║        ◄  mr  ►         ║
-╔═══╤═════════════════╟───┐                 ┌───╢
-║ W │                 ║ B │                 │ M ║
-╟───┘                 ╚═══╧═════════════════╧═══╝
-║        ◄  mr  ►         ║
-╟───┐                 ┌───╢
-║ B │                 │ M ║
-╚═══╧═════════════════╧═══╝
+                        ╔═══╤═══════════════════╤═══╗
+                        ║ W │                   │ L ║
+                        ╟───┘                   └───╢
+                        ║         ◄  m r  ►         ║
+╔═══╤═══════════════════╟───┐                   ┌───╢
+║ W │                   ║ B │                   │ M ║
+╟───┘                   ╚═══╧═══════════════════╧═══╝
+║         ◄  m r  ►         ║
+╟───┐                   ┌───╢
+║ B │                   │ M ║
+╚═══╧═══════════════════╧═══╝
 // WIP
 
 
 // INTERSECTION TL
-╔═══╤═════════════════╤═══╗
-║ W │                 │ L ║
-╟───┘                 └───╢
-║        ◄  mr  ►         ║
-╟───┐                 ┌───╢═════════════════╤═══╗
-║ B │                 │ M ║                 │ L ║
-╚═══╧═════════════════╧═══╝                 └───╢
-                      ║        ◄  mr  ►         ║
-                      ╟───┐                 ┌───╢
-                      ║ B │                 │ M ║
-                      ╚═══╧═════════════════╧═══╝
+╔═══╤═══════════════════╤═══╗
+║ W │                   │ L ║
+╟───┘                   └───╢
+║         ◄  m r  ►         ║
+╟───┐                   ┌───╢═══════════════════╤═══╗
+║ B │                   │ M ║                   │ L ║
+╚═══╧═══════════════════╧═══╝                   └───╢
+                        ║         ◄  m r  ►         ║
+                        ╟───┐                   ┌───╢
+                        ║ B │                   │ M ║
+                        ╚═══╧═══════════════════╧═══╝
 // WIP
 
 // INTERSECTION BR
-╔═══╤═════════════════╤═══╗
-║ W │                 │ L ║
-╟───┘                 └───╢
-║        ◄  mr  ►         ║
-╟───┐                 ╔═══╤═════════════════╤═══╗
-║ B │                 ║ W │                 │ L ║
-╚═══╧═════════════════╟───┘                 └───╢
-                      ║        ◄  mr  ►         ║
-                      ╟───┐                 ┌───╢
-                      ║ B │                 │ M ║
-                      ╚═══╧═════════════════╧═══╝
+╔═══╤═══════════════════╤═══╗
+║ W │                   │ L ║
+╟───┘                   └───╢
+║         ◄  m r  ►         ║
+╟───┐                   ╔═══╤═══════════════════╤═══╗
+║ B │                   ║ W │                   │ L ║
+╚═══╧═══════════════════╟───┘                   └───╢
+                        ║         ◄  m r  ►         ║
+                        ╟───┐                   ┌───╢
+                        ║ B │                   │ M ║
+                        ╚═══╧═══════════════════╧═══╝
 // WIP
 
 // INTERSECTION BL
-                      ╔═══╤═════════════════╤═══╗
-                      ║ W │                 │ L ║
-                      ╟───┘                 └───╢
-                      ║        ◄  mr  ►         ║
-╔═══╤═════════════════╤═══╗                 ┌───╢
-║ W │                 │ L ║                 │ M ║
-╟───┘                 └───╢═════════════════╧═══╝
-║        ◄  mr  ►         ║
-╟───┐                 ┌───╢
-║ B │                 │ M ║
-╚═══╧═════════════════╧═══╝
+                        ╔═══╤═══════════════════╤═══╗
+                        ║ W │                   │ L ║
+                        ╟───┘                   └───╢
+                        ║         ◄  m r  ►         ║
+╔═══╤═══════════════════╤═══╗                   ┌───╢
+║ W │                   │ L ║                   │ M ║
+╟───┘                   └───╢═══════════════════╧═══╝
+║         ◄  m r  ►         ║
+╟───┐                   ┌───╢
+║ B │                   │ M ║
+╚═══╧═══════════════════╧═══╝
 // WIP
 
+
+
+// CARD VERTICAL
+
+╔═══╤═══════╤═══╗
+║ W │       │ L ║
+╟───┘       └───╢
+║               ║
+║               ║
+║   ◄  m g  ►   ║ // m = Mushroom && r = Resource
+║               ║
+║               ║
+╟───┐       ┌───╢
+║ B │ MMMMM │ M ║
+╚═══╧═══════╧═══╝
+╔═══╤═══════╤═══╗
+║ W │       │ L ║
+╟───┘       └───╢
+║               ║
+║               ║
+║   ◄  m g  ►   ║ // m = Mushroom && r = Resource
+║               ║
+║               ║
+╟───┐       ┌───╢
+║ B │ MM MM │ M ║
+╚═══╧═══════╧═══╝
+╔═══╤═══════╤═══╗
+║ W │       │ L ║
+╟───┘       └───╢
+║               ║
+║               ║
+║   ◄  m g  ►   ║ // m = Mushroom && r = Resource
+║               ║
+║               ║
+╟───┐       ┌───╢
+║ B │  MMM  │ M ║
+╚═══╧═══════╧═══╝
 */
+
+
     public CLI() {
+    }
+
+    public static void launch() {
+        System.out.println();
+
+        String[] cornerHorizontalNonVoidTL = {
+                "╔═══╤═════════",
+                "║ R │         ",
+                "╟───┘         "};
+        String cornerHorizontalVoidTL =
+                "╔═════════════";
+
+        String[] cornerHorizontalNonVoidTR = {
+                "══════════╤═══╗",
+                "          │ R ║",
+                "          └───╢"};
+        String cornerHorizontalVoidTR =
+                "══════════════╗";
+
+        String[] cornerHorizontalNonVoidBL = {
+                "╟───┐         ",
+                "║ R │         ",
+                "╚═══╧═════════"};
+        String cornerHorizontalVoidBL =
+                "╚══════════════";
+
+        String[] cornerHorizontalNonVoidBR = {
+                "          ┌───╢",
+                "          │ R ║",
+                "══════════╧═══╝"};
+        String cornerHorizontalVoidBR =
+                "══════════════╝";
+
+        String leftVoid = "║              ";
+        String rightVoid = "              ║";
+        String middleHorizontal = "║         ◄  I D  ►         ║";
+
+        for (int i = 0; i < 3; i++) {
+            System.out.print(cornerHorizontalNonVoidTL[i]);
+            System.out.println(cornerHorizontalNonVoidTR[i]);
+        }
+        System.out.println(middleHorizontal);
+        for (int i = 0; i < 3; i++) {
+            System.out.print(cornerHorizontalNonVoidBL[i]);
+            System.out.println(cornerHorizontalNonVoidBR[i]);
+        }
     }
 }
