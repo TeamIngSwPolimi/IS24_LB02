@@ -82,5 +82,3 @@ public class GameViewController extends GUIApplication {
     }
 
 }
-
-
