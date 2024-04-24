@@ -98,4 +98,8 @@ public class CLI implements View {
 */
     public CLI() {
     }
+
+    public static void launch() {
+        System.out.println("SOOOS");
+    }
 }

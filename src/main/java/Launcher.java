@@ -1,5 +1,6 @@
 import client.Client;
 import server.Server;
+import client.view.CLI;
 
 import java.util.Scanner;
 
@@ -15,6 +16,7 @@ public class Launcher {
             Client.launch("GUI", args); //start client on GUI mode
         } else if(mode.equalsIgnoreCase("CLI")) {
             //start client on CLI mode
+            CLI.launch();
         }
     }
 }
