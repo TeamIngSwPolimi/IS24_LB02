@@ -153,6 +153,10 @@ public class GameCard extends Card {
         return type;
     }
 
+    public String getTLCorner() {
+        return this.corners[0];
+    }
+
     /**
      * Sets the top-left corner of the card.
      *
@@ -160,6 +164,10 @@ public class GameCard extends Card {
      */
     public void setTLCorner(String cardId) {
         this.corners[0] = cardId;
+    }
+
+    public String getTRCorner() {
+        return this.corners[1];
     }
 
     /**
@@ -171,6 +179,10 @@ public class GameCard extends Card {
         this.corners[1] = cardId;
     }
 
+    public String getBLCorner() {
+        return this.corners[2];
+    }
+
     /**
      * Sets the bottom-left corner of the card.
      *
@@ -178,6 +190,10 @@ public class GameCard extends Card {
      */
     public void setBLCorner(String cardId) {
         this.corners[2] = cardId;
+    }
+
+    public String getBRCorner() {
+        return this.corners[3];
     }
 
     /**
