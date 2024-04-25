@@ -1,6 +1,9 @@
 package client;
 
 import client.view.GUI.GUIApplication;
+import client.view.CLIapplication;
+import client.view.GUI.GUIinterface;
+import client.view.GUI.PlayGameController;
 import javafx.application.Application;
 import javafx.stage.Stage;
 import server.ConnectionUtil;
@@ -56,11 +59,6 @@ public class Client implements Runnable
                     ping = true;
                     sendMessage("PONG");
                     break;
-                case "OK":
-                    System.out.println("join lobby");
-                    sendMessage("JOINLOBBY");
-                    sendMessage("tommy");
-                    break;
                 case "CLOSE":
                     disconnection = true;
                     System.out.println("server closed");
@@ -72,18 +70,22 @@ public class Client implements Runnable
     public static void launch(String mode, String[] args)
     {
         ConnectionUtil conn = new ConnectionUtil();
-        if(Objects.equals(mode, "GUI")) {
-            GUIApplication.main(args);
-        } else {
-            //CLIApplication.main(args)
-        }
+        Client client;
         try {
             Socket socket = new Socket(conn.host, conn.port);
-            Client client = new Client(socket);
+            client = new Client(socket);
             Thread thread = new Thread(client);
             thread.start();
         } catch(IOException e) {
             throw new RuntimeException(e);
+        }
+        if(Objects.equals(mode, "GUI")) {
+            GUIApplication.setGUIClient(client);
+            GUIinterface playGameController = new PlayGameController();
+            GUIApplication.setController(playGameController);
+            GUIApplication.main(args);
+        } else {
+            CLIapplication.launch();
         }
     }
 
@@ -95,7 +97,7 @@ public class Client implements Runnable
         timer.schedule(new TimerTask() {
             @Override
             public void run() {
-                if(ping == true) {
+                if(ping) {
                     ping = false;
                 } else {
                     System.out.println("Server closed");

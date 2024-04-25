@@ -1,6 +1,6 @@
 package client.view;
 
-public class CLI implements View {
+public class CLIapplication implements View {
     // private List<String> chatMessages = new ArrayList<>();
  /*
  
@@ -96,7 +96,7 @@ public class CLI implements View {
 // WIP
 
 */
-    public CLI() {
+    public CLIapplication() {
     }
 
     public static void launch() {
