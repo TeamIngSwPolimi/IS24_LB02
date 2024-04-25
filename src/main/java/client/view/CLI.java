@@ -321,13 +321,13 @@ public class CLI implements View {
     }
 
     // Order Cards by position (From Top to Bottom)
-    @Override
-    public void sortCardsField(ArrayList<GameCard> field) {
+    private void sortCardsField(ArrayList<GameCard> field) {
 
     }
 
     // Draw player's CodexNaturalis
-    public void drawCodexNaturalis() {
+    private void drawCodexNaturalis() {
+        // ArrayList<GameCard> field = sortCardsField();
     }
 
     private static void printFileContent(String fileName) {

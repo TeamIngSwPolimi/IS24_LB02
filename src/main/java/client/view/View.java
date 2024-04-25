@@ -9,8 +9,5 @@ import java.util.ArrayList;
  */
 public interface View {
 
-    public default void sortCardsField(ArrayList<GameCard> field) {
-    }
-
 
 }
