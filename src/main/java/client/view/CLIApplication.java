@@ -1,7 +1,6 @@
 package client.view;
 
 
-import client.view.View;
 import server.model.utils.card.GameCard;
 
 import java.util.ArrayList;
@@ -10,7 +9,7 @@ import java.io.FileReader;
 import java.io.IOException;
 
 @SuppressWarnings("SpellCheckingInspection")
-public class CLI implements View {
+public class CLIApplication implements View {
 
 /*
 //// CARD VERTICAL
@@ -223,7 +222,7 @@ public class CLI implements View {
 */
 
 
-    public CLI() {
+    public CLIApplication() {
     }
 
     public static void launch() {
