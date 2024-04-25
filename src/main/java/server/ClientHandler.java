@@ -56,7 +56,6 @@ public class ClientHandler implements Runnable {
                     break;
                 case "PONG":
                     pong=true;
-                    sendMessage("OK");
                     break;
                 case "JOINLOBBY":
                     String username = "";
@@ -79,7 +78,7 @@ public class ClientHandler implements Runnable {
                         break;
                     }
                     System.out.println(this.player.getUsername() + " join lobby");
-                    System.out.println(lobby.getNumOfPlayes());
+                    //System.out.println(lobby.getNumOfPlayes());
                     break;
                 case "CLOSE":
                     disconnection = true;
