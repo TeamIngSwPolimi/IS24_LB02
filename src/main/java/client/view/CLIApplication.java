@@ -297,7 +297,7 @@ public class CLIApplication implements View {
                 "              ║═════════"};
 
         System.out.println();
-        //  printFileContent("src/main/resources/CLI/CLIStartingPage.txt");
+        //  printFileContent("src/main/resources/CLI/starting_page.txt");
         for (int i = 0; i < 3; i++) {
             System.out.print(cornerHorizontalNonVoidTL[i]);
             System.out.println(cornerHorizontalNonVoidTR[i]);
