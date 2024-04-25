@@ -1,5 +1,4 @@
 import client.Client;
-import client.view.CLIApplication;
 import server.Server;
 
 import java.util.Scanner;
@@ -10,13 +9,12 @@ public class Launcher {
         System.out.print("Mode: ");
         String mode = scanner.next();
         scanner.close();
-        if (mode.equalsIgnoreCase("server")) {
+        if(mode.equalsIgnoreCase("server")){
             Server.launch();
-        } else if (mode.equalsIgnoreCase("GUI")) {
+        }else if(mode.equalsIgnoreCase("GUI")){
             Client.launch("GUI", args); //start client on GUI mode
-        } else if (mode.equalsIgnoreCase("cli")) {
-            //start client on CLI mode
-            CLIApplication.launch();
+        } else if(mode.equalsIgnoreCase("CLI")) {
+            Client.launch("CLI", args); //start client on CLI mode
         }
     }
 }
