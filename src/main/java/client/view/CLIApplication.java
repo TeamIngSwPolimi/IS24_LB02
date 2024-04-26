@@ -13,235 +13,211 @@ import java.io.IOException;
 @SuppressWarnings("SpellCheckingInspection")
 public class CLIApplication implements View {
     /*
-    ////// CARD VERTICAL
+    ////// CARD
     // BACK GAMECARD
+    ╔═══╤═════╤═══╗
+    ║   │     │   ║
+    ╟───┘     └───╢
+    ║     m¦g     ║ // m = Mushroom && g = Gold
+    ╟───┐     ┌───╢
+    ║   │     │   ║
+    ╚═══╧═════╧═══╝
     //// RESOURCE CARD
-    ╔═══╤═══════╤═══╗
-    ║   │       │   ║
-    ╟───┘       └───╢
-    ║               ║
-    ║               ║
-    ║   ◄  m r  ►   ║ // m = Mushroom && r = Resource
-    ║               ║
-    ║               ║
-    ╟───┐       ┌───╢
-    ║   │       │   ║
-    ╚═══╧═══════╧═══╝
-    //// RESOURCE CARD
-    ╔═══╤═══════╤═══╗
-    ║ W │       │ L ║
-    ╟───┘       └───╢
-    ║               ║
-    ║               ║
-    ║   ◄  m r  ►   ║ // m = Mushroom && r = Resource
-    ║               ║
-    ║               ║
-    ╟───┐       ┌───╢
-    ║ B │       │ M ║
-    ╚═══╧═══════╧═══╝
+    ╔═══╤═════╤═══╗
+    ║ W │     │ L ║
+    ╟───┘     └───╢
+    ║ x:0 m¦g y:1 ║ // m = Mushroom && g = Gold
+    ╟───┐     ┌───╢
+    ║ B │     │ M ║
+    ╚═══╧═════╧═══╝
 
     //// GOLD CARD
-    // private static Missions
-    ╔═══╤═══════╤═══╗
-    ║ W │   5   │ L ║
-    ╟───┘       └───╢
-    ║               ║
-    ║               ║
-    ║   ◄  m g  ►   ║ // m = Mushroom && g = Gold
-    ║               ║
-    ║               ║
-    ╟───┐       ┌───╢
-    ║ B │ MMMMM │ M ║
-    ╚═══╧═══════╧═══╝
-    ╔═══╤═══════╤═══╗
-    ║ W │   3   │ L ║
-    ╟───┘       └───╢
-    ║               ║
-    ║               ║
-    ║   ◄  m g  ►   ║ // m = Mushroom && g = Gold
-    ║               ║
-    ║               ║
-    ╟───┐       ┌───╢
-    ║ B │  MMM  │ M ║
-    ╚═══╧═══════╧═══╝
+    // Static Missions
+    ╔═══╤═════╤═══╗
+    ║ W │  5  │ L ║
+    ╟───┘     └───╢
+    ║ x:0 m¦g y:1 ║ // m = Mushroom && g = Gold
+    ╟───┐     ┌───╢
+    ║ B │MMMMM│ M ║
+    ╚═══╧═════╧═══╝
+
+    ╔═══╤═════╤═══╗
+    ║ W │  3  │ L ║
+    ╟───┘     └───╢
+    ║ x:0 m¦g y:1 ║ // m = Mushroom && g = Gold
+    ╟───┐     ┌───╢
+    ║ B │ MMM │ M ║
+    ╚═══╧═════╧═══╝
+
     // Simple Positional Missions
-    ╔═══╤═══════╤═══╗
-    ║ W │  2x©  │ L ║
-    ╟───┘       └───╢
-    ║               ║
-    ║               ║
-    ║   ◄  m g  ►   ║ // m = Mushroom && g = Gold
-    ║               ║
-    ║               ║
-    ╟───┐       ┌───╢
-    ║ B │ MM MM │ M ║
-    ╚═══╧═══════╧═══╝
+    ╔═══╤═════╤═══╗
+    ║ W │ 2x© │ L ║
+    ╟───┘     └───╢
+    ║ x:0 m¦g y:1 ║ // m = Mushroom && g = Gold
+    ╟───┐     ┌───╢
+    ║ B │MM MM│ M ║
+    ╚═══╧═════╧═══╝
+
     // Object Missions
-    ╔═══╤═══════╤═══╗
-    ║ W │  1xQ  │ L ║
-    ╟───┘       └───╢
-    ║               ║
-    ║               ║
-    ║   ◄  b g  ►   ║ // b = Butterfly && g = Gold
-    ║               ║
-    ║               ║
-    ╟───┐       ┌───╢
-    ║ B │  BBL  │ M ║
-    ╚═══╧═══════╧═══╝
+    ╔═══╤═════╤═══╗
+    ║ W │ 1xQ │ L ║
+    ╟───┘     └───╢
+    ║ x:0 m¦g y:1 ║ // m = Mushroom && g = Gold
+    ╟───┐     ┌───╢
+    ║ B │ BBL │ M ║
+    ╚═══╧═════╧═══╝
 
     //// OBJECTIVE CARD
     // BACK OBJECTIVE
-    ╔═══════════════╗
-    ║               ║
-    ╟               ║
-    ║               ║
-    ║               ║
-    ║   ◄   o   ►   ║ // o = Objective
-    ║               ║
-    ║               ║
-    ║               ║
-    ║               ║
-    ╚═══════════════╝
-    // private static Missions
-    ╔═══════════════╗
-    ║       2       ║
-    ║               ║
-    ║               ║
-    ║               ║
-    ║    ◄  o  ►    ║ // o = Objective
-    ║               ║
-    ║               ║
-    ║               ║
-    ║      MMM      ║
-    ╚═══════════════╝
+    ╔═════════════╗
+    ║             ║
+    ║  ◄   o   ►  ║ // o = Objective
+    ║             ║
+    ║             ║
+    ║             ║
+    ╚═════════════╝
+    // Static Missions
+    ╔═════════════╗
+    ║      2      ║
+    ║   ◄  o  ►   ║ // o = Objective
+    ║             ║
+    ║     MMM     ║
+    ║             ║
+    ╚═════════════╝
     // Hard Positional Missions
-    ╔═══════════════╗
-    ║       3       ║
-    ║               ║
-    ║               ║
-    ║               ║
-    ║    ◄  o  ►    ║ // o = Objective
-    ║               ║
-    ║         M     ║
-    ║       W       ║
-    ║       W       ║
-    ╚═══════════════╝
+    ╔═════════════╗
+    ║      3      ║
+    ║   ◄  o  ►   ║ // o = Objective
+    ║        M    ║
+    ║      W      ║
+    ║      W      ║
+    ╚═════════════╝
 
-    ////// CARD HORIZONTAL
-    //// BACK GAME CARD
-    ╔═══╤═══════════════════╤═══╗
-    ║   │                   │   ║
-    ╟───┘                   └───╢
-    ║         ◄  m r  ►         ║ // m = Mushroom && r = Resource
-    ╟───┐                   ┌───╢
-    ║   │                   │   ║
-    ╚═══╧═══════════════════╧═══╝
 
-     // RESOURCE CARD
-    ╔═══╤═══════════════════╤═══╗
-    ║ W │                   │ L ║
-    ╟───┘                   └───╢
-    ║         ◄  m r  ►         ║ // m = Mushroom && r = Resource
-    ╟───┐                   ┌───╢
-    ║ B │                   │ M ║
-    ╚═══╧═══════════════════╧═══╝
-
-    //// GOLD CARD
-    // private static Missions
-    ╔═══╤═══════════════════╤═══╗
-    ║ W │         5         │ L ║
-    ╟───┘                   └───╢
-    ║         ◄  m g  ►         ║ // m = Mushroom && g = Gold
-    ╟───┐                   ┌───╢
-    ║ B │       MMMMM       │ M ║
-    ╚═══╧═══════════════════╧═══╝
-    ╔═══╤═══════════════════╤═══╗
-    ║ W │         3         │ L ║
-    ╟───┘                   └───╢
-    ║         ◄  m g  ►         ║ // m = Mushroom && g = Gold
-    ╟───┐                   ┌───╢
-    ║ B │        MMM        │ M ║
-    ╚═══╧═══════════════════╧═══╝
-    // Simple Positional Missions
-    ╔═══╤═══════════════════╤═══╗
-    ║ W │        2x©        │ L ║
-    ╟───┘                   └───╢
-    ║         ◄  m g  ►         ║ // m = Mushroom && g = Gold
-    ╟───┐                   ┌───╢
-    ║ B │       MM MM       │ M ║
-    ╚═══╧═══════════════════╧═══╝
-    // Object Missions
-    ╔═══╤═══════════════════╤═══╗
-    ║ W │        1xQ        │ L ║
-    ╟───┘                   └───╢
-    ║         ◄  b g  ►         ║ // b = Butterfly && g = Gold
-    ╟───┐                   ┌───╢
-    ║ B │        BBL        │ M ║
-    ╚═══╧═══════════════════╧═══╝
-
-    // INTERSECTION TL
-    ╔═══╤═══════════════════╤═══╗
-    ║ W │                   │ L ║
-    ╟───┘                   └───╢
-    ║         ◄  m r  ►         ║
-    ╟───┐                   ┌───╢═══════════════════╤═══╗
-    ║ B │                   │ M ║                   │ L ║
-    ╚═══╧═══════════════════╧═══╝                   └───╢
-                            ║         ◄  m r  ►         ║
-                            ╟───┐                   ┌───╢
-                            ║ B │                   │ M ║
-                            ╚═══╧═══════════════════╧═══╝
+    //// INTERSECTION TL
+    ╔═══╤═════╤═══╗
+    ║ W │ 1xQ │ L ║
+    ╟───┘     └───╢
+    ║ x:0 m¦g y:1 ║
+    ╟───┐     ┌───╢═════╤═══╗
+    ║ B │ BBL │ M ║ 1xQ │ L ║
+    ╚═══╧═════╧═══╝     └───╢
+              ║ x:1 m¦g y:0 ║
+              ╟───┐     ┌───╢
+              ║ B │ BBL │ M ║
+              ╚═══╧═════╧═══╝
 
     // INTERSECTION TR
-                            ╔═══╤═══════════════════╤═══╗
-                            ║ W │                   │ L ║
-                            ╟───┘                   └───╢
-                            ║         ◄  m r  ►         ║
-    ╔═══╤═══════════════════╟───┐                   ┌───╢
-    ║ W │                   ║ B │                   │ M ║
-    ╟───┘                   ╚═══╧═══════════════════╧═══╝
-    ║         ◄  m r  ►         ║
-    ╟───┐                   ┌───╢
-    ║ B │                   │ M ║
-    ╚═══╧═══════════════════╧═══╝
+              ╔═══╤═════╤═══╗
+              ║ W │ 1xQ │ L ║
+              ╟───┘     └───╢
+              ║ x:0 m¦g y:1 ║
+    ╔═══╤═════╤═══╗     ┌───╢
+    ║ W │ 1xQ │ L ║ BBL │ M ║
+    ╟───┘     └───╢═════╧═══╝
+    ║ x:0 m¦g y:1 ║
+    ╟───┐     ┌───╢
+    ║ B │ BBL │ M ║
+    ╚═══╧═════╧═══╝
 
     // INTERSECTION BL
-                            ╔═══╤═══════════════════╤═══╗
-                            ║ W │                   │ L ║
-                            ╟───┘                   └───╢
-                            ║         ◄  m r  ►         ║
-    ╔═══╤═══════════════════╤═══╗                   ┌───╢
-    ║ W │                   │ L ║                   │ M ║
-    ╟───┘                   └───╢═══════════════════╧═══╝
-    ║         ◄  m r  ►         ║
-    ╟───┐                   ┌───╢
-    ║ B │                   │ M ║
-    ╚═══╧═══════════════════╧═══╝
+              ╔═══╤═════╤═══╗
+              ║ W │ 1xQ │ L ║
+              ╟───┘     └───╢
+              ║ x:0 m¦g y:1 ║
+    ╔═══╤═════╟───┐     ┌───╢
+    ║ W │ 1xQ ║ B │ BBL │ M ║
+    ╟───┘     ╚═══╧═════╧═══╝
+    ║ x:0 m¦g y:1 ║
+    ╟───┐     ┌───╢
+    ║ B │ BBL │ M ║
+    ╚═══╧═════╧═══╝
 
     // INTERSECTION BR
-    ╔═══╤═══════════════════╤═══╗
-    ║ W │                   │ L ║
-    ╟───┘                   └───╢
-    ║         ◄  m r  ►         ║
-    ╟───┐                   ╔═══╤═══════════════════╤═══╗
-    ║ B │                   ║ W │                   │ L ║
-    ╚═══╧═══════════════════╟───┘                   └───╢
-                            ║         ◄  m r  ►         ║
-                            ╟───┐                   ┌───╢
-                            ║ B │                   │ M ║
-                            ╚═══╧═══════════════════╧═══╝
+    ╔═══╤═════╤═══╗
+    ║ W │ 1xQ │ L ║
+    ╟───┘     └───╢
+    ║ x:0 m¦g y:1 ║
+    ╟───┐     ╔═══╤═════╤═══╗
+    ║ B │ BBL ║ W │ 1xQ │ L ║
+    ╚═══╧═════╟───┘     └───╢
+              ║ x:1 m¦g y:0 ║
+              ╟───┐     ┌───╢
+              ║ B │ BBL │ M ║
+              ╚═══╧═════╧═══╝
     */
-
+    String[] cornerNotNullTL = {
+            "╔═══╤══",
+            "║ R │  ",
+            "╟───┘  "};
+    String[] cornerNullTL = {
+            "╔══════",
+            "║      ",
+            "║      "};
+    String[] cornerNotNullTR = {
+            "═══╤═══╗",
+            "P  │ R ║",
+            "   └───╢"};
+    String[] cornerNullTR = {
+            "═══════╗",
+            "P      ║",
+            "       ║"};
+    String[] cornerNotNullBL = {
+            "╟───┐  ",
+            "║ R │  ",
+            "╚═══╧══"};
+    String[] cornerNullBL = {
+            "║      ",
+            "║      ",
+            "╚══════"};
+    String[] cornerNotNullBR = {
+            "   ┌───╢",
+            "M  │ R ║",
+            "═══╧═══╝"};
+    String[] cornerNullBR = {
+            "       ║",
+            "M      ║",
+            "═══════╝"};
+    String[] objectiveCard = {
+            "╔═════════════╗",
+            "║      P      ║",
+            "║   ◄  o  ►   ║",
+            "║      T      ║",
+            "║      M      ║",
+            "║      B      ║",
+            "╚═════════════╝"};
+    String[] intersectionTL = {
+            "═════════",
+            "         ",
+            "         "};
+    String[] intersectionTR = {
+            "══════════",
+            "P         ",
+            "          "};
+    String[] intersectionBL = {
+            "         ",
+            "         ",
+            "═════════"};
+    String[] intersectionBR = {
+            "          ",
+            "M         ",
+            "══════════"};
+    String nullNoCard = "               ";
 
     // private static List<String> chatMessages = new ArrayList<>();
-
-
     public CLIApplication() {
     }
 
     public static void launch() {
         //  printFileContent("src/main/resources/CLI/starting_page.txt");
-        // GET THE USERNAME
+        // PLAY + USERNAME
+
+        //// IF "QUIT" anytime => player disconnects
+        //// IF MASTER => QUIT/STOP will stop the game
+
+        //// IF SAVE anytime => will create a JSON with the state of the game
+
+        //// IF GUI anytime => will open the GUI and load the game as it is now
 
         ////// IF this is the first User => send lobby creator message
 
@@ -269,60 +245,6 @@ public class CLIApplication implements View {
 
     // Draw CodexNaturalis
     private @NotNull ArrayList<StringBuilder> drawCodexNaturalis(ArrayList<GameCard> field) {
-
-        String[] cornerHorizontalNotNullTL = {
-                "╔═══╤═════════",
-                "║ R │         ",
-                "╟───┘         "};
-        String[] cornerHorizontalNullTL = {
-                "╔═════════════",
-                "║             ",
-                "║             "};
-
-        String[] cornerHorizontalNotNullTR = {
-                "══════════╤═══╗",
-                "P         │ R ║",
-                "          └───╢"};
-        String[] cornerHorizontalNullTR = {
-                "══════════════╗",
-                "              ║",
-                "              ║"};
-
-        String[] cornerHorizontalNotNullBL = {
-                "╟───┐         ",
-                "║ R │         ",
-                "╚═══╧═════════"};
-        String[] cornerHorizontalNullBL = {
-                "║             ",
-                "║             ",
-                "╚═════════════"};
-
-        String[] cornerHorizontalNotNullBR = {
-                "          ┌───╢",
-                "M         │ R ║",
-                "══════════╧═══╝"};
-        String[] cornerHorizontalNullBR = {
-                "              ║",
-                "              ║",
-                "══════════════╝"};
-
-        String[] intersectionTL = {
-                "═════════",
-                "         ",
-                "         "};
-        String[] intersectionTR = {
-                "══════════",
-                "P         ",
-                "          "};
-        String[] intersectionBL = {
-                "         ",
-                "         ",
-                "═════════"};
-        String[] intersectionBR = {
-                "          ",
-                "M         ",
-                "══════════"};
-
         ArrayList<GameCard> orderedField = sortCardsField(field);
         int maxX = 0;
         int minX = 0;
@@ -340,7 +262,7 @@ public class CLIApplication implements View {
             for (int printIndex = 0; printIndex < 3; printIndex++) {
                 printingRow = new StringBuilder();
                 for (int placingIndex = minX, cardIndex = fieldIndex; cardIndex <= maxX && orderedField.get(cardIndex).getY() != row; cardIndex++, placingIndex++) { // Check if <= needed or < better
-                    toString(orderedField, orderedField.get(cardIndex).getTLCorner(), orderedField.get(cardIndex).getTRCorner(), printingRow, printIndex, placingIndex, cardIndex, cornerHorizontalNullTL, cornerHorizontalNotNullTL, intersectionTL, intersectionTR, cornerHorizontalNullTR, cornerHorizontalNotNullTR);
+                    toString(orderedField, orderedField.get(cardIndex).getTLCorner(), orderedField.get(cardIndex).getTRCorner(), printingRow, printIndex, placingIndex, cardIndex, cornerNullTL, cornerNotNullTL, intersectionTL, intersectionTR, cornerNullTR, cornerNotNullTR);
                     row = orderedField.get(cardIndex).getY();
                     heightDifference = cardIndex - fieldIndex;
                 }
@@ -351,7 +273,10 @@ public class CLIApplication implements View {
             // Middle
             printingRow = new StringBuilder();
             for (int placingIndex = minX, cardIndex = fieldIndex; cardIndex <= maxX && orderedField.get(cardIndex).getY() != row; cardIndex++, placingIndex++) { // Check if <= needed or < better
-                printingField.add(new StringBuilder(STR."║         ◄  \{field.get(cardIndex).getId().charAt(0)} \{field.get(cardIndex).getId().charAt(1)}  ►         ║"));
+                if (field.get(cardIndex).getId().length() == 2)
+                    printingField.add(new StringBuilder(STR."║ x:\{field.get(cardIndex).getX()}  \{field.get(cardIndex).getId().charAt(0)}  y:\{field.get(cardIndex).getY()} ║"));
+                else
+                    printingField.add(new StringBuilder(STR."║ x:\{field.get(cardIndex).getX()} \{field.get(cardIndex).getId().charAt(0)}¦\{field.get(cardIndex).getId().charAt(1)} y:\{field.get(cardIndex).getY()} ║"));
                 row = orderedField.get(cardIndex).getY();
                 heightDifference = cardIndex - fieldIndex;
             }
@@ -362,7 +287,7 @@ public class CLIApplication implements View {
             for (int printIndex = 0; printIndex < 3; printIndex++) {
                 printingRow = new StringBuilder();
                 for (int placingIndex = minX, cardIndex = fieldIndex; cardIndex <= maxX && orderedField.get(cardIndex).getY() != row; cardIndex++, placingIndex++) { // Check if <= needed or < better
-                    toString(orderedField, orderedField.get(cardIndex).getBLCorner(), orderedField.get(cardIndex).getBRCorner(), printingRow, printIndex, placingIndex, cardIndex, cornerHorizontalNullBL, cornerHorizontalNotNullBL, intersectionBL, intersectionBR, cornerHorizontalNullBR, cornerHorizontalNotNullBR);
+                    toString(orderedField, orderedField.get(cardIndex).getBLCorner(), orderedField.get(cardIndex).getBRCorner(), printingRow, printIndex, placingIndex, cardIndex, cornerNullBL, cornerNotNullBL, intersectionBL, intersectionBR, cornerNullBL, cornerNotNullBL);
                 }
                 printingRow.append("\n");
                 printingField.add(printingRow);
@@ -374,7 +299,6 @@ public class CLIApplication implements View {
     }
 
     private void toString(@NotNull ArrayList<GameCard> orderedField, String cornerLeft, String cornerRight, StringBuilder printingRow, int printIndex, int placingIndex, int cardIndex, String[] cornerHorizontalNullLeft, String[] cornerHorizontalNotNullLeft, String[] intersectionLeft, String[] intersectionRight, String[] cornerHorizontalNullRight, String[] cornerHorizontalNotNullRight) {
-        String nullNoCard = "                             ";
         if (orderedField.get(cardIndex).getX() == placingIndex) {
             if (printingRow.length() >= 5 && printingRow.substring(printingRow.length() - 5).equals("     "))
                 printingRow.setLength(printingRow.length() - 5);
@@ -422,6 +346,8 @@ public class CLIApplication implements View {
                                     printingRow.setLength(printingRow.length() - 1);
                                     printingRow.append(cornerHorizontalNullRight[printIndex]
                                             .replace("P", STR."\{orderedField.get(cardIndex).getMission().getPoints()}x©"));
+                                    break;
+                                case 't':
                                     break;
 
                             }
