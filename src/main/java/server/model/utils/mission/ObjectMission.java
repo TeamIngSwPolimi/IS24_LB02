@@ -140,6 +140,22 @@ public class ObjectMission extends Mission {
         return this.seed;
     }
 
+    public String getSimpleSeed() {
+        int simpleSeed = 0;
+        for (int seedIndex = 4; seedIndex < 7; seedIndex++) {
+            if (this.seed[seedIndex] != 0) {
+                simpleSeed = seedIndex;
+                break;
+            }
+        }
+        return switch (simpleSeed) {
+            case 4 -> "Q";
+            case 5 -> "P";
+            case 6 -> "I";
+            default -> throw new IllegalStateException(STR."Invalid simpleSeed value: \{simpleSeed}");
+        };
+    }
+
     /**
      * Calculates the points based on the current state of the CodexNaturalis.
      *
