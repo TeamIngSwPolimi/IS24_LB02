@@ -53,6 +53,10 @@ public class GameController {
         this.game.getBoard().setResourceDeck(this.game.getBoard().shuffleDeck(this.game.getBoard().getResourceDeck()));
         this.game.getBoard().setGoldDeck(this.game.getBoard().shuffleDeck(this.game.getBoard().getGoldDeck()));
 
+        // Draws 2 Cards per deck and flips them
+        this.game.getBoard().setFlippedResourceCards(this.game.getBoard().createFlippedCardsBoard(this.game.getBoard().getResourceDeck()));
+        this.game.getBoard().setFlippedGoldCards(this.game.getBoard().createFlippedCardsBoard(this.game.getBoard().getGoldDeck()));
+
         // Gives 2 ResourceCard and 1 GoldCard to each player
         for (User player : game.getPlayers())
             player.firstDraw(this.game.getBoard().getResourceDeck(), this.game.getBoard().getGoldDeck());
@@ -160,17 +164,13 @@ public class GameController {
      */
     //// IF AT ANY TIME ACTION "SAVE" creates gameDateTime.json
     public void saveGame() {
-        // Formattazione della data e dell'ora corrente
         SimpleDateFormat dateFormat = new SimpleDateFormat("yyyyMMdd_HHmmss");
         String currentTimeStamp = dateFormat.format(new Date());
 
-        // Generazione del nome del file
         String fileName = STR."game_\{currentTimeStamp}.json";
 
-        // Percorso completo del file
-        String filePath = STR."./\{fileName}"; // "./" indica la directory corrente, modifica il percorso se necessario
+        String filePath = STR."./\{fileName}";
 
-        // Chiamata al metodo serializeJSON con il percorso del file
         serializeJSON(filePath);
     }
 
@@ -253,7 +253,7 @@ public class GameController {
      */
     // Place a card
     public void placeCard(@NotNull GameCard card, String position, int corner) {
-        card.flip();
+        card.setFlip(true);
 
         if (this.currentPlayer.getField().getAvailablePositions().contains(position))
             this.currentPlayer.placeCard(card, position);
@@ -290,13 +290,13 @@ public class GameController {
      * @param deck Deck to draw from.
      */
     // Draw a card
-    public void drawCard(GameCard card, @NotNull ArrayList<GameCard> deck) { // There will be GameController.get for the deck in the caller
+    public void drawCard(@NotNull GameCard card, @NotNull ArrayList<GameCard> deck) { // There will be GameController.get for the deck in the caller
         //// IF you draw from one of the flipped cards => the Board draws one from the deck it flips it and places it on the same spot
         if (card.getFlipped()) {
             card.flip();
             currentPlayer.drawCard(card);
             deck.remove(card);
-            if (Objects.equals(card.getType(), "G")) {
+            if (Objects.equals(card.getType(), 'g')) {
                 GameCard newFlippedCard = this.game.getBoard().getGoldDeck().getFirst();
                 deck.add(newFlippedCard);
                 this.game.getBoard().removeFirstGold();
@@ -315,6 +315,7 @@ public class GameController {
         // Next Player
         turnManager();
     }
+
 
     /**
      * Manages turns during the game.

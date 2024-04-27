@@ -14,7 +14,7 @@ public class Launcher {
         }else if(mode.equalsIgnoreCase("GUI")){
             Client.launch("GUI", args); //start client on GUI mode
         } else if(mode.equalsIgnoreCase("CLI")) {
-            //start client on CLI mode
+            Client.launch("CLI", args); //start client on CLI mode
         }
     }
 }

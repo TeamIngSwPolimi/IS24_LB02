@@ -15,7 +15,6 @@ public class Game {
     private final int numPlayers;
     private final ArrayList<User> players;
     private boolean isEnding;
-
     private Board board;
 
     /**
@@ -65,7 +64,7 @@ public class Game {
      *
      * @return The JSON representation of the game.
      */
-    public String serialize() {
+    public String serialize() { // needs GameController save/load testing
         Gson gson = new Gson();
         return gson.toJson(this);
     }
@@ -76,7 +75,7 @@ public class Game {
      * @param json The JSON string to deserialize.
      * @return The deserialized Game object.
      */
-    public static Game deserialize(String json) {
+    public static Game deserialize(String json) { // needs GameController save/load testing
         Gson gson = new Gson();
         return gson.fromJson(json, Game.class);
     }

@@ -15,14 +15,9 @@ import java.io.IOException;
  * Represents a generic Card in the game.
  */
 public class Card {
-    protected boolean flipped = false; // Card.getFlipped() == false means that you see its back
-    protected boolean canBePlaced = false;
-
-    protected String id;
-    protected String frontUrl;
-    protected String backUrl;
+    protected boolean flipped = false, canBePlaced = false; // Card.getFlipped() == false means that you see its back
+    protected String id, frontUrl, backUrl, missionId, position;
     protected Mission mission;
-    protected String position;
 
     /**
      * Default constructor for the Card class.
@@ -41,7 +36,7 @@ public class Card {
         try {
             switch (missionId.charAt(0)) {
                 case 's': {
-                    JsonReader reader = new JsonReader(new FileReader("resources/json/missions/static_missions.json"));
+                    JsonReader reader = new JsonReader(new FileReader("src/main/resources/json/missions/static_missions.json"));
                     StaticMission[] missions = gson.fromJson(reader, StaticMission[].class);
                     for (StaticMission mission : missions) {
                         if (mission.getId().equals(missionId)) {
@@ -51,7 +46,7 @@ public class Card {
                     break;
                 }
                 case 'o': {
-                    JsonReader reader = new JsonReader(new FileReader("resources/json/missions/object_missions.json"));
+                    JsonReader reader = new JsonReader(new FileReader("src/main/resources/json/missions/object_missions.json"));
                     ObjectMission[] missions = gson.fromJson(reader, ObjectMission[].class);
                     for (ObjectMission mission : missions) {
                         if (mission.getId().equals(missionId)) {
@@ -61,7 +56,7 @@ public class Card {
                     break;
                 }
                 case 'p': {
-                    JsonReader reader = new JsonReader(new FileReader("resources/json/missions/simple_position_missions.json"));
+                    JsonReader reader = new JsonReader(new FileReader("src/main/resources/json/missions/simple_position_missions.json"));
                     SimplePositionMission[] missions = gson.fromJson(reader, SimplePositionMission[].class);
                     for (SimplePositionMission mission : missions) {
                         if (mission.getId().equals(missionId)) {
@@ -71,7 +66,7 @@ public class Card {
                     break;
                 }
                 case 'h': {
-                    JsonReader reader = new JsonReader(new FileReader("resources/json/missions/hard_position_missions.json"));
+                    JsonReader reader = new JsonReader(new FileReader("src/main/resources/json/missions/hard_position_missions.json"));
                     HardPositionMission[] missions = gson.fromJson(reader, HardPositionMission[].class);
                     for (HardPositionMission mission : missions) {
                         if (mission.getId().equals(missionId)) {
@@ -92,7 +87,7 @@ public class Card {
      *
      * @return The serialized JSON string.
      */
-    public String serialize() {
+    public String serialize() {// needs GameController save/load testing
         Gson gson = new Gson();
         return gson.toJson(this);
     }
@@ -103,7 +98,7 @@ public class Card {
      * @param json The JSON string to deserialize.
      * @return The deserialized Card object.
      */
-    public static Card deserialize(String json) {
+    public static Card deserialize(String json) {// needs GameController save/load testing
         Gson gson = new Gson();
         return gson.fromJson(json, Card.class);
     }
@@ -175,6 +170,25 @@ public class Card {
      * @return The mission.
      */
     public Mission getMission() {
+        if (this.mission == null)
+            switch (this.missionId.charAt(0)) {
+                case 's': {
+                    this.mission = (StaticMission) missionSearch(missionId);
+                    break;
+                }
+                case 'o': {
+                    this.mission = (ObjectMission) missionSearch(missionId);
+                    break;
+                }
+                case 'p': {
+                    this.mission = (SimplePositionMission) missionSearch(missionId);
+                    break;
+                }
+                case 'h': {
+                    this.mission = (HardPositionMission) missionSearch(missionId);
+                    break;
+                }
+            }
         return this.mission;
     }
 
@@ -202,7 +216,11 @@ public class Card {
      * @return The mission ID.
      */
     public String getMissionId() {
-        return this.mission.getId();
+        return this.missionId;
+    }
+
+    public void setMissionId(String missionId) {
+        this.missionId = missionId;
     }
 
     /**

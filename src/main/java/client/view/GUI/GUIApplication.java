@@ -1,5 +1,6 @@
 package client.view.GUI;
 
+import client.Client;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -9,6 +10,8 @@ import java.io.IOException;
 import java.util.Objects;
 
 public class GUIApplication extends Application {
+    private static Client client;
+    private static GUIinterface controller;
 
     @Override
     public void start(Stage stage) {
@@ -27,4 +30,19 @@ public class GUIApplication extends Application {
     }
 
     public static void main(String[] args) {launch(args);}
+
+    /**
+     * Set the client
+     */
+    public static void setGUIClient(Client player) {
+        client = player;
+    }
+
+    /**
+     * Set the controller
+     */
+    public static void setController(GUIinterface controllerParam) {
+        controller = controllerParam;
+        controller.setClient(client);
+    }
 }

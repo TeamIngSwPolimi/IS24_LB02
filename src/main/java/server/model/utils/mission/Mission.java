@@ -1,6 +1,10 @@
 package server.model.utils.mission;
 
 import com.google.gson.Gson;
+import server.model.CodexNaturalis;
+
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * Represents a generic mission with associated points, ID, and requirements.
@@ -53,6 +57,55 @@ public class Mission {
      */
     public int[] getRequirements() {
         return this.requirements;
+    }
+
+    public String getRequirementsToString() {
+        int[] requirements = this.requirements;
+        StringBuilder result = new StringBuilder();
+        Map<Integer, Character> indexToChar = CodexNaturalis.generateIndexToCharMap();
+
+
+        switch (getRequirementsNumber()) {
+            case 0:
+                return "";
+            case 3:
+            case 5:
+                for (int i = 0; i < requirements.length; i++) {
+                    result.append(indexToChar.get(i));
+                }
+                break;
+
+            case 4:
+                int count = 0;
+                for (int i = 0; i < requirements.length; i++) {
+                    if (indexToChar.containsKey(i)) {
+                        result.append(indexToChar.get(i));
+                        count++;
+                        if (count == 2)
+                            result.append(" ");
+                    }
+                }
+                break;
+
+            default:
+                throw new IllegalArgumentException(STR."Invalid number of requirements: \{getRequirementsNumber()}");
+        }
+
+
+        return result.toString();
+    }
+
+
+    public int getRequirementsNumber() {
+        if (this.requirements == null) {
+            return 0;
+        }
+
+        int sum = 0;
+        for (int num : this.requirements) {
+            sum += num;
+        }
+        return sum;
     }
 
     /**

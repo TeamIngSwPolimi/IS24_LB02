@@ -1,8 +1,12 @@
 package server.model.utils.card;
 
+import server.model.CodexNaturalis;
 import server.model.utils.mission.StaticMission;
 
 import com.google.gson.Gson;
+
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * Represents a Terrain Card in the game.
@@ -28,7 +32,8 @@ public class TerrainCard extends GameCard {
         this.corners = corners;
         this.back = back;
         this.terrain = terrain;
-        this.mission = new StaticMission("sm0", 0, null);
+        this.missionId = "sm0";
+        this.mission = new StaticMission(this.missionId, 0, null);
     }
 
     /**
@@ -37,9 +42,49 @@ public class TerrainCard extends GameCard {
      * @param json The JSON string to deserialize.
      * @return The deserialized TerrainCard object.
      */
-    public static TerrainCard deserialize(String json) {
+    public static TerrainCard deserialize(String json) {// needs GameController save/load testing
         Gson gson = new Gson();
         return gson.fromJson(json, TerrainCard.class);
+    }
+
+    public String getTerrainToString() {
+        StringBuilder result = new StringBuilder();
+        Map<Integer, Character> indexToChar = CodexNaturalis.generateIndexToCharMap();
+        switch (getTerrainSum()) {
+            case 1:
+            case 3:
+                for (int i = 0; i < terrain.length; i++) {
+                    if (this.terrain[i] > 0) {
+                        result.append(indexToChar.get(i));
+                    }
+                }
+                break;
+
+            case 2:
+                int count = 0;
+                for (int i = 0; i < terrain.length; i++) {
+                    if (this.terrain[i] > 0) {
+                        result.append(indexToChar.get(i));
+                        count++;
+                        if (count == 1)
+                            result.append(" ");
+                    }
+                }
+                break;
+
+            default:
+                throw new IllegalArgumentException("Invalid terrain sum");
+        }
+
+        return result.toString();
+    }
+
+    private int getTerrainSum() {
+        int sum = 0;
+        for (int value : terrain) {
+            sum += value;
+        }
+        return sum;
     }
 
     /**

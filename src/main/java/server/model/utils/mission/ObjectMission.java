@@ -9,7 +9,6 @@ import server.model.CodexNaturalis;
  */
 @SuppressWarnings("SpellCheckingInspection")
 public class ObjectMission extends Mission {
-    private final int points;
     int[] seed;
 
     /**
@@ -33,7 +32,7 @@ public class ObjectMission extends Mission {
      * @param json The JSON string to deserialize.
      * @return The deserialized ObjectMission object.
      */
-    public static ObjectMission deserialize(String json) {
+    public static ObjectMission deserialize(String json) { // needs GameController save/load testing
         Gson gson = new Gson();
         return gson.fromJson(json, ObjectMission.class);
     }
@@ -138,6 +137,22 @@ public class ObjectMission extends Mission {
     @SuppressWarnings("unused")
     public int[] getSeed() {
         return this.seed;
+    }
+
+    public String getSimpleSeed() {
+        int simpleSeed = 0;
+        for (int seedIndex = 4; seedIndex < 7; seedIndex++) {
+            if (this.seed[seedIndex] != 0) {
+                simpleSeed = seedIndex;
+                break;
+            }
+        }
+        return switch (simpleSeed) {
+            case 4 -> "Q";
+            case 5 -> "P";
+            case 6 -> "I";
+            default -> throw new IllegalStateException(STR."Invalid simpleSeed value: \{simpleSeed}");
+        };
     }
 
     /**

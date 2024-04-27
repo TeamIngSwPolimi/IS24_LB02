@@ -2,25 +2,19 @@ package server.model.utils.card;
 
 import com.google.gson.Gson;
 import org.jetbrains.annotations.NotNull;
-import server.model.utils.mission.ObjectMission;
-import server.model.utils.mission.SimplePositionMission;
-import server.model.utils.mission.StaticMission;
+import server.model.utils.mission.*;
 
 /**
  * Represents a Game Card (Gold Card and/or Resource Card) in the game.
  */
 public class GameCard extends Card {
     protected String[] corners;
-    protected String type;
 
-    /**
-     * Default constructor for the GameCard class.
-     */
     public GameCard() {
     }
 
     /**
-     * Constructor for the GameCard class.
+     * Constructor for the GameCard class.*
      *
      * @param id        The ID of the game card.
      * @param frontUrl  The URL of the front image of the card.
@@ -28,27 +22,14 @@ public class GameCard extends Card {
      * @param corners   The corners of the card.
      * @param missionId The ID of the mission associated with the card.
      */
+
     public GameCard(@NotNull String id, String frontUrl, String backUrl, String[] corners, @NotNull String missionId) {
         this.id = id;
-        this.type = String.valueOf(id.charAt(0)).toUpperCase();
         this.frontUrl = frontUrl;
         this.backUrl = backUrl;
         this.corners = corners;
-        switch (missionId.charAt(0)) {
-            case 's': {
-                this.mission = (StaticMission) missionSearch(missionId);
-                break;
-            }
-            case 'o': {
-                this.mission = (ObjectMission) missionSearch(missionId);
-                break;
-            }
-            case 'p': {
-                this.mission = (SimplePositionMission) missionSearch(missionId);
-                break;
-            }
-        }
     }
+
 
     /**
      * Updates the position of the card.
@@ -70,10 +51,11 @@ public class GameCard extends Card {
      * @param json The JSON string to deserialize.
      * @return The deserialized GameCard object.
      */
-    public static GameCard deserialize(String json) {
+    public static GameCard deserialize(String json) {// needs GameController save/load testing
         Gson gson = new Gson();
         return gson.fromJson(json, GameCard.class);
     }
+
 
     /**
      * Checks if the card meets the mission requirements.
@@ -149,8 +131,12 @@ public class GameCard extends Card {
      *
      * @return The type.
      */
-    public String getType() {
-        return type;
+    public char getType() {
+        return this.id.charAt(0);
+    }
+
+    public String getTLCorner() {
+        return this.corners[0];
     }
 
     /**
@@ -162,6 +148,10 @@ public class GameCard extends Card {
         this.corners[0] = cardId;
     }
 
+    public String getTRCorner() {
+        return this.corners[1];
+    }
+
     /**
      * Sets the top-right corner of the card.
      *
@@ -169,6 +159,10 @@ public class GameCard extends Card {
      */
     public void setTRCorner(String cardId) {
         this.corners[1] = cardId;
+    }
+
+    public String getBLCorner() {
+        return this.corners[2];
     }
 
     /**
@@ -180,6 +174,10 @@ public class GameCard extends Card {
         this.corners[2] = cardId;
     }
 
+    public String getBRCorner() {
+        return this.corners[3];
+    }
+
     /**
      * Sets the bottom-right corner of the card.
      *
@@ -187,6 +185,10 @@ public class GameCard extends Card {
      */
     public void setBRCorner(String cardId) {
         this.corners[3] = cardId;
+    }
+
+    public void setFlip(boolean flip) {
+        this.flipped = flip;
     }
 }
 
