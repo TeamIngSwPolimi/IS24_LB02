@@ -20,24 +20,6 @@ public class ObjectiveCard extends Card {
         this.id = id;
         this.frontUrl = frontUrl;
         this.backUrl = backUrl;
-        switch (missionId.charAt(0)) {
-            case 's': {
-                this.mission = (StaticMission) missionSearch(missionId);
-                break;
-            }
-            case 'o': {
-                this.mission = (ObjectMission) missionSearch(missionId);
-                break;
-            }
-            case 'p': {
-                this.mission = (SimplePositionMission) missionSearch(missionId);
-                break;
-            }
-            case 'h': {
-                this.mission = (HardPositionMission) missionSearch(missionId);
-                break;
-            }
-        }
     }
 
     /**
@@ -46,7 +28,7 @@ public class ObjectiveCard extends Card {
      * @param json The JSON string to deserialize.
      * @return The deserialized ObjectiveCard object.
      */
-    public static ObjectiveCard deserialize(String json) {
+    public static ObjectiveCard deserialize(String json) {// needs GameController save/load testing
         Gson gson = new Gson();
         return gson.fromJson(json, ObjectiveCard.class);
     }

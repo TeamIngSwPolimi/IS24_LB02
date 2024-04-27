@@ -3,6 +3,7 @@ package server.model;
 import com.google.gson.Gson;
 import org.jetbrains.annotations.NotNull;
 
+import server.model.utils.card.Card;
 import server.model.utils.card.GameCard;
 import server.model.utils.card.ObjectiveCard;
 
@@ -17,12 +18,10 @@ import java.util.stream.IntStream;
 public class User {
     private String username;
     private int score;
-    private boolean isInGame;
     private final ArrayList<GameCard> hand;
     private final CodexNaturalis codex;
     private Game game;
-    private boolean turnToken;
-    private boolean turnStartToken;
+    private boolean turnToken, turnStartToken, isInGame;
 
     /**
      * Constructor for the User class.
@@ -170,7 +169,7 @@ public class User {
      *
      * @return The serialized User object as a JSON string.
      */
-    public String serialize() {
+    public String serialize() { // needs GameController save/load testing
         Gson gson = new Gson();
         return gson.toJson(this);
     }
@@ -181,7 +180,7 @@ public class User {
      * @param json The JSON string to deserialize.
      * @return The deserialized User object.
      */
-    public static User deserialize(String json) {
+    public static User deserialize(String json) { // needs GameController save/load testing
         Gson gson = new Gson();
         return gson.fromJson(json, User.class);
     }

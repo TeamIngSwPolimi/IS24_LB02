@@ -13,25 +13,24 @@ import com.google.gson.reflect.TypeToken;
 
 
 import java.lang.reflect.Type;
+import java.util.Collections;
 
 /**
  * Represents the game board containing various decks of cards.
  */
 public class Board {
-    protected ArrayList<GameCard> resourceDeck;
-    protected ArrayList<GameCard> flippedResources;
-    protected ArrayList<GameCard> goldDeck;
-    protected ArrayList<GameCard> flippedGolds;
+    protected ArrayList<GameCard> resourceDeck, flippedResources, goldDeck, flippedGolds;
     protected ArrayList<ObjectiveCard> objectiveDeck;
     protected ArrayList<TerrainCard> terrainDeck;
     private final ObjectiveCard[] objectives;
+
 
     /**
      * Initializes the game board with default decks.
      */
     public Board() {
         this.resourceDeck = createGameCardDeck("src/main/resources/json/cards/resource_cards.json");
-        this.flippedResources = createFlippedCardsBoard(this.resourceDeck);
+
         this.goldDeck = createGameCardDeck("src/main/resources/json/cards/gold_cards.json");
         this.flippedGolds = createFlippedCardsBoard(this.goldDeck);
         this.objectiveDeck = createObjectiveCardDeck();
@@ -45,7 +44,8 @@ public class Board {
      * @param deck The original deck to be flipped.
      * @return The flipped deck.
      */
-    private @NotNull ArrayList<GameCard> createFlippedCardsBoard(@NotNull ArrayList<GameCard> deck) {
+    @NotNull
+    public ArrayList<GameCard> createFlippedCardsBoard(@NotNull ArrayList<GameCard> deck) {
         ArrayList<GameCard> flippedDeck = new ArrayList<>();
         flippedDeck.add(deck.getFirst());
         flippedDeck.getFirst().flip();
@@ -62,7 +62,7 @@ public class Board {
      * @param fileName The path to the JSON file containing the cards.
      * @return The created deck.
      */
-    public @NotNull ArrayList<GameCard> createGameCardDeck(String fileName) { // needs testing
+    public @NotNull ArrayList<GameCard> createGameCardDeck(String fileName) {
         ArrayList<GameCard> deck = new ArrayList<>();
         Gson gson = new Gson();
         try (FileReader reader = new FileReader(fileName)) {
@@ -81,7 +81,7 @@ public class Board {
      *
      * @return The created deck.
      */
-    private @NotNull ArrayList<ObjectiveCard> createObjectiveCardDeck() { // needs testing
+    @NotNull ArrayList<ObjectiveCard> createObjectiveCardDeck() {
         ArrayList<ObjectiveCard> deck = new ArrayList<>();
         Gson gson = new Gson();
         try (FileReader reader = new FileReader("src/main/resources/json/cards/objective_cards.json")) {
@@ -101,13 +101,14 @@ public class Board {
      *
      * @return The created deck.
      */
-    private @NotNull ArrayList<TerrainCard> createTerrainCardDeck() { // needs testing
+    @NotNull ArrayList<TerrainCard> createTerrainCardDeck() {
         ArrayList<TerrainCard> deck = new ArrayList<>();
         Gson gson = new Gson();
         try (FileReader reader = new FileReader("src/main/resources/json/cards/terrain_cards.json")) {
             Type cardListType = new TypeToken<ArrayList<TerrainCard>>() {
             }.getType();
             deck = gson.fromJson(reader, cardListType);
+            deck.forEach(card -> card.setMissionId("sm0"));
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -141,7 +142,7 @@ public class Board {
      *
      * @return The serialized JSON string.
      */
-    public String serialize() {
+    public String serialize() {     // needs GameController save/load testing
         Gson gson = new Gson();
         return gson.toJson(this);
     }
@@ -152,7 +153,7 @@ public class Board {
      * @param json The JSON string to deserialize.
      * @return The deserialized board object.
      */
-    public static Board deserialize(String json) {
+    public static Board deserialize(String json) { // needs GameController save/load testing
         Gson gson = new Gson();
         return gson.fromJson(json, Board.class);
     }
@@ -263,10 +264,10 @@ public class Board {
     /**
      * Sets the flipped resource cards.
      *
-     * @param gameCards The flipped resource cards to set.
+     * @param flippedResourceCards The flipped resource cards to set.
      */
-    public void setFlippedResourceCards(ArrayList<GameCard> gameCards) {
-        this.flippedResources = gameCards;
+    public void setFlippedResourceCards(ArrayList<GameCard> flippedResourceCards) {
+        this.flippedResources = flippedResourceCards;
     }
 
     /**
@@ -281,10 +282,10 @@ public class Board {
     /**
      * Sets the flipped gold cards.
      *
-     * @param gameCards The flipped gold cards to set.
+     * @param flippedGoldCards The flipped gold cards to set.
      */
-    public void setFlippedGoldCards(ArrayList<GameCard> gameCards) {
-        this.flippedGolds = gameCards;
+    public void setFlippedGoldCards(ArrayList<GameCard> flippedGoldCards) {
+        this.flippedGolds = flippedGoldCards;
     }
 
     /**

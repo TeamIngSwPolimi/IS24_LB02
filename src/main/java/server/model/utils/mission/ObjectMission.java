@@ -32,7 +32,7 @@ public class ObjectMission extends Mission {
      * @param json The JSON string to deserialize.
      * @return The deserialized ObjectMission object.
      */
-    public static ObjectMission deserialize(String json) {
+    public static ObjectMission deserialize(String json) { // needs GameController save/load testing
         Gson gson = new Gson();
         return gson.fromJson(json, ObjectMission.class);
     }

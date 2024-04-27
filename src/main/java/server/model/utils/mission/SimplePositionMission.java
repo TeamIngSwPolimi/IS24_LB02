@@ -29,7 +29,7 @@ public class SimplePositionMission extends Mission {
      * @param json The JSON string to deserialize.
      * @return The deserialized SimplePositionMission object.
      */
-    public static SimplePositionMission deserialize(String json) {
+    public static SimplePositionMission deserialize(String json) {// needs GameController save/load testing
         Gson gson = new Gson();
         return gson.fromJson(json, SimplePositionMission.class);
     }

@@ -7,23 +7,20 @@ import server.model.utils.card.GameCard;
 import server.model.utils.card.ObjectiveCard;
 import server.model.utils.card.TerrainCard;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
+import java.util.*;
 
 /**
  * Represents the CodexNaturalis, which is the gaming field for each user.
  */
 @SuppressWarnings("SpellCheckingInspection")
 public class CodexNaturalis {
-    private int objectivePoints;
+    private int objectivePoints, secretObjectivePoints;
     private ArrayList<ObjectiveCard> secretObjectives;
     private ArrayList<String> availablePositions;
     private final int[] resources;
     private final List<GameCard> field;
     private TerrainCard terrainCard;
     private Board board;
-    private int secretObjectivePoints;
 
     /**
      * Default constructor for CodexNaturalis.
@@ -60,7 +57,7 @@ public class CodexNaturalis {
      * Resets the resources array.
      */
     public void resourceResetter() {
-        Arrays.fill(resources, 0);
+        Arrays.fill(this.resources, 0);
     }
 
     /**
@@ -367,7 +364,7 @@ public class CodexNaturalis {
      *
      * @return The JSON representation of the CodexNaturalis object.
      */
-    public String serialize() {
+    public String serialize() { // needs GameController save/load testing
         Gson gson = new Gson();
         return gson.toJson(this);
     }
@@ -378,7 +375,7 @@ public class CodexNaturalis {
      * @param json The JSON string to deserialize.
      * @return The deserialized CodexNaturalis object.
      */
-    public static CodexNaturalis deserialize(String json) {
+    public static CodexNaturalis deserialize(String json) { // needs GameController save/load testing
         Gson gson = new Gson();
         return gson.fromJson(json, CodexNaturalis.class);
     }
@@ -390,6 +387,15 @@ public class CodexNaturalis {
      */
     public void addCardTable(GameCard card) {
         field.add(card);
+    }
+
+    public static @NotNull Map<Integer, Character> generateIndexToCharMap() {
+        Map<Integer, Character> indexToChar = new HashMap<>();
+        indexToChar.put(0, 'M');
+        indexToChar.put(1, 'L');
+        indexToChar.put(2, 'W');
+        indexToChar.put(3, 'B');
+        return indexToChar;
     }
 
     /**

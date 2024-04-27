@@ -9,7 +9,26 @@ import server.model.utils.mission.*;
  */
 public class GameCard extends Card {
     protected String[] corners;
-    protected String type;
+
+    public GameCard() {
+    }
+
+    /**
+     * Constructor for the GameCard class.*
+     *
+     * @param id        The ID of the game card.
+     * @param frontUrl  The URL of the front image of the card.
+     * @param backUrl   The URL of the back image of the card.
+     * @param corners   The corners of the card.
+     * @param missionId The ID of the mission associated with the card.
+     */
+
+    public GameCard(@NotNull String id, String frontUrl, String backUrl, String[] corners, @NotNull String missionId) {
+        this.id = id;
+        this.frontUrl = frontUrl;
+        this.backUrl = backUrl;
+        this.corners = corners;
+    }
 
 
     /**
@@ -32,11 +51,11 @@ public class GameCard extends Card {
      * @param json The JSON string to deserialize.
      * @return The deserialized GameCard object.
      */
-    public static GameCard deserialize(String json) {
+    public static GameCard deserialize(String json) {// needs GameController save/load testing
         Gson gson = new Gson();
         return gson.fromJson(json, GameCard.class);
     }
-    
+
 
     /**
      * Checks if the card meets the mission requirements.
@@ -112,8 +131,8 @@ public class GameCard extends Card {
      *
      * @return The type.
      */
-    public String getType() {
-        return type;
+    public char getType() {
+        return this.id.charAt(0);
     }
 
     public String getTLCorner() {
@@ -166,6 +185,10 @@ public class GameCard extends Card {
      */
     public void setBRCorner(String cardId) {
         this.corners[3] = cardId;
+    }
+
+    public void setFlip(boolean flip) {
+        this.flipped = flip;
     }
 }
 

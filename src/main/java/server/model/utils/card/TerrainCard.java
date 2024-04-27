@@ -1,5 +1,6 @@
 package server.model.utils.card;
 
+import server.model.CodexNaturalis;
 import server.model.utils.mission.StaticMission;
 
 import com.google.gson.Gson;
@@ -31,7 +32,8 @@ public class TerrainCard extends GameCard {
         this.corners = corners;
         this.back = back;
         this.terrain = terrain;
-        this.mission = new StaticMission("sm0", 0, null);
+        this.missionId = "sm0";
+        this.mission = new StaticMission(this.missionId, 0, null);
     }
 
     /**
@@ -40,25 +42,19 @@ public class TerrainCard extends GameCard {
      * @param json The JSON string to deserialize.
      * @return The deserialized TerrainCard object.
      */
-    public static TerrainCard deserialize(String json) {
+    public static TerrainCard deserialize(String json) {// needs GameController save/load testing
         Gson gson = new Gson();
         return gson.fromJson(json, TerrainCard.class);
     }
 
     public String getTerrainToString() {
         StringBuilder result = new StringBuilder();
-
-        Map<Integer, Character> indexToChar = new HashMap<>();
-        indexToChar.put(0, 'F');
-        indexToChar.put(1, 'L');
-        indexToChar.put(2, 'W');
-        indexToChar.put(3, 'D');
-
+        Map<Integer, Character> indexToChar = CodexNaturalis.generateIndexToCharMap();
         switch (getTerrainSum()) {
             case 1:
             case 3:
                 for (int i = 0; i < terrain.length; i++) {
-                    if (indexToChar.containsKey(i)) {
+                    if (this.terrain[i] > 0) {
                         result.append(indexToChar.get(i));
                     }
                 }
@@ -67,7 +63,7 @@ public class TerrainCard extends GameCard {
             case 2:
                 int count = 0;
                 for (int i = 0; i < terrain.length; i++) {
-                    if (indexToChar.containsKey(i)) {
+                    if (this.terrain[i] > 0) {
                         result.append(indexToChar.get(i));
                         count++;
                         if (count == 1)

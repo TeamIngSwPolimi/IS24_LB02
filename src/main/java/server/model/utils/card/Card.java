@@ -15,15 +15,9 @@ import java.io.IOException;
  * Represents a generic Card in the game.
  */
 public class Card {
-    protected boolean flipped = false; // Card.getFlipped() == false means that you see its back
-    protected boolean canBePlaced = false;
-
-    protected String id;
-    protected String frontUrl;
-    protected String backUrl;
+    protected boolean flipped = false, canBePlaced = false; // Card.getFlipped() == false means that you see its back
+    protected String id, frontUrl, backUrl, missionId, position;
     protected Mission mission;
-    protected String missionId;
-    protected String position;
 
     /**
      * Default constructor for the Card class.
@@ -93,7 +87,7 @@ public class Card {
      *
      * @return The serialized JSON string.
      */
-    public String serialize() {
+    public String serialize() {// needs GameController save/load testing
         Gson gson = new Gson();
         return gson.toJson(this);
     }
@@ -104,7 +98,7 @@ public class Card {
      * @param json The JSON string to deserialize.
      * @return The deserialized Card object.
      */
-    public static Card deserialize(String json) {
+    public static Card deserialize(String json) {// needs GameController save/load testing
         Gson gson = new Gson();
         return gson.fromJson(json, Card.class);
     }
@@ -223,6 +217,10 @@ public class Card {
      */
     public String getMissionId() {
         return this.missionId;
+    }
+
+    public void setMissionId(String missionId) {
+        this.missionId = missionId;
     }
 
     /**

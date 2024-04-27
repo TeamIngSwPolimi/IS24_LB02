@@ -1,6 +1,7 @@
 package server.model.utils.mission;
 
 import com.google.gson.Gson;
+import server.model.CodexNaturalis;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -61,12 +62,8 @@ public class Mission {
     public String getRequirementsToString() {
         int[] requirements = this.requirements;
         StringBuilder result = new StringBuilder();
+        Map<Integer, Character> indexToChar = CodexNaturalis.generateIndexToCharMap();
 
-        Map<Integer, Character> indexToChar = new HashMap<>();
-        indexToChar.put(0, 'M');
-        indexToChar.put(1, 'L');
-        indexToChar.put(2, 'W');
-        indexToChar.put(3, 'B');
 
         switch (getRequirementsNumber()) {
             case 0:

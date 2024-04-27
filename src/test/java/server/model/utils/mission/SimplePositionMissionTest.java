@@ -1,13 +1,13 @@
 package server.model.utils.mission;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class SimplePositionMissionTest {
-
-    @Test
-    void deserialize() {
+    @BeforeEach
+    public void setUp() {
     }
 
     @Test

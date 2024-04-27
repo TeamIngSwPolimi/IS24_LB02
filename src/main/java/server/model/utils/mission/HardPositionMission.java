@@ -81,7 +81,7 @@ public class HardPositionMission extends Mission {
      * @param json The JSON string to deserialize.
      * @return The deserialized HardPositionMission object.
      */
-    public static HardPositionMission deserialize(String json) {
+    public static HardPositionMission deserialize(String json) {// needs GameController save/load testing
         Gson gson = new Gson();
         return gson.fromJson(json, HardPositionMission.class);
     }
