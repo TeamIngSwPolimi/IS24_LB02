@@ -78,6 +78,7 @@ public class Board {
                         gameCard.getCorners(),
                         gameCard.getMissionId()
                 ));
+                //System.out.println(gameCard.getId() + " " + gameCard.getFrontUrl() + " " + game);
             }
         } catch (IOException e) {
             e.printStackTrace();
