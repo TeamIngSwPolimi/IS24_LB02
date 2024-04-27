@@ -19,7 +19,7 @@
     ]
   },
   {
-    "mission_id": "om1",
+    "id": "om1",
     "points": 1,
     "requirements": [
       2,
@@ -38,7 +38,7 @@
     ]
   },
   {
-    "mission_id": "om2",
+    "id": "om2",
     "points": 1,
     "requirements": [
       2,
