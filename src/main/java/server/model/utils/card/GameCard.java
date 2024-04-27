@@ -2,6 +2,7 @@ package server.model.utils.card;
 
 import com.google.gson.Gson;
 import org.jetbrains.annotations.NotNull;
+import server.model.utils.mission.Mission;
 import server.model.utils.mission.ObjectMission;
 import server.model.utils.mission.SimplePositionMission;
 import server.model.utils.mission.StaticMission;
@@ -73,6 +74,26 @@ public class GameCard extends Card {
     public static GameCard deserialize(String json) {
         Gson gson = new Gson();
         return gson.fromJson(json, GameCard.class);
+    }
+
+    /**
+     * Retrieves the mission associated with the card.
+     *
+     * @return The mission.
+     */
+    @Override
+    public Mission getMission() {
+        return this.mission;
+    }
+
+    /**
+     * Retrieves the ID of the associated mission.
+     *
+     * @return The mission ID.
+     */
+    @Override
+    public String getMissionId() {
+        return this.mission.getId();
     }
 
     /**

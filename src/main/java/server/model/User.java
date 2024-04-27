@@ -85,18 +85,14 @@ public class User {
      * @param goldDeck     The gold deck.
      */
     public void firstDraw(@NotNull ArrayList<GameCard> resourceDeck, @NotNull ArrayList<GameCard> goldDeck) {
-        firstDrawResource(resourceDeck);
+        this.hand.add(resourceDeck.getFirst());
+        resourceDeck.removeFirst();
+        this.hand.add(resourceDeck.getFirst());
+        resourceDeck.removeFirst();
         this.hand.add(goldDeck.getFirst());
         goldDeck.removeFirst();
     }
 
-    private void firstDrawResource(@NotNull ArrayList<GameCard> resourceDeck) {
-        this.hand.add(resourceDeck.getFirst());
-        resourceDeck.removeFirst();
-        this.hand.add(resourceDeck.getFirst());
-        resourceDeck.removeFirst();
-
-    }
 
     /**
      * Places a card on the board.
