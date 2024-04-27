@@ -350,7 +350,7 @@ public class CLIApplication implements View {
                                     break;
                                 case 't':
                                     if (orderedField.get(cardIndex).getFlipped()) {
-                                        String terrainString = (orderedField.get(cardIndex) instanceof TerrainCard) ? ((TerrainCard) orderedField.get(cardIndex)).getTerrainToString() : "";
+                                        String terrainString = (orderedField.get(cardIndex) instanceof TerrainCard) ? ((TerrainCard) orderedField.get(cardIndex)).getTerrainToString() : invisibleChar;
                                         if (terrainString.length() > 1)
                                             printingRow.setLength(printingRow.length() - 1);
                                         printingRow.append(String.valueOf(cornerHorizontalNullRight[printIndex]).replace("P", terrainString));
@@ -361,7 +361,11 @@ public class CLIApplication implements View {
 
                             }
                         } else {
-                            switch (orderedField.get(cardIndex).getMission().getRequirementsNumber()) { //
+                            switch (orderedField.get(cardIndex).getMission().getRequirementsNumber()) {
+                                case 0:
+                                    printingRow.append(cornerHorizontalNullRight[printIndex]
+                                            .replace("M", invisibleChar));
+                                    break;
                                 case 3:
                                     printingRow.setLength(printingRow.length() - 1);
                                     printingRow.append(cornerHorizontalNullRight[printIndex]
@@ -374,6 +378,7 @@ public class CLIApplication implements View {
                                             .replace("M", orderedField.get(cardIndex).getMission().getRequirementsToString()));
                                     break;
                             }
+
                         }
                         break;
                     }
@@ -442,7 +447,12 @@ public class CLIApplication implements View {
 
             }
         } else {
-            switch (orderedField.get(cardIndex).getMission().getRequirementsNumber()) { //
+            switch (orderedField.get(cardIndex).getMission().getRequirementsNumber()) {
+                case 0:
+                    printingRow.append(cornerHorizontalRight[printIndex]
+                            .replace("R", replacingString)
+                            .replace("M", invisibleChar));
+                    break;
                 case 3:
                     printingRow.setLength(printingRow.length() - 1);
                     printingRow.append(cornerHorizontalRight[printIndex]
@@ -457,6 +467,7 @@ public class CLIApplication implements View {
                             .replace("M", orderedField.get(cardIndex).getMission().getRequirementsToString()));
                     break;
             }
+
         }
     }
 

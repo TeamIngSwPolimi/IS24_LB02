@@ -69,6 +69,8 @@ public class Mission {
         indexToChar.put(3, 'B');
 
         switch (getRequirementsNumber()) {
+            case 0:
+                return "";
             case 3:
             case 5:
                 for (int i = 0; i < requirements.length; i++) {
@@ -92,11 +94,16 @@ public class Mission {
                 throw new IllegalArgumentException(STR."Invalid number of requirements: \{getRequirementsNumber()}");
         }
 
+
         return result.toString();
     }
 
 
     public int getRequirementsNumber() {
+        if (this.requirements == null) {
+            return 0;
+        }
+
         int sum = 0;
         for (int num : this.requirements) {
             sum += num;
