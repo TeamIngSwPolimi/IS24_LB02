@@ -1,10 +1,7 @@
 package server.model.utils.card;
 
 import org.jetbrains.annotations.NotNull;
-import server.model.utils.mission.ObjectMission;
-import server.model.utils.mission.SimplePositionMission;
-import server.model.utils.mission.HardPositionMission;
-import server.model.utils.mission.StaticMission;
+import server.model.utils.mission.*;
 import com.google.gson.Gson;
 
 /**
@@ -52,5 +49,25 @@ public class ObjectiveCard extends Card {
     public static ObjectiveCard deserialize(String json) {
         Gson gson = new Gson();
         return gson.fromJson(json, ObjectiveCard.class);
+    }
+
+    /**
+     * Retrieves the mission associated with the card.
+     *
+     * @return The mission.
+     */
+    @Override
+    public Mission getMission() {
+        return this.mission;
+    }
+
+    /**
+     * Retrieves the ID of the associated mission.
+     *
+     * @return The mission ID.
+     */
+    @Override
+    public String getMissionId() {
+        return this.mission.getId();
     }
 }

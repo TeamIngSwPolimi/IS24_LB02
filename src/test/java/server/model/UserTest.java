@@ -3,6 +3,7 @@ package server.model;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import server.model.utils.Board;
 import server.model.utils.card.Card;
 import server.model.utils.card.GameCard;
 import server.model.utils.card.ObjectiveCard;
@@ -17,12 +18,16 @@ class UserTest {
     private User user;
     private GameCard testCard1;
     private GameCard testCard2;
+    private GameCard testCard3;
+    private Board board;
 
     @BeforeEach
     public void setUp() {
         user = new User("TestUser");
-        testCard1 = new GameCard("mg1","gafwegwerg","gsndfwoegbnep", new String[]{"W", "W", "L", "M"},"sm1");
-        testCard2 = new GameCard("mr1","gafwegwergf","gsndfwoegbnepf", new String[]{"W", "W", "M", "M"},"sm2");
+        testCard1 = new GameCard("mg1", "gafwegwerg", "gsndfwoegbnep", new String[]{"W", "W", "L", "M"}, "sm1");
+        testCard2 = new GameCard("mr1", "gafwegwergf", "gsndfwoegbnepf", new String[]{"W", "W", "M", "M"}, "sm2");
+        testCard3 = new GameCard("mr2", "gafwegwergfs", "gsndfwoegbnepfs", new String[]{"W", "W", "M", "M"}, "sm3");
+        board = new Board();
     }
 
     @Test
@@ -57,7 +62,11 @@ class UserTest {
         assertTrue(user.getHand().contains(testCard1));
     }
 
-
+    @Test
+    public void testFirstDraw() {
+        user.firstDraw(board.getResourceDeck(), board.getGoldDeck());
+        assertEquals(3, user.getHand().size());
+    }
 
 
     @Test
@@ -120,7 +129,7 @@ class UserTest {
 
     @Test
     void getHand() {
-        Card card1 = new Card();
+        Card card1 = new GameCard();
         //user.getHand()[0] = card1;
         // assertEquals(card1, user.getHand()[0]);
     }
