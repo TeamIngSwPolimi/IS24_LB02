@@ -62,24 +62,13 @@ public class Board {
      * @param fileName The path to the JSON file containing the cards.
      * @return The created deck.
      */
-    private @NotNull ArrayList<GameCard> createGameCardDeck(String fileName) { // needs testing
+    public @NotNull ArrayList<GameCard> createGameCardDeck(String fileName) { // needs testing
         ArrayList<GameCard> deck = new ArrayList<>();
         Gson gson = new Gson();
         try (FileReader reader = new FileReader(fileName)) {
             Type cardListType = new TypeToken<ArrayList<GameCard>>() {
             }.getType();
-            ArrayList<GameCard> gameCards = gson.fromJson(reader, cardListType);
-
-            for (GameCard gameCard : gameCards) {
-                deck.add(new GameCard(
-                        gameCard.getId(),
-                        gameCard.getFrontUrl(),
-                        gameCard.getBackUrl(),
-                        gameCard.getCorners(),
-                        gameCard.getMissionId()
-                ));
-                //System.out.println(gameCard.getId() + " " + gameCard.getFrontUrl() + " " + game);
-            }
+            deck = gson.fromJson(reader, cardListType);
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -98,16 +87,8 @@ public class Board {
         try (FileReader reader = new FileReader("src/main/resources/json/cards/objective_cards.json")) {
             Type cardListType = new TypeToken<ArrayList<ObjectiveCard>>() {
             }.getType();
-            ArrayList<ObjectiveCard> objectiveCards = gson.fromJson(reader, cardListType);
+            deck = gson.fromJson(reader, cardListType);
 
-            for (ObjectiveCard objectiveCard : objectiveCards) {
-                deck.add(new ObjectiveCard(
-                        objectiveCard.getId(),
-                        objectiveCard.getFrontUrl(),
-                        objectiveCard.getBackUrl(),
-                        objectiveCard.getMissionId()
-                ));
-            }
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -126,18 +107,7 @@ public class Board {
         try (FileReader reader = new FileReader("src/main/resources/json/cards/terrain_cards.json")) {
             Type cardListType = new TypeToken<ArrayList<TerrainCard>>() {
             }.getType();
-            ArrayList<TerrainCard> terrainCards = gson.fromJson(reader, cardListType);
-
-            for (TerrainCard terrainCard : terrainCards) {
-                deck.add(new TerrainCard(
-                        terrainCard.getId(),
-                        terrainCard.getFrontUrl(),
-                        terrainCard.getBackUrl(),
-                        terrainCard.getCorners(),
-                        terrainCard.getBack(),
-                        terrainCard.getTerrain()
-                ));
-            }
+            deck = gson.fromJson(reader, cardListType);
         } catch (IOException e) {
             e.printStackTrace();
         }
