@@ -51,23 +51,5 @@ public class ObjectiveCard extends Card {
         return gson.fromJson(json, ObjectiveCard.class);
     }
 
-    /**
-     * Retrieves the mission associated with the card.
-     *
-     * @return The mission.
-     */
-    @Override
-    public Mission getMission() {
-        return this.mission;
-    }
 
-    /**
-     * Retrieves the ID of the associated mission.
-     *
-     * @return The mission ID.
-     */
-    @Override
-    public String getMissionId() {
-        return this.mission.getId();
-    }
 }

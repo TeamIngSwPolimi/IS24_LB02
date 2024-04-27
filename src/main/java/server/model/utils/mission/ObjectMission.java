@@ -9,7 +9,6 @@ import server.model.CodexNaturalis;
  */
 @SuppressWarnings("SpellCheckingInspection")
 public class ObjectMission extends Mission {
-    private final int points;
     int[] seed;
 
     /**
