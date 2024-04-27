@@ -1,5 +1,4 @@
-{
-  "objective": [
+[
     {
       "id": "ob0",
       "front_url": "../../images/cards/objective/Front-facing%20objective%20cards%20(1).png",
@@ -97,4 +96,3 @@
       "mission_id": "om19"
     }
   ]
-}

@@ -1,5 +1,4 @@
-{
-  "hard_position_mission": [
+[
     {
       "id": "hm0",
       "points": 2,
@@ -121,4 +120,3 @@
       }
     }
   ]
-}
