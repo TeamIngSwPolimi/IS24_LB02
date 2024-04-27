@@ -30,9 +30,9 @@ public class Board {
      * Initializes the game board with default decks.
      */
     public Board() {
-        this.resourceDeck = createGameCardDeck("resources/json/cards/resource_cards.json");
+        this.resourceDeck = createGameCardDeck("src/main/resources/json/cards/resource_cards.json");
         this.flippedResources = createFlippedCardsBoard(this.resourceDeck);
-        this.goldDeck = createGameCardDeck("resources/json/cards/gold_cards.json");
+        this.goldDeck = createGameCardDeck("src/main/resources/json/cards/gold_cards.json");
         this.flippedGolds = createFlippedCardsBoard(this.goldDeck);
         this.objectiveDeck = createObjectiveCardDeck();
         this.terrainDeck = createTerrainCardDeck();
@@ -94,7 +94,7 @@ public class Board {
     private @NotNull ArrayList<ObjectiveCard> createObjectiveCardDeck() { // needs testing
         ArrayList<ObjectiveCard> deck = new ArrayList<>();
         Gson gson = new Gson();
-        try (FileReader reader = new FileReader("resources/json/cards/objective_cards.json")) {
+        try (FileReader reader = new FileReader("src/main/resources/json/cards/objective_cards.json")) {
             Type cardListType = new TypeToken<ArrayList<ObjectiveCard>>() {
             }.getType();
             ArrayList<ObjectiveCard> objectiveCards = gson.fromJson(reader, cardListType);
@@ -122,7 +122,7 @@ public class Board {
     private @NotNull ArrayList<TerrainCard> createTerrainCardDeck() { // needs testing
         ArrayList<TerrainCard> deck = new ArrayList<>();
         Gson gson = new Gson();
-        try (FileReader reader = new FileReader("resources/json/cards/terrain_cards.json")) {
+        try (FileReader reader = new FileReader("src/main/resources/json/cards/terrain_cards.json")) {
             Type cardListType = new TypeToken<ArrayList<TerrainCard>>() {
             }.getType();
             ArrayList<TerrainCard> terrainCards = gson.fromJson(reader, cardListType);

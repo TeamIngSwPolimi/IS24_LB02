@@ -1,5 +1,4 @@
-{
-  "simple_position_mission": [
+[
     {
       "id": "pm0",
       "points": 2,
@@ -121,4 +120,3 @@
       ]
     }
   ]
-}
