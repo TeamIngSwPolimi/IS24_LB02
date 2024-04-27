@@ -1,7 +1,7 @@
 [
   {
     "id": "om0",
-    "oPoints": 1,
+    "points": 1,
     "requirements": [
       2,
       0,
@@ -20,7 +20,7 @@
   },
   {
     "mission_id": "om1",
-    "oPoints": 1,
+    "points": 1,
     "requirements": [
       2,
       1,
@@ -39,7 +39,7 @@
   },
   {
     "mission_id": "om2",
-    "oPoints": 1,
+    "points": 1,
     "requirements": [
       2,
       0,
@@ -58,7 +58,7 @@
   },
   {
     "id": "om3",
-    "oPoints": 1,
+    "points": 1,
     "requirements": [
       0,
       2,
@@ -77,7 +77,7 @@
   },
   {
     "id": "om4",
-    "oPoints": 1,
+    "points": 1,
     "requirements": [
       1,
       2,
@@ -96,7 +96,7 @@
   },
   {
     "id": "om5",
-    "oPoints": 1,
+    "points": 1,
     "requirements": [
       0,
       2,
@@ -115,7 +115,7 @@
   },
   {
     "id": "om6",
-    "oPoints": 1,
+    "points": 1,
     "requirements": [
       0,
       0,
@@ -134,7 +134,7 @@
   },
   {
     "id": "om7",
-    "oPoints": 1,
+    "points": 1,
     "requirements": [
       0,
       1,
@@ -153,7 +153,7 @@
   },
   {
     "id": "om8",
-    "oPoints": 1,
+    "points": 1,
     "requirements": [
       1,
       0,
@@ -172,7 +172,7 @@
   },
   {
     "id": "om9",
-    "oPoints": 1,
+    "points": 1,
     "requirements": [
       0,
       1,
@@ -191,7 +191,7 @@
   },
   {
     "id": "om10",
-    "oPoints": 1,
+    "points": 1,
     "requirements": [
       0,
       0,
@@ -210,7 +210,7 @@
   },
   {
     "id": "om11",
-    "oPoints": 1,
+    "points": 1,
     "requirements": [
       1,
       0,
@@ -229,7 +229,7 @@
   },
   {
     "id": "om12",
-    "oPoints": 2,
+    "points": 2,
     "requirements": null,
     "seed": [
       3,
@@ -243,7 +243,7 @@
   },
   {
     "id": "om13",
-    "oPoints": 2,
+    "points": 2,
     "requirements": null,
     "seed": [
       0,
@@ -257,7 +257,7 @@
   },
   {
     "id": "om14",
-    "oPoints": 2,
+    "points": 2,
     "requirements": null,
     "seed": [
       0,
@@ -271,7 +271,7 @@
   },
   {
     "id": "om15",
-    "oPoints": 2,
+    "points": 2,
     "requirements": null,
     "seed": [
       0,
@@ -285,7 +285,7 @@
   },
   {
     "id": "om16",
-    "oPoints": 3,
+    "points": 3,
     "requirements": null,
     "seed": [
       0,
@@ -299,7 +299,7 @@
   },
   {
     "id": "om17",
-    "oPoints": 2,
+    "points": 2,
     "requirements": null,
     "seed": [
       0,
@@ -313,7 +313,7 @@
   },
   {
     "id": "om18",
-    "oPoints": 2,
+    "points": 2,
     "requirements": null,
     "seed": [
       0,
@@ -327,7 +327,7 @@
   },
   {
     "id": "om19",
-    "oPoints": 2,
+    "points": 2,
     "requirements": null,
     "seed": [
       0,
