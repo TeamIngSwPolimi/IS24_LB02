@@ -1,7 +1,7 @@
 [
   {
     "id": "hm0",
-    "points": 2,
+    "hPoints": 2,
     "middle": "M",
     "firstRequirementType": "M",
     "firstRequirementPosition": {
@@ -16,7 +16,7 @@
   },
   {
     "id": "hm1",
-    "points": 2,
+    "hPoints": 2,
     "middle": "L",
     "firstRequirementType": "L",
     "firstRequirementPosition": {
@@ -31,7 +31,7 @@
   },
   {
     "id": "hm2",
-    "points": 2,
+    "hPoints": 2,
     "middle": "W",
     "firstRequirementType": "W",
     "firstRequirementPosition": {
@@ -46,7 +46,7 @@
   },
   {
     "id": "hm3",
-    "points": 2,
+    "hPoints": 2,
     "middle": "B",
     "firstRequirementType": "B",
     "firstRequirementPosition": {
@@ -61,7 +61,7 @@
   },
   {
     "id": "hm4",
-    "points": 2,
+    "hPoints": 2,
     "middle": "M",
     "firstRequirementType": "L",
     "firstRequirementPosition": {
@@ -76,7 +76,7 @@
   },
   {
     "id": "hm5",
-    "points": 2,
+    "hPoints": 2,
     "middle": "L",
     "firstRequirementType": "B",
     "firstRequirementPosition": {
@@ -91,7 +91,7 @@
   },
   {
     "id": "hm6",
-    "points": 2,
+    "hPoints": 2,
     "middle": "W",
     "firstRequirementType": "M",
     "firstRequirementPosition": {
@@ -106,7 +106,7 @@
   },
   {
     "id": "hm7",
-    "points": 2,
+    "hPoints": 2,
     "middle": "B",
     "firstRequirementType": "W",
     "firstRequirementPosition": {
