@@ -1,146 +1,146 @@
 [
-    {
-      "id": "t0",
-      "type": "terrain",
-      "front_url": "../../images/cards/terrain/Front-facing%20terrain%20cards%20(1).png",
-      "back_url": "../../images/cards/terrain/Back%20terrain%20cards%20(1).png",
-      "corners": [
-        "V",
-        "L",
-        "B",
-        "V"
-      ],
-      "back": [
-        "M",
-        "L",
-        "B",
-        "W"
-      ],
-      "terrain": [
-        0,
-        0,
-        0,
-        1
-      ]
-    },
-    {
-      "id": "t1",
-      "type": "terrain",
-      "front_url": "../../images/cards/terrain/Front-facing%20terrain%20cards%20(2).png",
-      "back_url": "../../images/cards/terrain/Back%20terrain%20cards%20(2).png",
-      "corners": [
-        "W",
-        "V",
-        "V",
-        "M"
-      ],
-      "back": [
-        "L",
-        "W",
-        "M",
-        "B"
-      ],
-      "terrain": [
-        1,
-        0,
-        0,
-        0
-      ]
-    },
-    {
-      "id": "t2",
-      "type": "terrain",
-      "front_url": "../../images/cards/terrain/Front-facing%20terrain%20cards%20(3).png",
-      "back_url": "../../images/cards/terrain/Back%20terrain%20cards%20(3).png",
-      "corners": [
-        "V",
-        "V",
-        "V",
-        "V"
-      ],
-      "back": [
-        "B",
-        "W",
-        "M",
-        "L"
-      ],
-      "terrain": [
-        1,
-        1,
-        0,
-        0
-      ]
-    },
-    {
-      "id": "t3",
-      "type": "terrain",
-      "front_url": "../../images/cards/terrain/Front-facing%20terrain%20cards%20(4).png",
-      "back_url": "../../images/cards/terrain/Back%20terrain%20cards%20(4).png",
-      "corners": [
-        "V",
-        "V",
-        "V",
-        "V"
-      ],
-      "back": [
-        "F",
-        "B",
-        "W",
-        "M"
-      ],
-      "terrain": [
-        0,
-        0,
-        1,
-        1
-      ]
-    },
-    {
-      "id": "t4",
-      "type": "terrain",
-      "front_url": "../../images/cards/terrain/Front-facing%20terrain%20cards%20(5).png",
-      "back_url": "../../images/cards/terrain/Back%20terrain%20cards%20(5).png",
-      "corners": [
-        "V",
-        "V",
-        "N",
-        "N"
-      ],
-      "back": [
-        "B",
-        "M",
-        "L",
-        "W"
-      ],
-      "terrain": [
-        0,
-        1,
-        1,
-        1
-      ]
-    },
-    {
-      "id": "t5",
-      "type": "terrain",
-      "front_url": "../../images/cards/terrain/Front-facing%20terrain%20cards%20(6).png",
-      "back_url": "../../images/cards/terrain/Back%20terrain%20cards%20(6).png",
-      "corners": [
-        "V",
-        "V",
-        "N",
-        "N"
-      ],
-      "back": [
-        "M",
-        "W",
-        "L",
-        "B"
-      ],
-      "terrain": [
-        1,
-        1,
-        1,
-        0
-      ]
-    }
-  ]
+  {
+    "id": "t0",
+    "type": "terrain",
+    "frontUrl": "../../images/cards/terrain/Front-facing%20terrain%20cards%20(1).png",
+    "backUrl": "../../images/cards/terrain/Back%20terrain%20cards%20(1).png",
+    "corners": [
+      "V",
+      "L",
+      "B",
+      "V"
+    ],
+    "back": [
+      "M",
+      "L",
+      "B",
+      "W"
+    ],
+    "terrain": [
+      0,
+      0,
+      0,
+      1
+    ]
+  },
+  {
+    "id": "t1",
+    "type": "terrain",
+    "frontUrl": "../../images/cards/terrain/Front-facing%20terrain%20cards%20(2).png",
+    "backUrl": "../../images/cards/terrain/Back%20terrain%20cards%20(2).png",
+    "corners": [
+      "W",
+      "V",
+      "V",
+      "M"
+    ],
+    "back": [
+      "L",
+      "W",
+      "M",
+      "B"
+    ],
+    "terrain": [
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "t2",
+    "type": "terrain",
+    "frontUrl": "../../images/cards/terrain/Front-facing%20terrain%20cards%20(3).png",
+    "backUrl": "../../images/cards/terrain/Back%20terrain%20cards%20(3).png",
+    "corners": [
+      "V",
+      "V",
+      "V",
+      "V"
+    ],
+    "back": [
+      "B",
+      "W",
+      "M",
+      "L"
+    ],
+    "terrain": [
+      1,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "t3",
+    "type": "terrain",
+    "frontUrl": "../../images/cards/terrain/Front-facing%20terrain%20cards%20(4).png",
+    "backUrl": "../../images/cards/terrain/Back%20terrain%20cards%20(4).png",
+    "corners": [
+      "V",
+      "V",
+      "V",
+      "V"
+    ],
+    "back": [
+      "F",
+      "B",
+      "W",
+      "M"
+    ],
+    "terrain": [
+      0,
+      0,
+      1,
+      1
+    ]
+  },
+  {
+    "id": "t4",
+    "type": "terrain",
+    "frontUrl": "../../images/cards/terrain/Front-facing%20terrain%20cards%20(5).png",
+    "backUrl": "../../images/cards/terrain/Back%20terrain%20cards%20(5).png",
+    "corners": [
+      "V",
+      "V",
+      "N",
+      "N"
+    ],
+    "back": [
+      "B",
+      "M",
+      "L",
+      "W"
+    ],
+    "terrain": [
+      0,
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "id": "t5",
+    "type": "terrain",
+    "frontUrl": "../../images/cards/terrain/Front-facing%20terrain%20cards%20(6).png",
+    "backUrl": "../../images/cards/terrain/Back%20terrain%20cards%20(6).png",
+    "corners": [
+      "V",
+      "V",
+      "N",
+      "N"
+    ],
+    "back": [
+      "M",
+      "W",
+      "L",
+      "B"
+    ],
+    "terrain": [
+      1,
+      1,
+      1,
+      0
+    ]
+  }
+]
