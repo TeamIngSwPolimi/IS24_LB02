@@ -24,10 +24,10 @@ class UserTest {
     @BeforeEach
     public void setUp() {
         user = new User("TestUser");
-        testCard1 = new GameCard("mg1", "gafwegwerg", "gsndfwoegbnep", new String[]{"W", "W", "L", "M"}, "sm1");
-        testCard2 = new GameCard("mr1", "gafwegwergf", "gsndfwoegbnepf", new String[]{"W", "W", "M", "M"}, "sm2");
-        testCard3 = new GameCard("mr2", "gafwegwergfs", "gsndfwoegbnepfs", new String[]{"W", "W", "M", "M"}, "sm3");
         board = new Board();
+        testCard1 = board.getGoldDeck().getFirst();
+        testCard2 = board.getGoldDeck().getFirst();
+        testCard3 = board.getResourceDeck().getFirst();
     }
 
     @Test

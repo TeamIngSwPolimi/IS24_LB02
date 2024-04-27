@@ -14,7 +14,7 @@ import java.io.IOException;
 /**
  * Represents a generic Card in the game.
  */
-public abstract class Card {
+public class Card {
     protected boolean flipped = false; // Card.getFlipped() == false means that you see its back
     protected boolean canBePlaced = false;
 
@@ -22,6 +22,7 @@ public abstract class Card {
     protected String frontUrl;
     protected String backUrl;
     protected Mission mission;
+    protected String missionId;
     protected String position;
 
     /**
@@ -174,7 +175,28 @@ public abstract class Card {
      *
      * @return The mission.
      */
-    public abstract Mission getMission();
+    public Mission getMission() {
+        if (this.mission == null)
+            switch (this.missionId.charAt(0)) {
+                case 's': {
+                    this.mission = (StaticMission) missionSearch(missionId);
+                    break;
+                }
+                case 'o': {
+                    this.mission = (ObjectMission) missionSearch(missionId);
+                    break;
+                }
+                case 'p': {
+                    this.mission = (SimplePositionMission) missionSearch(missionId);
+                    break;
+                }
+                case 'h': {
+                    this.mission = (HardPositionMission) missionSearch(missionId);
+                    break;
+                }
+            }
+        return this.mission;
+    }
 
     /**
      * Retrieves the URL of the front image of the card.
@@ -199,7 +221,9 @@ public abstract class Card {
      *
      * @return The mission ID.
      */
-    public abstract String getMissionId();
+    public String getMissionId() {
+        return this.missionId;
+    }
 
     /**
      * Checks if the card is equal to another object.

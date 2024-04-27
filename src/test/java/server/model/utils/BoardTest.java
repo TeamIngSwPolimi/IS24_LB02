@@ -10,22 +10,23 @@ import java.util.ArrayList;
 import static org.junit.jupiter.api.Assertions.*;
 
 class BoardTest {
-    ArrayList<GameCard> deckGold, deckResource;
+    ArrayList<GameCard> deckGold, deckResource, deckTerrain;
     Board board;
 
     @BeforeEach
     public void setUp() {
         deckGold = new ArrayList<>();
         deckResource = new ArrayList<>();
+        deckTerrain = new ArrayList<>();
         board = new Board();
     }
 
     @Test
     void createGameCardDeck() {
-        deckGold = board.createGameCardDeck("src/main/resources/json/cards/resource_cards.json");
-        assertEquals(40, deckGold.size());
-        deckResource = board.createGameCardDeck("src/main/resources/json/cards/gold_cards.json");
+        deckResource = board.createGameCardDeck("src/main/resources/json/cards/resource_cards.json");
         assertEquals(40, deckResource.size());
+        deckGold = board.createGameCardDeck("src/main/resources/json/cards/gold_cards.json");
+        assertEquals(40, deckGold.size());
     }
 
     @Test

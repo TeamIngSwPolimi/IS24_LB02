@@ -1,122 +1,122 @@
 [
-    {
-      "id": "pm0",
-      "points": 2,
-      "requirements": [
-        0,
-        0,
-        1,
-        3
-      ]
-    },
-    {
-      "id": "pm1",
-      "points": 2,
-      "requirements": [
-        0,
-        1,
-        0,
-        3
-      ]
-    },
-    {
-      "id": "pm2",
-      "points": 2,
-      "requirements": [
-        1,
-        0,
-        0,
-        3
-      ]
-    },
-    {
-      "id": "pm3",
-      "points": 2,
-      "requirements": [
-        0,
-        0,
-        3,
-        1
-      ]
-    },
-    {
-      "id": "pm4",
-      "points": 2,
-      "requirements": [
-        1,
-        0,
-        3,
-        0
-      ]
-    },
-    {
-      "id": "pm5",
-      "points": 2,
-      "requirements": [
-        0,
-        1,
-        3,
-        0
-      ]
-    },
-    {
-      "id": "pm6",
-      "points": 2,
-      "requirements": [
-        0,
-        3,
-        0,
-        1
-      ]
-    },
-    {
-      "id": "pm7",
-      "points": 2,
-      "requirements": [
-        0,
-        3,
-        1,
-        0
-      ]
-    },
-    {
-      "id": "pm8",
-      "points": 2,
-      "requirements": [
-        1,
-        3,
-        0,
-        0
-      ]
-    },
-    {
-      "id": "pm9",
-      "points": 2,
-      "requirements": [
-        3,
-        0,
-        1,
-        0
-      ]
-    },
-    {
-      "id": "pm10",
-      "points": 2,
-      "requirements": [
-        3,
-        1,
-        0,
-        0
-      ]
-    },
-    {
-      "id": "pm11",
-      "points": 2,
-      "requirements": [
-        3,
-        0,
-        0,
-        1
-      ]
-    }
-  ]
+  {
+    "id": "pm0",
+    "points": 2,
+    "requirements": [
+      0,
+      0,
+      1,
+      3
+    ]
+  },
+  {
+    "id": "pm1",
+    "points": 2,
+    "requirements": [
+      0,
+      1,
+      0,
+      3
+    ]
+  },
+  {
+    "id": "pm2",
+    "points": 2,
+    "requirements": [
+      1,
+      0,
+      0,
+      3
+    ]
+  },
+  {
+    "id": "pm3",
+    "points": 2,
+    "requirements": [
+      0,
+      0,
+      3,
+      1
+    ]
+  },
+  {
+    "id": "pm4",
+    "points": 2,
+    "requirements": [
+      1,
+      0,
+      3,
+      0
+    ]
+  },
+  {
+    "id": "pm5",
+    "points": 2,
+    "requirements": [
+      0,
+      1,
+      3,
+      0
+    ]
+  },
+  {
+    "id": "pm6",
+    "points": 2,
+    "requirements": [
+      0,
+      3,
+      0,
+      1
+    ]
+  },
+  {
+    "id": "pm7",
+    "points": 2,
+    "requirements": [
+      0,
+      3,
+      1,
+      0
+    ]
+  },
+  {
+    "id": "pm8",
+    "points": 2,
+    "requirements": [
+      1,
+      3,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "pm9",
+    "points": 2,
+    "requirements": [
+      3,
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "id": "pm10",
+    "points": 2,
+    "requirements": [
+      3,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "pm11",
+    "points": 2,
+    "requirements": [
+      3,
+      0,
+      0,
+      1
+    ]
+  }
+]
