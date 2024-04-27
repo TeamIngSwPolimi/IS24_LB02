@@ -4,6 +4,9 @@ import server.model.utils.mission.StaticMission;
 
 import com.google.gson.Gson;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Represents a Terrain Card in the game.
  */
@@ -40,6 +43,52 @@ public class TerrainCard extends GameCard {
     public static TerrainCard deserialize(String json) {
         Gson gson = new Gson();
         return gson.fromJson(json, TerrainCard.class);
+    }
+
+    public String getTerrainToString() {
+        StringBuilder result = new StringBuilder();
+
+        Map<Integer, Character> indexToChar = new HashMap<>();
+        indexToChar.put(0, 'F');
+        indexToChar.put(1, 'L');
+        indexToChar.put(2, 'W');
+        indexToChar.put(3, 'D');
+
+        switch (getTerrainSum()) {
+            case 1:
+            case 3:
+                for (int i = 0; i < terrain.length; i++) {
+                    if (indexToChar.containsKey(i)) {
+                        result.append(indexToChar.get(i));
+                    }
+                }
+                break;
+
+            case 2:
+                int count = 0;
+                for (int i = 0; i < terrain.length; i++) {
+                    if (indexToChar.containsKey(i)) {
+                        result.append(indexToChar.get(i));
+                        count++;
+                        if (count == 1)
+                            result.append(" ");
+                    }
+                }
+                break;
+
+            default:
+                throw new IllegalArgumentException("Invalid terrain sum");
+        }
+
+        return result.toString();
+    }
+
+    private int getTerrainSum() {
+        int sum = 0;
+        for (int value : terrain) {
+            sum += value;
+        }
+        return sum;
     }
 
     /**

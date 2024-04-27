@@ -3,6 +3,7 @@ package client.view;
 
 import org.jetbrains.annotations.NotNull;
 import server.model.utils.card.GameCard;
+import server.model.utils.card.TerrainCard;
 import server.model.utils.mission.ObjectMission;
 
 import java.util.ArrayList;
@@ -348,6 +349,14 @@ public class CLIApplication implements View {
                                             .replace("P", STR."\{orderedField.get(cardIndex).getMission().getPoints()}x©"));
                                     break;
                                 case 't':
+                                    if (orderedField.get(cardIndex).getFlipped()) {
+                                        String terrainString = (orderedField.get(cardIndex) instanceof TerrainCard) ? ((TerrainCard) orderedField.get(cardIndex)).getTerrainToString() : "";
+                                        if (terrainString.length() > 1)
+                                            printingRow.setLength(printingRow.length() - 1);
+                                        printingRow.append(String.valueOf(cornerHorizontalNullRight[printIndex]).replace("P", terrainString));
+                                    } else
+                                        printingRow.append(String.valueOf(cornerHorizontalNullRight[printIndex])
+                                                .replace("P", invisibleChar));
                                     break;
 
                             }
@@ -416,6 +425,19 @@ public class CLIApplication implements View {
                     printingRow.append(cornerHorizontalRight[printIndex]
                             .replace("R", replacingString)
                             .replace("P", STR."\{orderedField.get(cardIndex).getMission().getPoints()}x©"));
+                    break;
+                case 't':
+                    if (orderedField.get(cardIndex).getFlipped()) {
+                        String terrainString = (orderedField.get(cardIndex) instanceof TerrainCard) ? ((TerrainCard) orderedField.get(cardIndex)).getTerrainToString() : "";
+                        if (terrainString.length() > 1)
+                            printingRow.setLength(printingRow.length() - 1);
+                        printingRow.append(String.valueOf(cornerHorizontalRight[printIndex])
+                                .replace("R", replacingString)
+                                .replace("P", terrainString));
+                    } else
+                        printingRow.append(String.valueOf(cornerHorizontalRight[printIndex])
+                                .replace("R", replacingString)
+                                .replace("P", invisibleChar));
                     break;
 
             }

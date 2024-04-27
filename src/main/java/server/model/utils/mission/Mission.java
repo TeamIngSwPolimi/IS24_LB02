@@ -57,6 +57,7 @@ public class Mission {
     public int[] getRequirements() {
         return this.requirements;
     }
+
     public String getRequirementsToString() {
         int[] requirements = this.requirements;
         StringBuilder result = new StringBuilder();
@@ -70,35 +71,31 @@ public class Mission {
         switch (getRequirementsNumber()) {
             case 3:
             case 5:
-                boolean adjacent = false;
                 for (int i = 0; i < requirements.length; i++) {
-                    if (requirements[i] > 0) {
-                        result.append(indexToChar.get(i));
-                        adjacent = !adjacent;
-                        if (adjacent) {
-                            result.append(" ");
-                        }
-                    }
+                    result.append(indexToChar.get(i));
                 }
                 break;
+
             case 4:
                 int count = 0;
                 for (int i = 0; i < requirements.length; i++) {
-                    if (requirements[i] > 0) {
+                    if (indexToChar.containsKey(i)) {
                         result.append(indexToChar.get(i));
                         count++;
-                        if (count == 2) {
+                        if (count == 2)
                             result.append(" ");
-                        }
                     }
                 }
                 break;
+
             default:
-                throw new IllegalArgumentException(STR."Invalid requirements number: \{getRequirementsNumber()}");
+                throw new IllegalArgumentException(STR."Invalid number of requirements: \{getRequirementsNumber()}");
         }
 
         return result.toString();
     }
+
+
     public int getRequirementsNumber() {
         int sum = 0;
         for (int num : this.requirements) {
