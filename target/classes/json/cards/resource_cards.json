@@ -1,5 +1,4 @@
-{
-  "resource": [
+[
     {
       "id": "mr0",
       "front_url": "../../images/cards/resource/Front%20resource%20cards%20(1).png",
@@ -481,4 +480,3 @@
       "mission_id": "sm1"
     }
   ]
-}
