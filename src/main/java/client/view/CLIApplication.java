@@ -496,4 +496,9 @@ public class CLIApplication implements View {
         ArrayList<StringBuilder> statistics = new ArrayList<>(7); // check initial length
         return statistics;
     }
+    // lobby manager
+    // WIP
+
+    // end page
+    // WIP
 }
