@@ -49,8 +49,8 @@ class BoardTest {
     void createObjectiveCardDeck() {
         objectiveDeck = board.createObjectiveCardDeck();
         assertEquals(16, objectiveDeck.size());
-        for (int i = 0; i < 16; i++)
-            System.out.println(STR."\{objectiveDeck.get(i).getId()} \{objectiveDeck.get(i).getBackUrl()} \{objectiveDeck.get(i).getFrontUrl()} \{objectiveDeck.get(i).getMissionId()}");
+        // for (int i = 0; i < 16; i++)
+        //  System.out.println(STR."\{objectiveDeck.get(i).getId()} \{objectiveDeck.get(i).getBackUrl()} \{objectiveDeck.get(i).getFrontUrl()} \{objectiveDeck.get(i).getMissionId()}");
     }
 
     @Test
