@@ -50,32 +50,28 @@ public class TerrainCard extends GameCard {
     public String getTerrainToString() {
         StringBuilder result = new StringBuilder();
         Map<Integer, Character> indexToChar = CodexNaturalis.generateIndexToCharMap();
-        switch (getTerrainSum()) {
-            case 1:
-            case 3:
-                for (int i = 0; i < terrain.length; i++) {
-                    if (this.terrain[i] > 0) {
-                        result.append(indexToChar.get(i));
-                    }
-                }
-                break;
-
-            case 2:
-                int count = 0;
-                for (int i = 0; i < terrain.length; i++) {
-                    if (this.terrain[i] > 0) {
-                        result.append(indexToChar.get(i));
-                        count++;
-                        if (count == 1)
-                            result.append(" ");
-                    }
-                }
-                break;
-
-            default:
-                throw new IllegalArgumentException("Invalid terrain sum");
-        }
-
+        if (flipped)
+            switch (getTerrainSum()) {
+                case 1:
+                case 3:
+                    for (int i = 0; i < terrain.length; i++)
+                        if (this.terrain[i] > 0)
+                            result.append(indexToChar.get(i));
+                    break;
+                case 2:
+                    int count = 0;
+                    for (int i = 0; i < terrain.length; i++)
+                        if (this.terrain[i] > 0) {
+                            result.append(indexToChar.get(i));
+                            count++;
+                            if (count == 1)
+                                result.append(" ");
+                        }
+                    break;
+                default:
+                    throw new IllegalArgumentException("Invalid terrain sum");
+            }
+        else result.append(" ");
         return result.toString();
     }
 

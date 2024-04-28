@@ -58,35 +58,33 @@ public class Mission {
     public int[] getRequirements() {
         return this.requirements;
     }
-//sistemare il lettore perchè stamapa sempre le stesse lettere
+
     public String getRequirementsToString() {
         int[] requirements = this.requirements;
         StringBuilder result = new StringBuilder();
         Map<Integer, Character> indexToChar = CodexNaturalis.generateIndexToCharMap();
-
-
         switch (getRequirementsNumber()) {
             case 0:
                 return "";
             case 3:
             case 5:
-                for (int i = 0; i < requirements.length; i++) {
-                    result.append(indexToChar.get(i));
-                }
+                for (int i = 0; i < requirements.length; i++)
+                    while (requirements[i] > 0) {
+                        result.append(indexToChar.get(i));
+                        requirements[i]--;
+                    }
                 break;
-
             case 4:
                 int count = 0;
-                for (int i = 0; i < requirements.length; i++) {
-                    if (indexToChar.containsKey(i)) {
+                for (int i = 0; i < requirements.length; i++)
+                    while (requirements[i] > 0) {
                         result.append(indexToChar.get(i));
+                        requirements[i]--;
                         count++;
                         if (count == 2)
                             result.append(" ");
                     }
-                }
                 break;
-
             default:
                 throw new IllegalArgumentException(STR."Invalid number of requirements: \{getRequirementsNumber()}");
         }

@@ -94,12 +94,12 @@ public class GameController {
     /**
      * Player selects a secret objective.
      *
-     * @param player Player selecting the objective.
-     * @param cardId ID of the selected card.
+     * @param player   Player selecting the objective.
+     * @param position position of the selected card.
      */
     // Player chooses one secretObjective out of the two
-    public void secretObjectiveSelection(@NotNull User player, String cardId) {
-        player.selectSecretObjectiveCard(game.getPlayerField(player).getSecretObjectiveCards(), cardId);
+    public void secretObjectiveSelection(@NotNull User player, int position) {
+        player.selectSecretObjectiveCard(game.getPlayerField(player).getSecretObjectiveCards(), position);
     }
 
     /**
