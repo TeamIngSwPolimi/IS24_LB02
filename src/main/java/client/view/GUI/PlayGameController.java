@@ -18,7 +18,7 @@ import java.io.IOException;
 /**
  * Controller for start screen where the user chooses to play the game
  */
-public class PlayGameController extends GameViewController implements GUIinterface {
+public class PlayGameController extends GameViewController implements Controller {
 
     @FXML
     public Stage stage;

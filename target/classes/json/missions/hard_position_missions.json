@@ -63,30 +63,30 @@
     "id": "hm4",
     "points": 2,
     "middle": "M",
-    "firstRequirementType": "L",
+    "firstRequirementType": "M",
     "firstRequirementPosition": {
-      "x": 1,
-      "y": -1
-    },
-    "second_requirement_type": "M",
-    "second_requirement_position": {
       "x": 0,
       "y": 2
+    },
+    "second_requirement_type": "L",
+    "second_requirement_position": {
+      "x": 1,
+      "y": -1
     }
   },
   {
     "id": "hm5",
     "points": 2,
     "middle": "L",
-    "firstRequirementType": "B",
+    "firstRequirementType": "L",
     "firstRequirementPosition": {
-      "x": -1,
-      "y": -1
-    },
-    "second_requirement_type": "L",
-    "second_requirement_position": {
       "x": 0,
       "y": 2
+    },
+    "second_requirement_type": "B",
+    "second_requirement_position": {
+      "x": -1,
+      "y": -1
     }
   },
   {

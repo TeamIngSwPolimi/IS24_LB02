@@ -11,7 +11,7 @@ import java.util.Objects;
 
 public class GUIApplication extends Application {
     private static Client client;
-    private static GUIinterface controller;
+    private static Controller controller;
 
     @Override
     public void start(Stage stage) {
@@ -41,7 +41,7 @@ public class GUIApplication extends Application {
     /**
      * Set the controller
      */
-    public static void setController(GUIinterface controllerParam) {
+    public static void setController(Controller controllerParam) {
         controller = controllerParam;
         controller.setClient(client);
     }
