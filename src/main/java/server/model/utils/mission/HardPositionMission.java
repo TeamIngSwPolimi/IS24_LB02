@@ -13,6 +13,7 @@ import server.model.utils.card.GameCard;
  */
 @SuppressWarnings("SpellCheckingInspection")
 public class HardPositionMission extends Mission {
+
     /**
      * Represents a 2D position with x and y coordinates.
      */
@@ -48,10 +49,34 @@ public class HardPositionMission extends Mission {
         }
     }
 
+    public Character getMiddle() {
+        return this.middle;
+    }
+
     Character middle;
-    String firstRequirementType;
+
+    public Character getFirstRequirementType() {
+        return this.firstRequirementType;
+    }
+
+    Character firstRequirementType;
+
+    public int getXFirstRequirementPosition() {
+        return this.firstRequirementPosition.x();
+    }
+
+
+    public int getXSecondRequirementPosition() {
+        return this.secondRequirementPosition.x();
+    }
+
     Position firstRequirementPosition;
-    String secondRequirementType;
+
+    public Character getSecondRequirementType() {
+        return this.secondRequirementType;
+    }
+
+    Character secondRequirementType;
     Position secondRequirementPosition;
 
     /**
@@ -65,7 +90,7 @@ public class HardPositionMission extends Mission {
      * @param secondRequirementType     The type of the second requirement.
      * @param secondRequirementPosition The position of the second requirement.
      */
-    public HardPositionMission(String id, int points, Character middle, String firstRequirementType, Position firstRequirementPosition, String secondRequirementType, Position secondRequirementPosition) {
+    public HardPositionMission(String id, int points, Character middle, Character firstRequirementType, Position firstRequirementPosition, Character secondRequirementType, Position secondRequirementPosition) {
         this.id = id;
         this.points = points;
         this.middle = middle;
@@ -97,10 +122,10 @@ public class HardPositionMission extends Mission {
         for (Card card : codex.getField()) {
             if (Character.toUpperCase(card.getId().charAt(0)) == middle) {
                 Card firstCard = codex.searchCardWithPosition(GameCard.updatePosition(card.getPosition(), this.firstRequirementPosition.x(), this.firstRequirementPosition.y()));
-                if (firstCard == null || Character.toUpperCase(firstCard.getId().charAt(0)) == Character.toUpperCase(firstRequirementType.charAt(0)))
+                if (firstCard == null || Character.toUpperCase(firstCard.getId().charAt(0)) == Character.toUpperCase(firstRequirementType))
                     continue;
                 Card secondCard = codex.searchCardWithPosition(GameCard.updatePosition(card.getPosition(), this.secondRequirementPosition.x(), this.secondRequirementPosition.y()));
-                if (secondCard == null || Character.toUpperCase(secondCard.getId().charAt(0)) == Character.toUpperCase(secondRequirementType.charAt(0)))
+                if (secondCard == null || Character.toUpperCase(secondCard.getId().charAt(0)) == Character.toUpperCase(secondRequirementType))
                     continue;
                 missionPoints += this.points;
             }

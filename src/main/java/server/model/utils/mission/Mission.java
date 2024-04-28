@@ -59,12 +59,24 @@ public class Mission {
     }
 
     public String getRequirementsToString() {
+        int count;
         int[] requirements = this.requirements;
         StringBuilder result = new StringBuilder();
         Map<Integer, Character> indexToChar = CodexNaturalis.generateIndexToCharMap();
         switch (getRequirementsNumber()) {
             case 0:
                 return "";
+            case 2:
+                count = 0;
+                for (int i = 0; i < requirements.length; i++)
+                    while (requirements[i] > 0) {
+                        result.append(indexToChar.get(i));
+                        requirements[i]--;
+                        count++;
+                        if (count == 1)
+                            result.append(" ");
+                    }
+                break;
             case 3:
             case 5:
                 for (int i = 0; i < requirements.length; i++)
@@ -74,7 +86,7 @@ public class Mission {
                     }
                 break;
             case 4:
-                int count = 0;
+                count = 0;
                 for (int i = 0; i < requirements.length; i++)
                     while (requirements[i] > 0) {
                         result.append(indexToChar.get(i));
