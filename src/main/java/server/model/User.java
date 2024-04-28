@@ -100,23 +100,21 @@ public class User {
      * @param position The position where the card is to be placed.
      */
     public void placeCard(GameCard card, String position) { // test needed
-        removeCardFromHand(card);
-        updateCorners(position, card);
         this.codex.placeCard(card, position);
+        this.codex.resourcesUpdater();
+        updateCorners(position, card);
         if (card.getMission() != null) this.score += card.getMission().getPoints();
+        removeCardFromHand(card);
     }
 
     /**
      * Selects a secret objective card.
      *
      * @param secretObjectiveCards The list of secret objective cards.
-     * @param idCard               The ID of the card to be selected.
+     * @param position             The position of the card to be selected.
      */
-    public void selectSecretObjectiveCard(@NotNull ArrayList<ObjectiveCard> secretObjectiveCards, String idCard) {
-        this.codex.setSecretObjective(secretObjectiveCards.stream()
-                .filter(card -> card.getId().equals(idCard))
-                .findFirst()
-                .orElse(null));
+    public void selectSecretObjectiveCard(@NotNull ArrayList<ObjectiveCard> secretObjectiveCards, int position) {
+        this.codex.setSecretObjective(secretObjectiveCards.get(position));
     }
 
     /**
@@ -125,7 +123,7 @@ public class User {
      * @param position    The position of the card.
      * @param placingCard The card being placed.
      */
-    public void updateCorners(String position, GameCard placingCard) { // ---------- test needed
+    public void updateCorners(String position, GameCard placingCard) {
         GameCard[] corners = {
                 codex.searchCardWithPosition(GameCard.updatePosition(position, -1, 1)),
                 codex.searchCardWithPosition(GameCard.updatePosition(position, 1, 1)),
@@ -133,17 +131,13 @@ public class User {
                 codex.searchCardWithPosition(GameCard.updatePosition(position, 1, -1))};
 
         if (corners[0] != null)
-            corners[0].setTLCorner(placingCard.getId());
-        System.out.println("ciao foot"+ corners[0]);
+            corners[0].setBRCorner(placingCard.getId());
         if (corners[1] != null)
-            corners[1].setTRCorner(placingCard.getId());
-        System.out.println("ciao geek"+ corners[1]);
+            corners[1].setBLCorner(placingCard.getId());
         if (corners[2] != null)
-            corners[2].setBLCorner(placingCard.getId());
-        System.out.println("ciao sas"+ corners[2]);
+            corners[2].setTRCorner(placingCard.getId());
         if (corners[3] != null)
-            corners[3].setBRCorner(placingCard.getId());
-        System.out.println("ciao soscaso"+ corners[3]);
+            corners[3].setTLCorner(placingCard.getId());
     }
 
 
@@ -312,6 +306,7 @@ public class User {
     public boolean getTurnStartToken() {
         return turnStartToken;
     }
+
     public Boolean getMaster() {
         return this.isMaster;
     }

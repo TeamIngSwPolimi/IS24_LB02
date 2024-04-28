@@ -70,10 +70,6 @@ class UserTest {
     }
 
     @Test
-    void selectSecretObjectiveCard() {
-    }
-
-    @Test
     void checkHandRequirements() {
         user.addCardToHand(testCard1);
         user.addCardToHand(testCard2);
@@ -82,12 +78,6 @@ class UserTest {
         assertTrue(testCard1.isPlaceable());
         assertTrue(testCard2.isPlaceable());
         assertFalse(testCard3.isPlaceable());
-
-    }
-
-
-    @Test
-    void updateCorners() {
     }
 
     @Test
@@ -97,17 +87,13 @@ class UserTest {
         user.addCardToHand(testCard2);
         user.addCardToHand(testCard3);
         user.placeCard(testCard1, "#1|1");
-        for(int i=0;i<4;i++){
-            System.out.println("t:"+terrainCard.getCorners()[i]);
-            System.out.println("c:"+testCard1.getCorners()[i]);
-        }
-        System.out.println(terrainCard.getPosition());
-        assertEquals(terrainCard.getTRCorner(),testCard1.getId());
-
-    }
-
-    @Test
-    void createCodex() {
+        assertEquals(terrainCard.getTRCorner(), testCard1.getId());
+        user.placeCard(testCard2, "#-1|1");
+        assertEquals(terrainCard.getTLCorner(), testCard2.getId());
+        // user.placeCard(testCard3, "#-1|-1");
+        // assertEquals(terrainCard.getBLCorner(), testCard3.getId());
+        user.placeCard(testCard3, "#1|-1");
+        assertEquals(terrainCard.getBRCorner(), testCard3.getId());
     }
 
     @Test
