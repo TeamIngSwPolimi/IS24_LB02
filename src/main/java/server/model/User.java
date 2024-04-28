@@ -3,7 +3,6 @@ package server.model;
 import com.google.gson.Gson;
 import org.jetbrains.annotations.NotNull;
 
-import server.model.utils.card.Card;
 import server.model.utils.card.GameCard;
 import server.model.utils.card.ObjectiveCard;
 
@@ -21,7 +20,8 @@ public class User {
     private final ArrayList<GameCard> hand;
     private final CodexNaturalis codex;
     private Game game;
-    private boolean turnToken, turnStartToken, isInGame;
+    private boolean turnToken, turnStartToken, isInGame, isMaster;
+
 
     /**
      * Constructor for the User class.
@@ -130,20 +130,20 @@ public class User {
                 codex.searchCardWithPosition(GameCard.updatePosition(position, -1, 1)),
                 codex.searchCardWithPosition(GameCard.updatePosition(position, 1, 1)),
                 codex.searchCardWithPosition(GameCard.updatePosition(position, -1, -1)),
-                codex.searchCardWithPosition(GameCard.updatePosition(position, 1, -1))
-        };
+                codex.searchCardWithPosition(GameCard.updatePosition(position, 1, -1))};
+
         if (corners[0] != null)
             corners[0].setTLCorner(placingCard.getId());
-
+        System.out.println("ciao foot"+ corners[0]);
         if (corners[1] != null)
             corners[1].setTRCorner(placingCard.getId());
-
+        System.out.println("ciao geek"+ corners[1]);
         if (corners[2] != null)
             corners[2].setBLCorner(placingCard.getId());
-
+        System.out.println("ciao sas"+ corners[2]);
         if (corners[3] != null)
             corners[3].setBRCorner(placingCard.getId());
-
+        System.out.println("ciao soscaso"+ corners[3]);
     }
 
 
@@ -190,7 +190,7 @@ public class User {
      *
      * @return The user's codex.
      */
-    public CodexNaturalis getField() {
+    public CodexNaturalis getCodex() {
         return this.codex;
     }
 
@@ -311,6 +311,13 @@ public class User {
      */
     public boolean getTurnStartToken() {
         return turnStartToken;
+    }
+    public Boolean getMaster() {
+        return this.isMaster;
+    }
+
+    public void setMaster(Boolean master) {
+        this.isMaster = master;
     }
 
     /**

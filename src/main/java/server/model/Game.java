@@ -5,7 +5,6 @@ import org.jetbrains.annotations.NotNull;
 import server.model.utils.Board;
 
 import java.util.ArrayList;
-import java.util.List;
 import java.util.Random;
 
 /**
@@ -24,7 +23,7 @@ public class Game {
      * @param players    The list of players.
      * @param host       The host of the game.
      */
-    public Game(int playersNum, @NotNull List<User> players, @NotNull User host) {
+    public Game(int playersNum, @NotNull ArrayList<User> players, @NotNull User host) {
         this.isEnding = false;
         this.numPlayers = playersNum;
 
@@ -32,9 +31,15 @@ public class Game {
         this.players = new ArrayList<>(playersNum);
         this.players.add(host);
 
+        for (int i = 1; i < playersNum; i++) {
+            User player = players.get(i - 1);
+            player.setGame(this);
+            this.players.add(player);
+        }
+
         this.board = new Board();
         for (User player : players)
-            player.getField().setBoard(this.board);
+            player.getCodex().setBoard(this.board);
     }
 
     /**
@@ -42,6 +47,7 @@ public class Game {
      *
      * @return The randomized list of players.
      */
+    //fare stampare i nomi dei giocatori
     public ArrayList<User> randomPlayers() {
         ArrayList<User> order = new ArrayList<>(this.numPlayers);
         Random rdn = new Random();
@@ -126,7 +132,7 @@ public class Game {
         return this.players.stream()
                 .filter(p -> p.equals(player))
                 .findFirst()
-                .map(User::getField)
+                .map(User::getCodex)
                 .orElseThrow(() -> new RuntimeException("Player field not found for the specified player"));
     }
 

@@ -161,7 +161,7 @@ public class ObjectMission extends Mission {
      * @param codex The CodexNaturalis containing the game state.
      * @return The calculated points for the mission.
      */
-    public int getPoints(@NotNull CodexNaturalis codex) {  // need testing
+    public int getPoints(@NotNull CodexNaturalis codex) {
         return this.points * lcdOfArrays(codex.getResources(), this.seed);
     }
 }
