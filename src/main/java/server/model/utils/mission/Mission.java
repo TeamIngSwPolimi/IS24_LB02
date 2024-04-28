@@ -3,7 +3,6 @@ package server.model.utils.mission;
 import com.google.gson.Gson;
 import server.model.CodexNaturalis;
 
-import java.util.HashMap;
 import java.util.Map;
 
 /**
