@@ -9,9 +9,6 @@ import server.model.User;
 import server.model.utils.Board;
 import server.model.utils.card.GameCard;
 import server.model.utils.card.ObjectiveCard;
-import server.model.utils.mission.HardPositionMission;
-import server.model.utils.mission.ObjectMission;
-import server.model.utils.mission.SimplePositionMission;
 
 import java.io.*;
 import java.lang.reflect.Type;
@@ -35,7 +32,7 @@ public class GameController {
      * @param players   List of players.
      * @param host      Host user.
      */
-    public GameController(int playerNum, List<User> players, User host) {
+    public GameController(int playerNum, ArrayList<User> players, User host) {
         this.game = new Game(playerNum, players, host);
         endToken = false;
     }
@@ -77,7 +74,7 @@ public class GameController {
             this.game.getBoard().removeFirstObjective();
             secretObjectives.add(this.game.getBoard().getObjectiveDeck().getFirst());
             this.game.getBoard().removeFirstObjective();
-            player.getField().setSecretObjectives(secretObjectives);
+            player.getCodex().setSecretObjectives(secretObjectives);
         }
 
         // Players order is randomized
@@ -87,7 +84,7 @@ public class GameController {
 
         // Each player gets a terrain
         for (User player : this.game.getPlayers()) {
-            player.getField().setTerrain(this.game.getBoard().getTerrainDeck().getFirst());
+            player.getCodex().setTerrain(this.game.getBoard().getTerrainDeck().getFirst());
         }
 
         // START -> NORMAL TURNs
@@ -225,7 +222,7 @@ public class GameController {
         this.currentPlayer.checkHandRequirements();
 
         // Check your CodexNaturalis to see all the available spaces
-        this.currentPlayer.getField().updateAvailablePositions();
+        this.currentPlayer.getCodex().updateAvailablePositions();
 
         // Turn started
         this.currentPlayer.setStartTurnToken(true);
@@ -252,7 +249,7 @@ public class GameController {
      * @param corner   Corner of the card.
      */
     // Place a card
-    public void placeCard(@NotNull GameCard card, String position, int corner) {
+    /*public void placeCard(@NotNull GameCard card, String position, int corner) {
         card.setFlip(true);
 
         if (this.currentPlayer.getField().getAvailablePositions().contains(position))
@@ -281,7 +278,7 @@ public class GameController {
         }
         if (this.game.isEnding())
             turnManager();
-    }
+    }*/
 
     /**
      * Draws a card from the deck.
@@ -364,11 +361,11 @@ public class GameController {
     private void endGame() {
         for (User player : this.game.getPlayers()) {
             // Calculates secretPoints
-            player.getField().secretObjectivePointsUpdater();
+            player.getCodex().secretObjectivePointsUpdater();
             // Calculates objectivePoints
-            player.getField().publicObjectivePointsUpdater();
+            player.getCodex().publicObjectivePointsUpdater();
             // player.Points += secretPoints + objectivePoints
-            player.setScore(player.getScore() + player.getField().getSecretObjectivePoints() + player.getField().getObjectivePoints());
+            player.setScore(player.getScore() + player.getCodex().getSecretObjectivePoints() + player.getCodex().getObjectivePoints());
         }
 
         // Order players by player.getScore()

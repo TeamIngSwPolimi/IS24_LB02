@@ -136,7 +136,9 @@ public class Card {
     public void setId(String newId) {
         this.id = newId;
     }
-
+    public boolean isPlaceable() {
+        return this.canBePlaced;
+    }
     /**
      * Sets whether the card can be placed or not.
      *

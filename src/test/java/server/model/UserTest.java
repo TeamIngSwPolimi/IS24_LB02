@@ -1,12 +1,9 @@
 package server.model;
 
-import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import server.model.utils.Board;
-import server.model.utils.card.Card;
 import server.model.utils.card.GameCard;
-import server.model.utils.card.ObjectiveCard;
 import server.model.utils.card.TerrainCard;
 
 import java.util.ArrayList;
@@ -20,6 +17,7 @@ class UserTest {
     private GameCard testCard2;
     private GameCard testCard3;
     private Board board;
+    private TerrainCard terrainCard;
 
     @BeforeEach
     public void setUp() {
@@ -28,6 +26,8 @@ class UserTest {
         testCard1 = board.getResourceDeck().getFirst();
         testCard2 = board.getResourceDeck().get(1);
         testCard3 = board.getGoldDeck().getFirst();
+        terrainCard = board.getTerrainDeck().getFirst();
+
     }
 
     @Test
@@ -75,11 +75,16 @@ class UserTest {
 
     @Test
     void checkHandRequirements() {
+        user.addCardToHand(testCard1);
+        user.addCardToHand(testCard2);
+        user.addCardToHand(testCard3);
+        user.checkHandRequirements();
+        assertTrue(testCard1.isPlaceable());
+        assertTrue(testCard2.isPlaceable());
+        assertFalse(testCard3.isPlaceable());
+
     }
 
-    @Test
-    void checkCardRequirements() {
-    }
 
     @Test
     void updateCorners() {
@@ -87,6 +92,18 @@ class UserTest {
 
     @Test
     void placeCard() {
+        user.getCodex().setTerrain(terrainCard);
+        user.addCardToHand(testCard1);
+        user.addCardToHand(testCard2);
+        user.addCardToHand(testCard3);
+        user.placeCard(testCard1, "#1|1");
+        for(int i=0;i<4;i++){
+            System.out.println("t:"+terrainCard.getCorners()[i]);
+            System.out.println("c:"+testCard1.getCorners()[i]);
+        }
+        System.out.println(terrainCard.getPosition());
+        assertEquals(terrainCard.getTRCorner(),testCard1.getId());
+
     }
 
     @Test

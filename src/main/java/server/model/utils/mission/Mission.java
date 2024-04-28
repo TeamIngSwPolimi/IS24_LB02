@@ -58,7 +58,7 @@ public class Mission {
     public int[] getRequirements() {
         return this.requirements;
     }
-
+//sistemare il lettore perchè stamapa sempre le stesse lettere
     public String getRequirementsToString() {
         int[] requirements = this.requirements;
         StringBuilder result = new StringBuilder();

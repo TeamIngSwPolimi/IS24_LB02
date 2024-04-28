@@ -28,6 +28,7 @@ public class GameCard extends Card {
         this.frontUrl = frontUrl;
         this.backUrl = backUrl;
         this.corners = corners;
+        this.missionId = missionId;
     }
 
 
@@ -39,7 +40,7 @@ public class GameCard extends Card {
      * @param yDifference      The difference in y-coordinate.
      * @return The updated position.
      */
-    public static String updatePosition(@NotNull String startingPosition, int xDifference, int yDifference) {
+    public static String updatePosition(String startingPosition, int xDifference, int yDifference) {
         int x = getX(startingPosition) + xDifference;
         int y = getY(startingPosition) + yDifference;
         return STR."#\{x}|\{y}";
@@ -64,7 +65,7 @@ public class GameCard extends Card {
      * @return True if the requirements are met, false otherwise.
      */
     public boolean checkRequirements(int[] fieldResources) {
-        int[] missionRequirements = this.mission.getRequirements();
+        int[] missionRequirements = getMission().getRequirements();
         if (missionRequirements == null)
             return true;
 
