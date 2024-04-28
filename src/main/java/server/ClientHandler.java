@@ -1,12 +1,14 @@
 package server;
 
 
+import server.exceptions.EmptyLobbyException;
 import server.exceptions.NegativeOrNullSizeLobbyException;
 import server.exceptions.TooManyPlayerException;
 import server.exceptions.TooSpaciousLobbyException;
 
 import java.io.*;
 import java.net.Socket;
+import java.util.Objects;
 import java.util.Timer;
 import java.util.TimerTask;
 import server.model.User;
@@ -61,27 +63,42 @@ public class ClientHandler implements Runnable {
                     String username = "";
                     try {
                         username = in.readLine(); //player's username
+                        boolean invalid = false;
+                        for(User player: this.lobby.getPlayers()) {
+                            if(username.equalsIgnoreCase(player.getUsername())) {
+                                invalid = true;
+                                sendMessage("INVALIDUSERNAME");
+                            }
+                        }
+                        if(invalid)
+                            break;
                     } catch (IOException e) {
                         System.out.println("client disconnected");
                         disconnection = true;
                     }
                     this.player = new User(username);
                     try {
-                        this.lobby.setLobbySize(1);
+                        this.lobby.setLobbySize(3);
                     } catch (TooSpaciousLobbyException | NegativeOrNullSizeLobbyException e) {
                         throw new RuntimeException(e);
                     }
                     try {
                         lobby.addPlayerToLobby(this.player);
                     } catch (TooManyPlayerException e) {
-                        System.out.println(this.player.getUsername() + " can't join lobby: the lobby is full");
+                        System.out.println(STR."\{this.player.getUsername()} can't join lobby: the lobby is full");
                         break;
                     }
-                    System.out.println(this.player.getUsername() + " join lobby");
-                    //System.out.println(lobby.getNumOfPlayes());
+                    System.out.println(STR."\{this.player.getUsername()} join lobby");
+                    System.out.println(lobby.getNumOfPlayes());
                     break;
                 case "CLOSE":
                     disconnection = true;
+                    try {
+                        lobby.removePLayerFromLobby(this.player);
+                    } catch (EmptyLobbyException e) {
+                        throw new RuntimeException(e);
+                    }
+                    System.out.println(lobby.getNumOfPlayes());
                     System.out.println("client disconnected");
                     break;
             }
