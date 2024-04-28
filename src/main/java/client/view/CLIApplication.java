@@ -229,6 +229,17 @@ public class CLIApplication implements View {
     }
 
 
+    private static void printFileContent(String fileName) {
+        try (BufferedReader br = new BufferedReader(new FileReader(fileName))) {
+            String line;
+            while ((line = br.readLine()) != null) {
+                System.out.println(line);
+            }
+        } catch (IOException e) {
+            System.err.println(STR."Error reading the file: \{e.getMessage()}");
+        }
+    }
+
     // Order Cards by position (From Top to Bottom and from Left to Right)
     private @NotNull ArrayList<GameCard> sortCardsField(ArrayList<GameCard> unorderedField) {
         ArrayList<GameCard> orderedField = new ArrayList<>(unorderedField);
@@ -288,7 +299,7 @@ public class CLIApplication implements View {
             for (int printIndex = 0; printIndex < 3; printIndex++) {
                 printingRow = new StringBuilder();
                 for (int placingIndex = minX, cardIndex = fieldIndex; cardIndex <= maxX && orderedField.get(cardIndex).getY() != row; cardIndex++, placingIndex++) { // Check if <= needed or < better
-                    toString(orderedField, orderedField.get(cardIndex).getBLCorner(), orderedField.get(cardIndex).getBRCorner(), printingRow, printIndex, placingIndex, cardIndex, cornerNullBL, cornerNotNullBL, intersectionBL, intersectionBR, cornerNullBL, cornerNotNullBL);
+                    toString(orderedField, orderedField.get(cardIndex).getBLCorner(), orderedField.get(cardIndex).getBRCorner(), printingRow, printIndex, placingIndex, cardIndex, cornerNullBL, cornerNotNullBL, intersectionBL, intersectionBR, cornerNullBR, cornerNotNullBR);
                 }
                 printingRow.append("\n");
                 printingField.add(printingRow);
@@ -471,14 +482,18 @@ public class CLIApplication implements View {
         }
     }
 
-    private static void printFileContent(String fileName) {
-        try (BufferedReader br = new BufferedReader(new FileReader(fileName))) {
-            String line;
-            while ((line = br.readLine()) != null) {
-                System.out.println(line);
-            }
-        } catch (IOException e) {
-            System.err.println(STR."Error reading the file: \{e.getMessage()}");
-        }
+    private @NotNull ArrayList<StringBuilder> drawDrawDecks(ArrayList<GameCard> flippedGolds, ArrayList<GameCard> goldDeck, ArrayList<GameCard> flippedResources, ArrayList<GameCard> resourcesDeck) {
+        ArrayList<StringBuilder> drawDecks = new ArrayList<>(7);
+        return drawDecks;
+    }
+
+    private @NotNull ArrayList<StringBuilder> drawHandAndObjectives(GameCard[] objectives, ArrayList<GameCard> hand, GameCard secretObjective) {
+        ArrayList<StringBuilder> handAndObjectives = new ArrayList<>(7);
+        return handAndObjectives;
+    }
+
+    private @NotNull ArrayList<StringBuilder> drawStatisticsBoard(ArrayList<ArrayList<GameCard>> hands, ArrayList<int[]> resourcesList, ArrayList<String> usernames) {
+        ArrayList<StringBuilder> statistics = new ArrayList<>(7); // check initial length
+        return statistics;
     }
 }
