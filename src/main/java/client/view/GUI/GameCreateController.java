@@ -1,5 +1,6 @@
 package client.view.GUI;
 
+import client.Client;
 import javafx.animation.FadeTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -12,6 +13,10 @@ import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import javafx.stage.Stage;
 import javafx.util.Duration;
+import server.Lobby;
+import server.exceptions.EmptyLobbyException;
+import server.model.User;
+
 import java.io.IOException;
 
 
@@ -20,7 +25,7 @@ import java.io.IOException;
  * Extends {@link GameViewController}, which provides basic functionality for game-related views.
  * This controller handles user interactions and data manipulation specific to the game creation screen.
  */
-public class GameCreateController extends GameViewController{
+public class GameCreateController extends GameViewController {
 
     @FXML
     public Stage stage;
@@ -36,6 +41,8 @@ public class GameCreateController extends GameViewController{
     public Button startGameButton;
 
     private final String[] numOfPlayers = new String[]{"2", "3", "4"};
+
+
 
     @FXML
     public void initialize() {
@@ -63,7 +70,8 @@ public class GameCreateController extends GameViewController{
      * @param event the event that triggers this method is the button "< Back"
      * @throws IOException if an I/O exception occurs while loading the StartScreen.fxml file
      */
-    public void switchBackToStartScreen(ActionEvent event) throws IOException {
+    public void switchBackToStartScreen(ActionEvent event) throws IOException, EmptyLobbyException {
+        System.out.println(lobby);
 
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/StartScreen.fxml"));
         Parent root = loader.load();
@@ -87,6 +95,8 @@ public class GameCreateController extends GameViewController{
         stage.setMinWidth(1040);
         stage.setFullScreen(isFullScreenBefore);
         stage.show();
+
+        client.sendMessage("REMOVEPLAYERFROMLOBBY");
 
     }
 

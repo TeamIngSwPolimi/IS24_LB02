@@ -13,6 +13,9 @@ import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 import javafx.scene.Scene;
 import javafx.util.Duration;
+import server.Lobby;
+import server.model.User;
+
 import java.io.IOException;
 
 /**
@@ -36,8 +39,6 @@ public class PlayGameController extends GameViewController {
     public Label playerThree;
     @FXML
     public Label playerFour;
-
-    private static Client client;
 
 
 

@@ -1,5 +1,6 @@
 package client.view.GUI;
 
+import client.Client;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
@@ -8,6 +9,8 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.input.KeyCode;
 import javafx.stage.Stage;
+import server.Lobby;
+import server.model.User;
 
 public class GameViewController extends GUIApplication {
 
@@ -21,6 +24,7 @@ public class GameViewController extends GUIApplication {
     public Label usernameWarning;
 
     public boolean isFullScreen;
+
 
 
     /**

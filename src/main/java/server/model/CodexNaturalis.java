@@ -7,13 +7,15 @@ import server.model.utils.card.GameCard;
 import server.model.utils.card.ObjectiveCard;
 import server.model.utils.card.TerrainCard;
 
+import java.io.Serial;
+import java.io.Serializable;
 import java.util.*;
 
 /**
  * Represents the CodexNaturalis, which is the gaming field for each user.
  */
 @SuppressWarnings("SpellCheckingInspection")
-public class CodexNaturalis {
+public class CodexNaturalis implements Serializable {
     private int objectivePoints, secretObjectivePoints;
     private ArrayList<ObjectiveCard> secretObjectives;
     private ArrayList<String> availablePositions;
