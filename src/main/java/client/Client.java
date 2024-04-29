@@ -2,10 +2,9 @@ package client;
 
 import client.view.GUI.GUIApplication;
 import client.view.CLIApplication;
-import client.view.GUI.GUIinterface;
+import client.view.GUI.Controller;
 import client.view.GUI.PlayGameController;
-import javafx.application.Application;
-import javafx.stage.Stage;
+import client.view.View;
 import server.ConnectionUtil;
 
 import java.io.*;
@@ -20,6 +19,7 @@ public class Client implements Runnable
     private BufferedReader in;
     private PrintWriter out;
     private Socket socket;
+    private View view;
     private boolean ping;
     private boolean disconnection;
     public Client(Socket socket) {
@@ -59,6 +59,10 @@ public class Client implements Runnable
                     ping = true;
                     sendMessage("PONG");
                     break;
+                case "INVALIDUSERNAME":
+                    System.out.println("invalid username");
+                    //set start menu stage and show alert
+                    break;
                 case "CLOSE":
                     disconnection = true;
                     System.out.println("server closed");
@@ -81,7 +85,7 @@ public class Client implements Runnable
         }
         if(Objects.equals(mode, "GUI")) {
             GUIApplication.setGUIClient(client);
-            GUIinterface playGameController = new PlayGameController();
+            Controller playGameController = new PlayGameController();
             GUIApplication.setController(playGameController);
             GUIApplication.main(args);
         } else {

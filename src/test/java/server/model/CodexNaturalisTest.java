@@ -1,17 +1,30 @@
 package server.model;
 
-import org.jetbrains.annotations.NotNull;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import server.model.utils.Board;
 import server.model.utils.card.GameCard;
-
-import java.util.Map;
+import server.model.utils.card.TerrainCard;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class CodexNaturalisTest {
+    private User user;
+    private GameCard testCard1;
+    private Board board;
+    private TerrainCard terrainCard;
+
     @BeforeEach
-    public void setUp() {
+    void setUp() {
+        user = new User("TestUser");
+        board = new Board();
+        testCard1 = board.getResourceDeck().getFirst();
+        terrainCard = board.getTerrainDeck().getFirst();
+    }
+
+    @Test
+    void fieldNotNull() {
+        assertNotNull(user.getCodex());
     }
 
     @Test
@@ -48,6 +61,10 @@ class CodexNaturalisTest {
 
     @Test
     void searchCardWithPosition() {
+        user.getCodex().setTerrain(terrainCard);
+        System.out.println(terrainCard.getPosition());
+        System.out.println(user.getCodex().searchCardWithPosition("#1|0"));
+        System.out.println(user.getCodex().searchCardWithPosition("#0|0"));
     }
 
     @Test

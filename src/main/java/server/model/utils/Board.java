@@ -88,7 +88,6 @@ public class Board {
             Type cardListType = new TypeToken<ArrayList<ObjectiveCard>>() {
             }.getType();
             deck = gson.fromJson(reader, cardListType);
-
         } catch (IOException e) {
             e.printStackTrace();
         }

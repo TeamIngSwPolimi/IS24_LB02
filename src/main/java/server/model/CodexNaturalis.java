@@ -17,7 +17,7 @@ public class CodexNaturalis {
     private int objectivePoints, secretObjectivePoints;
     private ArrayList<ObjectiveCard> secretObjectives;
     private ArrayList<String> availablePositions;
-    private final int[] resources;
+    private int[] resources;
     private final List<GameCard> field;
     private TerrainCard terrainCard;
     private Board board;
@@ -36,7 +36,7 @@ public class CodexNaturalis {
      * @return The game field.
      */
     public List<GameCard> getField() {
-        return field;
+        return this.field;
     }
 
     /**
@@ -342,10 +342,11 @@ public class CodexNaturalis {
      * @return The card with the specified position or null if not found.
      */
     public GameCard searchCardWithPosition(String position) {
-        return field.stream()
-                .filter(card -> card.getPosition().equals(position))
-                .findFirst()
-                .orElse(null);
+        for (GameCard card : this.field) {
+            if (card.getPosition().equals(position))
+                return card;
+        }
+        return null;
     }
 
     /**
@@ -448,8 +449,11 @@ public class CodexNaturalis {
      *
      * @param terrain The terrain card to set.
      */
-    public void setTerrain(TerrainCard terrain) {
+    public void setTerrain(@NotNull TerrainCard terrain) {
+        terrain.setPosition("#0|0");
+        this.field.add(terrain);
         this.terrainCard = terrain;
+
     }
 
     /**
@@ -477,5 +481,9 @@ public class CodexNaturalis {
      */
     public int getSecretObjectivePoints() {
         return this.secretObjectivePoints;
+    }
+
+    public void setResources(int[] resources) {
+        this.resources = resources;
     }
 }

@@ -20,6 +20,7 @@ public class ObjectiveCard extends Card {
         this.id = id;
         this.frontUrl = frontUrl;
         this.backUrl = backUrl;
+        this.missionId = missionId;
     }
 
     /**

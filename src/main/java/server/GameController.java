@@ -35,7 +35,7 @@ public class GameController {
      * @param players   List of players.
      * @param host      Host user.
      */
-    public GameController(int playerNum, List<User> players, User host) {
+    public GameController(int playerNum, ArrayList<User> players, User host) {
         this.game = new Game(playerNum, players, host);
         endToken = false;
     }
@@ -77,7 +77,7 @@ public class GameController {
             this.game.getBoard().removeFirstObjective();
             secretObjectives.add(this.game.getBoard().getObjectiveDeck().getFirst());
             this.game.getBoard().removeFirstObjective();
-            player.getField().setSecretObjectives(secretObjectives);
+            player.getCodex().setSecretObjectives(secretObjectives);
         }
 
         // Players order is randomized
@@ -87,7 +87,7 @@ public class GameController {
 
         // Each player gets a terrain
         for (User player : this.game.getPlayers()) {
-            player.getField().setTerrain(this.game.getBoard().getTerrainDeck().getFirst());
+            player.getCodex().setTerrain(this.game.getBoard().getTerrainDeck().getFirst());
         }
 
         // START -> NORMAL TURNs
@@ -97,12 +97,12 @@ public class GameController {
     /**
      * Player selects a secret objective.
      *
-     * @param player Player selecting the objective.
-     * @param cardId ID of the selected card.
+     * @param player   Player selecting the objective.
+     * @param position position of the selected card.
      */
     // Player chooses one secretObjective out of the two
-    public void secretObjectiveSelection(@NotNull User player, String cardId) {
-        player.selectSecretObjectiveCard(game.getPlayerField(player).getSecretObjectiveCards(), cardId);
+    public void secretObjectiveSelection(@NotNull User player, int position) {
+        player.selectSecretObjectiveCard(game.getPlayerField(player).getSecretObjectiveCards(), position);
     }
 
     /**
@@ -163,21 +163,29 @@ public class GameController {
      * Saves the current game state to a file.
      */
     //// IF AT ANY TIME ACTION "SAVE" creates gameDateTime.json
-    public void saveGame() {
-        SimpleDateFormat dateFormat = new SimpleDateFormat("yyyyMMdd_HHmmss");
-        String currentTimeStamp = dateFormat.format(new Date());
+    public void saveGame(boolean createNewFile) { // true if create new file, false if saving automatically the game
+        if (createNewFile) {
+            SimpleDateFormat dateFormat = new SimpleDateFormat("yyyyMMdd_HHmmss");
+            String currentTimeStamp = dateFormat.format(new Date());
 
-        String fileName = STR."game_\{currentTimeStamp}.json";
+            String fileName = STR."game_\{currentTimeStamp}.json";
 
-        String filePath = STR."./\{fileName}";
+            String filePath = STR."src/main/resources/json/saves\{fileName}";
 
-        serializeJSON(filePath);
+            serializeJSON(filePath);
+        } else {
+            String filePath = "src/main/resources/json/saves/game.json"; // Path to existing file
+
+            serializeJSON(filePath);
+        }
     }
 
-    private void serializeJSON(String filePath) { // ------- needs testing
-        Gson gson = new GsonBuilder().setPrettyPrinting().create(); // Pretty print for better readability
+    private void serializeJSON(String filePath) {
+        Gson gson = new GsonBuilder().setPrettyPrinting().create();
 
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath))) {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath, false))) {
+            // Pass false to FileWriter to overwrite existing file
+
             // Serialize game
             writer.write(gson.toJson(game));
             writer.newLine();
@@ -211,6 +219,7 @@ public class GameController {
 
             // Serialize currentPlayer
             writer.write(gson.toJson(currentPlayer));
+            writer.newLine();
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -225,10 +234,11 @@ public class GameController {
         this.currentPlayer.checkHandRequirements();
 
         // Check your CodexNaturalis to see all the available spaces
-        this.currentPlayer.getField().updateAvailablePositions();
+        this.currentPlayer.getCodex().updateAvailablePositions();
 
         // Turn started
         this.currentPlayer.setStartTurnToken(true);
+        saveGame(false);
     }
 
     /**
@@ -255,30 +265,31 @@ public class GameController {
     public void placeCard(@NotNull GameCard card, String position, int corner) {
         card.setFlip(true);
 
-        if (this.currentPlayer.getField().getAvailablePositions().contains(position))
+        if (this.currentPlayer.getCodex().getAvailablePositions().contains(position))
             this.currentPlayer.placeCard(card, position);
         else
             throw new RuntimeException(STR."Position is not available: \{position}");
 
-        currentPlayer.getField().resourcesUpdater();
+        currentPlayer.getCodex().resourcesUpdater();
         switch (card.getMission().getId().charAt(0)) {
             case 's': {
                 currentPlayer.setScore(currentPlayer.getScore() + card.getMission().getPoints());
                 break;
             }
             case 'o': {
-                currentPlayer.setScore(currentPlayer.getScore() + ((ObjectMission) card.getMission()).getPoints(this.currentPlayer.getField()));
+                currentPlayer.setScore(currentPlayer.getScore() + ((ObjectMission) card.getMission()).getPoints(this.currentPlayer.getCodex()));
                 break;
             }
             case 'p': {
-                currentPlayer.setScore(currentPlayer.getScore() + ((SimplePositionMission) card.getMission()).getPoints(this.currentPlayer.getField(), card, corner));
+                currentPlayer.setScore(currentPlayer.getScore() + ((SimplePositionMission) card.getMission()).getPoints(this.currentPlayer.getCodex(), card, corner));
                 break;
             }
             case 'h': {
-                currentPlayer.setScore(currentPlayer.getScore() + ((HardPositionMission) card.getMission()).getPoints(this.currentPlayer.getField()));
+                currentPlayer.setScore(currentPlayer.getScore() + ((HardPositionMission) card.getMission()).getPoints(this.currentPlayer.getCodex()));
                 break;
             }
         }
+        saveGame(false);
         if (this.game.isEnding())
             turnManager();
     }
@@ -310,7 +321,7 @@ public class GameController {
             currentPlayer.drawCard(deck);
             deck.removeFirst();
         }
-
+        saveGame(false);
         // AFTER DRAWING AUTOMATICALLY END TURN
         // Next Player
         turnManager();
@@ -344,6 +355,7 @@ public class GameController {
                     this.currentPlayer = iterator.next();
                     break;
                 }
+            saveGame(false);
             startTurn();
         }
     }
@@ -364,15 +376,17 @@ public class GameController {
     private void endGame() {
         for (User player : this.game.getPlayers()) {
             // Calculates secretPoints
-            player.getField().secretObjectivePointsUpdater();
+            player.getCodex().secretObjectivePointsUpdater();
             // Calculates objectivePoints
-            player.getField().publicObjectivePointsUpdater();
+            player.getCodex().publicObjectivePointsUpdater();
             // player.Points += secretPoints + objectivePoints
-            player.setScore(player.getScore() + player.getField().getSecretObjectivePoints() + player.getField().getObjectivePoints());
+            player.setScore(player.getScore() + player.getCodex().getSecretObjectivePoints() + player.getCodex().getObjectivePoints());
+            saveGame(false);
         }
 
         // Order players by player.getScore()
         reorderPlayersByScore();
+        saveGame(false);
     }
 
     /**
