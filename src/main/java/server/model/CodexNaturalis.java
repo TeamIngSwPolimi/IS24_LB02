@@ -111,7 +111,10 @@ public class CodexNaturalis {
      */
     public void addTerrainResources() {
         for (int resourceIndex = 0; resourceIndex < 4; resourceIndex++)
-            this.resources[resourceIndex] += this.terrainCard.getTerrain()[resourceIndex];
+            if(this.terrainCard.getFlipped())  {
+                this.resources[resourceIndex] += this.terrainCard.getTerrain()[resourceIndex];
+                updateResourceCount( this.terrainCard.getBack()[resourceIndex]);
+            } else updateResourceCount( this.terrainCard.getCorners()[resourceIndex]);
     }
 
     /**
@@ -240,26 +243,47 @@ public class CodexNaturalis {
      * @param cornerNumber The corner number to check.
      * @return True if the position is valid, false otherwise.
      */
-    private boolean isValidPosition(@NotNull GameCard card, int cornerNumber) { // -------------- test needed
+    public boolean isValidPosition(@NotNull GameCard card, int cornerNumber) {
         GameCard cardTop = getCardAtRelativePosition(card, 0, 2);
         GameCard cardBottom = getCardAtRelativePosition(card, 0, -2);
         GameCard cardLeft = getCardAtRelativePosition(card, -2, 0);
         GameCard cardRight = getCardAtRelativePosition(card, 2, 0);
 
-        String cardTopLeft = getCardAtRelativePosition(card, -2, 2).getCorners()[3];
-        String cardTopRight = getCardAtRelativePosition(card, 2, 2).getCorners()[2];
-        String cardBottomLeft = getCardAtRelativePosition(card, -2, -2).getCorners()[1];
-        String cardBottomRight = getCardAtRelativePosition(card, 2, -2).getCorners()[0];
+        String cardTopLeft = (getCardAtRelativePosition(card, -2, 2) != null) ? getCardAtRelativePosition(card, -2, 2).getCorners()[3] : " ";
+        String cardTopRight = (getCardAtRelativePosition(card, 2, 2) != null) ? getCardAtRelativePosition(card, 2, 2).getCorners()[2] : " ";
+        String cardBottomLeft = (getCardAtRelativePosition(card, -2, -2) != null) ? getCardAtRelativePosition(card, -2, -2).getCorners()[1] : " ";
+        String cardBottomRight = (getCardAtRelativePosition(card, 2, -2) != null) ? getCardAtRelativePosition(card, 2, -2).getCorners()[0] : " ";
 
+        String thisAngle;
+        if (card instanceof TerrainCard && card.getFlipped())
+            thisAngle = ((TerrainCard) card).getBack()[cornerNumber];
+        else
+            thisAngle = (card.getFlipped()) ? card.getCorners()[cornerNumber] : " ";
         return switch (cornerNumber) {
-            case 0 ->
-                    !"N".equals(cardTop.getCorners()[2]) && !"N".equals(cardTopLeft) && !"N".equals(cardLeft.getCorners()[1]) && cardTop.getCorners()[2].length() == 1 && cardTopLeft.length() == 1 && cardLeft.getCorners()[1].length() == 1;
-            case 1 ->
-                    !"N".equals(cardTop.getCorners()[3]) && !"N".equals(cardTopRight) && !"N".equals(cardRight.getCorners()[0]) && cardTop.getCorners()[3].length() == 1 && cardTopRight.length() == 1 && cardRight.getCorners()[0].length() == 1;
-            case 2 ->
-                    !"N".equals(cardBottom.getCorners()[0]) && !"N".equals(cardBottomLeft) && !"N".equals(cardLeft.getCorners()[3]) && cardBottom.getCorners()[0].length() == 1 && cardBottomLeft.length() == 1 && cardLeft.getCorners()[3].length() == 1;
-            case 3 ->
-                    !"N".equals(cardBottom.getCorners()[1]) && !"N".equals(cardBottomRight) && !"N".equals(cardRight.getCorners()[2]) && cardBottom.getCorners()[1].length() == 1 && cardBottomRight.length() == 1 && cardRight.getCorners()[2].length() == 1;
+            case 0 -> {
+                String topCorner2 = (cardTop != null && cardTop.getCorners()[2] != null) ? cardTop.getCorners()[2] : " ";
+                String topLeftCorner = (cardTopLeft != null) ? cardTopLeft : " ";
+                String leftCorner1 = (cardLeft != null && cardLeft.getCorners()[1] != null) ? cardLeft.getCorners()[1] : " ";
+                yield !"N".equals(topCorner2) && !"N".equals(topLeftCorner) && !"N".equals(leftCorner1) && "N".equals(thisAngle) && topCorner2.length() == 1 && topLeftCorner.length() == 1 && leftCorner1.length() == 1 && thisAngle.length() == 1;
+            }
+            case 1 -> {
+                String topCorner3 = (cardTop != null && cardTop.getCorners()[3] != null) ? cardTop.getCorners()[3] : " ";
+                String topRightCorner = (cardTopRight != null) ? cardTopRight : " ";
+                String rightCorner0 = (cardRight != null && cardRight.getCorners()[0] != null) ? cardRight.getCorners()[0] : " ";
+                yield !"N".equals(topCorner3) && !"N".equals(topRightCorner) && !"N".equals(rightCorner0) && "N".equals(thisAngle) && topCorner3.length() == 1 && topRightCorner.length() == 1 && rightCorner0.length() == 1 && thisAngle.length() == 1;
+            }
+            case 2 -> {
+                String bottomCorner0 = (cardBottom != null && cardBottom.getCorners()[0] != null) ? cardBottom.getCorners()[0] : " ";
+                String bottomLeftCorner = (cardBottomLeft != null) ? cardBottomLeft : " ";
+                String leftCorner3 = (cardLeft != null && cardLeft.getCorners()[3] != null) ? cardLeft.getCorners()[3] : " ";
+                yield !"N".equals(bottomCorner0) && !"N".equals(bottomLeftCorner) && !"N".equals(leftCorner3) && "N".equals(thisAngle) && bottomCorner0.length() == 1 && bottomLeftCorner.length() == 1 && leftCorner3.length() == 1 && thisAngle.length() == 1;
+            }
+            case 3 -> {
+                String bottomCorner1 = (cardBottom != null && cardBottom.getCorners()[1] != null) ? cardBottom.getCorners()[1] : " ";
+                String bottomRightCorner = (cardBottomRight != null) ? cardBottomRight : " ";
+                String rightCorner2 = (cardRight != null && cardRight.getCorners()[2] != null) ? cardRight.getCorners()[2] : " ";
+                yield !"N".equals(bottomCorner1) && !"N".equals(bottomRightCorner) && !"N".equals(rightCorner2) && "N".equals(thisAngle) && bottomCorner1.length() == 1 && bottomRightCorner.length() == 1 && rightCorner2.length() == 1 && thisAngle.length() == 1;
+            }
             default -> false;
         };
     }
