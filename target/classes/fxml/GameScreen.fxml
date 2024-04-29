@@ -1,82 +1,226 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
 <?import javafx.scene.effect.ColorAdjust?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.text.Font?>
 
-<AnchorPane fx:id="GamescreenPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="700.0" minWidth="1000.0" prefHeight="800.0" prefWidth="1200.0" style="-fx-background-color: BEIGE;" xmlns="http://javafx.com/javafx/21.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.view.GUI.GameViewController">
+<AnchorPane fx:id="GamescreenPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="700.0" minWidth="1000.0" prefHeight="841.0" prefWidth="1275.0" style="-fx-background-color: beige;" xmlns="http://javafx.com/javafx/21.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.view.GUI.GameViewController">
    <effect>
       <ColorAdjust />
    </effect>
    <children>
       <GridPane layoutX="447.0" layoutY="255.0" prefHeight="800.0" prefWidth="1200.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
         <columnConstraints>
-          <ColumnConstraints hgrow="SOMETIMES" maxWidth="842.0" minWidth="10.0" prefWidth="842.0" />
-          <ColumnConstraints hgrow="SOMETIMES" maxWidth="394.0" minWidth="0.0" prefWidth="108.0" />
-            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+          <ColumnConstraints hgrow="SOMETIMES" maxWidth="953.0" minWidth="10.0" prefWidth="862.0" />
+          <ColumnConstraints hgrow="SOMETIMES" maxWidth="394.0" minWidth="0.0" prefWidth="216.0" />
+            <ColumnConstraints hgrow="SOMETIMES" maxWidth="178.0" minWidth="10.0" prefWidth="178.0" />
         </columnConstraints>
         <rowConstraints>
-          <RowConstraints maxHeight="625.0" minHeight="10.0" prefHeight="625.0" vgrow="SOMETIMES" />
-          <RowConstraints maxHeight="392.0" minHeight="10.0" prefHeight="175.0" vgrow="SOMETIMES" />
+          <RowConstraints maxHeight="658.0" minHeight="10.0" prefHeight="658.0" vgrow="SOMETIMES" />
+          <RowConstraints maxHeight="392.0" minHeight="10.0" prefHeight="183.0" vgrow="SOMETIMES" />
         </rowConstraints>
          <children>
-            <GridPane GridPane.rowIndex="1">
-              <columnConstraints>
-                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-              </columnConstraints>
-              <rowConstraints>
-                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-              </rowConstraints>
-            </GridPane>
-            <GridPane GridPane.columnIndex="1">
-              <columnConstraints>
-                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-              </columnConstraints>
-              <rowConstraints>
-                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-              </rowConstraints>
-            </GridPane>
-            <GridPane GridPane.columnIndex="2">
-              <columnConstraints>
-                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-              </columnConstraints>
-              <rowConstraints>
-                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-              </rowConstraints>
-            </GridPane>
-            <AnchorPane prefHeight="200.0" prefWidth="200.0">
+            <AnchorPane prefHeight="680.0" prefWidth="842.0">
                <children>
                   <AnchorPane layoutX="81.0" layoutY="181.0" prefHeight="25.0" prefWidth="842.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                      <children>
-                        <HBox prefHeight="38.0" prefWidth="842.0" spacing="10.0" AnchorPane.bottomAnchor="45.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                        <HBox prefHeight="30.0" prefWidth="933.0" spacing="10.0" AnchorPane.bottomAnchor="21.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                            <children>
-                              <Button mnemonicParsing="false" text="About game" />
-                              <Button mnemonicParsing="false" text="Save game" />
-                              <Button mnemonicParsing="false" text="Quit game" />
-                              <Button mnemonicParsing="false" text="End game" />
+                              <Button fx:id="aboutGameButton" mnemonicParsing="false" style="-fx-background-color: black;" text="About game" textFill="#cfc395">
+                                 <font>
+                                    <Font name="Comfortaa Medium" size="15.0" />
+                                 </font>
+                              </Button>
+                              <Button fx:id="saveGameButton" mnemonicParsing="false" style="-fx-background-color: black;" text="Save game" textFill="#cfc395">
+                                 <font>
+                                    <Font name="Comfortaa Medium" size="15.0" />
+                                 </font>
+                              </Button>
+                              <Button fx:id="quitGameButton" mnemonicParsing="false" style="-fx-background-color: black;" text="Quit game" textFill="#cfc395">
+                                 <font>
+                                    <Font name="Comfortaa Medium" size="15.0" />
+                                 </font>
+                              </Button>
+                              <Button fx:id="endGameButton" mnemonicParsing="false" style="-fx-background-color: black;" text="End game" textFill="#cfc395">
+                                 <font>
+                                    <Font name="Comfortaa Medium" size="15.0" />
+                                 </font>
+                              </Button>
+                              <Button fx:id="fullScreenButton" mnemonicParsing="false" style="-fx-background-color: black;" text="Full screen" textFill="#cfc395">
+                                 <font>
+                                    <Font name="Comfortaa Medium" size="15.0" />
+                                 </font>
+                              </Button>
                            </children>
                         </HBox>
                      </children>
                   </AnchorPane>
                </children>
             </AnchorPane>
+            <AnchorPane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: burlywood;" GridPane.rowIndex="1">
+               <children>
+                  <GridPane prefHeight="175.0" prefWidth="842.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                    <columnConstraints>
+                      <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                      <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                    </columnConstraints>
+                    <rowConstraints>
+                      <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                    </rowConstraints>
+                     <children>
+                        <ImageView fitHeight="115.0" fitWidth="135.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+                           <image>
+                              <Image url="@../images/cards/objective/Front-facing%20objective%20cards%20(3).png" />
+                           </image>
+                        </ImageView>
+                        <ImageView fitHeight="115.0" fitWidth="135.0" layoutX="16.0" layoutY="54.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+                           <image>
+                              <Image url="@../images/cards/objective/Front-facing%20objective%20cards%20(4).png" />
+                           </image>
+                        </ImageView>
+                        <ImageView fitHeight="115.0" fitWidth="135.0" layoutX="162.0" layoutY="55.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+                           <image>
+                              <Image url="@../images/cards/resource/Front%20resource%20cards%20(3).png" />
+                           </image>
+                        </ImageView>
+                        <ImageView fitHeight="115.0" fitWidth="135.0" layoutX="307.0" layoutY="55.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="3" GridPane.halignment="CENTER">
+                           <image>
+                              <Image url="@../images/cards/resource/Front%20resource%20cards%20(12).png" />
+                           </image>
+                        </ImageView>
+                        <ImageView fitHeight="115.0" fitWidth="135.0" layoutX="452.0" layoutY="55.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="4" GridPane.halignment="CENTER">
+                           <image>
+                              <Image url="@../images/cards/resource/Front%20resource%20cards%20(25).png" />
+                           </image>
+                        </ImageView>
+                        <ImageView fitHeight="115.0" fitWidth="135.0" layoutX="597.0" layoutY="55.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="5" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+                           <image>
+                              <Image url="@../images/cards/objective/Front-facing%20objective%20cards%20(15).png" />
+                           </image>
+                        </ImageView>
+                        <Label text="OBIETTIVO COMUNE 1" GridPane.halignment="CENTER" GridPane.valignment="TOP">
+                           <font>
+                              <Font name="Comfortaa SemiBold" size="10.0" />
+                           </font>
+                        </Label>
+                        <Label layoutX="24.0" layoutY="10.0" text="OBIETTIVO COMUNE 2" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="TOP">
+                           <font>
+                              <Font name="Comfortaa SemiBold" size="10.0" />
+                           </font>
+                        </Label>
+                        <Label layoutX="24.0" layoutY="10.0" text="RISORSA 1" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.valignment="TOP">
+                           <font>
+                              <Font name="Comfortaa SemiBold" size="10.0" />
+                           </font>
+                        </Label>
+                        <Label layoutX="348.0" layoutY="10.0" text="RISORSA 2" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.valignment="TOP">
+                           <font>
+                              <Font name="Comfortaa SemiBold" size="10.0" />
+                           </font>
+                        </Label>
+                        <Label layoutX="492.0" layoutY="10.0" text="RISORSA 3" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.valignment="TOP">
+                           <font>
+                              <Font name="Comfortaa SemiBold" size="10.0" />
+                           </font>
+                        </Label>
+                        <Label layoutX="637.0" layoutY="10.0" text="OBIETTIVO SEGRETO" GridPane.columnIndex="5" GridPane.halignment="CENTER" GridPane.valignment="TOP">
+                           <font>
+                              <Font name="Comfortaa SemiBold" size="10.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </GridPane>
+               </children>
+            </AnchorPane>
+            <AnchorPane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: darkkhaki;" GridPane.columnIndex="1">
+               <children>
+                  <GridPane layoutY="246.0" prefHeight="625.0" prefWidth="200.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                    <columnConstraints>
+                      <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                    </columnConstraints>
+                    <rowConstraints>
+                      <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                      <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                    </rowConstraints>
+                     <children>
+                        <GridPane>
+                          <columnConstraints>
+                            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                          </columnConstraints>
+                          <rowConstraints>
+                              <RowConstraints maxHeight="76.0" minHeight="0.0" prefHeight="40.0" vgrow="SOMETIMES" />
+                            <RowConstraints maxHeight="90.0" minHeight="10.0" prefHeight="90.0" vgrow="SOMETIMES" />
+                            <RowConstraints maxHeight="90.0" minHeight="10.0" prefHeight="90.0" vgrow="SOMETIMES" />
+                            <RowConstraints maxHeight="90.0" minHeight="10.0" prefHeight="90.0" vgrow="SOMETIMES" />
+                          </rowConstraints>
+                           <children>
+                              <Label text="Carte risorsa" GridPane.halignment="CENTER">
+                                 <font>
+                                    <Font name="Comfortaa SemiBold" size="20.0" />
+                                 </font></Label>
+                              <ImageView fitHeight="121.0" fitWidth="116.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER">
+                                 <image>
+                                    <Image url="@../images/cards/resource/Front%20resource%20cards%20(1).png" />
+                                 </image>
+                              </ImageView>
+                              <ImageView fitHeight="121.0" fitWidth="116.0" layoutX="65.0" layoutY="74.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER">
+                                 <image>
+                                    <Image url="@../images/cards/resource/Front%20resource%20cards%20(1).png" />
+                                 </image>
+                              </ImageView>
+                           </children>
+                        </GridPane>
+                        <GridPane layoutX="10.0" layoutY="10.0" GridPane.rowIndex="1">
+                           <columnConstraints>
+                              <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                           </columnConstraints>
+                           <rowConstraints>
+                              <RowConstraints maxHeight="76.0" minHeight="0.0" prefHeight="40.0" vgrow="SOMETIMES" />
+                              <RowConstraints maxHeight="90.0" minHeight="10.0" prefHeight="90.0" vgrow="SOMETIMES" />
+                              <RowConstraints maxHeight="90.0" minHeight="10.0" prefHeight="90.0" vgrow="SOMETIMES" />
+                              <RowConstraints maxHeight="90.0" minHeight="10.0" prefHeight="90.0" vgrow="SOMETIMES" />
+                           </rowConstraints>
+                           <children>
+                              <Label text="Carte oro" GridPane.halignment="CENTER">
+                                 <font>
+                                    <Font name="Comfortaa SemiBold" size="20.0" />
+                                 </font></Label>
+                           </children>
+                        </GridPane>
+                     </children>
+                  </GridPane>
+               </children>
+            </AnchorPane>
+            <AnchorPane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: khaki;" GridPane.columnIndex="2">
+               <children>
+                  <GridPane layoutX="20.0" layoutY="262.0" prefHeight="658.0" prefWidth="220.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                    <columnConstraints>
+                      <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                    </columnConstraints>
+                    <rowConstraints>
+                      <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                      <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                      <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                    </rowConstraints>
+                  </GridPane>
+               </children>
+            </AnchorPane>
+            <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: oldlace;" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: oldlace;" GridPane.columnIndex="2" GridPane.rowIndex="1" />
          </children>
       </GridPane>
    </children>
