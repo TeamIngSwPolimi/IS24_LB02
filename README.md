@@ -28,7 +28,7 @@ Legend:
 | Test           | 🟡     |
 | CLI            | 🟡     |
 | GUI            | 🟡     |
-| Persistence    | 🔴     |
+| Persistence    | 🟡     |
 | Chat           | 🔴     |
 
 ## Documentation
