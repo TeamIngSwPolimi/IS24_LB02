@@ -7,13 +7,14 @@ import server.model.utils.card.GameCard;
 import server.model.utils.card.ObjectiveCard;
 import server.model.utils.card.TerrainCard;
 
+import java.io.Serializable;
 import java.util.*;
 
 /**
  * Represents the CodexNaturalis, which is the gaming field for each user.
  */
 @SuppressWarnings("SpellCheckingInspection")
-public class CodexNaturalis {
+public class CodexNaturalis implements Serializable {
     private int objectivePoints, secretObjectivePoints;
     private ArrayList<ObjectiveCard> secretObjectives;
     private ArrayList<String> availablePositions;
@@ -111,10 +112,10 @@ public class CodexNaturalis {
      */
     public void addTerrainResources() {
         for (int resourceIndex = 0; resourceIndex < 4; resourceIndex++)
-            if(this.terrainCard.getFlipped())  {
+            if (this.terrainCard.getFlipped()) {
                 this.resources[resourceIndex] += this.terrainCard.getTerrain()[resourceIndex];
-                updateResourceCount( this.terrainCard.getBack()[resourceIndex]);
-            } else updateResourceCount( this.terrainCard.getCorners()[resourceIndex]);
+                updateResourceCount(this.terrainCard.getBack()[resourceIndex]);
+            } else updateResourceCount(this.terrainCard.getCorners()[resourceIndex]);
     }
 
     /**
@@ -258,7 +259,8 @@ public class CodexNaturalis {
         if (card instanceof TerrainCard && card.getFlipped())
             thisAngle = ((TerrainCard) card).getBack()[cornerNumber];
         else
-            thisAngle = (card.getFlipped()) ? card.getCorners()[cornerNumber] : " ";
+            thisAngle = (card.getFlipped()) ? "V" : card.getCorners()[cornerNumber];
+
         return switch (cornerNumber) {
             case 0 -> {
                 String topCorner2 = (cardTop != null && cardTop.getCorners()[2] != null) ? cardTop.getCorners()[2] : " ";

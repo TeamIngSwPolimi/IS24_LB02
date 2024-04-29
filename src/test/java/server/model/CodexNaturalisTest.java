@@ -43,9 +43,9 @@ class CodexNaturalisTest {
         //terrainCard.flip();
         user.getCodex().setTerrain(terrainCard);
         user.drawCard(testCard1);
-        user.placeCard(testCard1,"#1|1");
+        user.placeCard(testCard1, "#1|1");
         user.getCodex().resourcesUpdater();
-        assertEquals(2,user.getCodex().getMushrooms());
+        assertEquals(2, user.getCodex().getMushrooms());
     }
 
     /*@Test
@@ -56,17 +56,17 @@ class CodexNaturalisTest {
         System.out.println(user.getCodex().searchAvailablePositions());
     }*/
 
-    /*@Test
+    @Test
     void isValidPosition() {
         user.getCodex().setTerrain(terrainCard);
         user.drawCard(testCard1);
         user.drawCard(testCard2);
-        user.placeCard(testCard1,"#1|1");
-        user.placeCard(testCard2,"#0|2");
-        assertFalse(user.getCodex().isValidPosition(testCard1,3));
-        assertFalse(user.getCodex().isValidPosition(terrainCard,0));
-        assertTrue(user.getCodex().isValidPosition(testCard2,1));
-    }*/
+        user.placeCard(testCard1, "#1|1");
+        user.placeCard(testCard2, "#0|2");
+        assertFalse(user.getCodex().isValidPosition(testCard1, 3));
+        assertFalse(user.getCodex().isValidPosition(terrainCard, 0));
+        assertTrue(user.getCodex().isValidPosition(testCard2, 1));
+    }
 
     @Test
     void countTouchedCards() {
@@ -84,17 +84,17 @@ class CodexNaturalisTest {
     void placeCard() {
         user.getCodex().setTerrain(terrainCard);
         user.drawCard(testCard1);
-        user.getCodex().placeCard(testCard1,"#1|1");
+        user.getCodex().placeCard(testCard1, "#1|1");
         assertEquals(testCard1.getId(), user.getCodex().searchCardWithPosition("#1|1").getId());
     }
 
     @Test
     void getRequirementResources() {
-        user.getCodex().setResources(new int[]{4,5,6,7,5,6,7});
-        assertEquals(4,user.getCodex().getRequirementResources()[0]);
-        assertEquals(5,user.getCodex().getRequirementResources()[1]);
-        assertEquals(6,user.getCodex().getRequirementResources()[2]);
-        assertEquals(7,user.getCodex().getRequirementResources()[3]);
+        user.getCodex().setResources(new int[]{4, 5, 6, 7, 5, 6, 7});
+        assertEquals(4, user.getCodex().getRequirementResources()[0]);
+        assertEquals(5, user.getCodex().getRequirementResources()[1]);
+        assertEquals(6, user.getCodex().getRequirementResources()[2]);
+        assertEquals(7, user.getCodex().getRequirementResources()[3]);
     }
 
 }

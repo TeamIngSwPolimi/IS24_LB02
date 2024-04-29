@@ -6,6 +6,7 @@ import org.jetbrains.annotations.NotNull;
 import server.model.utils.card.GameCard;
 import server.model.utils.card.ObjectiveCard;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -14,7 +15,7 @@ import java.util.stream.IntStream;
 /**
  * User class representing a player in the game.
  */
-public class User {
+public class User implements Serializable {
     private String username;
     private int score;
     private final ArrayList<GameCard> hand;
