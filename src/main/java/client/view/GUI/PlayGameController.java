@@ -39,6 +39,7 @@ public class PlayGameController extends GameViewController implements Controller
 
     private static Client client;
 
+
     /**
      * set the client associated with the PlayGameController
      */
@@ -128,6 +129,7 @@ public class PlayGameController extends GameViewController implements Controller
         stage.setMinWidth(1040);
         stage.setFullScreen(isFullScreenBefore);
         stage.show();
+
         client.sendMessage("JOINLOBBY");
         client.sendMessage(username);
     }
