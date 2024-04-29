@@ -18,7 +18,7 @@ import java.io.IOException;
 /**
  * Controller for start screen where the user chooses to play the game
  */
-public class PlayGameController extends GameViewController {
+public class PlayGameController extends GameViewController implements Controller {
 
     @FXML
     public Stage stage;
@@ -38,6 +38,15 @@ public class PlayGameController extends GameViewController {
     public Label playerFour;
 
     private static Client client;
+
+
+    /**
+     * set the client associated with the PlayGameController
+     */
+    @Override
+    public void setClient(Client player) {
+        client = player;
+    }
 
 
 
@@ -120,6 +129,7 @@ public class PlayGameController extends GameViewController {
         stage.setMinWidth(1040);
         stage.setFullScreen(isFullScreenBefore);
         stage.show();
+
         client.sendMessage("JOINLOBBY");
         client.sendMessage(username);
     }
