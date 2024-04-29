@@ -23,6 +23,7 @@ class ObjectMissionTest {
 
     @Test
     void getSimpleSeed() {
+        assertEquals("Q", mission.getSimpleSeed());
     }
 
     @Test

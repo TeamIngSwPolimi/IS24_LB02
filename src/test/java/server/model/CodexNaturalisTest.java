@@ -11,6 +11,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class CodexNaturalisTest {
     private User user;
     private GameCard testCard1;
+    private GameCard testCard2;
     private Board board;
     private TerrainCard terrainCard;
 
@@ -19,6 +20,7 @@ class CodexNaturalisTest {
         user = new User("TestUser");
         board = new Board();
         testCard1 = board.getResourceDeck().getFirst();
+        testCard2 = board.getResourceDeck().get(1);
         terrainCard = board.getTerrainDeck().getFirst();
     }
 
@@ -29,6 +31,7 @@ class CodexNaturalisTest {
 
     @Test
     void publicObjectivePointsUpdater() {
+
     }
 
     @Test
@@ -37,23 +40,33 @@ class CodexNaturalisTest {
 
     @Test
     void resourcesUpdater() {
+        //terrainCard.flip();
+        user.getCodex().setTerrain(terrainCard);
+        user.drawCard(testCard1);
+        user.placeCard(testCard1,"#1|1");
+        user.getCodex().resourcesUpdater();
+        assertEquals(2,user.getCodex().getMushrooms());
     }
 
-    @Test
-    void updateResourceCount() {
-    }
-
-    @Test
-    void addTerrainResources() {
-    }
-
-    @Test
+    /*@Test
     void searchAvailablePositions() {
-    }
+        user.getCodex().setTerrain(terrainCard);
+        user.drawCard(testCard1);
+        user.placeCard(testCard1,"#1|1");
+        System.out.println(user.getCodex().searchAvailablePositions());
+    }*/
 
-    @Test
+    /*@Test
     void isValidPosition() {
-    }
+        user.getCodex().setTerrain(terrainCard);
+        user.drawCard(testCard1);
+        user.drawCard(testCard2);
+        user.placeCard(testCard1,"#1|1");
+        user.placeCard(testCard2,"#0|2");
+        assertFalse(user.getCodex().isValidPosition(testCard1,3));
+        assertFalse(user.getCodex().isValidPosition(terrainCard,0));
+        assertTrue(user.getCodex().isValidPosition(testCard2,1));
+    }*/
 
     @Test
     void countTouchedCards() {
@@ -69,14 +82,19 @@ class CodexNaturalisTest {
 
     @Test
     void placeCard() {
+        user.getCodex().setTerrain(terrainCard);
+        user.drawCard(testCard1);
+        user.getCodex().placeCard(testCard1,"#1|1");
+        assertEquals(testCard1.getId(), user.getCodex().searchCardWithPosition("#1|1").getId());
     }
 
     @Test
     void getRequirementResources() {
-    }
-
-    @Test
-    void generateIndexToCharMap() {
+        user.getCodex().setResources(new int[]{4,5,6,7,5,6,7});
+        assertEquals(4,user.getCodex().getRequirementResources()[0]);
+        assertEquals(5,user.getCodex().getRequirementResources()[1]);
+        assertEquals(6,user.getCodex().getRequirementResources()[2]);
+        assertEquals(7,user.getCodex().getRequirementResources()[3]);
     }
 
 }

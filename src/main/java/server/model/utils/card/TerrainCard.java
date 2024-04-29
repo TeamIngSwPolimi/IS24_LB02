@@ -99,4 +99,5 @@ public class TerrainCard extends GameCard {
     public String[] getBack() {
         return this.back;
     }
+
 }
