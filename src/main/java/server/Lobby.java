@@ -6,10 +6,11 @@ import server.exceptions.TooManyPlayerException;
 import server.exceptions.TooSpaciousLobbyException;
 import server.model.User;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Lobby {
+public class Lobby implements Serializable {
     private List<User> players = new ArrayList<>();
     private User master;
     private int lobbySize;
@@ -81,7 +82,7 @@ public class Lobby {
      * @param player is the username of the player
      * @throws EmptyLobbyException
      */
-    public void removePLayerFromLobby(User player) throws EmptyLobbyException {
+    public void removePlayerFromLobby(User player) throws EmptyLobbyException {
         if(!players.isEmpty()) {
             players.remove(player);
         } else {

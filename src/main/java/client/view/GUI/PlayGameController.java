@@ -18,7 +18,7 @@ import java.io.IOException;
 /**
  * Controller for start screen where the user chooses to play the game
  */
-public class PlayGameController extends GameViewController implements Controller {
+public class PlayGameController extends GameViewController {
 
     @FXML
     public Stage stage;
@@ -38,14 +38,6 @@ public class PlayGameController extends GameViewController implements Controller
     public Label playerFour;
 
     private static Client client;
-
-    /**
-     * set the client associated with the PlayGameController
-     */
-    @Override
-    public void setClient(Client player) {
-        client = player;
-    }
 
 
 

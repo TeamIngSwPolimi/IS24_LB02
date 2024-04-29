@@ -1,11 +1,11 @@
 package client;
 
-import client.view.GUI.GUIApplication;
+import client.view.GUI.*;
 import client.view.CLIApplication;
-import client.view.GUI.Controller;
-import client.view.GUI.PlayGameController;
 import client.view.View;
 import server.ConnectionUtil;
+import server.Lobby;
+import server.model.User;
 
 import java.io.*;
 import java.net.Socket;
@@ -16,17 +16,25 @@ import java.util.TimerTask;
 // application
 public class Client implements Runnable
 {
-    private BufferedReader in;
-    private PrintWriter out;
+    private static BufferedReader in;
+    private static PrintWriter out;
+    private static ObjectInputStream obj_in;
     private Socket socket;
     private View view;
     private boolean ping;
     private boolean disconnection;
+    private static Lobby lobby;
+    private static User player;
+    private static final PlayGameController playGameController = new PlayGameController();;
+    private static final GameCreateController gameCreateController = new GameCreateController();
+    private static ConnectionUtil conn;
+
     public Client(Socket socket) {
         this.socket = socket;
         try {
-            this.out = new PrintWriter(socket.getOutputStream());
-            this.in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
+            out = new PrintWriter(socket.getOutputStream());
+            in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
+            obj_in = new ObjectInputStream(socket.getInputStream());
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -63,8 +71,38 @@ public class Client implements Runnable
                     System.out.println("invalid username");
                     //set start menu stage and show alert
                     break;
+                case "GOTOCREATEGAMEROOM":
+                    System.out.println("you are on create game room");
+                    break;
+                case "GOTOWAITINGROOM":
+                    System.out.println("you are on waiting room");
+                    break;
+                case "UPDATELOBBY":
+                    try {
+                        System.out.println("?");
+                        lobby = (Lobby)obj_in.readObject();
+                        System.out.println("??");
+                        GUIApplication.setLobby(lobby);
+                        System.out.println(GUIApplication.getLobby().getNumOfPlayes());
+                    } catch (IOException | ClassNotFoundException e) {
+                        throw new RuntimeException(e);
+                    }
+                    break;
+                case "UPDATEPLAYER":
+                    try {
+                        player = (User)obj_in.readObject();
+                        GUIApplication.setPlayer(player);
+                    } catch (IOException | ClassNotFoundException e) {
+                        throw new RuntimeException(e);
+                    }
+                    break;
                 case "CLOSE":
                     disconnection = true;
+                    try {
+                        socket.close();
+                    } catch (IOException e) {
+                        throw new RuntimeException(e);
+                    }
                     System.out.println("server closed");
                     break;
             }
@@ -73,7 +111,7 @@ public class Client implements Runnable
 
     public static void launch(String mode, String[] args)
     {
-        ConnectionUtil conn = new ConnectionUtil();
+        conn = new ConnectionUtil();
         Client client;
         try {
             Socket socket = new Socket(conn.host, conn.port);
@@ -83,10 +121,11 @@ public class Client implements Runnable
         } catch(IOException e) {
             throw new RuntimeException(e);
         }
+
         if(Objects.equals(mode, "GUI")) {
-            GUIApplication.setGUIClient(client);
-            Controller playGameController = new PlayGameController();
-            GUIApplication.setController(playGameController);
+            GUIApplication.setClient(client);
+            GUIApplication.setPlayGameController(playGameController);
+            GUIApplication.setGameCreateController(gameCreateController);
             GUIApplication.main(args);
         } else {
             CLIApplication.launch();
