@@ -9,6 +9,9 @@ import server.model.User;
 import server.model.utils.Board;
 import server.model.utils.card.GameCard;
 import server.model.utils.card.ObjectiveCard;
+import server.model.utils.mission.HardPositionMission;
+import server.model.utils.mission.ObjectMission;
+import server.model.utils.mission.SimplePositionMission;
 
 import java.io.*;
 import java.lang.reflect.Type;
@@ -160,21 +163,29 @@ public class GameController {
      * Saves the current game state to a file.
      */
     //// IF AT ANY TIME ACTION "SAVE" creates gameDateTime.json
-    public void saveGame() {
-        SimpleDateFormat dateFormat = new SimpleDateFormat("yyyyMMdd_HHmmss");
-        String currentTimeStamp = dateFormat.format(new Date());
+    public void saveGame(boolean createNewFile) { // true if create new file, false if saving automatically the game
+        if (createNewFile) {
+            SimpleDateFormat dateFormat = new SimpleDateFormat("yyyyMMdd_HHmmss");
+            String currentTimeStamp = dateFormat.format(new Date());
 
-        String fileName = STR."game_\{currentTimeStamp}.json";
+            String fileName = STR."game_\{currentTimeStamp}.json";
 
-        String filePath = STR."./\{fileName}";
+            String filePath = STR."src/main/resources/json/saves\{fileName}";
 
-        serializeJSON(filePath);
+            serializeJSON(filePath);
+        } else {
+            String filePath = "src/main/resources/json/saves/game.json"; // Path to existing file
+
+            serializeJSON(filePath);
+        }
     }
 
-    private void serializeJSON(String filePath) { // ------- needs testing
-        Gson gson = new GsonBuilder().setPrettyPrinting().create(); // Pretty print for better readability
+    private void serializeJSON(String filePath) {
+        Gson gson = new GsonBuilder().setPrettyPrinting().create();
 
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath))) {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath, false))) {
+            // Pass false to FileWriter to overwrite existing file
+
             // Serialize game
             writer.write(gson.toJson(game));
             writer.newLine();
@@ -208,6 +219,7 @@ public class GameController {
 
             // Serialize currentPlayer
             writer.write(gson.toJson(currentPlayer));
+            writer.newLine();
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -226,6 +238,7 @@ public class GameController {
 
         // Turn started
         this.currentPlayer.setStartTurnToken(true);
+        saveGame(false);
     }
 
     /**
@@ -249,36 +262,37 @@ public class GameController {
      * @param corner   Corner of the card.
      */
     // Place a card
-    /*public void placeCard(@NotNull GameCard card, String position, int corner) {
+    public void placeCard(@NotNull GameCard card, String position, int corner) {
         card.setFlip(true);
 
-        if (this.currentPlayer.getField().getAvailablePositions().contains(position))
+        if (this.currentPlayer.getCodex().getAvailablePositions().contains(position))
             this.currentPlayer.placeCard(card, position);
         else
             throw new RuntimeException(STR."Position is not available: \{position}");
 
-        currentPlayer.getField().resourcesUpdater();
+        currentPlayer.getCodex().resourcesUpdater();
         switch (card.getMission().getId().charAt(0)) {
             case 's': {
                 currentPlayer.setScore(currentPlayer.getScore() + card.getMission().getPoints());
                 break;
             }
             case 'o': {
-                currentPlayer.setScore(currentPlayer.getScore() + ((ObjectMission) card.getMission()).getPoints(this.currentPlayer.getField()));
+                currentPlayer.setScore(currentPlayer.getScore() + ((ObjectMission) card.getMission()).getPoints(this.currentPlayer.getCodex()));
                 break;
             }
             case 'p': {
-                currentPlayer.setScore(currentPlayer.getScore() + ((SimplePositionMission) card.getMission()).getPoints(this.currentPlayer.getField(), card, corner));
+                currentPlayer.setScore(currentPlayer.getScore() + ((SimplePositionMission) card.getMission()).getPoints(this.currentPlayer.getCodex(), card, corner));
                 break;
             }
             case 'h': {
-                currentPlayer.setScore(currentPlayer.getScore() + ((HardPositionMission) card.getMission()).getPoints(this.currentPlayer.getField()));
+                currentPlayer.setScore(currentPlayer.getScore() + ((HardPositionMission) card.getMission()).getPoints(this.currentPlayer.getCodex()));
                 break;
             }
         }
+        saveGame(false);
         if (this.game.isEnding())
             turnManager();
-    }*/
+    }
 
     /**
      * Draws a card from the deck.
@@ -307,7 +321,7 @@ public class GameController {
             currentPlayer.drawCard(deck);
             deck.removeFirst();
         }
-
+        saveGame(false);
         // AFTER DRAWING AUTOMATICALLY END TURN
         // Next Player
         turnManager();
@@ -341,6 +355,7 @@ public class GameController {
                     this.currentPlayer = iterator.next();
                     break;
                 }
+            saveGame(false);
             startTurn();
         }
     }
@@ -366,10 +381,12 @@ public class GameController {
             player.getCodex().publicObjectivePointsUpdater();
             // player.Points += secretPoints + objectivePoints
             player.setScore(player.getScore() + player.getCodex().getSecretObjectivePoints() + player.getCodex().getObjectivePoints());
+            saveGame(false);
         }
 
         // Order players by player.getScore()
         reorderPlayersByScore();
+        saveGame(false);
     }
 
     /**
