@@ -20,6 +20,17 @@ public class Mission {
     }
 
     /**
+     * Deserializes a JSON string to a Mission object.
+     *
+     * @param json The JSON string to deserialize.
+     * @return The deserialized Mission object.
+     */
+    public static Mission deserialize(String json) {
+        Gson gson = new Gson();
+        return gson.fromJson(json, Mission.class);
+    }
+
+    /**
      * Serializes the Mission object to a JSON string.
      *
      * @return The serialized JSON string representation of the Mission object.
@@ -30,14 +41,42 @@ public class Mission {
     }
 
     /**
-     * Deserializes a JSON string to a Mission object.
+     * Retrieves the number of butterflies required.
      *
-     * @param json The JSON string to deserialize.
-     * @return The deserialized Mission object.
+     * @return The number of butterflies required.
      */
-    public static Mission deserialize(String json) {
-        Gson gson = new Gson();
-        return gson.fromJson(json, Mission.class);
+    @SuppressWarnings("unused")
+    public int getButterfliesRequired() {
+        return this.requirements[3];
+    }
+
+    /**
+     * Retrieves the ID of the mission.
+     *
+     * @return The ID of the mission.
+     */
+    public String getId() {
+        return this.id;
+    }
+
+    /**
+     * Retrieves the number of leaves required.
+     *
+     * @return The number of leaves required.
+     */
+    @SuppressWarnings("unused")
+    public int getLeavesRequired() {
+        return this.requirements[1];
+    }
+
+    /**
+     * Retrieves the number of mushrooms required.
+     *
+     * @return The number of mushrooms required.
+     */
+    @SuppressWarnings("unused")
+    public int getMushroomsRequired() {
+        return this.requirements[0];
     }
 
     /**
@@ -73,8 +112,7 @@ public class Mission {
                         result.append(indexToChar.get(i));
                         requirements[i]--;
                         count++;
-                        if (count == 1)
-                            result.append(" ");
+                        if (count == 1) result.append(" ");
                     }
                 break;
             case 3:
@@ -92,8 +130,7 @@ public class Mission {
                         result.append(indexToChar.get(i));
                         requirements[i]--;
                         count++;
-                        if (count == 2)
-                            result.append(" ");
+                        if (count == 2) result.append(" ");
                     }
                 break;
             default:
@@ -103,7 +140,6 @@ public class Mission {
 
         return result.toString();
     }
-
 
     public int getRequirementsNumber() {
         if (this.requirements == null) {
@@ -118,26 +154,6 @@ public class Mission {
     }
 
     /**
-     * Retrieves the number of mushrooms required.
-     *
-     * @return The number of mushrooms required.
-     */
-    @SuppressWarnings("unused")
-    public int getMushroomsRequired() {
-        return this.requirements[0];
-    }
-
-    /**
-     * Retrieves the number of leaves required.
-     *
-     * @return The number of leaves required.
-     */
-    @SuppressWarnings("unused")
-    public int getLeavesRequired() {
-        return this.requirements[1];
-    }
-
-    /**
      * Retrieves the number of wolves required.
      *
      * @return The number of wolves required.
@@ -145,24 +161,5 @@ public class Mission {
     @SuppressWarnings("unused")
     public int getWolvesRequired() {
         return this.requirements[2];
-    }
-
-    /**
-     * Retrieves the number of butterflies required.
-     *
-     * @return The number of butterflies required.
-     */
-    @SuppressWarnings("unused")
-    public int getButterfliesRequired() {
-        return this.requirements[3];
-    }
-
-    /**
-     * Retrieves the ID of the mission.
-     *
-     * @return The ID of the mission.
-     */
-    public String getId() {
-        return this.id;
     }
 }

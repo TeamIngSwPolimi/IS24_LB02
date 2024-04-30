@@ -16,10 +16,10 @@ import java.util.stream.IntStream;
  * User class representing a player in the game.
  */
 public class User implements Serializable {
-    private String username;
-    private int score;
     private final ArrayList<GameCard> hand;
     private final CodexNaturalis codex;
+    private String username;
+    private int score;
     private Game game;
     private boolean turnToken, turnStartToken, isInGame, isMaster;
 
@@ -38,16 +38,14 @@ public class User implements Serializable {
     }
 
     /**
-     * Removes a card from the user's hand.
+     * Deserializes a JSON string to create a User object.
      *
-     * @param card The card to be removed.
+     * @param json The JSON string to deserialize.
+     * @return The deserialized User object.
      */
-    public void removeCardFromHand(GameCard card) {
-        int index = IntStream.range(0, this.hand.size())
-                .filter(i -> this.hand.get(i).getId().equals(card.getId()))
-                .findFirst()
-                .orElseThrow(() -> new RuntimeException(STR."Card not found with the specified ID: \{card.getId()}"));
-        this.hand.remove(index);
+    public static User deserialize(String json) { // needs GameController save/load testing
+        Gson gson = new Gson();
+        return gson.fromJson(json, User.class);
     }
 
     /**
@@ -61,12 +59,20 @@ public class User implements Serializable {
     }
 
     /**
-     * Draws a card from the given deck and adds it to the user's hand.
-     *
-     * @param deck The deck from which the card is drawn.
+     * Checks the requirements for all cards in the user's hand.
      */
-    public void drawCard(@NotNull List<GameCard> deck) {
-        this.hand.add(deck.getFirst());
+    public void checkHandRequirements() {
+        for (GameCard card : this.hand)
+            checkCardRequirements(card);
+    }
+
+    /**
+     * Checks the requirements of a specific card.
+     *
+     * @param card The card to check.
+     */
+    public void checkCardRequirements(@NotNull GameCard card) {
+        card.setCanBePlaced(card.checkRequirements(this.codex.getRequirementResources()));
     }
 
     /**
@@ -76,6 +82,49 @@ public class User implements Serializable {
      */
     public void drawCard(GameCard card) {
         this.hand.add(card);
+    }
+
+    /**
+     * Draws a card from the given deck and adds it to the user's hand.
+     *
+     * @param deck The deck from which the card is drawn.
+     */
+    public void drawCard(@NotNull List<GameCard> deck) {
+        this.hand.add(deck.getFirst());
+    }
+
+    /**
+     * Checks if the user is equal to another object.
+     *
+     * @param obj The object to compare with.
+     * @return True if the objects are equal, otherwise false.
+     */
+    @Override
+    public boolean equals(Object obj) {
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+
+        User user = (User) obj;
+        return Objects.equals(this.username, user.getUsername());
+    }
+
+    /**
+     * Retrieves the username of the user.
+     *
+     * @return The username.
+     */
+    public String getUsername() {
+        return this.username;
+    }
+
+    /**
+     * Sets the username for the user.
+     *
+     * @param username The new username.
+     */
+    public void setUsername(String username) {
+        this.username = username;
     }
 
     /**
@@ -93,7 +142,6 @@ public class User implements Serializable {
         goldDeck.removeFirst();
     }
 
-
     /**
      * Places a card on the board.
      *
@@ -109,6 +157,31 @@ public class User implements Serializable {
     }
 
     /**
+     * Updates the corner information for the placing card.
+     *
+     * @param position    The position of the card.
+     * @param placingCard The card being placed.
+     */
+    public void updateCorners(String position, GameCard placingCard) {
+        GameCard[] corners = {codex.searchCardWithPosition(GameCard.updatePosition(position, -1, 1)), codex.searchCardWithPosition(GameCard.updatePosition(position, 1, 1)), codex.searchCardWithPosition(GameCard.updatePosition(position, -1, -1)), codex.searchCardWithPosition(GameCard.updatePosition(position, 1, -1))};
+
+        if (corners[0] != null) corners[0].setBRCorner(placingCard.getId());
+        if (corners[1] != null) corners[1].setBLCorner(placingCard.getId());
+        if (corners[2] != null) corners[2].setTRCorner(placingCard.getId());
+        if (corners[3] != null) corners[3].setTLCorner(placingCard.getId());
+    }
+
+    /**
+     * Removes a card from the user's hand.
+     *
+     * @param card The card to be removed.
+     */
+    public void removeCardFromHand(GameCard card) {
+        int index = IntStream.range(0, this.hand.size()).filter(i -> this.hand.get(i).getId().equals(card.getId())).findFirst().orElseThrow(() -> new RuntimeException(STR."Card not found with the specified ID: \{card.getId()}"));
+        this.hand.remove(index);
+    }
+
+    /**
      * Selects a secret objective card.
      *
      * @param secretObjectiveCards The list of secret objective cards.
@@ -119,47 +192,6 @@ public class User implements Serializable {
     }
 
     /**
-     * Updates the corner information for the placing card.
-     *
-     * @param position    The position of the card.
-     * @param placingCard The card being placed.
-     */
-    public void updateCorners(String position, GameCard placingCard) {
-        GameCard[] corners = {
-                codex.searchCardWithPosition(GameCard.updatePosition(position, -1, 1)),
-                codex.searchCardWithPosition(GameCard.updatePosition(position, 1, 1)),
-                codex.searchCardWithPosition(GameCard.updatePosition(position, -1, -1)),
-                codex.searchCardWithPosition(GameCard.updatePosition(position, 1, -1))};
-
-        if (corners[0] != null)
-            corners[0].setBRCorner(placingCard.getId());
-        if (corners[1] != null)
-            corners[1].setBLCorner(placingCard.getId());
-        if (corners[2] != null)
-            corners[2].setTRCorner(placingCard.getId());
-        if (corners[3] != null)
-            corners[3].setTLCorner(placingCard.getId());
-    }
-
-
-    /**
-     * Checks the requirements of a specific card.
-     *
-     * @param card The card to check.
-     */
-    public void checkCardRequirements(@NotNull GameCard card) {
-        card.setCanBePlaced(card.checkRequirements(this.codex.getRequirementResources()));
-    }
-
-    /**
-     * Checks the requirements for all cards in the user's hand.
-     */
-    public void checkHandRequirements() {
-        for (GameCard card : this.hand)
-            checkCardRequirements(card);
-    }
-
-    /**
      * Serializes the User object to JSON format.
      *
      * @return The serialized User object as a JSON string.
@@ -167,17 +199,6 @@ public class User implements Serializable {
     public String serialize() { // needs GameController save/load testing
         Gson gson = new Gson();
         return gson.toJson(this);
-    }
-
-    /**
-     * Deserializes a JSON string to create a User object.
-     *
-     * @param json The JSON string to deserialize.
-     * @return The deserialized User object.
-     */
-    public static User deserialize(String json) { // needs GameController save/load testing
-        Gson gson = new Gson();
-        return gson.fromJson(json, User.class);
     }
 
     /**
@@ -209,6 +230,15 @@ public class User implements Serializable {
     }
 
     /**
+     * Retrieves the user's hand.
+     *
+     * @return The user's hand.
+     */
+    public ArrayList<GameCard> getHand() {
+        return this.hand;
+    }
+
+    /**
      * Checks if the user is in a game.
      *
      * @return True if the user is in a game, otherwise false.
@@ -227,22 +257,12 @@ public class User implements Serializable {
         this.isInGame = state;
     }
 
-    /**
-     * Retrieves the username of the user.
-     *
-     * @return The username.
-     */
-    public String getUsername() {
-        return this.username;
+    public Boolean getMaster() {
+        return this.isMaster;
     }
 
-    /**
-     * Sets the username for the user.
-     *
-     * @param username The new username.
-     */
-    public void setUsername(String username) {
-        this.username = username;
+    public void setMaster(Boolean master) {
+        this.isMaster = master;
     }
 
     /**
@@ -264,21 +284,12 @@ public class User implements Serializable {
     }
 
     /**
-     * Retrieves the user's hand.
+     * Retrieves the turn start token for the user.
      *
-     * @return The user's hand.
+     * @return The turn start token value.
      */
-    public ArrayList<GameCard> getHand() {
-        return this.hand;
-    }
-
-    /**
-     * Sets the turn token for the user.
-     *
-     * @param tokenValue The new turn token value.
-     */
-    public void setTurnToken(boolean tokenValue) {
-        this.turnToken = tokenValue;
+    public boolean getTurnStartToken() {
+        return turnStartToken;
     }
 
     /**
@@ -291,45 +302,21 @@ public class User implements Serializable {
     }
 
     /**
+     * Sets the turn token for the user.
+     *
+     * @param tokenValue The new turn token value.
+     */
+    public void setTurnToken(boolean tokenValue) {
+        this.turnToken = tokenValue;
+    }
+
+    /**
      * Sets the start turn token for the user.
      *
      * @param tokenValue The new start turn token value.
      */
     public void setStartTurnToken(boolean tokenValue) {
         this.turnStartToken = tokenValue;
-    }
-
-    /**
-     * Retrieves the turn start token for the user.
-     *
-     * @return The turn start token value.
-     */
-    public boolean getTurnStartToken() {
-        return turnStartToken;
-    }
-
-    public Boolean getMaster() {
-        return this.isMaster;
-    }
-
-    public void setMaster(Boolean master) {
-        this.isMaster = master;
-    }
-
-    /**
-     * Checks if the user is equal to another object.
-     *
-     * @param obj The object to compare with.
-     * @return True if the objects are equal, otherwise false.
-     */
-    @Override
-    public boolean equals(Object obj) {
-        if (obj == null || getClass() != obj.getClass()) {
-            return false;
-        }
-
-        User user = (User) obj;
-        return Objects.equals(this.username, user.getUsername());
     }
 
 }

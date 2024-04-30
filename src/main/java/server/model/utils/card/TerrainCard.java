@@ -46,40 +46,13 @@ public class TerrainCard extends GameCard {
         return gson.fromJson(json, TerrainCard.class);
     }
 
-    public String getTerrainToString() {
-        StringBuilder result = new StringBuilder();
-        Map<Integer, Character> indexToChar = CodexNaturalis.generateIndexToCharMap();
-        if (flipped)
-            switch (getTerrainSum()) {
-                case 1:
-                case 3:
-                    for (int i = 0; i < terrain.length; i++)
-                        if (this.terrain[i] > 0)
-                            result.append(indexToChar.get(i));
-                    break;
-                case 2:
-                    int count = 0;
-                    for (int i = 0; i < terrain.length; i++)
-                        if (this.terrain[i] > 0) {
-                            result.append(indexToChar.get(i));
-                            count++;
-                            if (count == 1)
-                                result.append(" ");
-                        }
-                    break;
-                default:
-                    throw new IllegalArgumentException("Invalid terrain sum");
-            }
-        else result.append(" ");
-        return result.toString();
-    }
-
-    private int getTerrainSum() {
-        int sum = 0;
-        for (int value : terrain) {
-            sum += value;
-        }
-        return sum;
+    /**
+     * Retrieves the back data associated with the card.
+     *
+     * @return The back data.
+     */
+    public String[] getBack() {
+        return this.back;
     }
 
     /**
@@ -91,13 +64,37 @@ public class TerrainCard extends GameCard {
         return this.terrain;
     }
 
-    /**
-     * Retrieves the back data associated with the card.
-     *
-     * @return The back data.
-     */
-    public String[] getBack() {
-        return this.back;
+    public String getTerrainToString() {
+        StringBuilder result = new StringBuilder();
+        Map<Integer, Character> indexToChar = CodexNaturalis.generateIndexToCharMap();
+        if (flipped) switch (getTerrainSum()) {
+            case 1:
+            case 3:
+                for (int i = 0; i < terrain.length; i++)
+                    if (this.terrain[i] > 0) result.append(indexToChar.get(i));
+                break;
+            case 2:
+                int count = 0;
+                for (int i = 0; i < terrain.length; i++)
+                    if (this.terrain[i] > 0) {
+                        result.append(indexToChar.get(i));
+                        count++;
+                        if (count == 1) result.append(" ");
+                    }
+                break;
+            default:
+                throw new IllegalArgumentException("Invalid terrain sum");
+        }
+        else result.append(" ");
+        return result.toString();
+    }
+
+    private int getTerrainSum() {
+        int sum = 0;
+        for (int value : terrain) {
+            sum += value;
+        }
+        return sum;
     }
 
 }

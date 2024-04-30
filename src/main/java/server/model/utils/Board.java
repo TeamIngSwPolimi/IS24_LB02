@@ -18,10 +18,10 @@ import java.lang.reflect.Type;
  * Represents the game board containing various decks of cards.
  */
 public class Board {
+    private final ObjectiveCard[] objectives;
     protected ArrayList<GameCard> resourceDeck, flippedResources, goldDeck, flippedGolds;
     protected ArrayList<ObjectiveCard> objectiveDeck;
     protected ArrayList<TerrainCard> terrainDeck;
-    private final ObjectiveCard[] objectives;
 
 
     /**
@@ -34,24 +34,6 @@ public class Board {
         this.objectiveDeck = createObjectiveCardDeck();
         this.terrainDeck = createTerrainCardDeck();
         this.objectives = new ObjectiveCard[2];
-    }
-
-    /**
-     * Creates a deck of flipped cards for the board.
-     *
-     * @param deck The original deck to be flipped.
-     * @return The flipped deck.
-     */
-    @NotNull
-    public ArrayList<GameCard> createFlippedCardsBoard(@NotNull ArrayList<GameCard> deck) {
-        ArrayList<GameCard> flippedDeck = new ArrayList<>();
-        flippedDeck.add(deck.getFirst());
-        flippedDeck.getFirst().flip();
-        deck.removeFirst();
-        flippedDeck.add(deck.getFirst());
-        flippedDeck.get(1).flip();
-        deck.removeFirst();
-        return flippedDeck;
     }
 
     /**
@@ -114,6 +96,66 @@ public class Board {
     }
 
     /**
+     * Deserializes a JSON string to a board object.
+     *
+     * @param json The JSON string to deserialize.
+     * @return The deserialized board object.
+     */
+    public static Board deserialize(String json) { // needs GameController save/load testing
+        Gson gson = new Gson();
+        return gson.fromJson(json, Board.class);
+    }
+
+    /**
+     * Creates a deck of flipped cards for the board.
+     *
+     * @param deck The original deck to be flipped.
+     * @return The flipped deck.
+     */
+    @NotNull
+    public ArrayList<GameCard> createFlippedCardsBoard(@NotNull ArrayList<GameCard> deck) {
+        ArrayList<GameCard> flippedDeck = new ArrayList<>();
+        flippedDeck.add(deck.getFirst());
+        flippedDeck.getFirst().flip();
+        deck.removeFirst();
+        flippedDeck.add(deck.getFirst());
+        flippedDeck.get(1).flip();
+        deck.removeFirst();
+        return flippedDeck;
+    }
+
+    /**
+     * Removes the first gold card from the gold deck.
+     */
+    public void removeFirstGold() {
+        this.goldDeck.removeFirst();
+    }
+
+    /**
+     * Removes the first objective card from the objective deck.
+     */
+    public void removeFirstObjective() {
+        this.objectiveDeck.removeFirst();
+    }
+
+    /**
+     * Removes the first resource card from the resource deck.
+     */
+    public void removeFirstResource() {
+        this.resourceDeck.removeFirst();
+    }
+
+    /**
+     * Serializes the board to a JSON string.
+     *
+     * @return The serialized JSON string.
+     */
+    public String serialize() {     // needs GameController save/load testing
+        Gson gson = new Gson();
+        return gson.toJson(this);
+    }
+
+    /**
      * Shuffles a deck of cards.
      *
      * @param deck The deck to shuffle.
@@ -135,118 +177,21 @@ public class Board {
     }
 
     /**
-     * Serializes the board to a JSON string.
+     * Retrieves the flipped gold cards.
      *
-     * @return The serialized JSON string.
+     * @return The flipped gold cards.
      */
-    public String serialize() {     // needs GameController save/load testing
-        Gson gson = new Gson();
-        return gson.toJson(this);
+    public ArrayList<GameCard> getFlippedGoldCards() {
+        return this.flippedGolds;
     }
 
     /**
-     * Deserializes a JSON string to a board object.
+     * Sets the flipped gold cards.
      *
-     * @param json The JSON string to deserialize.
-     * @return The deserialized board object.
+     * @param flippedGoldCards The flipped gold cards to set.
      */
-    public static Board deserialize(String json) { // needs GameController save/load testing
-        Gson gson = new Gson();
-        return gson.fromJson(json, Board.class);
-    }
-
-    /**
-     * Removes the first objective card from the objective deck.
-     */
-    public void removeFirstObjective() {
-        this.objectiveDeck.removeFirst();
-    }
-
-    /**
-     * Removes the first gold card from the gold deck.
-     */
-    public void removeFirstGold() {
-        this.goldDeck.removeFirst();
-    }
-
-    /**
-     * Removes the first resource card from the resource deck.
-     */
-    public void removeFirstResource() {
-        this.resourceDeck.removeFirst();
-    }
-
-    /**
-     * Retrieves the resource deck.
-     *
-     * @return The resource deck.
-     */
-    public ArrayList<GameCard> getResourceDeck() {
-        return this.resourceDeck;
-    }
-
-    /**
-     * Retrieves the gold deck.
-     *
-     * @return The gold deck.
-     */
-    public ArrayList<GameCard> getGoldDeck() {
-        return this.goldDeck;
-    }
-
-    /**
-     * Retrieves the objective deck.
-     *
-     * @return The objective deck.
-     */
-    public ArrayList<ObjectiveCard> getObjectiveDeck() {
-        return this.objectiveDeck;
-    }
-
-    /**
-     * Retrieves the terrain deck.
-     *
-     * @return The terrain deck.
-     */
-    public ArrayList<TerrainCard> getTerrainDeck() {
-        return this.terrainDeck;
-    }
-
-    /**
-     * Retrieves the objectives array.
-     *
-     * @return The objectives array.
-     */
-    public ObjectiveCard[] getObjectives() {
-        return this.objectives;
-    }
-
-    /**
-     * Sets the first objective.
-     *
-     * @param objectiveCard The objective to set.
-     */
-    public void setFirstObjective(ObjectiveCard objectiveCard) {
-        objectives[0] = objectiveCard;
-    }
-
-    /**
-     * Sets the second objective.
-     *
-     * @param objectiveCard The objective to set.
-     */
-    public void setSecondObjective(ObjectiveCard objectiveCard) {
-        objectives[1] = objectiveCard;
-    }
-
-    /**
-     * Sets the objective cards.
-     *
-     * @param objectiveCards The objectives to set.
-     */
-    public void setObjectiveCards(ObjectiveCard @NotNull [] objectiveCards) {
-        this.objectives[0] = objectiveCards[0];
-        this.objectives[1] = objectiveCards[1];
+    public void setFlippedGoldCards(ArrayList<GameCard> flippedGoldCards) {
+        this.flippedGolds = flippedGoldCards;
     }
 
     /**
@@ -268,21 +213,16 @@ public class Board {
     }
 
     /**
-     * Retrieves the flipped gold cards.
+     * Retrieves the gold deck.
      *
-     * @return The flipped gold cards.
+     * @return The gold deck.
      */
-    public ArrayList<GameCard> getFlippedGoldCards() {
-        return this.flippedGolds;
+    public ArrayList<GameCard> getGoldDeck() {
+        return this.goldDeck;
     }
 
-    /**
-     * Sets the flipped gold cards.
-     *
-     * @param flippedGoldCards The flipped gold cards to set.
-     */
-    public void setFlippedGoldCards(ArrayList<GameCard> flippedGoldCards) {
-        this.flippedGolds = flippedGoldCards;
+    public void setGoldDeck(ArrayList<GameCard> goldDeck) {
+        this.goldDeck = goldDeck;
     }
 
     /**
@@ -294,16 +234,76 @@ public class Board {
         return this.objectives;
     }
 
-    public void setResourceDeck(ArrayList<GameCard> resourceDeck) {
-        this.resourceDeck = resourceDeck;
+    /**
+     * Sets the objective cards.
+     *
+     * @param objectiveCards The objectives to set.
+     */
+    public void setObjectiveCards(ObjectiveCard @NotNull [] objectiveCards) {
+        this.objectives[0] = objectiveCards[0];
+        this.objectives[1] = objectiveCards[1];
     }
 
-    public void setGoldDeck(ArrayList<GameCard> goldDeck) {
-        this.goldDeck = goldDeck;
+    /**
+     * Retrieves the objective deck.
+     *
+     * @return The objective deck.
+     */
+    public ArrayList<ObjectiveCard> getObjectiveDeck() {
+        return this.objectiveDeck;
     }
 
     public void setObjectiveDeck(ArrayList<ObjectiveCard> objectiveDeck) {
         this.objectiveDeck = objectiveDeck;
+    }
+
+    /**
+     * Retrieves the objectives array.
+     *
+     * @return The objectives array.
+     */
+    public ObjectiveCard[] getObjectives() {
+        return this.objectives;
+    }
+
+    /**
+     * Retrieves the resource deck.
+     *
+     * @return The resource deck.
+     */
+    public ArrayList<GameCard> getResourceDeck() {
+        return this.resourceDeck;
+    }
+
+    public void setResourceDeck(ArrayList<GameCard> resourceDeck) {
+        this.resourceDeck = resourceDeck;
+    }
+
+    /**
+     * Retrieves the terrain deck.
+     *
+     * @return The terrain deck.
+     */
+    public ArrayList<TerrainCard> getTerrainDeck() {
+        return this.terrainDeck;
+    }
+
+    /**
+     * Sets the first objective.
+     *
+     * @param objectiveCard The objective to set.
+     */
+    public void setFirstObjective(ObjectiveCard objectiveCard) {
+        objectives[0] = objectiveCard;
+    }
+
+    /**
+     * Sets the second objective.
+     *
+     * @param objectiveCard The objective to set.
+     */
+    public void setSecondObjective(ObjectiveCard objectiveCard) {
+        objectives[1] = objectiveCard;
     }
 
 

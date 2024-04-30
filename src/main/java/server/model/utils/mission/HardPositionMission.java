@@ -14,68 +14,9 @@ import server.model.utils.card.GameCard;
 @SuppressWarnings("SpellCheckingInspection")
 public class HardPositionMission extends Mission {
 
-    /**
-     * Represents a 2D position with x and y coordinates.
-     */
-    public record Position(int x, int y) {
-        /**
-         * Constructor for the Position class.
-         *
-         * @param x The x-coordinate.
-         * @param y The y-coordinate.
-         */
-
-        public Position {
-        }
-
-        /**
-         * Retrieves the x-coordinate.
-         *
-         * @return The x-coordinate.
-         */
-        @Override
-        public int x() {
-            return this.x;
-        }
-
-        /**
-         * Retrieves the y-coordinate.
-         *
-         * @return The y-coordinate.
-         */
-        @Override
-        public int y() {
-            return this.y;
-        }
-    }
-
-    public Character getMiddle() {
-        return this.middle;
-    }
-
     Character middle;
-
-    public Character getFirstRequirementType() {
-        return this.firstRequirementType;
-    }
-
     Character firstRequirementType;
-
-    public int getXFirstRequirementPosition() {
-        return this.firstRequirementPosition.x();
-    }
-
-
-    public int getXSecondRequirementPosition() {
-        return this.secondRequirementPosition.x();
-    }
-
     Position firstRequirementPosition;
-
-    public Character getSecondRequirementType() {
-        return this.secondRequirementType;
-    }
-
     Character secondRequirementType;
     Position secondRequirementPosition;
 
@@ -131,5 +72,60 @@ public class HardPositionMission extends Mission {
             }
         }
         return missionPoints;
+    }
+
+    /**
+     * Represents a 2D position with x and y coordinates.
+     */
+    public record Position(int x, int y) {
+        /**
+         * Constructor for the Position class.
+         *
+         * @param x The x-coordinate.
+         * @param y The y-coordinate.
+         */
+
+        public Position {
+        }
+
+        /**
+         * Retrieves the x-coordinate.
+         *
+         * @return The x-coordinate.
+         */
+        @Override
+        public int x() {
+            return this.x;
+        }
+
+        /**
+         * Retrieves the y-coordinate.
+         *
+         * @return The y-coordinate.
+         */
+        @Override
+        public int y() {
+            return this.y;
+        }
+    }
+
+    public Character getFirstRequirementType() {
+        return this.firstRequirementType;
+    }
+
+    public Character getMiddle() {
+        return this.middle;
+    }
+
+    public Character getSecondRequirementType() {
+        return this.secondRequirementType;
+    }
+
+    public int getXFirstRequirementPosition() {
+        return this.firstRequirementPosition.x();
+    }
+
+    public int getXSecondRequirementPosition() {
+        return this.secondRequirementPosition.x();
     }
 }
