@@ -10,14 +10,12 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class ObjectMissionTest {
     private User user;
-    private GameCard testCard1;
-    private Board board;
     private ObjectMission mission;
     @BeforeEach
     public void setUp() {
         user = new User("TestUser");
-        board = new Board();
-        testCard1 = board.getGoldDeck().getFirst();
+        Board board = new Board();
+        GameCard testCard1 = board.getGoldDeck().getFirst();
         mission=(ObjectMission) testCard1.getMission();
     }
 

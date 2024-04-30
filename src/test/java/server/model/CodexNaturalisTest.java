@@ -7,18 +7,18 @@ import server.model.utils.card.GameCard;
 import server.model.utils.card.TerrainCard;
 
 import static org.junit.jupiter.api.Assertions.*;
+@SuppressWarnings("SpellCheckingInspection")
 
 class CodexNaturalisTest {
     private User user;
     private GameCard testCard1;
     private GameCard testCard2;
-    private Board board;
     private TerrainCard terrainCard;
 
     @BeforeEach
     void setUp() {
         user = new User("TestUser");
-        board = new Board();
+        Board board = new Board();
         testCard1 = board.getResourceDeck().getFirst();
         testCard2 = board.getResourceDeck().get(1);
         terrainCard = board.getTerrainDeck().getFirst();

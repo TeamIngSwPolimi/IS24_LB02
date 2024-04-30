@@ -2,7 +2,6 @@ package server.model.utils.card;
 
 import com.google.gson.Gson;
 import org.jetbrains.annotations.NotNull;
-import server.model.utils.mission.*;
 
 /**
  * Represents a Game Card (Gold Card and/or Resource Card) in the game.

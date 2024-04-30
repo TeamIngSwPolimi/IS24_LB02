@@ -102,7 +102,7 @@ public class GameController {
      */
     // Player chooses one secretObjective out of the two
     public void secretObjectiveSelection(@NotNull User player, int position) {
-        player.selectSecretObjectiveCard(game.getPlayerField(player).getSecretObjectiveCards(), position);
+        player.selectSecretObjectiveCard(game.getPlayerCodex(player).getSecretObjectiveCards(), position);
     }
 
     /**
