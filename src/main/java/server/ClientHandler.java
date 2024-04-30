@@ -15,7 +15,6 @@ import server.model.User;
 public class ClientHandler implements Runnable {
     private final Socket clientSocket;
     private final BufferedReader in;
-    private final PrintWriter out;
     private final ObjectOutputStream obj_out;
     private GameController controller;
     private boolean pong;
@@ -31,7 +30,6 @@ public class ClientHandler implements Runnable {
         this.server = server;
         pong = true;
         try {
-            this.out = new PrintWriter(socket.getOutputStream());
             this.in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
             this.obj_out = new ObjectOutputStream(socket.getOutputStream());
         } catch (IOException e) {
@@ -70,7 +68,7 @@ public class ClientHandler implements Runnable {
                         for(User player: this.lobby.getPlayers()) {
                             if(username.equalsIgnoreCase(player.getUsername())) {
                                 invalid = true;
-                                sendMessage("INVALIDUSERNAME");
+                                sendObject("INVALIDUSERNAME");
                             }
                         }
                         if(invalid)
@@ -131,7 +129,11 @@ public class ClientHandler implements Runnable {
             public void run() {
                 if(pong) {
                     pong = false;
-                    sendMessage("PING");
+                    try {
+                        sendObject("PING");
+                    } catch (IOException e) {
+                        throw new RuntimeException(e);
+                    }
                 } else {
                     System.out.println("client disconnected");
                     disconnection = true;
@@ -143,14 +145,6 @@ public class ClientHandler implements Runnable {
     public void removePlayerFromLobby() throws EmptyLobbyException, IOException, InterruptedException {
         lobby.removePlayerFromLobby(this.player);
         server.broadcast("UPDATELOBBY", (Object)lobby);
-    }
-
-    /**
-     * send message to the client
-     */
-    public void sendMessage(String message) {
-        out.println(message);
-        out.flush();
     }
 
     public void sendObject(Object object) throws IOException {

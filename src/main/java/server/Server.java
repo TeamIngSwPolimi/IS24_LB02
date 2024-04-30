@@ -57,7 +57,7 @@ public class Server implements Runnable
      */
     public void broadcast(String message, Object object) throws IOException {
         for (ClientHandler client : clientList) {
-            client.sendMessage(message);
+            client.sendObject(message);
             client.sendObject(object);
             System.out.println(object);
             //this.serverSocket.setSoTimeout(100);

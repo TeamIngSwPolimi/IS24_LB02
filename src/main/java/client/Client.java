@@ -16,7 +16,6 @@ import java.util.TimerTask;
 // application
 public class Client implements Runnable
 {
-    private static BufferedReader in;
     private static PrintWriter out;
     private static ObjectInputStream obj_in;
     private Socket socket;
@@ -33,7 +32,6 @@ public class Client implements Runnable
         this.socket = socket;
         try {
             out = new PrintWriter(socket.getOutputStream());
-            in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
             obj_in = new ObjectInputStream(socket.getInputStream());
         } catch (IOException e) {
             throw new RuntimeException(e);
@@ -49,8 +47,8 @@ public class Client implements Runnable
 
         while(!disconnection) {
             try {
-                response = in.readLine();
-            } catch(IOException e) {
+                response = (String)obj_in.readObject();
+            } catch (ClassNotFoundException | IOException e) {
                 System.out.println("Server closed");
                 disconnection = true;
             }
