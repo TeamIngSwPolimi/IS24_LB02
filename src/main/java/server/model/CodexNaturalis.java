@@ -250,44 +250,45 @@ public class CodexNaturalis implements Serializable {
         GameCard cardLeft = getCardAtRelativePosition(card, -2, 0);
         GameCard cardRight = getCardAtRelativePosition(card, 2, 0);
 
-        String cardTopLeft = (getCardAtRelativePosition(card, -2, 2) != null) ? getCardAtRelativePosition(card, -2, 2).getCorners()[3] : " ";
-        String cardTopRight = (getCardAtRelativePosition(card, 2, 2) != null) ? getCardAtRelativePosition(card, 2, 2).getCorners()[2] : " ";
-        String cardBottomLeft = (getCardAtRelativePosition(card, -2, -2) != null) ? getCardAtRelativePosition(card, -2, -2).getCorners()[1] : " ";
-        String cardBottomRight = (getCardAtRelativePosition(card, 2, -2) != null) ? getCardAtRelativePosition(card, 2, -2).getCorners()[0] : " ";
-
         String thisAngle;
         if (card instanceof TerrainCard && card.getFlipped())
             thisAngle = ((TerrainCard) card).getBack()[cornerNumber];
         else
             thisAngle = (card.getFlipped()) ? "V" : card.getCorners()[cornerNumber];
 
-        return switch (cornerNumber) {
-            case 0 -> {
-                String topCorner2 = (cardTop != null && cardTop.getCorners()[2] != null) ? cardTop.getCorners()[2] : " ";
-                String topLeftCorner = (cardTopLeft != null) ? cardTopLeft : " ";
-                String leftCorner1 = (cardLeft != null && cardLeft.getCorners()[1] != null) ? cardLeft.getCorners()[1] : " ";
-                yield !"N".equals(topCorner2) && !"N".equals(topLeftCorner) && !"N".equals(leftCorner1) && "N".equals(thisAngle) && topCorner2.length() == 1 && topLeftCorner.length() == 1 && leftCorner1.length() == 1 && thisAngle.length() == 1;
+         switch (cornerNumber) {
+            case 0 : {
+                if(getCardAtRelativePosition(card, -1, 1)!= null) return false;
+                GameCard cardTopLeft = getCardAtRelativePosition(card, -2, 2);
+                String cornerCardTopLeft = (cardTopLeft != null) ? cardTopLeft.getCorners()[3] : " ";
+                String topCorner = (cardTop != null) ? cardTop.getCorners()[2] : " ";
+                String leftCorner = (cardLeft != null) ? cardLeft.getCorners()[1] : " ";
+            return !topCorner.equals("N") && !cornerCardTopLeft.equals("N") && !leftCorner.equals("N") && !thisAngle.equals("N") && topCorner.length() == 1 && cornerCardTopLeft.length() == 1 && leftCorner.length() == 1 && thisAngle.length() == 1;            }
+            case 1 : {
+                if(getCardAtRelativePosition(card, 1, 1)!= null) return false;
+                GameCard cardTopRight = getCardAtRelativePosition(card, 2, 2) ;
+                String cornerCardTopRight = (cardTopRight != null) ? cardTopRight.getCorners()[2] : " ";
+                String topCorner= (cardTop != null) ? cardTop.getCorners()[3] : " ";
+                String rightCorner = (cardRight != null) ? cardRight.getCorners()[0] : " ";
+            return !topCorner.equals("N") && !cornerCardTopRight.equals("N") && !rightCorner.equals("N") && !thisAngle.equals("N") && topCorner.length() == 1 && cornerCardTopRight.length() == 1 && rightCorner.length() == 1 && thisAngle.length() == 1;            }
+            case 2 : {
+                if(getCardAtRelativePosition(card, -1, -1)!= null) return false;
+                GameCard cardBottomLeft = getCardAtRelativePosition(card, -2, -2) ;
+                String cornerCardBottomLeft = (cardBottomLeft != null) ? cardBottomLeft.getCorners()[1] : " ";
+                String bottomCorner = (cardBottom != null) ? cardBottom.getCorners()[0] : " ";
+                String leftCorner = (cardLeft != null ) ? cardLeft.getCorners()[3] : " ";
+               return !bottomCorner.equals("N") && !cornerCardBottomLeft.equals("N") && !leftCorner.equals("N") && !thisAngle.equals("N") && bottomCorner.length() == 1 && cornerCardBottomLeft.length() == 1 && leftCorner.length() == 1 && thisAngle.length() == 1;
             }
-            case 1 -> {
-                String topCorner3 = (cardTop != null && cardTop.getCorners()[3] != null) ? cardTop.getCorners()[3] : " ";
-                String topRightCorner = (cardTopRight != null) ? cardTopRight : " ";
-                String rightCorner0 = (cardRight != null && cardRight.getCorners()[0] != null) ? cardRight.getCorners()[0] : " ";
-                yield !"N".equals(topCorner3) && !"N".equals(topRightCorner) && !"N".equals(rightCorner0) && "N".equals(thisAngle) && topCorner3.length() == 1 && topRightCorner.length() == 1 && rightCorner0.length() == 1 && thisAngle.length() == 1;
+            case 3 : {
+                if(getCardAtRelativePosition(card, 1, -1)!= null) return false;
+                GameCard cardBottomRight = getCardAtRelativePosition(card, 2, -2) ;
+                String cornerCardBottomRight = (cardBottomRight != null) ? cardBottomRight.getCorners()[0] : " ";
+                String bottomCorner = (cardBottom != null ) ? cardBottom.getCorners()[1] : " ";
+                String rightCorner = (cardRight != null ) ? cardRight.getCorners()[2] : " ";
+                return !bottomCorner.equals("N") && !cornerCardBottomRight.equals("N") && !rightCorner.equals("N") && !thisAngle.equals("N") && bottomCorner.length() == 1 && cornerCardBottomRight.length() == 1 && rightCorner.length() == 1 && thisAngle.length() == 1;
             }
-            case 2 -> {
-                String bottomCorner0 = (cardBottom != null && cardBottom.getCorners()[0] != null) ? cardBottom.getCorners()[0] : " ";
-                String bottomLeftCorner = (cardBottomLeft != null) ? cardBottomLeft : " ";
-                String leftCorner3 = (cardLeft != null && cardLeft.getCorners()[3] != null) ? cardLeft.getCorners()[3] : " ";
-                yield !"N".equals(bottomCorner0) && !"N".equals(bottomLeftCorner) && !"N".equals(leftCorner3) && "N".equals(thisAngle) && bottomCorner0.length() == 1 && bottomLeftCorner.length() == 1 && leftCorner3.length() == 1 && thisAngle.length() == 1;
-            }
-            case 3 -> {
-                String bottomCorner1 = (cardBottom != null && cardBottom.getCorners()[1] != null) ? cardBottom.getCorners()[1] : " ";
-                String bottomRightCorner = (cardBottomRight != null) ? cardBottomRight : " ";
-                String rightCorner2 = (cardRight != null && cardRight.getCorners()[2] != null) ? cardRight.getCorners()[2] : " ";
-                yield !"N".equals(bottomCorner1) && !"N".equals(bottomRightCorner) && !"N".equals(rightCorner2) && "N".equals(thisAngle) && bottomCorner1.length() == 1 && bottomRightCorner.length() == 1 && rightCorner2.length() == 1 && thisAngle.length() == 1;
-            }
-            default -> false;
-        };
+             default: return false;
+        }
     }
 
     /**
