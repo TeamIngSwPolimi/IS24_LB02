@@ -9,7 +9,8 @@ import java.util.Random;
 
 /**
  * Represents the actual game with its rules and state.
- */
+ */@SuppressWarnings("SpellCheckingInspection")
+
 public class Game {
     private final int numPlayers;
     private final ArrayList<User> players;
@@ -47,7 +48,6 @@ public class Game {
      *
      * @return The randomized list of players.
      */
-    //fare stampare i nomi dei giocatori
     public ArrayList<User> randomPlayers() {
         ArrayList<User> order = new ArrayList<>(this.numPlayers);
         Random rdn = new Random();
@@ -128,7 +128,7 @@ public class Game {
      * @param player The player for whom to retrieve the field.
      * @return The field of the specified player.
      */
-    public CodexNaturalis getPlayerField(User player) {
+    public CodexNaturalis getPlayerCodex(User player) {
         return this.players.stream()
                 .filter(p -> p.equals(player))
                 .findFirst()

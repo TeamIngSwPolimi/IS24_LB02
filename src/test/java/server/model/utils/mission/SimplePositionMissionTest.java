@@ -11,11 +11,11 @@ import static org.junit.jupiter.api.Assertions.*;
 class SimplePositionMissionTest {
     private User user;
     private GameCard testCard1;
-    private Board board;
+
     @BeforeEach
     public void setUp() {
         user = new User("TestUser");
-        board = new Board();
+        Board board = new Board();
         testCard1 = board.getGoldDeck().getFirst();
     }
 
