@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.effect.ColorAdjust?>
@@ -11,6 +12,8 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Font?>
 
 <AnchorPane fx:id="GamescreenPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="700.0" minWidth="1000.0" prefHeight="841.0" prefWidth="1275.0" style="-fx-background-color: beige;" xmlns="http://javafx.com/javafx/21.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.view.GUI.GameViewController">
@@ -18,11 +21,11 @@
       <ColorAdjust />
    </effect>
    <children>
-      <GridPane layoutX="447.0" layoutY="255.0" prefHeight="800.0" prefWidth="1200.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+      <GridPane layoutX="447.0" layoutY="255.0" prefHeight="841.0" prefWidth="1275.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
         <columnConstraints>
           <ColumnConstraints hgrow="SOMETIMES" maxWidth="953.0" minWidth="10.0" prefWidth="862.0" />
-          <ColumnConstraints hgrow="SOMETIMES" maxWidth="394.0" minWidth="0.0" prefWidth="216.0" />
-            <ColumnConstraints hgrow="SOMETIMES" maxWidth="178.0" minWidth="10.0" prefWidth="178.0" />
+          <ColumnConstraints hgrow="SOMETIMES" maxWidth="394.0" minWidth="0.0" prefWidth="171.0" />
+            <ColumnConstraints hgrow="SOMETIMES" maxWidth="239.0" minWidth="10.0" prefWidth="239.0" />
         </columnConstraints>
         <rowConstraints>
           <RowConstraints maxHeight="658.0" minHeight="10.0" prefHeight="658.0" vgrow="SOMETIMES" />
@@ -72,75 +75,79 @@
                     <columnConstraints>
                       <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
                       <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" maxWidth="1.0" minWidth="1.0" prefWidth="1.0" />
                         <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
                         <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
                         <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                        <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" maxWidth="1.0" minWidth="1.0" prefWidth="1.0" />
                         <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
                     </columnConstraints>
                     <rowConstraints>
                       <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                     </rowConstraints>
                      <children>
-                        <ImageView fitHeight="115.0" fitWidth="135.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+                        <ImageView fx:id="commonObjectiveOne" fitHeight="115.0" fitWidth="135.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
                            <image>
-                              <Image url="@../images/cards/objective/Front-facing%20objective%20cards%20(3).png" />
+                              <Image url="@../images/cards/objective/ob5.png" />
                            </image>
                         </ImageView>
-                        <ImageView fitHeight="115.0" fitWidth="135.0" layoutX="16.0" layoutY="54.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+                        <ImageView fx:id="commonObjectiveTwo" fitHeight="115.0" fitWidth="135.0" layoutX="16.0" layoutY="54.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
                            <image>
-                              <Image url="@../images/cards/objective/Front-facing%20objective%20cards%20(4).png" />
+                              <Image url="@../images/cards/objective/ob11.png" />
                            </image>
                         </ImageView>
-                        <ImageView fitHeight="115.0" fitWidth="135.0" layoutX="162.0" layoutY="55.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+                        <ImageView fx:id="handCard0" fitHeight="115.0" fitWidth="135.0" layoutX="162.0" layoutY="55.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
                            <image>
-                              <Image url="@../images/cards/resource/Front%20resource%20cards%20(3).png" />
+                              <Image url="@../images/cards/resource/lr3.png" />
                            </image>
                         </ImageView>
-                        <ImageView fitHeight="115.0" fitWidth="135.0" layoutX="307.0" layoutY="55.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="3" GridPane.halignment="CENTER">
+                        <ImageView fx:id="handCard1" fitHeight="115.0" fitWidth="135.0" layoutX="307.0" layoutY="55.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="4" GridPane.halignment="CENTER">
                            <image>
-                              <Image url="@../images/cards/resource/Front%20resource%20cards%20(12).png" />
+                              <Image url="@../images/cards/gold/mg0.png" />
                            </image>
                         </ImageView>
-                        <ImageView fitHeight="115.0" fitWidth="135.0" layoutX="452.0" layoutY="55.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="4" GridPane.halignment="CENTER">
+                        <ImageView fx:id="handCard2" fitHeight="115.0" fitWidth="135.0" layoutX="452.0" layoutY="55.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="5" GridPane.halignment="CENTER">
                            <image>
-                              <Image url="@../images/cards/resource/Front%20resource%20cards%20(25).png" />
+                              <Image url="@../images/cards/resource/wr5.png" />
                            </image>
                         </ImageView>
-                        <ImageView fitHeight="115.0" fitWidth="135.0" layoutX="597.0" layoutY="55.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="5" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+                        <ImageView fx:id="secretObjectiveCard" fitHeight="115.0" fitWidth="135.0" layoutX="597.0" layoutY="55.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="7" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
                            <image>
-                              <Image url="@../images/cards/objective/Front-facing%20objective%20cards%20(15).png" />
+                              <Image url="@../images/cards/objective/ob15.png" />
                            </image>
                         </ImageView>
-                        <Label text="OBIETTIVO COMUNE 1" GridPane.halignment="CENTER" GridPane.valignment="TOP">
+                        <Label text="OBJECTIVE 1" GridPane.halignment="CENTER" GridPane.valignment="TOP">
                            <font>
                               <Font name="Comfortaa SemiBold" size="10.0" />
                            </font>
                         </Label>
-                        <Label layoutX="24.0" layoutY="10.0" text="OBIETTIVO COMUNE 2" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="TOP">
+                        <Label layoutX="24.0" layoutY="10.0" text="OBJECTIVE 2" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="TOP">
                            <font>
                               <Font name="Comfortaa SemiBold" size="10.0" />
                            </font>
                         </Label>
-                        <Label layoutX="24.0" layoutY="10.0" text="RISORSA 1" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.valignment="TOP">
+                        <Label layoutX="24.0" layoutY="10.0" text="HAND 0" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.valignment="TOP">
                            <font>
                               <Font name="Comfortaa SemiBold" size="10.0" />
                            </font>
                         </Label>
-                        <Label layoutX="348.0" layoutY="10.0" text="RISORSA 2" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.valignment="TOP">
+                        <Label layoutX="348.0" layoutY="10.0" text="HAND 1" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.valignment="TOP">
                            <font>
                               <Font name="Comfortaa SemiBold" size="10.0" />
                            </font>
                         </Label>
-                        <Label layoutX="492.0" layoutY="10.0" text="RISORSA 3" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.valignment="TOP">
+                        <Label layoutX="492.0" layoutY="10.0" text="HAND 2" GridPane.columnIndex="5" GridPane.halignment="CENTER" GridPane.valignment="TOP">
                            <font>
                               <Font name="Comfortaa SemiBold" size="10.0" />
                            </font>
                         </Label>
-                        <Label layoutX="637.0" layoutY="10.0" text="OBIETTIVO SEGRETO" GridPane.columnIndex="5" GridPane.halignment="CENTER" GridPane.valignment="TOP">
+                        <Label layoutX="637.0" layoutY="10.0" text="SECRET OBJECTIVE" GridPane.columnIndex="7" GridPane.halignment="CENTER" GridPane.valignment="TOP">
                            <font>
                               <Font name="Comfortaa SemiBold" size="10.0" />
                            </font>
                         </Label>
+                        <Line endX="100.0" rotate="90.0" startX="-85.0" startY="-0.2928924560546875" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.valignment="CENTER" />
+                        <Line endX="100.0" layoutX="294.0" layoutY="102.0" rotate="90.0" startX="-85.0" startY="-0.2928924560546875" GridPane.columnIndex="6" />
                      </children>
                   </GridPane>
                </children>
@@ -167,18 +174,23 @@
                             <RowConstraints maxHeight="90.0" minHeight="10.0" prefHeight="90.0" vgrow="SOMETIMES" />
                           </rowConstraints>
                            <children>
-                              <Label text="Carte risorsa" GridPane.halignment="CENTER">
+                              <Label text="Resource Cards" GridPane.halignment="CENTER">
                                  <font>
-                                    <Font name="Comfortaa SemiBold" size="20.0" />
+                                    <Font name="Comfortaa SemiBold" size="18.0" />
                                  </font></Label>
-                              <ImageView fitHeight="121.0" fitWidth="116.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER">
+                              <ImageView fx:id="randomResourceCard1" fitHeight="121.0" fitWidth="116.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER">
                                  <image>
-                                    <Image url="@../images/cards/resource/Front%20resource%20cards%20(1).png" />
+                                    <Image url="@../images/cards/resource/br8.png" />
                                  </image>
                               </ImageView>
-                              <ImageView fitHeight="121.0" fitWidth="116.0" layoutX="65.0" layoutY="74.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER">
+                              <ImageView fx:id="randomResourceCard2" fitHeight="121.0" fitWidth="116.0" layoutX="65.0" layoutY="74.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER">
                                  <image>
-                                    <Image url="@../images/cards/resource/Front%20resource%20cards%20(1).png" />
+                                    <Image url="@../images/cards/resource/lr4.png" />
+                                 </image>
+                              </ImageView>
+                              <ImageView fx:id="randomResourceCard3" fitHeight="121.0" fitWidth="116.0" layoutX="65.0" layoutY="164.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="CENTER">
+                                 <image>
+                                    <Image url="@../images/cards/resource/mr7.png" />
                                  </image>
                               </ImageView>
                            </children>
@@ -194,10 +206,25 @@
                               <RowConstraints maxHeight="90.0" minHeight="10.0" prefHeight="90.0" vgrow="SOMETIMES" />
                            </rowConstraints>
                            <children>
-                              <Label text="Carte oro" GridPane.halignment="CENTER">
+                              <Label text="Gold Cards" GridPane.halignment="CENTER">
                                  <font>
-                                    <Font name="Comfortaa SemiBold" size="20.0" />
+                                    <Font name="Comfortaa SemiBold" size="18.0" />
                                  </font></Label>
+                              <ImageView fx:id="randomGoldCard1" fitHeight="121.0" fitWidth="116.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER">
+                                 <image>
+                                    <Image url="@../images/cards/gold/wg5.png" />
+                                 </image>
+                              </ImageView>
+                              <ImageView fx:id="randomGoldCard2" fitHeight="121.0" fitWidth="116.0" layoutX="65.0" layoutY="74.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER">
+                                 <image>
+                                    <Image url="@../images/cards/gold/bgb.png" />
+                                 </image>
+                              </ImageView>
+                              <ImageView fx:id="randomGoldCard3" fitHeight="121.0" fitWidth="116.0" layoutX="65.0" layoutY="164.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="CENTER">
+                                 <image>
+                                    <Image url="@../images/cards/gold/bg7.png" />
+                                 </image>
+                              </ImageView>
                            </children>
                         </GridPane>
                      </children>
@@ -216,11 +243,496 @@
                       <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                         <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                     </rowConstraints>
+                     <children>
+                        <GridPane>
+                          <columnConstraints>
+                            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                          </columnConstraints>
+                          <rowConstraints>
+                            <RowConstraints maxHeight="77.0" minHeight="10.0" prefHeight="35.0" vgrow="SOMETIMES" />
+                            <RowConstraints maxHeight="137.0" minHeight="10.0" prefHeight="130.0" vgrow="SOMETIMES" />
+                          </rowConstraints>
+                           <children>
+                              <GridPane GridPane.rowIndex="1">
+                                <columnConstraints>
+                                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                </columnConstraints>
+                                <rowConstraints>
+                                  <RowConstraints minHeight="10.0" prefHeight="20.0" vgrow="SOMETIMES" />
+                                  <RowConstraints minHeight="10.0" prefHeight="20.0" vgrow="SOMETIMES" />
+                                  <RowConstraints minHeight="10.0" prefHeight="40.0" vgrow="SOMETIMES" />
+                                </rowConstraints>
+                                 <children>
+                                    <HBox prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.halignment="CENTER" GridPane.valignment="BOTTOM">
+                                       <children>
+                                          <ImageView fitHeight="30.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../images/LeafSymbol.png" />
+                                             </image>
+                                          </ImageView>
+                                          <Label fx:id="playerOneLeafPoints" text="0" />
+                                       </children>
+                                    </HBox>
+                                    <HBox prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+                                       <children>
+                                          <ImageView fitHeight="30.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../images/MushroomSymbol.png" />
+                                             </image>
+                                          </ImageView>
+                                          <Label text="0" />
+                                       </children>
+                                    </HBox>
+                                    <HBox layoutX="10.0" layoutY="10.0" prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.columnIndex="2">
+                                       <children>
+                                          <ImageView fitHeight="30.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../images/WolfSymbol.png" />
+                                             </image>
+                                          </ImageView>
+                                          <Label text="0" />
+                                       </children>
+                                    </HBox>
+                                    <HBox layoutX="98.0" layoutY="10.0" prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.columnIndex="3">
+                                       <children>
+                                          <ImageView fitHeight="30.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../images/ButterflySymbol.png" />
+                                             </image>
+                                          </ImageView>
+                                          <Label text="0" />
+                                       </children>
+                                    </HBox>
+                                    <HBox layoutX="98.0" layoutY="10.0" prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.rowIndex="1">
+                                       <children>
+                                          <ImageView fitHeight="30.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../images/GoldenJarSymbol.png" />
+                                             </image>
+                                          </ImageView>
+                                          <Label text="0" />
+                                       </children>
+                                    </HBox>
+                                    <HBox layoutX="10.0" layoutY="54.0" prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                       <children>
+                                          <ImageView fitHeight="30.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../images/GoldenPaperSymbol.png" />
+                                             </image>
+                                          </ImageView>
+                                          <Label text="0" />
+                                       </children>
+                                    </HBox>
+                                    <HBox layoutX="54.0" layoutY="54.0" prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                                       <children>
+                                          <ImageView fitHeight="30.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../images/GoldenFeatherSymbol.png" />
+                                             </image>
+                                          </ImageView>
+                                          <Label text="0" />
+                                       </children>
+                                    </HBox>
+                                    <ImageView fitHeight="36.0" fitWidth="55.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER">
+                                       <image>
+                                          <Image url="@../images/cards/resource/lrb.png" />
+                                       </image>
+                                    </ImageView>
+                                    <ImageView fitHeight="50.0" fitWidth="56.0" layoutX="12.0" layoutY="94.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER">
+                                       <image>
+                                          <Image url="@../images/cards/resource/wrb.png" />
+                                       </image>
+                                    </ImageView>
+                                    <ImageView fitHeight="54.0" fitWidth="55.0" layoutX="12.0" layoutY="94.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER">
+                                       <image>
+                                          <Image url="@../images/cards/resource/mrb.png" />
+                                       </image>
+                                    </ImageView>
+                                 </children>
+                              </GridPane>
+                              <HBox prefHeight="100.0" prefWidth="200.0" spacing="15.0" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+                                 <children>
+                                    <Label text="Player1" />
+                                    <Label text="Points : 999" />
+                                 </children>
+                              </HBox>
+                           </children>
+                        </GridPane>
+                        <GridPane GridPane.rowIndex="1">
+                           <columnConstraints>
+                              <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                           </columnConstraints>
+                           <rowConstraints>
+                              <RowConstraints maxHeight="77.0" minHeight="10.0" prefHeight="35.0" vgrow="SOMETIMES" />
+                              <RowConstraints maxHeight="137.0" minHeight="10.0" prefHeight="130.0" vgrow="SOMETIMES" />
+                           </rowConstraints>
+                           <children>
+                              <GridPane GridPane.rowIndex="1">
+                                 <columnConstraints>
+                                    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                 </columnConstraints>
+                                 <rowConstraints>
+                                    <RowConstraints minHeight="10.0" prefHeight="20.0" vgrow="SOMETIMES" />
+                                    <RowConstraints minHeight="10.0" prefHeight="20.0" vgrow="SOMETIMES" />
+                                    <RowConstraints minHeight="10.0" prefHeight="40.0" vgrow="SOMETIMES" />
+                                 </rowConstraints>
+                                 <children>
+                                    <HBox prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.halignment="CENTER" GridPane.valignment="BOTTOM">
+                                       <children>
+                                          <ImageView fitHeight="30.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../images/LeafSymbol.png" />
+                                             </image>
+                                          </ImageView>
+                                          <Label text="0" />
+                                       </children>
+                                    </HBox>
+                                    <HBox prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+                                       <children>
+                                          <ImageView fitHeight="30.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../images/MushroomSymbol.png" />
+                                             </image>
+                                          </ImageView>
+                                          <Label text="0" />
+                                       </children>
+                                    </HBox>
+                                    <HBox layoutX="10.0" layoutY="10.0" prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.columnIndex="2">
+                                       <children>
+                                          <ImageView fitHeight="30.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../images/WolfSymbol.png" />
+                                             </image>
+                                          </ImageView>
+                                          <Label text="0" />
+                                       </children>
+                                    </HBox>
+                                    <HBox layoutX="98.0" layoutY="10.0" prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.columnIndex="3">
+                                       <children>
+                                          <ImageView fitHeight="30.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../images/ButterflySymbol.png" />
+                                             </image>
+                                          </ImageView>
+                                          <Label text="0" />
+                                       </children>
+                                    </HBox>
+                                    <HBox layoutX="98.0" layoutY="10.0" prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.rowIndex="1">
+                                       <children>
+                                          <ImageView fitHeight="30.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../images/GoldenJarSymbol.png" />
+                                             </image>
+                                          </ImageView>
+                                          <Label text="0" />
+                                       </children>
+                                    </HBox>
+                                    <HBox layoutX="10.0" layoutY="54.0" prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                       <children>
+                                          <ImageView fitHeight="30.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../images/GoldenPaperSymbol.png" />
+                                             </image>
+                                          </ImageView>
+                                          <Label text="0" />
+                                       </children>
+                                    </HBox>
+                                    <HBox layoutX="54.0" layoutY="54.0" prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                                       <children>
+                                          <ImageView fitHeight="30.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../images/GoldenFeatherSymbol.png" />
+                                             </image>
+                                          </ImageView>
+                                          <Label text="0" />
+                                       </children>
+                                    </HBox>
+                                    <ImageView fitHeight="50.0" fitWidth="56.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER">
+                                       <image>
+                                          <Image url="@../images/cards/resource/wrb.png" />
+                                       </image>
+                                    </ImageView>
+                                    <ImageView fitHeight="54.0" fitWidth="55.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2">
+                                       <image>
+                                          <Image url="@../images/cards/resource/mrb.png" />
+                                       </image>
+                                    </ImageView>
+                                    <ImageView fitHeight="36.0" fitWidth="55.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER">
+                                       <image>
+                                          <Image url="@../images/cards/resource/lrb.png" />
+                                       </image>
+                                    </ImageView>
+                                 </children>
+                              </GridPane>
+                              <HBox prefHeight="100.0" prefWidth="200.0" spacing="15.0" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+                                 <children>
+                                    <Label text="Player2" />
+                                    <Label text="Points : 888" />
+                                 </children>
+                              </HBox>
+                           </children>
+                        </GridPane>
+                        <GridPane layoutX="10.0" layoutY="175.0" GridPane.rowIndex="2">
+                           <columnConstraints>
+                              <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                           </columnConstraints>
+                           <rowConstraints>
+                              <RowConstraints maxHeight="77.0" minHeight="10.0" prefHeight="35.0" vgrow="SOMETIMES" />
+                              <RowConstraints maxHeight="137.0" minHeight="10.0" prefHeight="130.0" vgrow="SOMETIMES" />
+                           </rowConstraints>
+                           <children>
+                              <GridPane GridPane.rowIndex="1">
+                                 <columnConstraints>
+                                    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                 </columnConstraints>
+                                 <rowConstraints>
+                                    <RowConstraints minHeight="10.0" prefHeight="20.0" vgrow="SOMETIMES" />
+                                    <RowConstraints minHeight="10.0" prefHeight="20.0" vgrow="SOMETIMES" />
+                                    <RowConstraints minHeight="10.0" prefHeight="40.0" vgrow="SOMETIMES" />
+                                 </rowConstraints>
+                                 <children>
+                                    <HBox prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.halignment="CENTER" GridPane.valignment="BOTTOM">
+                                       <children>
+                                          <ImageView fitHeight="30.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../images/LeafSymbol.png" />
+                                             </image>
+                                          </ImageView>
+                                          <Label text="0" />
+                                       </children>
+                                    </HBox>
+                                    <HBox prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+                                       <children>
+                                          <ImageView fitHeight="30.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../images/MushroomSymbol.png" />
+                                             </image>
+                                          </ImageView>
+                                          <Label text="0" />
+                                       </children>
+                                    </HBox>
+                                    <HBox layoutX="10.0" layoutY="10.0" prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.columnIndex="2">
+                                       <children>
+                                          <ImageView fitHeight="30.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../images/WolfSymbol.png" />
+                                             </image>
+                                          </ImageView>
+                                          <Label text="0" />
+                                       </children>
+                                    </HBox>
+                                    <HBox layoutX="98.0" layoutY="10.0" prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.columnIndex="3">
+                                       <children>
+                                          <ImageView fitHeight="30.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../images/ButterflySymbol.png" />
+                                             </image>
+                                          </ImageView>
+                                          <Label text="0" />
+                                       </children>
+                                    </HBox>
+                                    <HBox layoutX="98.0" layoutY="10.0" prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.rowIndex="1">
+                                       <children>
+                                          <ImageView fitHeight="30.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../images/GoldenJarSymbol.png" />
+                                             </image>
+                                          </ImageView>
+                                          <Label text="0" />
+                                       </children>
+                                    </HBox>
+                                    <HBox layoutX="10.0" layoutY="54.0" prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                       <children>
+                                          <ImageView fitHeight="30.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../images/GoldenPaperSymbol.png" />
+                                             </image>
+                                          </ImageView>
+                                          <Label text="0" />
+                                       </children>
+                                    </HBox>
+                                    <HBox layoutX="54.0" layoutY="54.0" prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                                       <children>
+                                          <ImageView fitHeight="30.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../images/GoldenFeatherSymbol.png" />
+                                             </image>
+                                          </ImageView>
+                                          <Label text="0" />
+                                       </children>
+                                    </HBox>
+                                    <ImageView fitHeight="36.0" fitWidth="55.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER">
+                                       <image>
+                                          <Image url="@../images/cards/resource/lrb.png" />
+                                       </image>
+                                    </ImageView>
+                                    <ImageView fitHeight="54.0" fitWidth="55.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2">
+                                       <image>
+                                          <Image url="@../images/cards/resource/mrb.png" />
+                                       </image>
+                                    </ImageView>
+                                    <ImageView fitHeight="50.0" fitWidth="56.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="2">
+                                       <image>
+                                          <Image url="@../images/cards/resource/wrb.png" />
+                                       </image>
+                                    </ImageView>
+                                 </children>
+                              </GridPane>
+                              <HBox prefHeight="100.0" prefWidth="200.0" spacing="15.0" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+                                 <children>
+                                    <Label text="Player3" />
+                                    <Label text="Points : 777" />
+                                 </children>
+                              </HBox>
+                           </children>
+                        </GridPane>
+                        <GridPane layoutX="10.0" layoutY="340.0" GridPane.rowIndex="3">
+                           <columnConstraints>
+                              <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                           </columnConstraints>
+                           <rowConstraints>
+                              <RowConstraints maxHeight="77.0" minHeight="10.0" prefHeight="35.0" vgrow="SOMETIMES" />
+                              <RowConstraints maxHeight="137.0" minHeight="10.0" prefHeight="130.0" vgrow="SOMETIMES" />
+                           </rowConstraints>
+                           <children>
+                              <GridPane GridPane.rowIndex="1">
+                                 <columnConstraints>
+                                    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                 </columnConstraints>
+                                 <rowConstraints>
+                                    <RowConstraints minHeight="10.0" prefHeight="20.0" vgrow="SOMETIMES" />
+                                    <RowConstraints minHeight="10.0" prefHeight="20.0" vgrow="SOMETIMES" />
+                                    <RowConstraints minHeight="10.0" prefHeight="40.0" vgrow="SOMETIMES" />
+                                 </rowConstraints>
+                                 <children>
+                                    <HBox prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.halignment="CENTER" GridPane.valignment="BOTTOM">
+                                       <children>
+                                          <ImageView fitHeight="30.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../images/LeafSymbol.png" />
+                                             </image>
+                                          </ImageView>
+                                          <Label text="0" />
+                                       </children>
+                                    </HBox>
+                                    <HBox prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+                                       <children>
+                                          <ImageView fitHeight="30.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../images/MushroomSymbol.png" />
+                                             </image>
+                                          </ImageView>
+                                          <Label text="0" />
+                                       </children>
+                                    </HBox>
+                                    <HBox layoutX="10.0" layoutY="10.0" prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.columnIndex="2">
+                                       <children>
+                                          <ImageView fitHeight="30.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../images/WolfSymbol.png" />
+                                             </image>
+                                          </ImageView>
+                                          <Label text="0" />
+                                       </children>
+                                    </HBox>
+                                    <HBox layoutX="98.0" layoutY="10.0" prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.columnIndex="3">
+                                       <children>
+                                          <ImageView fitHeight="30.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../images/ButterflySymbol.png" />
+                                             </image>
+                                          </ImageView>
+                                          <Label text="0" />
+                                       </children>
+                                    </HBox>
+                                    <HBox layoutX="98.0" layoutY="10.0" prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.rowIndex="1">
+                                       <children>
+                                          <ImageView fitHeight="30.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../images/GoldenJarSymbol.png" />
+                                             </image>
+                                          </ImageView>
+                                          <Label text="0" />
+                                       </children>
+                                    </HBox>
+                                    <HBox layoutX="10.0" layoutY="54.0" prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                       <children>
+                                          <ImageView fitHeight="30.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../images/GoldenPaperSymbol.png" />
+                                             </image>
+                                          </ImageView>
+                                          <Label text="0" />
+                                       </children>
+                                    </HBox>
+                                    <HBox layoutX="54.0" layoutY="54.0" prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                                       <children>
+                                          <ImageView fitHeight="30.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@../images/GoldenFeatherSymbol.png" />
+                                             </image>
+                                          </ImageView>
+                                          <Label text="0" />
+                                       </children>
+                                    </HBox>
+                                    <ImageView fitHeight="36.0" fitWidth="55.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.rowIndex="2">
+                                       <image>
+                                          <Image url="@../images/cards/resource/lrb.png" />
+                                       </image>
+                                    </ImageView>
+                                    <ImageView fitHeight="54.0" fitWidth="55.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2">
+                                       <image>
+                                          <Image url="@../images/cards/resource/mrb.png" />
+                                       </image>
+                                    </ImageView>
+                                    <ImageView fitHeight="50.0" fitWidth="56.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="2">
+                                       <image>
+                                          <Image url="@../images/cards/resource/wrb.png" />
+                                       </image>
+                                    </ImageView>
+                                 </children>
+                              </GridPane>
+                              <HBox prefHeight="100.0" prefWidth="200.0" spacing="15.0" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+                                 <children>
+                                    <Label text="Player4" />
+                                    <Label text="Points : 666" />
+                                 </children>
+                              </HBox>
+                           </children>
+                        </GridPane>
+                     </children>
                   </GridPane>
                </children>
             </AnchorPane>
             <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: oldlace;" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-            <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: oldlace;" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+            <AnchorPane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: oldlace;" GridPane.columnIndex="2" GridPane.rowIndex="1">
+               <children>
+                  <VBox alignment="CENTER" prefHeight="200.0" prefWidth="239.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                     <children>
+                        <Button mnemonicParsing="false" text="Points Plateau">
+                           <VBox.margin>
+                              <Insets />
+                           </VBox.margin>
+                           <font>
+                              <Font name="Comfortaa Light" size="15.0" />
+                           </font>
+                        </Button>
+                     </children>
+                  </VBox>
+               </children>
+            </AnchorPane>
          </children>
       </GridPane>
    </children>

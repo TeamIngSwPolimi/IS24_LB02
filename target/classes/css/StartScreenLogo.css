@@ -1,4 +1,4 @@
 .root{
-    -fx-background-image: url("../images/CodexNaturalisIcon.png");
+    -fx-background-image: url("/images/CodexNaturalisIcon.png");
     -fx-background-size: cover;
 }

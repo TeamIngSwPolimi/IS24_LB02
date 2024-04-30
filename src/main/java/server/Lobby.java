@@ -32,7 +32,7 @@ public class Lobby implements Serializable {
     /**
      * return the number of players that have joined the lobby
      */
-    public int getNumOfPlayes() {
+    public int getNumOfPlayers() {
         return players.size();
     }
 
