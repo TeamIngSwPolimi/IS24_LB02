@@ -63,6 +63,10 @@ class CodexNaturalisTest {
         user.drawCard(testCard2);
         user.placeCard(testCard1, "#1|1");
         user.placeCard(testCard2, "#0|2");
+        System.out.println(user.getCodex().isValidPosition(testCard2, 0));
+        System.out.println(user.getCodex().isValidPosition(testCard2, 1));
+        System.out.println(user.getCodex().isValidPosition(testCard2, 2));
+        System.out.println(user.getCodex().isValidPosition(testCard2, 3));
         assertFalse(user.getCodex().isValidPosition(testCard1, 3));
         assertFalse(user.getCodex().isValidPosition(terrainCard, 0));
         assertTrue(user.getCodex().isValidPosition(testCard2, 1));

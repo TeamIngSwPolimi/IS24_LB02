@@ -124,7 +124,7 @@ public class GameCard extends Card {
      * @return The corners.
      */
     public String[] getCorners() {
-        return corners;
+        return this.corners;
     }
 
     /**
