@@ -238,12 +238,18 @@ public class CLIApplication implements View {
         ////IF 4 players => ("src/main/resources/CLI/lobby4_page.txt")
     }
 
-    private static void printContent(String @NotNull [] content) {
+    public static void printContent(String @NotNull [] content) {
         for (String line : content)
             System.out.println(line);
     }
 
-    private static String @NotNull [] getStartingFile() {
+    public static void printContent(@NotNull ArrayList<StringBuilder> content) {
+        for (StringBuilder line : content) {
+            System.out.println(line.toString());
+        }
+    }
+
+    public static String @NotNull [] getStartingFile() {
         List<String> content = new ArrayList<>();
         try (BufferedReader br = new BufferedReader(new FileReader(CLIApplication.STARTING_FILE))) {
             String line;
@@ -257,7 +263,7 @@ public class CLIApplication implements View {
     }
 
     // Order Cards by position (From Top to Bottom and from Left to Right)
-    private @NotNull ArrayList<GameCard> sortCardsField(ArrayList<GameCard> unorderedField) {
+    public @NotNull ArrayList<GameCard> sortCardsField(ArrayList<GameCard> unorderedField) {
         ArrayList<GameCard> orderedField = new ArrayList<>(unorderedField);
 
         orderedField.sort((card1, card2) -> {
@@ -272,7 +278,7 @@ public class CLIApplication implements View {
     }
 
     // Draw CodexNaturalis
-    private @NotNull ArrayList<StringBuilder> drawCodexNaturalis(ArrayList<GameCard> field) {
+    public @NotNull ArrayList<StringBuilder> drawCodexNaturalis(ArrayList<GameCard> field) {
         ArrayList<GameCard> orderedField = sortCardsField(field);
         int maxX = 0;
         int minX = 0;
@@ -324,12 +330,13 @@ public class CLIApplication implements View {
                 printingRow.append("\n");
                 printingField.add(printingRow);
             }
+
             fieldIndex += heightDifference;
         }
         return printingField;
     }
 
-    private void toString(@NotNull ArrayList<? extends Card> orderedField, String cornerLeft, String cornerRight, @NotNull StringBuilder printingRow, int printIndex, int cardIndex, String[] cornerHorizontalNullLeft, String[] cornerHorizontalNotNullLeft, String[] intersectionLeft, String[] intersectionRight, String[] cornerHorizontalNullRight, String[] cornerHorizontalNotNullRight) {
+    public void toString(@NotNull ArrayList<? extends Card> orderedField, String cornerLeft, String cornerRight, @NotNull StringBuilder printingRow, int printIndex, int cardIndex, String[] cornerHorizontalNullLeft, String[] cornerHorizontalNotNullLeft, String[] intersectionLeft, String[] intersectionRight, String[] cornerHorizontalNullRight, String[] cornerHorizontalNotNullRight) {
         if (printingRow.length() >= 5 && printingRow.substring(printingRow.length() - 5).equals("     "))
             printingRow.setLength(printingRow.length() - 5);
         // LEFT CORNER
@@ -431,7 +438,7 @@ public class CLIApplication implements View {
         }
     }
 
-    private void toStringObjective(@NotNull ArrayList<Card> cards, @NotNull StringBuilder printingRow, int printIndex, int cardIndex) {
+    public void toStringObjective(@NotNull ArrayList<Card> cards, @NotNull StringBuilder printingRow, int printIndex, int cardIndex) {
         String invisibleChar = "\u200E";
         switch (printIndex) {
             case 1:
@@ -490,7 +497,7 @@ public class CLIApplication implements View {
         }
     }
 
-    private void replacerMissionPoints(@NotNull ArrayList<? extends Card> orderedField, String cornerRight, StringBuilder printingRow, int printIndex, int cardIndex, String[] intersectionRight, String[] cornerHorizontalNotNullRight, String invisibleChar) {
+    public void replacerMissionPoints(@NotNull ArrayList<? extends Card> orderedField, String cornerRight, StringBuilder printingRow, int printIndex, int cardIndex, String[] intersectionRight, String[] cornerHorizontalNotNullRight, String invisibleChar) {
         if (printIndex == 2) {
             replacerHelper(orderedField, cornerRight, printingRow, printIndex, cardIndex, cornerHorizontalNotNullRight, invisibleChar);
             return;
@@ -498,8 +505,7 @@ public class CLIApplication implements View {
         printingRow.append(intersectionRight[printIndex]);
     }
 
-
-    private void replacerHelper(@NotNull ArrayList<? extends Card> orderedField, String replacingString, StringBuilder printingRow, int printIndex, int cardIndex, String @NotNull [] cornerHorizontalRight, String invisibleChar) {
+    public void replacerHelper(@NotNull ArrayList<? extends Card> orderedField, String replacingString, StringBuilder printingRow, int printIndex, int cardIndex, String @NotNull [] cornerHorizontalRight, String invisibleChar) {
         if (cornerHorizontalRight[printIndex].charAt(0) == 'P') {
             switch (orderedField.get(cardIndex).getMissionId().charAt(0)) {
                 case 's':
@@ -559,7 +565,7 @@ public class CLIApplication implements View {
         }
     }
 
-    private @NotNull ArrayList<StringBuilder> drawDrawDecks(@NotNull ArrayList<GameCard> resourcesDeck, @NotNull ArrayList<GameCard> flippedResources, @NotNull ArrayList<GameCard> goldDeck, @NotNull ArrayList<GameCard> flippedGolds) {
+    public @NotNull ArrayList<StringBuilder> drawDrawDecks(@NotNull ArrayList<GameCard> resourcesDeck, @NotNull ArrayList<GameCard> flippedResources, @NotNull ArrayList<GameCard> goldDeck, @NotNull ArrayList<GameCard> flippedGolds) {
         ArrayList<StringBuilder> drawDecks = new ArrayList<>(7);
         StringBuilder printingRow;
         ArrayList<GameCard> drawCardDecks = new ArrayList<>() {{
@@ -609,7 +615,7 @@ public class CLIApplication implements View {
         return drawDecks;
     }
 
-    private @NotNull ArrayList<StringBuilder> drawHandAndObjectives(GameCard @NotNull [] objectives, @NotNull ArrayList<GameCard> hand, GameCard secretObjective) {
+    public @NotNull ArrayList<StringBuilder> drawHandAndObjectives(GameCard @NotNull [] objectives, @NotNull ArrayList<GameCard> hand, GameCard secretObjective) {
         ArrayList<StringBuilder> handAndObjectives = new ArrayList<>(7);
         StringBuilder printingRow;
         ArrayList<Card> drawCardDecks = new ArrayList<>() {{
@@ -667,9 +673,7 @@ public class CLIApplication implements View {
      * @param usernames     The usernames of the players.
      * @return The statistics board as a list of string builders.
      */
-    public static @NotNull ArrayList<StringBuilder> drawStatisticsBoard(ArrayList<ArrayList<GameCard>> hands,
-                                                                        ArrayList<int[]> resourcesList,
-                                                                        @NotNull ArrayList<String> usernames) {
+    public static @NotNull ArrayList<StringBuilder> drawStatisticsBoard(ArrayList<ArrayList<GameCard>> hands, ArrayList<int[]> resourcesList, @NotNull ArrayList<String> usernames) {
         ArrayList<StringBuilder> statistics = new ArrayList<>();
 
         // Find the maximum length among usernames for alignment
@@ -726,7 +730,6 @@ public class CLIApplication implements View {
             default -> -1;
         };
     }
-
 
     public static ArrayList<StringBuilder> lobby(int numPlayers, ArrayList<String> usernames) {
         ArrayList<StringBuilder> lobbyContent = new ArrayList<>();

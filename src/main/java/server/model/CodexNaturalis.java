@@ -15,10 +15,10 @@ import java.util.*;
  */
 @SuppressWarnings("SpellCheckingInspection")
 public class CodexNaturalis implements Serializable {
-    private final List<GameCard> field;
+    private final ArrayList<GameCard> field;
     private int objectivePoints, secretObjectivePoints;
     private ArrayList<ObjectiveCard> secretObjectives;
-    private ArrayList<String> availablePositions;
+    private Set<String> availablePositions = new LinkedHashSet<>();
     private int[] resources;
     private TerrainCard terrainCard;
     private Board board;
@@ -90,7 +90,7 @@ public class CodexNaturalis implements Serializable {
      * @param card The card to add.
      */
     public void addCardTable(GameCard card) {
-        field.add(card);
+        this.field.add(card);
     }
 
     /**
@@ -209,10 +209,11 @@ public class CodexNaturalis implements Serializable {
     /**
      * Searches and retrieves available positions on the board.
      *
-     * @return List of available positions.
+     * @return Set<String> of available positions.
      */
-    public ArrayList<String> searchAvailablePositions() {
-        ArrayList<String> availablePositions = new ArrayList<>();
+
+    public Set<String> searchAvailablePositions() {
+        Set<String> availablePositions = new LinkedHashSet<>();
 
         for (GameCard card : field) {
             for (int cornerNumber = 0; cornerNumber < 4; cornerNumber++) {
@@ -220,25 +221,28 @@ public class CodexNaturalis implements Serializable {
 
                 if ("N".equals(cornerValue) || cornerValue.length() > 1) continue;
 
-                if (isValidPosition(card, cornerNumber)) switch (cornerNumber) {
-                    case 0:
-                        availablePositions.add(STR."#\{card.getX() - 1}|\{card.getY() + 1}");
-                        break;
-                    case 1:
-                        availablePositions.add(STR."#\{card.getX() + 1}|\{card.getY() + 1}");
-                        break;
-                    case 2:
-                        availablePositions.add(STR."#\{card.getX() - 1}|\{card.getY() - 1}");
-                        break;
-                    case 3:
-                        availablePositions.add(STR."#\{card.getX() + 1}|\{card.getY() - 1}");
-                        break;
+                if (isValidPosition(card, cornerNumber)) {
+                    switch (cornerNumber) {
+                        case 0:
+                            availablePositions.add(STR."#\{card.getX() - 1}|\{card.getY() + 1}");
+                            break;
+                        case 1:
+                            availablePositions.add(STR."#\{card.getX() + 1}|\{card.getY() + 1}");
+                            break;
+                        case 2:
+                            availablePositions.add(STR."#\{card.getX() - 1}|\{card.getY() - 1}");
+                            break;
+                        case 3:
+                            availablePositions.add(STR."#\{card.getX() + 1}|\{card.getY() - 1}");
+                            break;
+                    }
                 }
             }
         }
 
         return availablePositions;
     }
+
 
     /**
      * Checks if a position is valid for a given card and corner.
@@ -327,9 +331,10 @@ public class CodexNaturalis implements Serializable {
      *
      * @return The available positions.
      */
-    public ArrayList<String> getAvailablePositions() {
-        return availablePositions;
+    public Set<String> getAvailablePositions() {
+        return this.availablePositions;
     }
+
 
     /**
      * Retrieves the number of butterflies.
@@ -346,7 +351,7 @@ public class CodexNaturalis implements Serializable {
      *
      * @return The game field.
      */
-    public List<GameCard> getField() {
+    public ArrayList<GameCard> getField() {
         return this.field;
     }
 
