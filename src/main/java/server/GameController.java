@@ -281,7 +281,7 @@ public class GameController {
                 break;
             }
             case 'p': {
-                currentPlayer.setScore(currentPlayer.getScore() + ((SimplePositionMission) card.getMission()).getPoints(this.currentPlayer.getCodex(), card, corner));
+                currentPlayer.setScore(currentPlayer.getScore() + ((SimplePositionMission) card.getMission()).getPoints(this.currentPlayer.getCodex(), position));
                 break;
             }
             case 'h': {

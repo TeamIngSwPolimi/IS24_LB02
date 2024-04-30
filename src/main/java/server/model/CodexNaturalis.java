@@ -15,11 +15,11 @@ import java.util.*;
  */
 @SuppressWarnings("SpellCheckingInspection")
 public class CodexNaturalis implements Serializable {
+    private final List<GameCard> field;
     private int objectivePoints, secretObjectivePoints;
     private ArrayList<ObjectiveCard> secretObjectives;
     private ArrayList<String> availablePositions;
     private int[] resources;
-    private final List<GameCard> field;
     private TerrainCard terrainCard;
     private Board board;
 
@@ -29,6 +29,26 @@ public class CodexNaturalis implements Serializable {
     public CodexNaturalis() {
         this.field = new ArrayList<>();
         this.resources = new int[]{0, 0, 0, 0, 0, 0, 0};
+    }
+
+    /**
+     * Deserializes a JSON string to a CodexNaturalis object.
+     *
+     * @param json The JSON string to deserialize.
+     * @return The deserialized CodexNaturalis object.
+     */
+    public static CodexNaturalis deserialize(String json) { // needs GameController save/load testing
+        Gson gson = new Gson();
+        return gson.fromJson(json, CodexNaturalis.class);
+    }
+
+    public static @NotNull Map<Integer, Character> generateIndexToCharMap() {
+        Map<Integer, Character> indexToChar = new HashMap<>();
+        indexToChar.put(0, 'M');
+        indexToChar.put(1, 'L');
+        indexToChar.put(2, 'W');
+        indexToChar.put(3, 'B');
+        return indexToChar;
     }
 
     /**
@@ -64,7 +84,7 @@ public class CodexNaturalis implements Serializable {
     /**
      * Updates the resources based on the cards in the field.
      */
-    public void resourcesUpdater() { // -------------- test needed
+    public void resourcesUpdater() {
         resourceResetter();
 
         for (GameCard card : field) {
@@ -225,23 +245,21 @@ public class CodexNaturalis implements Serializable {
             for (int cornerNumber = 0; cornerNumber < 4; cornerNumber++) {
                 String cornerValue = card.getCorners()[cornerNumber];
 
-                if ("N".equals(cornerValue) || cornerValue.length() > 1)
-                    continue;
+                if ("N".equals(cornerValue) || cornerValue.length() > 1) continue;
 
-                if (isValidPosition(card, cornerNumber))
-                    switch (cornerNumber) {
-                        case 0:
-                            availablePositions.add(STR."#\{card.getX() - 1}|\{card.getY() + 1}");
-                            break;
-                        case 1:
-                            availablePositions.add(STR."#\{card.getX() + 1}|\{card.getY() + 1}");
-                            break;
-                        case 2:
-                            availablePositions.add(STR."#\{card.getX() - 1}|\{card.getY() - 1}");
-                            break;
-                        case 3:
-                            availablePositions.add(STR."#\{card.getX() + 1}|\{card.getY() - 1}");
-                            break;
+                if (isValidPosition(card, cornerNumber)) switch (cornerNumber) {
+                    case 0:
+                        availablePositions.add(STR."#\{card.getX() - 1}|\{card.getY() + 1}");
+                        break;
+                    case 1:
+                        availablePositions.add(STR."#\{card.getX() + 1}|\{card.getY() + 1}");
+                        break;
+                    case 2:
+                        availablePositions.add(STR."#\{card.getX() - 1}|\{card.getY() - 1}");
+                        break;
+                    case 3:
+                        availablePositions.add(STR."#\{card.getX() + 1}|\{card.getY() - 1}");
+                        break;
                 }
             }
         }
@@ -263,43 +281,44 @@ public class CodexNaturalis implements Serializable {
         GameCard cardRight = getCardAtRelativePosition(card, 2, 0);
 
         String thisAngle;
-        if (card instanceof TerrainCard && card.getFlipped())
-            thisAngle = ((TerrainCard) card).getBack()[cornerNumber];
-        else
-            thisAngle = (card.getFlipped()) ? "V" : card.getCorners()[cornerNumber];
+        if (card instanceof TerrainCard && card.getFlipped()) thisAngle = ((TerrainCard) card).getBack()[cornerNumber];
+        else thisAngle = (card.getFlipped()) ? "V" : card.getCorners()[cornerNumber];
 
-         switch (cornerNumber) {
-            case 0 : {
-                if(getCardAtRelativePosition(card, -1, 1)!= null) return false;
+        switch (cornerNumber) {
+            case 0: {
+                if (getCardAtRelativePosition(card, -1, 1) != null) return false;
                 GameCard cardTopLeft = getCardAtRelativePosition(card, -2, 2);
                 String cornerCardTopLeft = (cardTopLeft != null) ? cardTopLeft.getCorners()[3] : " ";
                 String topCorner = (cardTop != null) ? cardTop.getCorners()[2] : " ";
                 String leftCorner = (cardLeft != null) ? cardLeft.getCorners()[1] : " ";
-            return !topCorner.equals("N") && !cornerCardTopLeft.equals("N") && !leftCorner.equals("N") && !thisAngle.equals("N") && topCorner.length() == 1 && cornerCardTopLeft.length() == 1 && leftCorner.length() == 1 && thisAngle.length() == 1;            }
-            case 1 : {
-                if(getCardAtRelativePosition(card, 1, 1)!= null) return false;
-                GameCard cardTopRight = getCardAtRelativePosition(card, 2, 2) ;
+                return !topCorner.equals("N") && !cornerCardTopLeft.equals("N") && !leftCorner.equals("N") && !thisAngle.equals("N") && topCorner.length() == 1 && cornerCardTopLeft.length() == 1 && leftCorner.length() == 1 && thisAngle.length() == 1;
+            }
+            case 1: {
+                if (getCardAtRelativePosition(card, 1, 1) != null) return false;
+                GameCard cardTopRight = getCardAtRelativePosition(card, 2, 2);
                 String cornerCardTopRight = (cardTopRight != null) ? cardTopRight.getCorners()[2] : " ";
-                String topCorner= (cardTop != null) ? cardTop.getCorners()[3] : " ";
+                String topCorner = (cardTop != null) ? cardTop.getCorners()[3] : " ";
                 String rightCorner = (cardRight != null) ? cardRight.getCorners()[0] : " ";
-            return !topCorner.equals("N") && !cornerCardTopRight.equals("N") && !rightCorner.equals("N") && !thisAngle.equals("N") && topCorner.length() == 1 && cornerCardTopRight.length() == 1 && rightCorner.length() == 1 && thisAngle.length() == 1;            }
-            case 2 : {
-                if(getCardAtRelativePosition(card, -1, -1)!= null) return false;
-                GameCard cardBottomLeft = getCardAtRelativePosition(card, -2, -2) ;
+                return !topCorner.equals("N") && !cornerCardTopRight.equals("N") && !rightCorner.equals("N") && !thisAngle.equals("N") && topCorner.length() == 1 && cornerCardTopRight.length() == 1 && rightCorner.length() == 1 && thisAngle.length() == 1;
+            }
+            case 2: {
+                if (getCardAtRelativePosition(card, -1, -1) != null) return false;
+                GameCard cardBottomLeft = getCardAtRelativePosition(card, -2, -2);
                 String cornerCardBottomLeft = (cardBottomLeft != null) ? cardBottomLeft.getCorners()[1] : " ";
                 String bottomCorner = (cardBottom != null) ? cardBottom.getCorners()[0] : " ";
-                String leftCorner = (cardLeft != null ) ? cardLeft.getCorners()[3] : " ";
-               return !bottomCorner.equals("N") && !cornerCardBottomLeft.equals("N") && !leftCorner.equals("N") && !thisAngle.equals("N") && bottomCorner.length() == 1 && cornerCardBottomLeft.length() == 1 && leftCorner.length() == 1 && thisAngle.length() == 1;
+                String leftCorner = (cardLeft != null) ? cardLeft.getCorners()[3] : " ";
+                return !bottomCorner.equals("N") && !cornerCardBottomLeft.equals("N") && !leftCorner.equals("N") && !thisAngle.equals("N") && bottomCorner.length() == 1 && cornerCardBottomLeft.length() == 1 && leftCorner.length() == 1 && thisAngle.length() == 1;
             }
-            case 3 : {
-                if(getCardAtRelativePosition(card, 1, -1)!= null) return false;
-                GameCard cardBottomRight = getCardAtRelativePosition(card, 2, -2) ;
+            case 3: {
+                if (getCardAtRelativePosition(card, 1, -1) != null) return false;
+                GameCard cardBottomRight = getCardAtRelativePosition(card, 2, -2);
                 String cornerCardBottomRight = (cardBottomRight != null) ? cardBottomRight.getCorners()[0] : " ";
-                String bottomCorner = (cardBottom != null ) ? cardBottom.getCorners()[1] : " ";
-                String rightCorner = (cardRight != null ) ? cardRight.getCorners()[2] : " ";
+                String bottomCorner = (cardBottom != null) ? cardBottom.getCorners()[1] : " ";
+                String rightCorner = (cardRight != null) ? cardRight.getCorners()[2] : " ";
                 return !bottomCorner.equals("N") && !cornerCardBottomRight.equals("N") && !rightCorner.equals("N") && !thisAngle.equals("N") && bottomCorner.length() == 1 && cornerCardBottomRight.length() == 1 && rightCorner.length() == 1 && thisAngle.length() == 1;
             }
-             default: return false;
+            default:
+                return false;
         }
     }
 
@@ -317,59 +336,24 @@ public class CodexNaturalis implements Serializable {
         return searchCardWithPosition(STR."#\{newX}|\{newY}");
     }
 
-    /**
-     * Counts the number of cards touching a given card at a specific corner.
-     *
-     * @param card         The card to check.
-     * @param cornerNumber The corner number to check.
-     * @return The number of touching cards.
-     */
-    public int countTouchedCards(@NotNull GameCard card, int cornerNumber) { // -------------- test needed
-        int countTouched = 1;
-        GameCard cardTop = getCardAtRelativePosition(card, 0, 2);
-        GameCard cardBottom = getCardAtRelativePosition(card, 0, -2);
-        GameCard cardLeft = getCardAtRelativePosition(card, -2, 0);
-        GameCard cardRight = getCardAtRelativePosition(card, 2, 0);
+    private GameCard getCardAtRelativePosition(@NotNull String position, int offsetX, int offsetY) {
+        String[] parts = position.split("\\|");
+        int newX = Integer.parseInt(parts[0].substring(1)) + offsetX;
+        int newY = Integer.parseInt(parts[1]) + offsetY;
+        System.out.println(STR."#\{newX}|\{newY}");
+        return searchCardWithPosition(STR."#\{newX}|\{newY}");
+    }
 
-        GameCard cardTopLeft = getCardAtRelativePosition(card, -2, 2);
-        GameCard cardTopRight = getCardAtRelativePosition(card, 2, 2);
-        GameCard cardBottomLeft = getCardAtRelativePosition(card, -2, -2);
-        GameCard cardBottomRight = getCardAtRelativePosition(card, 2, -2);
-
-
-        switch (cornerNumber) {
-            case 0:
-                if (cardTop != null)
-                    countTouched++;
-                if (cardTopLeft != null)
-                    countTouched++;
-                if (cardLeft != null)
-                    countTouched++;
-                break;
-            case 1:
-                if (cardTop != null)
-                    countTouched++;
-                if (cardTopRight != null)
-                    countTouched++;
-                if (cardRight != null)
-                    countTouched++;
-                break;
-            case 2:
-                if (cardBottom != null)
-                    countTouched++;
-                if (cardBottomLeft != null)
-                    countTouched++;
-                if (cardLeft != null)
-                    countTouched++;
-                break;
-            case 3:
-                if (cardBottom != null)
-                    countTouched++;
-                if (cardBottomRight != null)
-                    countTouched++;
-                if (cardRight != null)
-                    countTouched++;
-                break;
+    public int countTouchedCards(String position) {
+        int countTouched = 0;
+        GameCard[] cards = {getCardAtRelativePosition(position, -1, 1),   // TopLeft
+                getCardAtRelativePosition(position, 1, 1),    // TopRight
+                getCardAtRelativePosition(position, -1, -1),  // BottomLeft
+                getCardAtRelativePosition(position, 1, -1)    // BottomRight
+        };
+        for (int cardIndex = 0; cardIndex < 4; cardIndex++) {
+            if (cards[cardIndex] != null) countTouched++;
+            System.out.println(cards[cardIndex]);
         }
         return countTouched;
     }
@@ -382,8 +366,7 @@ public class CodexNaturalis implements Serializable {
      */
     public GameCard searchCardWithPosition(String position) {
         for (GameCard card : this.field) {
-            if (card.getPosition().equals(position))
-                return card;
+            if (card.getPosition().equals(position)) return card;
         }
         return null;
     }
@@ -410,32 +393,12 @@ public class CodexNaturalis implements Serializable {
     }
 
     /**
-     * Deserializes a JSON string to a CodexNaturalis object.
-     *
-     * @param json The JSON string to deserialize.
-     * @return The deserialized CodexNaturalis object.
-     */
-    public static CodexNaturalis deserialize(String json) { // needs GameController save/load testing
-        Gson gson = new Gson();
-        return gson.fromJson(json, CodexNaturalis.class);
-    }
-
-    /**
      * Adds a card to the field.
      *
      * @param card The card to add.
      */
     public void addCardTable(GameCard card) {
         field.add(card);
-    }
-
-    public static @NotNull Map<Integer, Character> generateIndexToCharMap() {
-        Map<Integer, Character> indexToChar = new HashMap<>();
-        indexToChar.put(0, 'M');
-        indexToChar.put(1, 'L');
-        indexToChar.put(2, 'W');
-        indexToChar.put(3, 'B');
-        return indexToChar;
     }
 
     /**
@@ -454,6 +417,10 @@ public class CodexNaturalis implements Serializable {
      */
     public int[] getResources() {
         return this.resources;
+    }
+
+    public void setResources(int[] resources) {
+        this.resources = resources;
     }
 
     /**
@@ -520,9 +487,5 @@ public class CodexNaturalis implements Serializable {
      */
     public int getSecretObjectivePoints() {
         return this.secretObjectivePoints;
-    }
-
-    public void setResources(int[] resources) {
-        this.resources = resources;
     }
 }
