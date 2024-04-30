@@ -38,6 +38,16 @@ public class ObjectMission extends Mission {
     }
 
     /**
+     * Calculates the points based on the current state of the CodexNaturalis.
+     *
+     * @param codex The CodexNaturalis containing the game state.
+     * @return The calculated points for the mission.
+     */
+    public int getPoints(@NotNull CodexNaturalis codex) {
+        return this.points * lcdOfArrays(codex.getResources(), this.seed);
+    }
+
+    /**
      * Calculates the least common denominator (LCD) of two arrays.
      *
      * @param resourcesPlanted The array of planted resources.
@@ -60,13 +70,23 @@ public class ObjectMission extends Mission {
     }
 
     /**
-     * Retrieves the number of mushrooms seeds required.
+     * Retrieves the number of butterflies seeds required.
      *
-     * @return The number of mushrooms seeds required.
+     * @return The number of butterflies seeds required.
      */
     @SuppressWarnings("unused")
-    public int getMushroomsSeed() {
-        return this.seed[0];
+    public int getButterfliesSeed() {
+        return this.seed[3];
+    }
+
+    /**
+     * Retrieves the number of inkwells seeds required.
+     *
+     * @return The number of inkwells seeds required.
+     */
+    @SuppressWarnings("unused")
+    public int getInkWellsSeed() {
+        return this.seed[6];
     }
 
     /**
@@ -80,33 +100,13 @@ public class ObjectMission extends Mission {
     }
 
     /**
-     * Retrieves the number of wolves seeds required.
+     * Retrieves the number of mushrooms seeds required.
      *
-     * @return The number of wolves seeds required.
+     * @return The number of mushrooms seeds required.
      */
     @SuppressWarnings("unused")
-    public int getWolvesSeed() {
-        return this.seed[2];
-    }
-
-    /**
-     * Retrieves the number of butterflies seeds required.
-     *
-     * @return The number of butterflies seeds required.
-     */
-    @SuppressWarnings("unused")
-    public int getButterfliesSeed() {
-        return this.seed[3];
-    }
-
-    /**
-     * Retrieves the number of quills seeds required.
-     *
-     * @return The number of quills seeds required.
-     */
-    @SuppressWarnings("unused")
-    public int getQuillsSeed() {
-        return this.seed[4];
+    public int getMushroomsSeed() {
+        return this.seed[0];
     }
 
     /**
@@ -120,13 +120,13 @@ public class ObjectMission extends Mission {
     }
 
     /**
-     * Retrieves the number of inkwells seeds required.
+     * Retrieves the number of quills seeds required.
      *
-     * @return The number of inkwells seeds required.
+     * @return The number of quills seeds required.
      */
     @SuppressWarnings("unused")
-    public int getInkWellsSeed() {
-        return this.seed[6];
+    public int getQuillsSeed() {
+        return this.seed[4];
     }
 
     /**
@@ -156,12 +156,12 @@ public class ObjectMission extends Mission {
     }
 
     /**
-     * Calculates the points based on the current state of the CodexNaturalis.
+     * Retrieves the number of wolves seeds required.
      *
-     * @param codex The CodexNaturalis containing the game state.
-     * @return The calculated points for the mission.
+     * @return The number of wolves seeds required.
      */
-    public int getPoints(@NotNull CodexNaturalis codex) {
-        return this.points * lcdOfArrays(codex.getResources(), this.seed);
+    @SuppressWarnings("unused")
+    public int getWolvesSeed() {
+        return this.seed[2];
     }
 }

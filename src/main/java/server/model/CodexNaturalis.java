@@ -51,13 +51,46 @@ public class CodexNaturalis implements Serializable {
         return indexToChar;
     }
 
+    public int countTouchedCards(String position) {
+        int countTouched = 0;
+        GameCard[] cards = {getCardAtRelativePosition(position, -1, 1),   // TopLeft
+                getCardAtRelativePosition(position, 1, 1),    // TopRight
+                getCardAtRelativePosition(position, -1, -1),  // BottomLeft
+                getCardAtRelativePosition(position, 1, -1)    // BottomRight
+        };
+        for (int cardIndex = 0; cardIndex < 4; cardIndex++) {
+            if (cards[cardIndex] != null) countTouched++;
+            System.out.println(cards[cardIndex]);
+        }
+        return countTouched;
+    }
+
+    private GameCard getCardAtRelativePosition(@NotNull String position, int offsetX, int offsetY) {
+        String[] parts = position.split("\\|");
+        int newX = Integer.parseInt(parts[0].substring(1)) + offsetX;
+        int newY = Integer.parseInt(parts[1]) + offsetY;
+        System.out.println(STR."#\{newX}|\{newY}");
+        return searchCardWithPosition(STR."#\{newX}|\{newY}");
+    }
+
     /**
-     * Retrieves the game field.
+     * Places a card on the gaming field.
      *
-     * @return The game field.
+     * @param card     The card to place.
+     * @param position The position to place the card.
      */
-    public List<GameCard> getField() {
-        return this.field;
+    public void placeCard(@NotNull GameCard card, String position) {
+        card.setPosition(position);
+        addCardTable(card);
+    }
+
+    /**
+     * Adds a card to the field.
+     *
+     * @param card The card to add.
+     */
+    public void addCardTable(GameCard card) {
+        field.add(card);
     }
 
     /**
@@ -68,17 +101,21 @@ public class CodexNaturalis implements Serializable {
     }
 
     /**
-     * Updates the secret objective points based on the secret objectives.
+     * Retrieves the board associated with this CodexNaturalis.
+     *
+     * @return The board.
      */
-    public void secretObjectivePointsUpdater() {
-        this.secretObjectivePoints = this.secretObjectives.getFirst().getMission().getPoints();
+    private Board getBoard() {
+        return this.board;
     }
 
     /**
-     * Resets the resources array.
+     * Sets the board for this CodexNaturalis.
+     *
+     * @param board The new board.
      */
-    public void resourceResetter() {
-        Arrays.fill(this.resources, 0);
+    public void setBoard(Board board) {
+        this.board = board;
     }
 
     /**
@@ -94,6 +131,13 @@ public class CodexNaturalis implements Serializable {
             }
         }
         addTerrainResources();
+    }
+
+    /**
+     * Resets the resources array.
+     */
+    public void resourceResetter() {
+        Arrays.fill(this.resources, 0);
     }
 
     /**
@@ -139,91 +183,20 @@ public class CodexNaturalis implements Serializable {
     }
 
     /**
-     * Retrieves the number of mushrooms.
-     *
-     * @return The number of mushrooms.
+     * Updates the secret objective points based on the secret objectives.
      */
-    @SuppressWarnings("unused")
-    public int getMushrooms() {
-        return this.resources[0];
+    public void secretObjectivePointsUpdater() {
+        this.secretObjectivePoints = this.secretObjectives.getFirst().getMission().getPoints();
     }
 
     /**
-     * Retrieves the number of leaves.
+     * Serializes the CodexNaturalis object to JSON.
      *
-     * @return The number of leaves.
+     * @return The JSON representation of the CodexNaturalis object.
      */
-    @SuppressWarnings("unused")
-    public int getLeaves() {
-        return this.resources[1];
-    }
-
-    /**
-     * Retrieves the number of wolves.
-     *
-     * @return The number of wolves.
-     */
-    @SuppressWarnings("unused")
-    public int getWolves() {
-        return this.resources[2];
-    }
-
-    /**
-     * Retrieves the number of butterflies.
-     *
-     * @return The number of butterflies.
-     */
-    @SuppressWarnings("unused")
-    public int getButterflies() {
-        return this.resources[3];
-    }
-
-    /**
-     * Retrieves the number of quills.
-     *
-     * @return The number of quills.
-     */
-    @SuppressWarnings("unused")
-    public int getQuills() {
-        return this.resources[4];
-    }
-
-    /**
-     * Retrieves the number of parchments.
-     *
-     * @return The number of parchments.
-     */
-    @SuppressWarnings("unused")
-    public int getParchments() {
-        return this.resources[5];
-    }
-
-    /**
-     * Retrieves the number of inkwells.
-     *
-     * @return The number of inkwells.
-     */
-    @SuppressWarnings("unused")
-    public int getInkwells() {
-        return this.resources[6];
-    }
-
-    /**
-     * Retrieves the board associated with this CodexNaturalis.
-     *
-     * @return The board.
-     */
-    private Board getBoard() {
-        return this.board;
-    }
-
-    /**
-     * Sets the board for this CodexNaturalis.
-     *
-     * @param board The new board.
-     */
-    public void setBoard(Board board) {
-        this.board = board;
+    public String serialize() { // needs GameController save/load testing
+        Gson gson = new Gson();
+        return gson.toJson(this);
     }
 
     /**
@@ -336,28 +309,6 @@ public class CodexNaturalis implements Serializable {
         return searchCardWithPosition(STR."#\{newX}|\{newY}");
     }
 
-    private GameCard getCardAtRelativePosition(@NotNull String position, int offsetX, int offsetY) {
-        String[] parts = position.split("\\|");
-        int newX = Integer.parseInt(parts[0].substring(1)) + offsetX;
-        int newY = Integer.parseInt(parts[1]) + offsetY;
-        System.out.println(STR."#\{newX}|\{newY}");
-        return searchCardWithPosition(STR."#\{newX}|\{newY}");
-    }
-
-    public int countTouchedCards(String position) {
-        int countTouched = 0;
-        GameCard[] cards = {getCardAtRelativePosition(position, -1, 1),   // TopLeft
-                getCardAtRelativePosition(position, 1, 1),    // TopRight
-                getCardAtRelativePosition(position, -1, -1),  // BottomLeft
-                getCardAtRelativePosition(position, 1, -1)    // BottomRight
-        };
-        for (int cardIndex = 0; cardIndex < 4; cardIndex++) {
-            if (cards[cardIndex] != null) countTouched++;
-            System.out.println(cards[cardIndex]);
-        }
-        return countTouched;
-    }
-
     /**
      * Searches for a card with a specific position.
      *
@@ -372,33 +323,61 @@ public class CodexNaturalis implements Serializable {
     }
 
     /**
-     * Places a card on the gaming field.
+     * Retrieves the available positions.
      *
-     * @param card     The card to place.
-     * @param position The position to place the card.
+     * @return The available positions.
      */
-    public void placeCard(@NotNull GameCard card, String position) {
-        card.setPosition(position);
-        addCardTable(card);
+    public ArrayList<String> getAvailablePositions() {
+        return availablePositions;
     }
 
     /**
-     * Serializes the CodexNaturalis object to JSON.
+     * Retrieves the number of butterflies.
      *
-     * @return The JSON representation of the CodexNaturalis object.
+     * @return The number of butterflies.
      */
-    public String serialize() { // needs GameController save/load testing
-        Gson gson = new Gson();
-        return gson.toJson(this);
+    @SuppressWarnings("unused")
+    public int getButterflies() {
+        return this.resources[3];
     }
 
     /**
-     * Adds a card to the field.
+     * Retrieves the game field.
      *
-     * @param card The card to add.
+     * @return The game field.
      */
-    public void addCardTable(GameCard card) {
-        field.add(card);
+    public List<GameCard> getField() {
+        return this.field;
+    }
+
+    /**
+     * Retrieves the number of inkwells.
+     *
+     * @return The number of inkwells.
+     */
+    @SuppressWarnings("unused")
+    public int getInkwells() {
+        return this.resources[6];
+    }
+
+    /**
+     * Retrieves the number of leaves.
+     *
+     * @return The number of leaves.
+     */
+    @SuppressWarnings("unused")
+    public int getLeaves() {
+        return this.resources[1];
+    }
+
+    /**
+     * Retrieves the number of mushrooms.
+     *
+     * @return The number of mushrooms.
+     */
+    @SuppressWarnings("unused")
+    public int getMushrooms() {
+        return this.resources[0];
     }
 
     /**
@@ -408,6 +387,35 @@ public class CodexNaturalis implements Serializable {
      */
     public int getObjectivePoints() {
         return this.objectivePoints;
+    }
+
+    /**
+     * Retrieves the number of parchments.
+     *
+     * @return The number of parchments.
+     */
+    @SuppressWarnings("unused")
+    public int getParchments() {
+        return this.resources[5];
+    }
+
+    /**
+     * Retrieves the number of quills.
+     *
+     * @return The number of quills.
+     */
+    @SuppressWarnings("unused")
+    public int getQuills() {
+        return this.resources[4];
+    }
+
+    /**
+     * Retrieves the resource requirements.
+     *
+     * @return The resource requirements.
+     */
+    public int[] getRequirementResources() {
+        return Arrays.copyOfRange(this.resources, 0, 4);
     }
 
     /**
@@ -424,21 +432,40 @@ public class CodexNaturalis implements Serializable {
     }
 
     /**
-     * Retrieves the resource requirements.
-     *
-     * @return The resource requirements.
-     */
-    public int[] getRequirementResources() {
-        return Arrays.copyOfRange(this.resources, 0, 4);
-    }
-
-    /**
      * Retrieves the secret objective cards.
      *
      * @return The secret objective cards.
      */
     public ArrayList<ObjectiveCard> getSecretObjectiveCards() {
         return this.secretObjectives;
+    }
+
+    /**
+     * Retrieves the secret objective points.
+     *
+     * @return The secret objective points.
+     */
+    public int getSecretObjectivePoints() {
+        return this.secretObjectivePoints;
+    }
+
+    /**
+     * Retrieves the number of wolves.
+     *
+     * @return The number of wolves.
+     */
+    @SuppressWarnings("unused")
+    public int getWolves() {
+        return this.resources[2];
+    }
+
+    /**
+     * Sets a secret objective as completed.
+     *
+     * @param objectiveCard The secret objective to set as completed.
+     */
+    public void setSecretObjective(ObjectiveCard objectiveCard) {
+        this.secretObjectives.remove(objectiveCard);
     }
 
     /**
@@ -460,32 +487,5 @@ public class CodexNaturalis implements Serializable {
         this.field.add(terrain);
         this.terrainCard = terrain;
 
-    }
-
-    /**
-     * Sets a secret objective as completed.
-     *
-     * @param objectiveCard The secret objective to set as completed.
-     */
-    public void setSecretObjective(ObjectiveCard objectiveCard) {
-        this.secretObjectives.remove(objectiveCard);
-    }
-
-    /**
-     * Retrieves the available positions.
-     *
-     * @return The available positions.
-     */
-    public ArrayList<String> getAvailablePositions() {
-        return availablePositions;
-    }
-
-    /**
-     * Retrieves the secret objective points.
-     *
-     * @return The secret objective points.
-     */
-    public int getSecretObjectivePoints() {
-        return this.secretObjectivePoints;
     }
 }

@@ -46,56 +46,6 @@ public class GameCard extends Card {
     }
 
     /**
-     * Deserializes a JSON string to a GameCard object.
-     *
-     * @param json The JSON string to deserialize.
-     * @return The deserialized GameCard object.
-     */
-    public static GameCard deserialize(String json) {// needs GameController save/load testing
-        Gson gson = new Gson();
-        return gson.fromJson(json, GameCard.class);
-    }
-
-
-    /**
-     * Checks if the card meets the mission requirements.
-     *
-     * @param fieldResources The resources on the field.
-     * @return True if the requirements are met, false otherwise.
-     */
-    public boolean checkRequirements(int[] fieldResources) {
-        int[] missionRequirements = getMission().getRequirements();
-        if (missionRequirements == null)
-            return true;
-
-        for (int i = 0; i < 4; i++)
-            if (fieldResources[i] < missionRequirements[i])
-                return false;
-
-        return true;
-    }
-
-    /**
-     * Retrieves the x-coordinate of the card's position.
-     *
-     * @return The x-coordinate.
-     */
-    public int getX() {
-        String[] parts = this.position.split("\\|");
-        return Integer.parseInt(parts[0].substring(1));
-    }
-
-    /**
-     * Retrieves the y-coordinate of the card's position.
-     *
-     * @return The y-coordinate.
-     */
-    public int getY() {
-        String[] parts = this.position.split("\\|");
-        return Integer.parseInt(parts[1]);
-    }
-
-    /**
      * Retrieves the x-coordinate from a given position string.
      *
      * @param position The position string.
@@ -118,21 +68,65 @@ public class GameCard extends Card {
     }
 
     /**
+     * Deserializes a JSON string to a GameCard object.
+     *
+     * @param json The JSON string to deserialize.
+     * @return The deserialized GameCard object.
+     */
+    public static GameCard deserialize(String json) {// needs GameController save/load testing
+        Gson gson = new Gson();
+        return gson.fromJson(json, GameCard.class);
+    }
+
+    /**
+     * Checks if the card meets the mission requirements.
+     *
+     * @param fieldResources The resources on the field.
+     * @return True if the requirements are met, false otherwise.
+     */
+    public boolean checkRequirements(int[] fieldResources) {
+        int[] missionRequirements = getMission().getRequirements();
+        if (missionRequirements == null) return true;
+
+        for (int i = 0; i < 4; i++)
+            if (fieldResources[i] < missionRequirements[i]) return false;
+
+        return true;
+    }
+
+    public String getBLCorner() {
+        return this.corners[2];
+    }
+
+    /**
+     * Sets the bottom-left corner of the card.
+     *
+     * @param cardId The ID of the card.
+     */
+    public void setBLCorner(String cardId) {
+        this.corners[2] = cardId;
+    }
+
+    public String getBRCorner() {
+        return this.corners[3];
+    }
+
+    /**
+     * Sets the bottom-right corner of the card.
+     *
+     * @param cardId The ID of the card.
+     */
+    public void setBRCorner(String cardId) {
+        this.corners[3] = cardId;
+    }
+
+    /**
      * Retrieves the corners of the card.
      *
      * @return The corners.
      */
     public String[] getCorners() {
         return this.corners;
-    }
-
-    /**
-     * Retrieves the type of the card.
-     *
-     * @return The type.
-     */
-    public char getType() {
-        return this.id.charAt(0);
     }
 
     public String getTLCorner() {
@@ -161,30 +155,33 @@ public class GameCard extends Card {
         this.corners[1] = cardId;
     }
 
-    public String getBLCorner() {
-        return this.corners[2];
+    /**
+     * Retrieves the type of the card.
+     *
+     * @return The type.
+     */
+    public char getType() {
+        return this.id.charAt(0);
     }
 
     /**
-     * Sets the bottom-left corner of the card.
+     * Retrieves the x-coordinate of the card's position.
      *
-     * @param cardId The ID of the card.
+     * @return The x-coordinate.
      */
-    public void setBLCorner(String cardId) {
-        this.corners[2] = cardId;
-    }
-
-    public String getBRCorner() {
-        return this.corners[3];
+    public int getX() {
+        String[] parts = this.position.split("\\|");
+        return Integer.parseInt(parts[0].substring(1));
     }
 
     /**
-     * Sets the bottom-right corner of the card.
+     * Retrieves the y-coordinate of the card's position.
      *
-     * @param cardId The ID of the card.
+     * @return The y-coordinate.
      */
-    public void setBRCorner(String cardId) {
-        this.corners[3] = cardId;
+    public int getY() {
+        String[] parts = this.position.split("\\|");
+        return Integer.parseInt(parts[1]);
     }
 
     public void setFlip(boolean flip) {

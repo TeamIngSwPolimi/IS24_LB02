@@ -9,7 +9,8 @@ import java.util.Random;
 
 /**
  * Represents the actual game with its rules and state.
- */@SuppressWarnings("SpellCheckingInspection")
+ */
+@SuppressWarnings("SpellCheckingInspection")
 
 public class Game {
     private final int numPlayers;
@@ -41,6 +42,27 @@ public class Game {
         this.board = new Board();
         for (User player : players)
             player.getCodex().setBoard(this.board);
+    }
+
+    /**
+     * Deserializes a JSON string to a Game object.
+     *
+     * @param json The JSON string to deserialize.
+     * @return The deserialized Game object.
+     */
+    public static Game deserialize(String json) { // needs GameController save/load testing
+        Gson gson = new Gson();
+        return gson.fromJson(json, Game.class);
+    }
+
+    /**
+     * Retrieves the field (CodexNaturalis) for a specific player.
+     *
+     * @param player The player for whom to retrieve the field.
+     * @return The field of the specified player.
+     */
+    public CodexNaturalis getPlayerCodex(User player) {
+        return this.players.stream().filter(p -> p.equals(player)).findFirst().map(User::getCodex).orElseThrow(() -> new RuntimeException("Player field not found for the specified player"));
     }
 
     /**
@@ -76,14 +98,30 @@ public class Game {
     }
 
     /**
-     * Deserializes a JSON string to a Game object.
+     * Retrieves the game board.
      *
-     * @param json The JSON string to deserialize.
-     * @return The deserialized Game object.
+     * @return The game board.
      */
-    public static Game deserialize(String json) { // needs GameController save/load testing
-        Gson gson = new Gson();
-        return gson.fromJson(json, Game.class);
+    public Board getBoard() {
+        return this.board;
+    }
+
+    /**
+     * Sets the game board.
+     *
+     * @param board The new game board.
+     */
+    public void setBoard(Board board) {
+        this.board = board;
+    }
+
+    /**
+     * Retrieves the list of players.
+     *
+     * @return The list of players.
+     */
+    public ArrayList<User> getPlayers() {
+        return this.players;
     }
 
     /**
@@ -102,46 +140,5 @@ public class Game {
      */
     public void setIsEnding(boolean isEnding) {
         this.isEnding = isEnding;
-    }
-
-    /**
-     * Retrieves the game board.
-     *
-     * @return The game board.
-     */
-    public Board getBoard() {
-        return this.board;
-    }
-
-    /**
-     * Retrieves the list of players.
-     *
-     * @return The list of players.
-     */
-    public ArrayList<User> getPlayers() {
-        return this.players;
-    }
-
-    /**
-     * Retrieves the field (CodexNaturalis) for a specific player.
-     *
-     * @param player The player for whom to retrieve the field.
-     * @return The field of the specified player.
-     */
-    public CodexNaturalis getPlayerCodex(User player) {
-        return this.players.stream()
-                .filter(p -> p.equals(player))
-                .findFirst()
-                .map(User::getCodex)
-                .orElseThrow(() -> new RuntimeException("Player field not found for the specified player"));
-    }
-
-    /**
-     * Sets the game board.
-     *
-     * @param board The new game board.
-     */
-    public void setBoard(Board board) {
-        this.board = board;
     }
 }
