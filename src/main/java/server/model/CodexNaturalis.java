@@ -218,7 +218,7 @@ public class CodexNaturalis implements Serializable {
      *
      * @return List of available positions.
      */
-    public ArrayList<String> searchAvailablePositions() { // -------------- test needed
+    public ArrayList<String> searchAvailablePositions() {
         ArrayList<String> availablePositions = new ArrayList<>();
 
         for (GameCard card : field) {
@@ -229,8 +229,20 @@ public class CodexNaturalis implements Serializable {
                     continue;
 
                 if (isValidPosition(card, cornerNumber))
-                    availablePositions.add(card.getPosition());
-
+                    switch (cornerNumber) {
+                        case 0:
+                            availablePositions.add(STR."#\{card.getX() - 1}|\{card.getY() + 1}");
+                            break;
+                        case 1:
+                            availablePositions.add(STR."#\{card.getX() + 1}|\{card.getY() + 1}");
+                            break;
+                        case 2:
+                            availablePositions.add(STR."#\{card.getX() - 1}|\{card.getY() - 1}");
+                            break;
+                        case 3:
+                            availablePositions.add(STR."#\{card.getX() + 1}|\{card.getY() - 1}");
+                            break;
+                }
             }
         }
 

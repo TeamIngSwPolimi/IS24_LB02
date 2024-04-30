@@ -48,13 +48,13 @@ class CodexNaturalisTest {
         assertEquals(2, user.getCodex().getMushrooms());
     }
 
-    /*@Test
+    @Test
     void searchAvailablePositions() {
         user.getCodex().setTerrain(terrainCard);
         user.drawCard(testCard1);
         user.placeCard(testCard1,"#1|1");
         System.out.println(user.getCodex().searchAvailablePositions());
-    }*/
+    }
 
     @Test
     void isValidPosition() {
