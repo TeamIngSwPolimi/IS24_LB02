@@ -89,10 +89,10 @@ public class ClientHandler implements Runnable {
                         player.setMaster(lobby.getNumOfPlayes() == 0);
                         lobby.addPlayerToLobby(this.player);
                         server.broadcast("UPDATELOBBY", (Object)lobby);
-                        if(player.getMaster())
+                        /*if(player.getMaster())
                             sendMessage("GOTOCREATEGAMEROOM");
                         else
-                            sendMessage("GOTOWAITINGROOM");
+                            sendMessage("GOTOWAITINGROOM");*/
                     } catch (TooManyPlayerException | IOException e) {
                         System.out.println(STR."\{this.player.getUsername()} can't join lobby: the lobby is full");
                         break;
@@ -155,6 +155,7 @@ public class ClientHandler implements Runnable {
 
     public void sendObject(Object object) throws IOException {
         obj_out.writeObject(object);
+        obj_out.reset();
         obj_out.flush();
     }
 

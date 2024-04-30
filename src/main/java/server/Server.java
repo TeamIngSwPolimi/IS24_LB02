@@ -5,6 +5,7 @@ import java.io.ObjectOutputStream;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -61,6 +62,5 @@ public class Server implements Runnable
             System.out.println(object);
             //this.serverSocket.setSoTimeout(100);
         }
-        System.out.println("fuori");
     }
 }
