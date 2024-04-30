@@ -1,16 +1,11 @@
 package server;
 
 import java.io.IOException;
-import java.io.ObjectOutputStream;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.TimeUnit;
 
-// launcher
 public class Server implements Runnable
 {
     private static List<ClientHandler> clientList;
@@ -56,11 +51,8 @@ public class Server implements Runnable
      */
     public void broadcast(String message, Object object) throws IOException {
         for (ClientHandler client : clientList) {
-            client.sendMessage(message);
+            client.sendObject(message);
             client.sendObject(object);
-            System.out.println(object);
-            //this.serverSocket.setSoTimeout(100);
         }
-        System.out.println("fuori");
     }
 }

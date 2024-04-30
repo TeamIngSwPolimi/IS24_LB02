@@ -13,19 +13,18 @@ import java.util.Objects;
 import java.util.Timer;
 import java.util.TimerTask;
 
-// application
+@SuppressWarnings("SpellCheckingInspection")
 public class Client implements Runnable
 {
-    private static BufferedReader in;
     private static PrintWriter out;
-    private static ObjectInputStream obj_in;
-    private Socket socket;
+    private static ObjectInputStream in;
+    private final Socket socket;
     private View view;
     private boolean ping;
     private boolean disconnection;
     private static Lobby lobby;
     private static User player;
-    private static final PlayGameController playGameController = new PlayGameController();;
+    private static final PlayGameController playGameController = new PlayGameController();
     private static final GameCreateController gameCreateController = new GameCreateController();
     private static ConnectionUtil conn;
 
@@ -33,8 +32,7 @@ public class Client implements Runnable
         this.socket = socket;
         try {
             out = new PrintWriter(socket.getOutputStream());
-            in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
-            obj_in = new ObjectInputStream(socket.getInputStream());
+            in = new ObjectInputStream(socket.getInputStream());
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -49,8 +47,8 @@ public class Client implements Runnable
 
         while(!disconnection) {
             try {
-                response = in.readLine();
-            } catch(IOException e) {
+                response = (String) in.readObject();
+            } catch (ClassNotFoundException | IOException e) {
                 System.out.println("Server closed");
                 disconnection = true;
             }
@@ -79,18 +77,16 @@ public class Client implements Runnable
                     break;
                 case "UPDATELOBBY":
                     try {
-                        System.out.println("?");
-                        lobby = (Lobby)obj_in.readObject();
-                        System.out.println("??");
+                        lobby = (Lobby) in.readObject();
                         GUIApplication.setLobby(lobby);
-                        System.out.println(GUIApplication.getLobby().getNumOfPlayes());
+                        System.out.println(GUIApplication.getLobby().getNumOfPlayers());
                     } catch (IOException | ClassNotFoundException e) {
                         throw new RuntimeException(e);
                     }
                     break;
                 case "UPDATEPLAYER":
                     try {
-                        player = (User)obj_in.readObject();
+                        player = (User) in.readObject();
                         GUIApplication.setPlayer(player);
                     } catch (IOException | ClassNotFoundException e) {
                         throw new RuntimeException(e);

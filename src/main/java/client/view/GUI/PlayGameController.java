@@ -13,12 +13,15 @@ import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 import javafx.scene.Scene;
 import javafx.util.Duration;
+import server.Lobby;
+import server.model.User;
+
 import java.io.IOException;
 
 /**
  * Controller for start screen where the user chooses to play the game
  */
-public class PlayGameController extends GameViewController implements Controller {
+public class PlayGameController extends GameViewController {
 
     @FXML
     public Stage stage;
@@ -36,17 +39,6 @@ public class PlayGameController extends GameViewController implements Controller
     public Label playerThree;
     @FXML
     public Label playerFour;
-
-    private static Client client;
-
-
-    /**
-     * set the client associated with the PlayGameController
-     */
-    @Override
-    public void setClient(Client player) {
-        client = player;
-    }
 
 
 
@@ -129,7 +121,6 @@ public class PlayGameController extends GameViewController implements Controller
         stage.setMinWidth(1040);
         stage.setFullScreen(isFullScreenBefore);
         stage.show();
-
         client.sendMessage("JOINLOBBY");
         client.sendMessage(username);
     }
