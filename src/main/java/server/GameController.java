@@ -9,6 +9,7 @@ import server.model.User;
 import server.model.utils.Board;
 import server.model.utils.card.GameCard;
 import server.model.utils.card.ObjectiveCard;
+import server.model.utils.card.TerrainCard;
 import server.model.utils.mission.HardPositionMission;
 import server.model.utils.mission.ObjectMission;
 import server.model.utils.mission.SimplePositionMission;
@@ -105,8 +106,10 @@ public class GameController {
     //// IF you flip a card in your hand card.isPlaceable = true
     public void flipCard(@NotNull GameCard card) {
         card.flip();
-        if (card.getFlipped()) card.setCanBePlaced(card.getFlipped());
-        else this.currentPlayer.checkCardRequirements(card);
+        if (!(card instanceof TerrainCard)) {
+            if (card.getFlipped()) card.setCanBePlaced(true);
+            else this.currentPlayer.checkCardRequirements(card);
+        }
     }
 
     /**

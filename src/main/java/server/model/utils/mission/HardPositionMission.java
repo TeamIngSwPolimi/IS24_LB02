@@ -58,15 +58,22 @@ public class HardPositionMission extends Mission {
      * @param codex The CodexNaturalis containing the game state.
      * @return The calculated points for the mission.
      */
-    public int getPoints(@NotNull CodexNaturalis codex) { // needs testing; probabilly needs to be reworked to not consider the same cards twice
+    public int getPoints(@NotNull CodexNaturalis codex) {
         int missionPoints = 0;
-        for (Card card : codex.getField()) {
-            if (Character.toUpperCase(card.getId().charAt(0)) == middle) {
-                Card firstCard = codex.searchCardWithPosition(GameCard.updatePosition(card.getPosition(), this.firstRequirementPosition.x(), this.firstRequirementPosition.y()));
-                if (firstCard == null || Character.toUpperCase(firstCard.getId().charAt(0)) == Character.toUpperCase(firstRequirementType))
+        GameCard card;
+        for (int i = codex.getField().size() - 1; i >= 0; i--) {
+            card = codex.getField().get(i);
+            if (Character.toUpperCase(card.getId().charAt(0)) == this.middle) {
+
+                GameCard firstCard = codex.searchCardWithPosition(GameCard.updatePosition(card.getPosition(), this.firstRequirementPosition.x(), this.firstRequirementPosition.y()));
+
+                if (firstCard == null || Character.toUpperCase(firstCard.getId().charAt(0)) != this.firstRequirementType)
                     continue;
-                Card secondCard = codex.searchCardWithPosition(GameCard.updatePosition(card.getPosition(), this.secondRequirementPosition.x(), this.secondRequirementPosition.y()));
-                if (secondCard == null || Character.toUpperCase(secondCard.getId().charAt(0)) == Character.toUpperCase(secondRequirementType))
+                System.out.println(Character.toUpperCase(firstCard.getId().charAt(0)) == firstRequirementType);
+                System.out.println(secondRequirementPosition);
+
+                GameCard secondCard = codex.searchCardWithPosition(GameCard.updatePosition(card.getPosition(), this.secondRequirementPosition.x(), this.secondRequirementPosition.y()));
+                if (secondCard == null || Character.toUpperCase(secondCard.getId().charAt(0)) != Character.toUpperCase(this.secondRequirementType))
                     continue;
                 missionPoints += this.points;
             }

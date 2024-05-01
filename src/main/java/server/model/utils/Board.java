@@ -29,7 +29,6 @@ public class Board {
      */
     public Board() {
         this.resourceDeck = createGameCardDeck("src/main/resources/json/cards/resource_cards.json");
-
         this.goldDeck = createGameCardDeck("src/main/resources/json/cards/gold_cards.json");
         this.objectiveDeck = createObjectiveCardDeck();
         this.terrainDeck = createTerrainCardDeck();

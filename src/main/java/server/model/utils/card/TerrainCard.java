@@ -33,6 +33,7 @@ public class TerrainCard extends GameCard {
         this.terrain = terrain;
         this.missionId = "sm0";
         this.mission = new StaticMission(this.missionId, 0, null);
+        this.canBePlaced = true;
     }
 
     /**
@@ -67,15 +68,15 @@ public class TerrainCard extends GameCard {
     public String getTerrainToString() {
         StringBuilder result = new StringBuilder();
         Map<Integer, Character> indexToChar = CodexNaturalis.generateIndexToCharMap();
-        if (flipped) switch (getTerrainSum()) {
+        if (this.flipped) switch (getTerrainSum()) {
             case 1:
             case 3:
-                for (int i = 0; i < terrain.length; i++)
+                for (int i = 0; i < this.terrain.length; i++)
                     if (this.terrain[i] > 0) result.append(indexToChar.get(i));
                 break;
             case 2:
                 int count = 0;
-                for (int i = 0; i < terrain.length; i++)
+                for (int i = 0; i < this.terrain.length; i++)
                     if (this.terrain[i] > 0) {
                         result.append(indexToChar.get(i));
                         count++;
