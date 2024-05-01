@@ -26,7 +26,7 @@ class CLIApplicationTest {
         user1 = new User("TestUser");
         user2 = new User("Soscaso");
         user3 = new User("Sas");
-        user4 = new User("Marcoo");
+        user4 = new User("Marco");
         usernames = new ArrayList<>();
         players = new ArrayList<>();
         players.add(user1);
@@ -116,7 +116,7 @@ class CLIApplicationTest {
 
     @Test
     void end() {
-        // WIP
+        // OK
         GameController g = new GameController(game.getPlayers().size(), game.getPlayers(), game.getPlayers().getFirst());
         g.setOrderedPlayers(this.game.randomPlayers());
         g.reorderPlayersByScore();
