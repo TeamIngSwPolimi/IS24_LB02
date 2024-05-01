@@ -815,10 +815,38 @@ public class CLIApplication implements View {
 
         // Read and print content of first end file
         readAndPrintFileContent(END_1_FILE, endContent);
+        endContent.add(new StringBuilder());
+
+        // Calculate maximum width available for player information
+        int maxWidth = 115; // Max width as per your requirement
+        int maxUsernameWidth = 12; // Max width for usernames
+        int maxScoreWidth = 2; // Max width for scores
 
         // Print player names and points
         for (int i = 0; i < numPlayers; i++) {
-            StringBuilder playerInfo = new StringBuilder(STR."\{centerString(usernames.get(i), 20)} : \{points.get(i)}");
+            String username = usernames.get(i);
+            int score = points.get(i);
+
+            // Calculate the actual width needed for username and score
+            int usernameWidth = Math.min(username.length(), maxUsernameWidth);
+            int scoreWidth = Math.min(String.valueOf(score).length(), maxScoreWidth);
+            int totalWidth = usernameWidth + scoreWidth + 2; // 2 for ": "
+
+            // Calculate padding for username and score
+            int usernamePadding = Math.max((maxUsernameWidth - usernameWidth) / 2, 0);
+            int scorePadding = Math.max(maxScoreWidth - scoreWidth, 0);
+            int totalPadding = (maxWidth - totalWidth) / 2; // Calculate total padding for alignment
+
+            // Construct formatted player info string
+            StringBuilder playerInfo = new StringBuilder();
+            playerInfo.append(" ".repeat(totalPadding));
+            playerInfo.append(" ".repeat(usernamePadding));
+            playerInfo.append(username.substring(0, usernameWidth)); // Ensure max width for username
+            playerInfo.append(" : ");
+            playerInfo.append(" ".repeat(scorePadding));
+            playerInfo.append(score);
+
+            // Add the formatted player info to the list
             endContent.add(playerInfo);
         }
 
@@ -827,6 +855,7 @@ public class CLIApplication implements View {
 
         return endContent;
     }
+
 
     private static void readAndPrintFileContent(String fileName, ArrayList<StringBuilder> content) {
         try (BufferedReader br = new BufferedReader(new FileReader(fileName))) {

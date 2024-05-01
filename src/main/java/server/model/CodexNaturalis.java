@@ -58,10 +58,9 @@ public class CodexNaturalis implements Serializable {
                 getCardAtRelativePosition(position, -1, -1),  // BottomLeft
                 getCardAtRelativePosition(position, 1, -1)    // BottomRight
         };
-        for (int cardIndex = 0; cardIndex < 4; cardIndex++) {
+        for (int cardIndex = 0; cardIndex < 4; cardIndex++)
             if (cards[cardIndex] != null) countTouched++;
-            System.out.println(cards[cardIndex]);
-        }
+
         return countTouched;
     }
 
@@ -69,7 +68,6 @@ public class CodexNaturalis implements Serializable {
         String[] parts = position.split("\\|");
         int newX = Integer.parseInt(parts[0].substring(1)) + offsetX;
         int newY = Integer.parseInt(parts[1]) + offsetY;
-        System.out.println(STR."#\{newX}|\{newY}");
         return searchCardWithPosition(STR."#\{newX}|\{newY}");
     }
 

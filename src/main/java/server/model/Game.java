@@ -31,10 +31,9 @@ public class Game {
 
         host.setGame(this);
         this.players = new ArrayList<>(playersNum);
-        this.players.add(host);
 
-        for (int i = 1; i < playersNum; i++) {
-            User player = players.get(i - 1);
+        for (int i = 0; i < playersNum; i++) {
+            User player = players.get(i);
             player.setGame(this);
             this.players.add(player);
         }

@@ -40,69 +40,73 @@ public class GameController {
         endToken = false;
     }
 
+    /**
+     * Draws a card from the deck.
+     *
+     * @param card Card to draw.
+     * @param deck Deck to draw from.
+     */
+    // Draw a card
+    public void drawCard(@NotNull GameCard card, @NotNull ArrayList<GameCard> deck) { // There will be GameController.get for the deck in the caller
+        //// IF you draw from one of the flipped cards => the Board draws one from the deck it flips it and places it on the same spot
+        if (card.getFlipped()) {
+            card.flip();
+            currentPlayer.drawCard(card);
+            deck.remove(card);
+            if (Objects.equals(card.getType(), 'g')) {
+                GameCard newFlippedCard = this.game.getBoard().getGoldDeck().getFirst();
+                deck.add(newFlippedCard);
+                this.game.getBoard().removeFirstGold();
+            } else {
+                GameCard newFlippedCard = this.game.getBoard().getResourceDeck().getFirst();
+                deck.add(newFlippedCard);
+                this.game.getBoard().removeFirstResource();
+
+            }
+        } else {
+            currentPlayer.drawCard(deck);
+            deck.removeFirst();
+        }
+        saveGame(false);
+        // AFTER DRAWING AUTOMATICALLY END TURN
+        // Next Player
+        turnManager();
+    }
+
+    /**
+     * Ends the game and calculates scores.
+     */
+    // End Game
+    private void endGame() {
+        for (User player : this.game.getPlayers()) {
+            // Calculates secretPoints
+            player.getCodex().secretObjectivePointsUpdater();
+            // Calculates objectivePoints
+            player.getCodex().publicObjectivePointsUpdater();
+            // player.Points += secretPoints + objectivePoints
+            player.setScore(player.getScore() + player.getCodex().getSecretObjectivePoints() + player.getCodex().getObjectivePoints());
+            saveGame(false);
+        }
+
+        // Order players by player.getScore()
+        reorderPlayersByScore();
+        saveGame(false);
+    }
+
     //Lobby & Pregame
     //// IF NEW START -> NEW GAME
     //// IF LOAD START -> LOAD GAME
 
     /**
-     * Starts a new game.
-     */
-    // New Game
-    public void newGame() {
-        // Shuffle resourceDeck and goldDeck
-        this.game.getBoard().setResourceDeck(this.game.getBoard().shuffleDeck(this.game.getBoard().getResourceDeck()));
-        this.game.getBoard().setGoldDeck(this.game.getBoard().shuffleDeck(this.game.getBoard().getGoldDeck()));
-
-        // Draws 2 Cards per deck and flips them
-        this.game.getBoard().setFlippedResourceCards(this.game.getBoard().createFlippedCardsBoard(this.game.getBoard().getResourceDeck()));
-        this.game.getBoard().setFlippedGoldCards(this.game.getBoard().createFlippedCardsBoard(this.game.getBoard().getGoldDeck()));
-
-        // Gives 2 ResourceCard and 1 GoldCard to each player
-        for (User player : game.getPlayers())
-            player.firstDraw(this.game.getBoard().getResourceDeck(), this.game.getBoard().getGoldDeck());
-
-        // Shuffle objectiveDeck
-        this.game.getBoard().setObjectiveDeck(this.game.getBoard().shuffleDeck(this.game.getBoard().getObjectiveDeck()));
-
-        // Gives 2 ObjectiveCard to the game
-        this.game.getBoard().setFirstObjective(this.game.getBoard().getObjectiveDeck().getFirst());
-        this.game.getBoard().removeFirstObjective();
-        this.game.getBoard().setSecondObjective(this.game.getBoard().getObjectiveDeck().getFirst());
-        this.game.getBoard().removeFirstObjective();
-
-        // Gives 2 (Secret) ObjectiveCards to each player
-        for (User player : this.game.getPlayers()) {
-            ArrayList<ObjectiveCard> secretObjectives = new ArrayList<>(2);
-            secretObjectives.add(this.game.getBoard().getObjectiveDeck().getFirst());
-            this.game.getBoard().removeFirstObjective();
-            secretObjectives.add(this.game.getBoard().getObjectiveDeck().getFirst());
-            this.game.getBoard().removeFirstObjective();
-            player.getCodex().setSecretObjectives(secretObjectives);
-        }
-
-        // Players order is randomized
-        this.orderedPlayers = this.game.randomPlayers();
-        this.currentPlayer = this.orderedPlayers.getFirst();
-        this.currentPlayer.setTurnToken(true);
-
-        // Each player gets a terrain
-        for (User player : this.game.getPlayers()) {
-            player.getCodex().setTerrain(this.game.getBoard().getTerrainDeck().getFirst());
-        }
-
-        // START -> NORMAL TURNs
-        startTurn();
-    }
-
-    /**
-     * Player selects a secret objective.
+     * Flips a card.
      *
-     * @param player   Player selecting the objective.
-     * @param position position of the selected card.
+     * @param card Card to flip.
      */
-    // Player chooses one secretObjective out of the two
-    public void secretObjectiveSelection(@NotNull User player, int position) {
-        player.selectSecretObjectiveCard(game.getPlayerCodex(player).getSecretObjectiveCards(), position);
+    //// IF you flip a card in your hand card.isPlaceable = true
+    public void flipCard(@NotNull GameCard card) {
+        card.flip();
+        if (card.getFlipped()) card.setCanBePlaced(card.getFlipped());
+        else this.currentPlayer.checkCardRequirements(card);
     }
 
     /**
@@ -158,6 +162,30 @@ public class GameController {
             e.printStackTrace();
         }
     } // ------- needs testing
+
+    /**
+     * Manages turns during game loading.
+     */
+    private void turnOnLoadManager() {
+        if (this.currentPlayer.getTurnStartToken()) return;
+        if (this.currentPlayer.getTurnToken()) startTurn();
+    }
+
+    /**
+     * Starts a player's turn.
+     */
+    // Start Turn
+    private void startTurn() {
+        // Check your hand to see if you can place each card
+        this.currentPlayer.checkHandRequirements();
+
+        // Check your CodexNaturalis to see all the available spaces
+        this.currentPlayer.getCodex().updateAvailablePositions();
+
+        // Turn started
+        this.currentPlayer.setStartTurnToken(true);
+        saveGame(false);
+    }
 
     /**
      * Saves the current game state to a file.
@@ -226,32 +254,53 @@ public class GameController {
     }
 
     /**
-     * Starts a player's turn.
+     * Starts a new game.
      */
-    // Start Turn
-    private void startTurn() {
-        // Check your hand to see if you can place each card
-        this.currentPlayer.checkHandRequirements();
+    // New Game
+    public void newGame() {
+        // Shuffle resourceDeck and goldDeck
+        this.game.getBoard().setResourceDeck(this.game.getBoard().shuffleDeck(this.game.getBoard().getResourceDeck()));
+        this.game.getBoard().setGoldDeck(this.game.getBoard().shuffleDeck(this.game.getBoard().getGoldDeck()));
 
-        // Check your CodexNaturalis to see all the available spaces
-        this.currentPlayer.getCodex().updateAvailablePositions();
+        // Draws 2 Cards per deck and flips them
+        this.game.getBoard().setFlippedResourceCards(this.game.getBoard().createFlippedCardsBoard(this.game.getBoard().getResourceDeck()));
+        this.game.getBoard().setFlippedGoldCards(this.game.getBoard().createFlippedCardsBoard(this.game.getBoard().getGoldDeck()));
 
-        // Turn started
-        this.currentPlayer.setStartTurnToken(true);
-        saveGame(false);
-    }
+        // Gives 2 ResourceCard and 1 GoldCard to each player
+        for (User player : game.getPlayers())
+            player.firstDraw(this.game.getBoard().getResourceDeck(), this.game.getBoard().getGoldDeck());
 
-    /**
-     * Flips a card.
-     *
-     * @param card Card to flip.
-     */
-    //// IF you flip a card in your hand card.isPlaceable = true
-    public void flipCard(@NotNull GameCard card) {
-        card.flip();
-        if (card.getFlipped())
-            card.setCanBePlaced(card.getFlipped());
-        else this.currentPlayer.checkCardRequirements(card);
+        // Shuffle objectiveDeck
+        this.game.getBoard().setObjectiveDeck(this.game.getBoard().shuffleDeck(this.game.getBoard().getObjectiveDeck()));
+
+        // Gives 2 ObjectiveCard to the game
+        this.game.getBoard().setFirstObjective(this.game.getBoard().getObjectiveDeck().getFirst());
+        this.game.getBoard().removeFirstObjective();
+        this.game.getBoard().setSecondObjective(this.game.getBoard().getObjectiveDeck().getFirst());
+        this.game.getBoard().removeFirstObjective();
+
+        // Gives 2 (Secret) ObjectiveCards to each player
+        for (User player : this.game.getPlayers()) {
+            ArrayList<ObjectiveCard> secretObjectives = new ArrayList<>(2);
+            secretObjectives.add(this.game.getBoard().getObjectiveDeck().getFirst());
+            this.game.getBoard().removeFirstObjective();
+            secretObjectives.add(this.game.getBoard().getObjectiveDeck().getFirst());
+            this.game.getBoard().removeFirstObjective();
+            player.getCodex().setSecretObjectives(secretObjectives);
+        }
+
+        // Players order is randomized
+        this.orderedPlayers = this.game.randomPlayers();
+        this.currentPlayer = this.orderedPlayers.getFirst();
+        this.currentPlayer.setTurnToken(true);
+
+        // Each player gets a terrain
+        for (User player : this.game.getPlayers()) {
+            player.getCodex().setTerrain(this.game.getBoard().getTerrainDeck().getFirst());
+        }
+
+        // START -> NORMAL TURNs
+        startTurn();
     }
 
     /**
@@ -267,8 +316,7 @@ public class GameController {
 
         if (this.currentPlayer.getCodex().getAvailablePositions().contains(position))
             this.currentPlayer.placeCard(card, position);
-        else
-            throw new RuntimeException(STR."Position is not available: \{position}");
+        else throw new RuntimeException(STR."Position is not available: \{position}");
 
         currentPlayer.getCodex().resourcesUpdater();
         switch (card.getMission().getId().charAt(0)) {
@@ -290,43 +338,26 @@ public class GameController {
             }
         }
         saveGame(false);
-        if (this.game.isEnding())
-            turnManager();
+        if (this.game.isEnding()) turnManager();
     }
 
     /**
-     * Draws a card from the deck.
-     *
-     * @param card Card to draw.
-     * @param deck Deck to draw from.
+     * Reorders players based on their scores.
      */
-    // Draw a card
-    public void drawCard(@NotNull GameCard card, @NotNull ArrayList<GameCard> deck) { // There will be GameController.get for the deck in the caller
-        //// IF you draw from one of the flipped cards => the Board draws one from the deck it flips it and places it on the same spot
-        if (card.getFlipped()) {
-            card.flip();
-            currentPlayer.drawCard(card);
-            deck.remove(card);
-            if (Objects.equals(card.getType(), 'g')) {
-                GameCard newFlippedCard = this.game.getBoard().getGoldDeck().getFirst();
-                deck.add(newFlippedCard);
-                this.game.getBoard().removeFirstGold();
-            } else {
-                GameCard newFlippedCard = this.game.getBoard().getResourceDeck().getFirst();
-                deck.add(newFlippedCard);
-                this.game.getBoard().removeFirstResource();
-
-            }
-        } else {
-            currentPlayer.drawCard(deck);
-            deck.removeFirst();
-        }
-        saveGame(false);
-        // AFTER DRAWING AUTOMATICALLY END TURN
-        // Next Player
-        turnManager();
+    public void reorderPlayersByScore() {
+        this.orderedPlayers.sort(Comparator.comparingInt(User::getScore).reversed());
     }
 
+    /**
+     * Player selects a secret objective.
+     *
+     * @param player   Player selecting the objective.
+     * @param position position of the selected card.
+     */
+    // Player chooses one secretObjective out of the two
+    public void secretObjectiveSelection(@NotNull User player, int position) {
+        player.selectSecretObjectiveCard(game.getPlayerCodex(player).getSecretObjectiveCards(), position);
+    }
 
     /**
      * Manages turns during the game.
@@ -336,63 +367,35 @@ public class GameController {
         this.currentPlayer.setTurnToken(false);
 
         //// IF player is the last player AND THE GAME IS ENDING -> END GAME
-        if (this.endToken && this.game.isEnding() && this.currentPlayer == this.orderedPlayers.getLast())
-            endGame();
+        if (this.endToken && this.game.isEnding() && this.currentPlayer == this.orderedPlayers.getLast()) endGame();
 
         //// IF score >= 20 START && this.currentPlayer == this.orderedPlayers.getLast() -> END GAME TURNs
-        if (this.currentPlayer.getScore() >= 20)
-            this.endToken = true;
+        if (this.currentPlayer.getScore() >= 20) this.endToken = true;
 
         if (this.endToken && this.currentPlayer == this.orderedPlayers.getLast())
             this.game.setIsEnding(true); // THIS DISABLES THE ABILITY TO DRAW AND ENDS THE ROUND AFTER PLACING A CARD
 
-        if (this.currentPlayer == this.orderedPlayers.getLast())
-            this.currentPlayer = this.orderedPlayers.getFirst();
+        if (this.currentPlayer == this.orderedPlayers.getLast()) this.currentPlayer = this.orderedPlayers.getFirst();
         else {
             ListIterator<User> iterator = this.orderedPlayers.listIterator();
-            while (iterator.hasNext())
-                if (iterator.next() == this.currentPlayer) {
-                    this.currentPlayer = iterator.next();
-                    break;
-                }
+            while (iterator.hasNext()) if (iterator.next() == this.currentPlayer) {
+                this.currentPlayer = iterator.next();
+                break;
+            }
             saveGame(false);
             startTurn();
         }
     }
 
-    /**
-     * Manages turns during game loading.
-     */
-    private void turnOnLoadManager() {
-        if (this.currentPlayer.getTurnStartToken())
-            return;
-        if (this.currentPlayer.getTurnToken()) startTurn();
+    public Game getGame() {
+        return this.game;
     }
 
-    /**
-     * Ends the game and calculates scores.
-     */
-    // End Game
-    private void endGame() {
-        for (User player : this.game.getPlayers()) {
-            // Calculates secretPoints
-            player.getCodex().secretObjectivePointsUpdater();
-            // Calculates objectivePoints
-            player.getCodex().publicObjectivePointsUpdater();
-            // player.Points += secretPoints + objectivePoints
-            player.setScore(player.getScore() + player.getCodex().getSecretObjectivePoints() + player.getCodex().getObjectivePoints());
-            saveGame(false);
-        }
-
-        // Order players by player.getScore()
-        reorderPlayersByScore();
-        saveGame(false);
+    public ArrayList<User> getOrderedPlayers() {
+        return this.orderedPlayers;
     }
 
-    /**
-     * Reorders players based on their scores.
-     */
-    public void reorderPlayersByScore() {
-        this.orderedPlayers.sort(Comparator.comparingInt(User::getScore).reversed());
+    public void setOrderedPlayers(ArrayList<User> users) {
+        this.orderedPlayers = users;
     }
 }

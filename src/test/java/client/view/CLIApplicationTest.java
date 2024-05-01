@@ -2,6 +2,7 @@ package client.view;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import server.GameController;
 import server.model.Game;
 import server.model.User;
 import server.model.utils.card.GameCard;
@@ -17,18 +18,26 @@ class CLIApplicationTest {
     ArrayList<User> players;
     Game game;
     CLIApplication cli;
+    ArrayList<String> usernames;
+    ArrayList<Integer> scores;
 
     @BeforeEach
     public void setUp() {
         user1 = new User("TestUser");
         user2 = new User("Soscaso");
         user3 = new User("Sas");
-        user4 = new User("Marcoo");
+        user4 = new User("Marco");
+        usernames = new ArrayList<>();
         players = new ArrayList<>();
         players.add(user1);
         players.add(user2);
         players.add(user3);
         players.add(user4);
+        user1.setScore(10);
+        user2.setScore(2);
+        user3.setScore(25);
+        user4.setScore(12);
+        scores = new ArrayList<>();
         game = new Game(4, players, user1);
         user1.getCodex().setTerrain(game.getBoard().getTerrainDeck().getFirst());
         user1.getCodex().placeCard(game.getBoard().getResourceDeck().get(1), "#1|1");
@@ -40,6 +49,7 @@ class CLIApplicationTest {
 
     @Test
     void drawCodexNaturalis() {
+        // NOT WORKINKG
         System.out.println(game.getPlayers().getFirst().getUsername());
         game.getPlayers().getFirst().getCodex().updateAvailablePositions();
         System.out.println(game.getPlayers().getFirst().getCodex().getAvailablePositions());
@@ -50,11 +60,15 @@ class CLIApplicationTest {
 
 
     @Test
-    void getStartingFile() {
-    }
-
-    @Test
     void sortCardsField() {
+        // OK
+        ArrayList<GameCard> unorderedField = game.getPlayers().getFirst().getCodex().getField();
+        for (GameCard card : unorderedField)
+            System.out.println(card.getPosition());
+        System.out.println("----------");
+        ArrayList<GameCard> orderedField = cli.sortCardsField(unorderedField);
+        for (GameCard card : orderedField)
+            System.out.println(card.getPosition());
     }
 
 
@@ -88,6 +102,12 @@ class CLIApplicationTest {
 
     @Test
     void lobby() {
+        // WIP
+        usernames.add(user1.getUsername());
+        usernames.add(user2.getUsername());
+        usernames.add(user3.getUsername());
+        usernames.add(user4.getUsername());
+        CLIApplication.printContent(CLIApplication.lobby(4, usernames));
     }
 
     @Test
@@ -96,5 +116,19 @@ class CLIApplicationTest {
 
     @Test
     void end() {
+        // OK
+        GameController g = new GameController(game.getPlayers().size(), game.getPlayers(), game.getPlayers().getFirst());
+        g.setOrderedPlayers(this.game.randomPlayers());
+        g.reorderPlayersByScore();
+        scores.add(g.getOrderedPlayers().getFirst().getScore());
+        scores.add(g.getOrderedPlayers().get(1).getScore());
+        scores.add(g.getOrderedPlayers().get(2).getScore());
+        scores.add(g.getOrderedPlayers().get(3).getScore());
+        usernames.add(g.getOrderedPlayers().getFirst().getUsername());
+        usernames.add(g.getOrderedPlayers().get(1).getUsername());
+        usernames.add(g.getOrderedPlayers().get(2).getUsername());
+        usernames.add(g.getOrderedPlayers().get(3).getUsername());
+        CLIApplication.printContent(CLIApplication.end(4, usernames, scores));
+
     }
 }
