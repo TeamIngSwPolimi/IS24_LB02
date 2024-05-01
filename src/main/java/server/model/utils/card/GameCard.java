@@ -187,5 +187,9 @@ public class GameCard extends Card {
     public void setFlip(boolean flip) {
         this.flipped = flip;
     }
+
+    public void setCorners(String[] corners) {
+        this.corners = corners;
+    }
 }
 

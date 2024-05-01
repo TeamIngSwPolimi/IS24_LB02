@@ -152,7 +152,7 @@ public class User implements Serializable {
         this.codex.placeCard(card, position);
         this.codex.resourcesUpdater();
         updateCorners(position, card);
-        if (card.getMission() != null) this.score += card.getMission().getPoints();
+        this.score += card.getMission().getPoints();
         removeCardFromHand(card);
     }
 

@@ -7,8 +7,8 @@ import server.model.utils.card.GameCard;
 import server.model.utils.card.TerrainCard;
 
 import static org.junit.jupiter.api.Assertions.*;
-@SuppressWarnings("SpellCheckingInspection")
 
+@SuppressWarnings("SpellCheckingInspection")
 class CodexNaturalisTest {
     private User user;
     private GameCard testCard1;
@@ -52,7 +52,7 @@ class CodexNaturalisTest {
     void searchAvailablePositions() {
         user.getCodex().setTerrain(terrainCard);
         user.drawCard(testCard1);
-        user.placeCard(testCard1,"#1|1");
+        user.placeCard(testCard1, "#1|1");
         System.out.println(user.getCodex().searchAvailablePositions());
     }
 
@@ -79,8 +79,8 @@ class CodexNaturalisTest {
     @Test
     void searchCardWithPosition() {
         user.getCodex().setTerrain(terrainCard);
-        System.out.println(terrainCard.getPosition());
-        System.out.println(user.getCodex().searchCardWithPosition("#1|0"));
+        user.getCodex().placeCard(testCard1, "#1|1");
+        System.out.println(user.getCodex().searchCardWithPosition("#1|1"));
         System.out.println(user.getCodex().searchCardWithPosition("#0|0"));
     }
 
