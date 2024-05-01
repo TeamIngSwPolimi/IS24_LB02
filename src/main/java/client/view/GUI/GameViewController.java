@@ -41,7 +41,7 @@ public class GameViewController extends GUIApplication {
     @FXML
     public Label playerFour;
     @FXML
-    public Button fullScreenButton = null;
+    public Button fullScreenButton;
     @FXML
     public Button playGameButton;
     @FXML
@@ -74,6 +74,11 @@ public class GameViewController extends GUIApplication {
                 usernameWarning.setVisible(!isValid);
             }
         });
+    }
+
+    public void requestToServer(ActionEvent event) {
+        stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        client.sendMessage("REQUESTTOPLAY");
     }
 
 
@@ -116,34 +121,33 @@ public class GameViewController extends GUIApplication {
      * Method that if you're not the creator of the game:
      * Switches the start screen to the waiting room screen when triggered the button "Play game".
      *
-     * @param event the event that triggers this method is the button "Play game"
      * @throws IOException if an I/O exception occurs while loading the WaitingScreen.fxml file
      */
     public void switchToWaitingRoomScreen (ActionEvent event) throws IOException {
 
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/WaitingRoomScreen.fxml"));
-            Parent root = loader.load();
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/WaitingRoomScreen.fxml"));
+        Parent root = loader.load();
 
-            GameViewController gameViewController = loader.getController();
-            gameViewController.setFullScreenButtonText(fullScreenButton.getText());
+        GameViewController gameViewController = loader.getController();
+        gameViewController.setFullScreenButtonText(fullScreenButton.getText());
 
-            stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
 
-            boolean isFullScreenBefore = stage.isFullScreen();
+        boolean isFullScreenBefore = stage.isFullScreen();
 
-            scene = new Scene(root);
+        scene = new Scene(root);
 
-            FadeTransition effect = new FadeTransition(Duration.millis(700), root);
-            effect.setFromValue(0.0);
-            effect.setToValue(1.5);
-            effect.play();
+        FadeTransition effect = new FadeTransition(Duration.millis(700), root);
+        effect.setFromValue(0.0);
+        effect.setToValue(1.5);
+        effect.play();
 
-            stage.setScene(scene);
-            stage.setMinHeight(574);
-            stage.setMinWidth(1040);
-            stage.show();
+        stage.setScene(scene);
+        stage.setMinHeight(574);
+        stage.setMinWidth(1040);
+        stage.show();
 
-            stage.setFullScreen(isFullScreenBefore);
+        stage.setFullScreen(isFullScreenBefore);
 
     }
 

@@ -18,11 +18,13 @@ public class GUIApplication extends Application {
     private static GameCreateController gameCreateController;
     protected static Lobby lobby;
     protected static User player;
+    protected static boolean gameAlreadyExist;
 
     @Override
     public void start(Stage stage) {
         try {
-
+            client.sendMessage("ASKIFEMPTYLOBBY");
+            //ora gameAlreadyExists sarà false se la lobby non è stata creata, altrimenti true
             Parent root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("/fxml/StartScreen.fxml")));
 
             stage.setScene(new Scene(root));
@@ -43,6 +45,15 @@ public class GUIApplication extends Application {
     public static void setClient(Client player) {
         client = player;
     }
+
+    public boolean getGameAlreadyExist() {
+        return gameAlreadyExist;
+    }
+
+    public static void setGameAlreadyExist(boolean gameAlreadyExistsParam) {
+        gameAlreadyExist = gameAlreadyExistsParam;
+    }
+
 
     public static PlayGameController getPlayGameController() {
         return playGameController;
