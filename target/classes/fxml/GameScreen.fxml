@@ -48,12 +48,7 @@
                                     <Font name="Comfortaa Medium" size="15.0" />
                                  </font>
                               </Button>
-                              <Button fx:id="quitGameButton" mnemonicParsing="false" style="-fx-background-color: black;" text="Quit game" textFill="#cfc395">
-                                 <font>
-                                    <Font name="Comfortaa Medium" size="15.0" />
-                                 </font>
-                              </Button>
-                              <Button fx:id="endGameButton" mnemonicParsing="false" style="-fx-background-color: black;" text="End game" textFill="#cfc395">
+                              <Button fx:id="exitGameButton" mnemonicParsing="false" style="-fx-background-color: black;" text="Exit game" textFill="#cfc395">
                                  <font>
                                     <Font name="Comfortaa Medium" size="15.0" />
                                  </font>
@@ -721,7 +716,7 @@
                <children>
                   <VBox alignment="CENTER" prefHeight="200.0" prefWidth="239.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                      <children>
-                        <Button mnemonicParsing="false" text="Points Plateau">
+                        <Button mnemonicParsing="false" style="-fx-background-color: green;" text="Score Plateau" textFill="WHITE">
                            <VBox.margin>
                               <Insets />
                            </VBox.margin>

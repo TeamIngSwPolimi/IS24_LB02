@@ -42,7 +42,7 @@
                   <Cursor fx:constant="TEXT" />
                </cursor>
             </Label>
-            <Button fx:id="closeGameButton" contentDisplay="CENTER" mnemonicParsing="false" style="-fx-background-color: black;" text="Close" textFill="#cfc395" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="CENTER">
+            <Button fx:id="closeGameButton" contentDisplay="CENTER" mnemonicParsing="false" onAction="#switchToWaitingRoomScreen" style="-fx-background-color: black;" text="Close" textFill="#cfc395" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="CENTER">
                <font>
                   <Font name="Comfortaa Medium" size="25.0" />
                </font>
@@ -50,6 +50,14 @@
                   <Lighting bumpInput="$null" diffuseConstant="1.47">
                   </Lighting>
                </effect>
+               <cursor>
+                  <Cursor fx:constant="CLOSED_HAND" />
+               </cursor>
+            </Button>
+            <Button fx:id="fullScreenButton" alignment="CENTER" minHeight="20.0" minWidth="100.0" mnemonicParsing="false" onAction="#toggleFullScreen" prefHeight="35.0" prefWidth="180.0" style="-fx-background-color: black;" text="Full Screen" textAlignment="CENTER" textFill="#cfc395" GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.valignment="TOP">
+               <font>
+                  <Font name="Comfortaa Medium" size="16.0" />
+               </font>
                <cursor>
                   <Cursor fx:constant="CLOSED_HAND" />
                </cursor>

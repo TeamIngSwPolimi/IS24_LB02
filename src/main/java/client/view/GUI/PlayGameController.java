@@ -1,89 +1,17 @@
 package client.view.GUI;
 
-import client.Client;
 import javafx.animation.FadeTransition;
 import javafx.event.ActionEvent;
-import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
-import javafx.scene.control.*;
-import javafx.scene.image.ImageView;
-import javafx.scene.layout.AnchorPane;
-import javafx.stage.Stage;
 import javafx.scene.Scene;
+import javafx.stage.Stage;
 import javafx.util.Duration;
-import server.Lobby;
-import server.model.User;
 
 import java.io.IOException;
 
-/**
- * Controller for start screen where the user chooses to play the game
- */
-public class PlayGameController extends GameViewController {
-
-    @FXML
-    public Stage stage;
-    @FXML
-    public Scene scene;
-    @FXML
-    public AnchorPane anchorPane;
-    @FXML
-    public ImageView imageView;
-    @FXML
-    public Label playerMaster;
-    @FXML
-    public Label playerTwo;
-    @FXML
-    public Label playerThree;
-    @FXML
-    public Label playerFour;
-
-
-
-    /**
-     * Method that if you're not the creator of the game:
-     * Switches the start screen to the waiting room screen when triggered the button "Play game".
-     *
-     * @param event the event that triggers this method is the button "Play game"
-     * @throws IOException if an I/O exception occurs while loading the WaitingScreen.fxml file
-     */
-    public void switchToWaitingRoomScreen (ActionEvent event) throws IOException {
-
-        if (usernameField.getText().isEmpty()) {
-
-            playGameButton.setVisible(false);
-
-        } else {
-
-            String username = usernameField.getText();
-
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/WaitingRoomScreen.fxml"));
-            Parent root = loader.load();
-
-            GameViewController gameViewController = loader.getController();
-            gameViewController.setFullScreenButtonText(fullScreenButton.getText());
-
-            stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-
-            boolean isFullScreenBefore = stage.isFullScreen();
-
-            scene = new Scene(root);
-
-            FadeTransition effect = new FadeTransition(Duration.millis(700), root);
-            effect.setFromValue(0.0);
-            effect.setToValue(1.5);
-            effect.play();
-
-            stage.setScene(scene);
-            stage.setMinHeight(574);
-            stage.setMinWidth(1040);
-            stage.show();
-
-            stage.setFullScreen(isFullScreenBefore);
-        }
-    }
+public class PlayGameController extends GameViewController{
 
 
     /**
@@ -123,6 +51,6 @@ public class PlayGameController extends GameViewController {
         stage.show();
         client.sendMessage("JOINLOBBY");
         client.sendMessage(username);
-    }
 
+    }
 }
