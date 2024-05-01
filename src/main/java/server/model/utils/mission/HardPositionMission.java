@@ -6,6 +6,8 @@ import server.model.CodexNaturalis;
 import server.model.utils.card.Card;
 import server.model.utils.card.GameCard;
 
+import java.util.ArrayList;
+
 /**
  * Represents a mission where points are earned based on card positions and types.
  * This mission requires specific cards to be in specific positions relative to a middle card.
@@ -61,21 +63,20 @@ public class HardPositionMission extends Mission {
     public int getPoints(@NotNull CodexNaturalis codex) {
         int missionPoints = 0;
         GameCard card;
+        ArrayList<String> usedPositions = new ArrayList<>();
         for (int i = codex.getField().size() - 1; i >= 0; i--) {
             card = codex.getField().get(i);
-            if (Character.toUpperCase(card.getId().charAt(0)) == this.middle) {
-
+            if (Character.toUpperCase(card.getId().charAt(0)) == this.middle && !usedPositions.contains(card.getPosition())) {
                 GameCard firstCard = codex.searchCardWithPosition(GameCard.updatePosition(card.getPosition(), this.firstRequirementPosition.x(), this.firstRequirementPosition.y()));
-
                 if (firstCard == null || Character.toUpperCase(firstCard.getId().charAt(0)) != this.firstRequirementType)
                     continue;
-                System.out.println(Character.toUpperCase(firstCard.getId().charAt(0)) == firstRequirementType);
-                System.out.println(secondRequirementPosition);
-
                 GameCard secondCard = codex.searchCardWithPosition(GameCard.updatePosition(card.getPosition(), this.secondRequirementPosition.x(), this.secondRequirementPosition.y()));
                 if (secondCard == null || Character.toUpperCase(secondCard.getId().charAt(0)) != Character.toUpperCase(this.secondRequirementType))
                     continue;
                 missionPoints += this.points;
+                usedPositions.add(card.getPosition());
+                usedPositions.add(firstCard.getPosition());
+                usedPositions.add(secondCard.getPosition());
             }
         }
         return missionPoints;

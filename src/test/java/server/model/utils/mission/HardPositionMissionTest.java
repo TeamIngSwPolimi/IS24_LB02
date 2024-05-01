@@ -44,6 +44,6 @@ class HardPositionMissionTest {
     @Test
     void getPoints() {
         System.out.println(mission1.getPoints(user.getCodex()));
-        //  System.out.println(mission2.getPoints(user.getCodex()));
+        System.out.println(mission2.getPoints(user.getCodex()));
     }
 }

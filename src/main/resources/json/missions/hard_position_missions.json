@@ -8,8 +8,8 @@
       "x": 1,
       "y": 1
     },
-    "second_requirement_type": "M",
-    "second_requirement_position": {
+    "secondRequirementType": "M",
+    "secondRequirementPosition": {
       "x": -1,
       "y": -1
     }
@@ -23,8 +23,8 @@
       "x": -1,
       "y": 1
     },
-    "second_requirement_type": "L",
-    "second_requirement_position": {
+    "secondRequirementType": "L",
+    "secondRequirementPosition": {
       "x": 1,
       "y": -1
     }
@@ -38,8 +38,8 @@
       "x": 1,
       "y": 1
     },
-    "second_requirement_type": "W",
-    "second_requirement_position": {
+    "secondRequirementType": "W",
+    "secondRequirementPosition": {
       "x": -1,
       "y": -1
     }
@@ -53,68 +53,68 @@
       "x": -1,
       "y": 1
     },
-    "second_requirement_type": "B",
-    "second_requirement_position": {
+    "secondRequirementType": "B",
+    "secondRequirementPosition": {
       "x": 1,
       "y": -1
     }
   },
   {
     "id": "hm4",
-    "points": 2,
+    "points": 3,
     "middle": "M",
     "firstRequirementType": "M",
     "firstRequirementPosition": {
       "x": 0,
       "y": 2
     },
-    "second_requirement_type": "L",
-    "second_requirement_position": {
+    "secondRequirementType": "L",
+    "secondRequirementPosition": {
       "x": 1,
       "y": -1
     }
   },
   {
     "id": "hm5",
-    "points": 2,
+    "points": 3,
     "middle": "L",
     "firstRequirementType": "L",
     "firstRequirementPosition": {
       "x": 0,
       "y": 2
     },
-    "second_requirement_type": "B",
-    "second_requirement_position": {
+    "secondRequirementType": "B",
+    "secondRequirementPosition": {
       "x": -1,
       "y": -1
     }
   },
   {
     "id": "hm6",
-    "points": 2,
+    "points": 3,
     "middle": "W",
     "firstRequirementType": "M",
     "firstRequirementPosition": {
       "x": 1,
       "y": 1
     },
-    "second_requirement_type": "W",
-    "second_requirement_position": {
+    "secondRequirementType": "W",
+    "secondRequirementPosition": {
       "x": 0,
       "y": -2
     }
   },
   {
     "id": "hm7",
-    "points": 2,
+    "points": 3,
     "middle": "B",
     "firstRequirementType": "W",
     "firstRequirementPosition": {
       "x": -1,
       "y": 1
     },
-    "second_requirement_type": "B",
-    "second_requirement_position": {
+    "secondRequirementType": "B",
+    "secondRequirementPosition": {
       "x": 0,
       "y": -2
     }
