@@ -22,6 +22,8 @@ public class Lobby implements Serializable {
         return this.master;
     }
 
+
+
     /**
      * return the players list of the lobby
      */
@@ -59,6 +61,12 @@ public class Lobby implements Serializable {
         } else {
             throw new TooSpaciousLobbyException("too spacious lobby: " + lobbySize + " players");
         }
+    }
+    /**
+     * set the lobby master
+     */
+    public void setMaster(User master) {
+        this.master = master;
     }
 
     /**
