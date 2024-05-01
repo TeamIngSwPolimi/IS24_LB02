@@ -1,4 +1,4 @@
-package server;
+package server.model;
 
 import server.exceptions.EmptyLobbyException;
 import server.exceptions.NegativeOrNullSizeLobbyException;

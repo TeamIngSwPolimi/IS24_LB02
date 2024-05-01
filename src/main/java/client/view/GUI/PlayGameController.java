@@ -18,7 +18,6 @@ public class PlayGameController extends GameViewController{
      * Method that if you are the creator of a new game:
      * Switches the start screen to the game creating room screen when triggered the button "Play game".
      *
-     * @param event the event that triggers this method is the button "Play game"
      * @throws IOException if an I/O exception occurs while loading the GameCreateScreen.fxml file
      */
     public void switchToGameCreateScreen(ActionEvent event) throws IOException {

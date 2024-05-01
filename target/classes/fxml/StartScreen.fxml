@@ -56,7 +56,7 @@
                   <Cursor fx:constant="CLOSED_HAND" />
                </cursor>
             </Button>
-               <Button fx:id="playGameButton" alignment="CENTER" maxHeight="60.0" maxWidth="170.0" mnemonicParsing="false" onAction="#switchToGameCreateScreen" style="-fx-background-color: black;" text="Play game" textAlignment="CENTER" textFill="#cfc395" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2">
+               <Button fx:id="playGameButton" alignment="CENTER" maxHeight="60.0" maxWidth="170.0" mnemonicParsing="false" onAction="#switchToWaitingRoomScreen" style="-fx-background-color: black;" text="Play game" textAlignment="CENTER" textFill="#cfc395" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2">
                   <font>
                      <Font name="Comfortaa Medium" size="20.0" />
                   </font>
