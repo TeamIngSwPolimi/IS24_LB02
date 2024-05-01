@@ -390,6 +390,10 @@ public class GameController {
         }
     }
 
+    public User getCurrentPlayer() {
+        return this.currentPlayer;
+    }
+
     public Game getGame() {
         return this.game;
     }

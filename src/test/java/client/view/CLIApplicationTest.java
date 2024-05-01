@@ -53,8 +53,6 @@ class CLIApplicationTest {
         System.out.println(game.getPlayers().getFirst().getUsername());
         game.getPlayers().getFirst().getCodex().updateAvailablePositions();
         System.out.println(game.getPlayers().getFirst().getCodex().getAvailablePositions());
-        for (GameCard card : game.getPlayers().getFirst().getCodex().getField())
-            System.out.println(card.getPosition());
         CLIApplication.printContent(cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex().getField()));
     }
 
@@ -102,16 +100,25 @@ class CLIApplicationTest {
 
     @Test
     void lobby() {
-        // WIP
+        // OK
         usernames.add(user1.getUsername());
-        usernames.add(user2.getUsername());
-        usernames.add(user3.getUsername());
-        usernames.add(user4.getUsername());
+        usernames.add(user1.getUsername());
+        //usernames.add(user1.getUsername());
+        // usernames.add(user1.getUsername());
         CLIApplication.printContent(CLIApplication.lobby(4, usernames));
     }
 
     @Test
     void updateLobbyFile() {
+        // OK
+        usernames.add(user1.getUsername());
+        usernames.add(user3.getUsername());
+        ArrayList<StringBuilder> printedLobby = CLIApplication.lobby(3, usernames);
+        CLIApplication.printContent(printedLobby);
+        usernames.add(user2.getUsername());
+        CLIApplication.updateLobbyFile(printedLobby, 3, usernames);
+        System.out.println("----------------------");
+        CLIApplication.printContent(printedLobby);
     }
 
     @Test
@@ -129,6 +136,5 @@ class CLIApplicationTest {
         usernames.add(g.getOrderedPlayers().get(2).getUsername());
         usernames.add(g.getOrderedPlayers().get(3).getUsername());
         CLIApplication.printContent(CLIApplication.end(4, usernames, scores));
-
     }
 }

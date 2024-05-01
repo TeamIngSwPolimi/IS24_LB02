@@ -2,6 +2,7 @@ package client.view;
 
 
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import server.model.utils.card.Card;
 import server.model.utils.card.GameCard;
 import server.model.utils.card.TerrainCard;
@@ -290,12 +291,14 @@ public class CLIApplication implements View {
             if (card.getX() > maxX) maxX = card.getX();
             if (card.getX() < minX) minX = card.getX();
         }
-
         for (int fieldIndex = 0; fieldIndex < field.size(); fieldIndex++) {
             //Top
+
             for (int printIndex = 0; printIndex < 3; printIndex++) {
                 printingRow = new StringBuilder();
                 for (int placingIndex = minX, cardIndex = fieldIndex; cardIndex <= maxX && orderedField.get(cardIndex).getY() != row; cardIndex++, placingIndex++) { // Check if <= needed or < better
+                    System.out.println("----");
+                    System.out.println(cardIndex);
                     if (orderedField.get(cardIndex).getX() == placingIndex) {
                         toString(orderedField, orderedField.get(cardIndex).getTLCorner(), orderedField.get(cardIndex).getTRCorner(), printingRow, printIndex, cardIndex, cornerNullTL, cornerNotNullTL, intersectionTL, intersectionTR, cornerNullTR, cornerNotNullTR);
                     } else printingRow.append(nullNoCard);
@@ -755,58 +758,51 @@ public class CLIApplication implements View {
         // Read content from lobby file
         try (BufferedReader br = new BufferedReader(new FileReader(lobbyFile))) {
             String line;
+            int currentLine = 1;
+
             while ((line = br.readLine()) != null) {
-                lobbyContent.add(new StringBuilder(line));
+                StringBuilder sb = new StringBuilder(line);
+                lobbyContent.add(sb);
+                currentLine++;
             }
         } catch (IOException e) {
             System.err.println(STR."Error reading lobby file: \{e.getMessage()}");
         }
-
-        // Replace usernames in lobby content
-        for (int i = 0; i < usernames.size(); i++) {
-            replaceUsernamePlaceholder(lobbyContent, STR."Username \{i + 1}", usernames.get(i));
-        }
-
+        updateLobbyFile(lobbyContent, numPlayers, usernames);
         return lobbyContent;
     }
 
-    private static void replaceUsernamePlaceholder(@NotNull ArrayList<StringBuilder> content, String placeholder, String username) {
-        for (StringBuilder line : content) {
-            int index = line.indexOf(placeholder);
-            if (index != -1) {
-                line.replace(index, index + placeholder.length(), username);
-            }
+    // Method to center text within a StringBuilder
+    private static void centerText(@NotNull StringBuilder sb, String oldName, String newName) {
+        int index = sb.indexOf(oldName);
+        if (index != -1) {
+            int oldNameLength = oldName.length();
+            int newNameLength = newName.length();
+            int paddingLength = Math.max(0, (oldNameLength - newNameLength) / 2); // Calcola la lunghezza dello spazio di padding
+            String padding = " ".repeat(paddingLength);
+            sb.replace(index, index + oldNameLength, padding + newName + padding);
         }
     }
 
     // Method to update lobby file with current usernames
-    public static void updateLobbyFile(int numPlayers, ArrayList<String> usernames) {
-        ArrayList<StringBuilder> lobbyContent = lobby(numPlayers, usernames);
-        String lobbyFile;
-        switch (numPlayers) {
-            case 2:
-                lobbyFile = LOBBY_2_FILE;
-                break;
-            case 3:
-                lobbyFile = LOBBY_3_FILE;
-                break;
-            case 4:
-                lobbyFile = LOBBY_4_FILE;
-                break;
-            default:
-                // Handle invalid number of players
-                System.err.println("Invalid number of players!");
-                return;
-        }
+    public static void updateLobbyFile(@NotNull ArrayList<StringBuilder> printedLobby, int numPlayers, ArrayList<String> usernames) {
+        int line22Index = 21;
+        int line43Index = 42;
 
-        // Write content back to lobby file
-        try (PrintWriter writer = new PrintWriter(new FileWriter(lobbyFile))) {
-            for (StringBuilder line : lobbyContent) {
-                writer.println(line.toString());
-            }
-        } catch (IOException e) {
-            System.err.println(STR."Error updating lobby file: \{e.getMessage()}");
-        }
+        if (getUsername(usernames, 0) != null)
+            centerText(printedLobby.get(line22Index), "Player 1", getUsername(usernames, 0));
+        if (getUsername(usernames, 1) != null)
+            centerText(printedLobby.get(line22Index), "Player 2", getUsername(usernames, 1));
+        if (numPlayers >= 3 && getUsername(usernames, 2) != null)
+            centerText(printedLobby.get(line43Index), "Player 3", getUsername(usernames, 2));
+        if (numPlayers == 4 && getUsername(usernames, 3) != null)
+            centerText(printedLobby.get(line43Index), "Player 4", getUsername(usernames, 3));
+
+    }
+
+    // Metodo per ottenere l'username corrispondente dalla lista
+    private static @Nullable String getUsername(@NotNull ArrayList<String> usernames, int index) {
+        return index < usernames.size() ? usernames.get(index) : null;
     }
 
     // end page
@@ -841,7 +837,7 @@ public class CLIApplication implements View {
             StringBuilder playerInfo = new StringBuilder();
             playerInfo.append(" ".repeat(totalPadding));
             playerInfo.append(" ".repeat(usernamePadding));
-            playerInfo.append(username.substring(0, usernameWidth)); // Ensure max width for username
+            playerInfo.append(username, 0, usernameWidth); // Ensure max width for username
             playerInfo.append(" : ");
             playerInfo.append(" ".repeat(scorePadding));
             playerInfo.append(score);
@@ -856,7 +852,6 @@ public class CLIApplication implements View {
         return endContent;
     }
 
-
     private static void readAndPrintFileContent(String fileName, ArrayList<StringBuilder> content) {
         try (BufferedReader br = new BufferedReader(new FileReader(fileName))) {
             String line;
@@ -866,21 +861,5 @@ public class CLIApplication implements View {
         } catch (IOException e) {
             System.err.println(STR."Error reading file: \{fileName}, \{e.getMessage()}");
         }
-    }
-
-    // Method to center a string within a specified width
-    private static @NotNull String centerString(@NotNull String text, int width) {
-        if (text.length() >= width) {
-            return text;
-        }
-        int padding = (width - text.length()) / 2;
-        StringBuilder paddedText = new StringBuilder();
-        paddedText.append(" ".repeat(padding));
-        paddedText.append(text);
-        paddedText.append(" ".repeat(padding));
-        if (paddedText.length() < width) {
-            paddedText.append(" ");
-        }
-        return paddedText.toString();
     }
 }

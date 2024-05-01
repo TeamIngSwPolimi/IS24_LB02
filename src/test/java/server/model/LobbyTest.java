@@ -1,4 +1,4 @@
-package server;
+package server.model;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -33,6 +33,7 @@ public class LobbyTest {
         lobby.setMaster(master);
         assertEquals(master, lobby.getMaster());
     }
+
     @Test
     public void GetPlayers() throws TooManyPlayerException, TooSpaciousLobbyException, NegativeOrNullSizeLobbyException {
         lobby.setLobbySize(3);
@@ -43,6 +44,7 @@ public class LobbyTest {
         //test first user is master
         assertEquals(master, lobby.getMaster());
     }
+
     @Test
     public void GetNumOfPlayers() throws TooManyPlayerException, TooSpaciousLobbyException, NegativeOrNullSizeLobbyException {
         assertEquals(0, lobby.getNumOfPlayers());
@@ -51,6 +53,7 @@ public class LobbyTest {
         lobby.addPlayerToLobby(player1);
         assertEquals(2, lobby.getNumOfPlayers());
     }
+
     @Test
     public void GetLobbySize() {
         assertEquals(0, lobby.getLobbySize());
@@ -61,10 +64,12 @@ public class LobbyTest {
         }
         assertEquals(4, lobby.getLobbySize());
     }
+
     @Test
     public void SetLobbySizeWithInvalidSize() {
         assertThrows(NegativeOrNullSizeLobbyException.class, () -> lobby.setLobbySize(-3));
     }
+
     @Test
     public void testSetLobbySizeWithTooSpaciousSize() {
         assertThrows(TooSpaciousLobbyException.class, () -> lobby.setLobbySize(5));
