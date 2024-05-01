@@ -61,23 +61,33 @@ public class HardPositionMission extends Mission {
      * @return The calculated points for the mission.
      */
     public int getPoints(@NotNull CodexNaturalis codex) {
-        int missionPoints = 0;
+        int missionPointsTop = 0;
+        int missionPointsBottom = 0;
         GameCard card;
-        ArrayList<String> usedPositions = new ArrayList<>();
+        ArrayList<String> usedPositions;
+        usedPositions = new ArrayList<>();
         for (int i = codex.getField().size() - 1; i >= 0; i--) {
             card = codex.getField().get(i);
-            if (Character.toUpperCase(card.getId().charAt(0)) == this.middle && !usedPositions.contains(card.getPosition())) {
-                GameCard firstCard = codex.searchCardWithPosition(GameCard.updatePosition(card.getPosition(), this.firstRequirementPosition.x(), this.firstRequirementPosition.y()));
-                if (firstCard == null || Character.toUpperCase(firstCard.getId().charAt(0)) != this.firstRequirementType)
-                    continue;
-                GameCard secondCard = codex.searchCardWithPosition(GameCard.updatePosition(card.getPosition(), this.secondRequirementPosition.x(), this.secondRequirementPosition.y()));
-                if (secondCard == null || Character.toUpperCase(secondCard.getId().charAt(0)) != Character.toUpperCase(this.secondRequirementType))
-                    continue;
-                missionPoints += this.points;
-                usedPositions.add(card.getPosition());
-                usedPositions.add(firstCard.getPosition());
-                usedPositions.add(secondCard.getPosition());
-            }
+            missionPointsTop = getPointsHelper(codex, missionPointsTop, usedPositions, card);
+        }
+        usedPositions = new ArrayList<>();
+        for (GameCard gameCard : codex.getField())
+            missionPointsBottom = getPointsHelper(codex, missionPointsBottom, usedPositions, gameCard);
+        return Math.max(missionPointsBottom, missionPointsTop);
+    }
+
+    private int getPointsHelper(@NotNull CodexNaturalis codex, int missionPoints, ArrayList<String> usedPositions, @NotNull GameCard gameCard) {
+        if (Character.toUpperCase(gameCard.getId().charAt(0)) == this.middle && !usedPositions.contains(gameCard.getPosition())) {
+            GameCard firstCard = codex.searchCardWithPosition(GameCard.updatePosition(gameCard.getPosition(), this.firstRequirementPosition.x(), this.firstRequirementPosition.y()));
+            if (firstCard == null || Character.toUpperCase(firstCard.getId().charAt(0)) != this.firstRequirementType || usedPositions.contains(firstCard.getPosition()))
+                return missionPoints;
+            GameCard secondCard = codex.searchCardWithPosition(GameCard.updatePosition(gameCard.getPosition(), this.secondRequirementPosition.x(), this.secondRequirementPosition.y()));
+            if (secondCard == null || Character.toUpperCase(secondCard.getId().charAt(0)) != Character.toUpperCase(this.secondRequirementType) || usedPositions.contains(secondCard.getPosition()))
+                return missionPoints;
+            missionPoints += this.points;
+            usedPositions.add(gameCard.getPosition());
+            usedPositions.add(firstCard.getPosition());
+            usedPositions.add(secondCard.getPosition());
         }
         return missionPoints;
     }
