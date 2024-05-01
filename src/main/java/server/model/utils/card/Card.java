@@ -192,6 +192,7 @@ public class Card {
                 case 'h': {
                     JsonReader reader = new JsonReader(new FileReader("src/main/resources/json/missions/hard_position_missions.json"));
                     HardPositionMission[] missions = gson.fromJson(reader, HardPositionMission[].class);
+
                     for (HardPositionMission mission : missions) {
                         if (mission.getId().equals(missionId)) {
                             return mission;
