@@ -4,7 +4,7 @@ import client.view.GUI.*;
 import client.view.CLIApplication;
 import client.view.View;
 import server.ConnectionUtil;
-import server.Lobby;
+import server.model.Lobby;
 import server.model.User;
 
 import java.io.*;
@@ -69,11 +69,14 @@ public class Client implements Runnable
                     System.out.println("invalid username");
                     //set start menu stage and show alert
                     break;
-                case "GOTOCREATEGAMEROOM":
-                    System.out.println("you are on create game room");
-                    break;
-                case "GOTOWAITINGROOM":
-                    System.out.println("you are on waiting room");
+                case "RESPONSELOBBYEMPTY":
+                    try {
+                        boolean gameAlreadyExists = (boolean)in.readObject();
+                        System.out.println(gameAlreadyExists);
+                        GUIApplication.setGameAlreadyExist(gameAlreadyExists);
+                    } catch (IOException | ClassNotFoundException e) {
+                        throw new RuntimeException(e);
+                    }
                     break;
                 case "UPDATELOBBY":
                     try {

@@ -10,6 +10,8 @@ import java.io.*;
 import java.net.Socket;
 import java.util.Timer;
 import java.util.TimerTask;
+
+import server.model.Lobby;
 import server.model.User;
 
 @SuppressWarnings("SpellCheckingInspection")
@@ -61,6 +63,18 @@ public class ClientHandler implements Runnable {
                 case "PONG":
                     pong=true;
                     break;
+                case "ASKIFEMPTYLOBBY":
+                    try {
+                        sendObject("RESPONSELOBBYEMPTY");
+                        if(lobby.getNumOfPlayers() == 0) {
+                            sendObject(false);
+                        } else {
+                            sendObject(true);
+                        }
+                    } catch (IOException e) {
+                        throw new RuntimeException(e);
+                    }
+                    break;
                 case "JOINLOBBY":
                     String username = "";
                     try {
@@ -88,10 +102,7 @@ public class ClientHandler implements Runnable {
                         player.setMaster(lobby.getNumOfPlayers() == 0);
                         lobby.addPlayerToLobby(this.player);
                         server.broadcast("UPDATELOBBY", lobby);
-                        if(player.getMaster())
-                            sendObject("GOTOCREATEGAMEROOM");
-                        else
-                            sendObject("GOTOWAITINGROOM");
+                        sendObject("GOTOWAITINGROOM");
                     } catch (TooManyPlayerException | IOException e) {
                         System.out.println(STR."\{this.player.getUsername()} can't join lobby: the lobby is full");
                         break;

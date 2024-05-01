@@ -13,7 +13,7 @@ import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import javafx.stage.Stage;
 import javafx.util.Duration;
-import server.Lobby;
+import server.model.Lobby;
 import server.exceptions.EmptyLobbyException;
 import server.model.User;
 
