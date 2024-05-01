@@ -1,5 +1,7 @@
 package server;
 
+import server.model.Lobby;
+
 import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.Socket;

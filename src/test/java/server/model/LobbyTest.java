@@ -1,15 +1,13 @@
-package server;
+package server.model;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import server.Lobby;
+import server.model.Lobby;
 import server.exceptions.EmptyLobbyException;
 import server.exceptions.NegativeOrNullSizeLobbyException;
 import server.exceptions.TooManyPlayerException;
 import server.exceptions.TooSpaciousLobbyException;
 import server.model.User;
-
-import java.util.ArrayList;
 
 import static org.junit.jupiter.api.Assertions.*;
 
