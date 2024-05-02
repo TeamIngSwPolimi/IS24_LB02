@@ -13,6 +13,7 @@ public class StartMenuController extends GameViewController {
     public Button playGameButton;
     @FXML
     public Label usernameWarning;
+
     private final String[] numOfPlayers = new String[]{"2", "3", "4"};
 
     /**
@@ -27,6 +28,9 @@ public class StartMenuController extends GameViewController {
 
         if (numberOfPlayers != null) {
             numberOfPlayers.getItems().addAll(numOfPlayers);
+            if (!numberOfPlayers.getItems().isEmpty()) {
+                numberOfPlayers.getSelectionModel().selectFirst();
+            }
         }
 
         playGameButton.setDisable(true);
