@@ -21,11 +21,13 @@ public class Client implements Runnable
     private boolean ping;
     private boolean disconnection;
     private static Lobby lobby;
-    private static User player = new User();
-    private static final GameCreateController gameViewController = new GameCreateController();
+    private static User player;
+    private static WaitingRoomController waitingRoomController;
     private static ConnectionUtil conn;
 
     public Client(Socket socket) {
+        waitingRoomController = new WaitingRoomController();
+        player = new User();
         this.socket = socket;
         try {
             out = new PrintWriter(socket.getOutputStream());
@@ -139,10 +141,10 @@ public class Client implements Runnable
     {
         conn = new ConnectionUtil();
         Client client;
-        player.setMaster(false);
         try {
             Socket socket = new Socket(conn.host, conn.port);
             client = new Client(socket);
+            player.setMaster(false);
             Thread thread = new Thread(client);
             thread.start();
         } catch(IOException e) {
@@ -151,7 +153,7 @@ public class Client implements Runnable
 
         if(Objects.equals(mode, "GUI")) {
             GUIApplication.setClient(client);
-            GUIApplication.setGameViewController(gameViewController);
+            GUIApplication.setGameViewController(waitingRoomController);
             GUIApplication.main(args);
         } else {
             CLIApplication.launch();
