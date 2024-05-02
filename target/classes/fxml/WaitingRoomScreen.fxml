@@ -82,7 +82,7 @@
                   </Label>
                </children>
             </VBox>
-            <Button fx:id="startGameButton" mnemonicParsing="false" onAction="#switchToGameScreen" style="-fx-background-color: black;" text="Start game &gt;" textFill="#cfc395" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER">
+            <Button fx:id="startGameButton" mnemonicParsing="false" onAction="#switchToWaitingRoomScreen" style="-fx-background-color: black;" text="Start game &gt;" textFill="#cfc395" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER">
                <font>
                   <Font name="Comfortaa SemiBold" size="20.0" />
                </font>
