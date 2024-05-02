@@ -22,6 +22,7 @@ import server.exceptions.EmptyLobbyException;
 import server.model.User;
 
 import java.io.IOException;
+import java.util.List;
 
 public class GameViewController extends GUIApplication {
 
@@ -56,7 +57,8 @@ public class GameViewController extends GUIApplication {
 
     private final String[] numOfPlayers = new String[]{"2", "3", "4"};
 
-
+    @FXML
+    public Button startGameButton;
 
 
     /**
@@ -89,11 +91,22 @@ public class GameViewController extends GUIApplication {
         });
     }
 
-    public void requestToServer(ActionEvent event) {
-        stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-        client.sendMessage("REQUESTTOPLAY");
+    @FXML
+    public void setTextLabelPlayerMaster(String username) {
+        playerMaster.setText(username);
     }
 
+    public void setTextLabelPlayerTwo(String username) {
+        playerTwo.setText(username);
+    }
+
+    public void setTextLabelPlayerThree(String username) {
+        playerThree.setText(username);
+    }
+
+    public void setTextLabelPlayerFour(String username) {
+        playerFour.setText(username);
+    }
 
     /**
      * Toggles the full-screen mode when the "Full Screen" button is clicked on the start screen.
@@ -126,7 +139,7 @@ public class GameViewController extends GUIApplication {
     }
 
     public void setFullScreenButtonText(String fullScreenButtonText){
-         fullScreenButton.setText(fullScreenButtonText);
+        fullScreenButton.setText(fullScreenButtonText);
     }
 
 
@@ -137,6 +150,8 @@ public class GameViewController extends GUIApplication {
      * @throws IOException if an I/O exception occurs while loading the WaitingScreen.fxml file
      */
     public void switchToWaitingRoomScreen (ActionEvent event) throws IOException {
+
+        String username = usernameField.getText();
 
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/WaitingRoomScreen.fxml"));
         Parent root = loader.load();
@@ -161,6 +176,9 @@ public class GameViewController extends GUIApplication {
         stage.show();
 
         stage.setFullScreen(isFullScreenBefore);
+
+        client.sendMessage("JOINLOBBY");
+        client.sendMessage(username);
 
     }
 
