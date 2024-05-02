@@ -37,52 +37,15 @@ public class GameViewController extends GUIApplication {
     public ImageView imageView;
     @FXML
     public Button fullScreenButton;
+
     @FXML
-    public Button playGameButton;
-    @FXML
-    public TextField usernameField;
-    @FXML
-    public Label usernameWarning;
-    @FXML
-    public ChoiceBox<String> numberOfPlayers;
+    protected TextField usernameField;
 
     public boolean isFullScreen;
-
-    private final String[] numOfPlayers = new String[]{"2", "3", "4"};
 
     @FXML
     public Button startGameButton;
 
-
-    /**
-     * Sets the "Play game" button to DISABLED in the start screen, if username:
-     * - is empty;
-     * - contains at least 3 characters;
-     * - contains more than 12 characters;
-     * - contains characters such as -> "*" "/" "(" ")" " ".
-     */
-
-    @FXML
-    public void initialize() {
-
-        if (numberOfPlayers != null) {
-            numberOfPlayers.getItems().addAll(numOfPlayers);
-        }
-
-        playGameButton.setDisable(true);
-        usernameWarning.setVisible(false);
-
-        usernameField.textProperty().addListener((_, oldValue, newValue) -> {
-            if (newValue.length() > 12) {
-                usernameField.setText(oldValue);
-                usernameWarning.setVisible(true);
-            } else {
-                boolean isValid = newValue.matches("^[a-zA-Z0-9_-]{3,12}$");
-                playGameButton.setDisable(newValue.isEmpty() || !isValid);
-                usernameWarning.setVisible(!isValid);
-            }
-        });
-    }
 
     /**
      * Toggles the full-screen mode when the "Full Screen" button is clicked on the start screen.
@@ -155,44 +118,6 @@ public class GameViewController extends GUIApplication {
 
         client.sendMessage("JOINLOBBY");
         client.sendMessage(username);
-
-    }
-
-
-    /**
-     * Method triggered when "< Back" button is clicked
-     * Switches back to the start screen from Game create screen.
-     *
-     * @param event the event that triggers this method is the button "< Back"
-     * @throws IOException if an I/O exception occurs while loading the StartScreen.fxml file
-     */
-    public void switchBackToStartScreen(ActionEvent event) throws IOException, EmptyLobbyException {
-        System.out.println(lobby);
-
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/StartScreen.fxml"));
-        Parent root = loader.load();
-
-        GameViewController gameViewController = loader.getController();
-        gameViewController.setFullScreenButtonText(fullScreenButton.getText());
-
-        stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-
-
-        boolean isFullScreenBefore = stage.isFullScreen();
-        Scene newScene = new Scene(root);
-
-
-        FadeTransition effect = new FadeTransition(Duration.millis(900), root);
-        effect.setFromValue(0.0);
-        effect.setToValue(1.5);
-        effect.play();
-        stage.setScene(newScene);
-        stage.setMinHeight(574);
-        stage.setMinWidth(1040);
-        stage.setFullScreen(isFullScreenBefore);
-        stage.show();
-
-        client.sendMessage("REMOVEPLAYERFROMLOBBY");
 
     }
 
