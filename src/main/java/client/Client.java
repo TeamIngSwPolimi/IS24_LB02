@@ -103,20 +103,24 @@ public class Client implements Runnable
                         System.out.println("lobby startata");
                     break;
                 case "GOTOWAITINGROOM":
-                    /*switch(lobby.getNumOfPlayers()) {
+                    switch(lobby.getNumOfPlayers()) {
                         case 1:
-                            gameViewController.setTextLabelPlayerMaster(player.getUsername());
+                            //gameViewController.setTextLabelPlayerMaster(player.getUsername());
+                            System.out.println("modifica label master");
                             break;
                         case 2:
-                            gameViewController.setTextLabelPlayerTwo(player.getUsername());
+                            //gameViewController.setTextLabelPlayerTwo(player.getUsername());
+                            System.out.println("modifica label player 2");
                             break;
                         case 3:
-                            gameViewController.setTextLabelPlayerThree(player.getUsername());
+                            //gameViewController.setTextLabelPlayerThree(player.getUsername());
+                            System.out.println("modifica label player 3");
                             break;
                         case 4:
-                            gameViewController.setTextLabelPlayerFour(player.getUsername());
+                            //gameViewController.setTextLabelPlayerFour(player.getUsername());
+                            System.out.println("modifica label player 4");
                             break;
-                    }*/
+                    }
                     break;
                 case "CLOSE":
                     disconnection = true;
@@ -147,7 +151,7 @@ public class Client implements Runnable
 
         if(Objects.equals(mode, "GUI")) {
             GUIApplication.setClient(client);
-            GUIApplication.setGameCreateController(gameViewController);
+            GUIApplication.setGameViewController(gameViewController);
             GUIApplication.main(args);
         } else {
             CLIApplication.launch();
