@@ -23,6 +23,12 @@ public class User implements Serializable {
     private Game game;
     private boolean turnToken, turnStartToken, isInGame, isMaster;
 
+    public User() {
+        this.score = 0;
+        this.isInGame = false;
+        this.hand = new ArrayList<>();
+        this.codex = new CodexNaturalis();
+    }
 
     /**
      * Constructor for the User class.

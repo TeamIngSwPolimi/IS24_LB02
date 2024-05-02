@@ -28,8 +28,8 @@
         </columnConstraints>
         <rowConstraints>
           <RowConstraints maxHeight="201.0" minHeight="10.0" prefHeight="186.0" vgrow="SOMETIMES" />
-          <RowConstraints maxHeight="253.0" minHeight="10.0" prefHeight="244.0" vgrow="SOMETIMES" />
-          <RowConstraints maxHeight="205.0" minHeight="10.0" prefHeight="203.0" vgrow="SOMETIMES" />
+          <RowConstraints maxHeight="390.0" minHeight="10.0" prefHeight="390.0" vgrow="SOMETIMES" />
+          <RowConstraints maxHeight="205.0" minHeight="10.0" prefHeight="57.0" vgrow="SOMETIMES" />
         </rowConstraints>
          <children>
             <Label alignment="CENTER" maxHeight="50.0" maxWidth="180.0" style="-fx-background-color: green;" text="Waiting . . ." textFill="#cfc395" GridPane.columnIndex="1" GridPane.halignment="CENTER">
@@ -43,7 +43,7 @@
                   <Cursor fx:constant="TEXT" />
                </cursor>
             </Label>
-            <VBox prefHeight="200.0" prefWidth="100.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+            <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="10.0" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER">
                <children>
                   <Label fx:id="playerMaster" alignment="CENTER" maxWidth="400.0" text="PLAYER 1 : NAME" textFill="WHITE">
                      <font>
@@ -82,7 +82,7 @@
                   </Label>
                </children>
             </VBox>
-            <Button fx:id="startGameButton" mnemonicParsing="false" onAction="#switchToWaitingRoomScreen" style="-fx-background-color: black;" text="Start game &gt;" textFill="#cfc395" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER">
+            <Button fx:id="startGameButton" mnemonicParsing="false" onAction="#switchToWaitingRoomScreen" style="-fx-background-color: black;" text="Start game &gt;" textFill="#cfc395" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="BOTTOM" GridPane.vgrow="NEVER">
                <font>
                   <Font name="Comfortaa SemiBold" size="20.0" />
                </font>
@@ -92,6 +92,9 @@
                <cursor>
                   <Cursor fx:constant="CLOSED_HAND" />
                </cursor>
+               <GridPane.margin>
+                  <Insets bottom="1.0" />
+               </GridPane.margin>
             </Button>
              <Button fx:id="fullScreenButton" alignment="CENTER" minHeight="20.0" minWidth="100.0" mnemonicParsing="false" onAction="#toggleFullScreen" prefHeight="35.0" prefWidth="180.0" style="-fx-background-color: black;" text="Full Screen" textAlignment="CENTER" textFill="#cfc395" GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.valignment="TOP">
                  <font>
@@ -101,13 +104,16 @@
                   <Cursor fx:constant="CLOSED_HAND" />
                </cursor>
              </Button>
-             <Button fx:id="backButton" mnemonicParsing="false" onAction="#switchBackToStartScreen" style="-fx-background-color: Black;" text="&lt; Back" textFill="#cfc395" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER">
+             <Button fx:id="backButton" mnemonicParsing="false" onAction="#switchBackToStartScreen" style="-fx-background-color: Black;" text="&lt; Back" textFill="#cfc395" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="BOTTOM" GridPane.vgrow="NEVER">
                  <font>
                      <Font name="Comfortaa Medium" size="20.0" />
                  </font>
                <cursor>
                   <Cursor fx:constant="CLOSED_HAND" />
                </cursor>
+               <GridPane.margin>
+                  <Insets bottom="1.0" />
+               </GridPane.margin>
              </Button>
          </children>
       </GridPane>
