@@ -16,7 +16,7 @@
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane fx:id="GamescreenPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="700.0" minWidth="1000.0" prefHeight="841.0" prefWidth="1275.0" style="-fx-background-color: beige;" xmlns="http://javafx.com/javafx/21.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.view.GUI.GameViewController">
+<AnchorPane fx:id="GamescreenPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="700.0" minWidth="1000.0" prefHeight="841.0" prefWidth="1275.0" style="-fx-background-color: beige;" xmlns="http://javafx.com/javafx/21.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.view.GUI.MainGameController">
    <effect>
       <ColorAdjust />
    </effect>
@@ -38,7 +38,7 @@
                      <children>
                         <HBox prefHeight="30.0" prefWidth="933.0" spacing="10.0" AnchorPane.bottomAnchor="21.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                            <children>
-                              <Button fx:id="aboutGameButton" mnemonicParsing="false" style="-fx-background-color: black;" text="About game" textFill="#cfc395">
+                              <Button fx:id="aboutGameButton" mnemonicParsing="false" onAction="#aboutGame" style="-fx-background-color: black;" text="About game" textFill="#cfc395">
                                  <font>
                                     <Font name="Comfortaa Medium" size="15.0" />
                                  </font>
