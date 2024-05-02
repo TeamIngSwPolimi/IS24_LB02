@@ -107,19 +107,19 @@ public class Client implements Runnable
                 case "GOTOWAITINGROOM":
                     switch(lobby.getNumOfPlayers()) {
                         case 1:
-                            //gameViewController.setTextLabelPlayerMaster(player.getUsername());
-                            System.out.println("modifica label master");
+                            waitingRoomController.setTextLabelPlayerMaster(player.getUsername());
+                            //System.out.println("modifica label master");
                             break;
                         case 2:
-                            //gameViewController.setTextLabelPlayerTwo(player.getUsername());
+                            //waitingRoomController.setTextLabelPlayerTwo(player.getUsername());
                             System.out.println("modifica label player 2");
                             break;
                         case 3:
-                            //gameViewController.setTextLabelPlayerThree(player.getUsername());
+                            //waitingRoomController.setTextLabelPlayerThree(player.getUsername());
                             System.out.println("modifica label player 3");
                             break;
                         case 4:
-                            //gameViewController.setTextLabelPlayerFour(player.getUsername());
+                            //waitingRoomController.setTextLabelPlayerFour(player.getUsername());
                             System.out.println("modifica label player 4");
                             break;
                     }

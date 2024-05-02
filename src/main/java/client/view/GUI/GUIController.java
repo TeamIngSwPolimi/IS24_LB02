@@ -1,8 +1,6 @@
 package client.view.GUI;
 
-import client.Client;
 import javafx.animation.FadeTransition;
-import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -10,22 +8,17 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
-import javafx.scene.control.ChoiceBox;
-import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 import javafx.util.Duration;
-import server.model.Lobby;
 import server.exceptions.EmptyLobbyException;
-import server.model.User;
 
 import java.io.IOException;
-import java.util.List;
 
-public class GameViewController extends GUIApplication {
+public class GUIController extends GUIApplication {
 
     @FXML
     public Stage stage;
@@ -93,7 +86,7 @@ public class GameViewController extends GUIApplication {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/WaitingRoomScreen.fxml"));
         Parent root = loader.load();
 
-        GameViewController gameViewController = loader.getController();
+        GUIController gameViewController = loader.getController();
         gameViewController.setFullScreenButtonText(fullScreenButton.getText());
 
         stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
@@ -127,12 +120,11 @@ public class GameViewController extends GUIApplication {
      * @throws IOException if an I/O exception occurs while loading the StartScreen.fxml file
      */
     public void switchBackToStartScreen(ActionEvent event) throws IOException, EmptyLobbyException {
-        System.out.println(lobby);
 
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/StartScreen.fxml"));
         Parent root = loader.load();
 
-        GameViewController gameViewController = loader.getController();
+        GUIController gameViewController = loader.getController();
         gameViewController.setFullScreenButtonText(fullScreenButton.getText());
 
         stage = (Stage) ((Node) event.getSource()).getScene().getWindow();

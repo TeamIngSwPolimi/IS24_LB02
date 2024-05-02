@@ -1,28 +1,16 @@
 package client.view.GUI;
 
-import javafx.animation.FadeTransition;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
-import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
-import javafx.stage.Stage;
-import javafx.util.Duration;
-import server.exceptions.EmptyLobbyException;
-
-import java.io.IOException;
 
 
 /**
  * Controller class for the game creation screen.
- * Extends {@link GameViewController}, which provides basic functionality for game-related views.
+ * Extends {@link GUIController}, which provides basic functionality for game-related views.
  * This controller handles user interactions and data manipulation specific to the game creation screen.
  */
-public class WaitingRoomController extends GameViewController {
+public class WaitingRoomController extends GUIController {
 
     @FXML
     public Label usernameTag;
@@ -41,8 +29,12 @@ public class WaitingRoomController extends GameViewController {
     @FXML
     public Button startGameButton;
 
-
     @FXML
+    public void initialize() {
+        System.out.println(playerMaster);
+    }
+
+
     public void setTextLabelPlayerMaster(String username) {
         playerMaster.setText(username);
     }

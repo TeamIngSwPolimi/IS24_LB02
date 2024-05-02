@@ -16,7 +16,7 @@
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane fx:id="GamescreenPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="700.0" minWidth="1000.0" prefHeight="841.0" prefWidth="1275.0" style="-fx-background-color: beige;" xmlns="http://javafx.com/javafx/21.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.view.GUI.GameViewController">
+<AnchorPane fx:id="GamescreenPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="700.0" minWidth="1000.0" prefHeight="841.0" prefWidth="1275.0" style="-fx-background-color: beige;" xmlns="http://javafx.com/javafx/21.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="client.view.GUI.MainGameController">
    <effect>
       <ColorAdjust />
    </effect>
