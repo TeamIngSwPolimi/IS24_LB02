@@ -7,6 +7,7 @@ import server.model.Game;
 import server.model.Lobby;
 import server.model.User;
 import server.model.utils.card.GameCard;
+import server.model.utils.card.TerrainCard;
 
 import java.util.ArrayList;
 
@@ -42,10 +43,13 @@ class CLIApplicationTest {
         Lobby lobby = new Lobby(players, user1, 4);
         game = new Game(lobby);
         user1.getCodex().setTerrain(game.getBoard().getTerrainDeck().getFirst());
-        user1.getCodex().placeCard(game.getBoard().getResourceDeck().get(1), "#1|1");
-        user1.getCodex().placeCard(game.getBoard().getResourceDeck().get(3), "#-1|1");
-        user1.getCodex().placeCard(game.getBoard().getResourceDeck().get(4), "#-1|-1");
-        user1.getCodex().placeCard(game.getBoard().getResourceDeck().get(5), "#1|-1");
+        user1.getCodex().placeCard(game.getBoard().getGoldDeck().get(38), "#1|-1");
+        user1.getCodex().placeCard(game.getBoard().getGoldDeck().get(11), "#-1|1");
+        user1.getCodex().placeCard(game.getBoard().getGoldDeck().get(39), "#-1|-1");
+        TerrainCard t = game.getBoard().getTerrainDeck().get(1);
+        t.flip();
+        // System.out.println(t.getFlipped());
+        user1.getCodex().placeCard(t, "#1|1");
         cli = new CLIApplication();
     }
 
@@ -54,7 +58,6 @@ class CLIApplicationTest {
         // NOT WORKINKG
         System.out.println(game.getPlayers().getFirst().getUsername());
         game.getPlayers().getFirst().getCodex().updateAvailablePositions();
-        System.out.println(game.getPlayers().getFirst().getCodex().getAvailablePositions());
         CLIApplication.printContent(cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex().getField()));
     }
 
