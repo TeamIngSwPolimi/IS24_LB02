@@ -221,7 +221,7 @@ public class CLIApplication implements View {
 
     public static void launch() {
         String[] startingPage = getStartingFile();
-        // printContent(startingPage);
+        printContent(startingPage);
         // PLAY + USERNAME
 
         //// IF "QUIT" anytime => player disconnects
