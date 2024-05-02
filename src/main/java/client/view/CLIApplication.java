@@ -296,7 +296,7 @@ public class CLIApplication implements View {
 
             for (int printIndex = 0; printIndex < 3; printIndex++) {
                 printingRow = new StringBuilder();
-                for (int placingIndex = minX, cardIndex = fieldIndex; cardIndex <= maxX && orderedField.get(cardIndex).getY() != row; cardIndex++, placingIndex++) { // Check if <= needed or < better
+                for (int placingIndex = minX, cardIndex = fieldIndex; cardIndex <= maxX && orderedField.get(cardIndex).getY() != row; cardIndex++, placingIndex++) {
                     System.out.println("----");
                     System.out.println(cardIndex);
                     if (orderedField.get(cardIndex).getX() == placingIndex) {
