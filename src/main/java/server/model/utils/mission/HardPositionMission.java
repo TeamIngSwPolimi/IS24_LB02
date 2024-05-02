@@ -3,7 +3,6 @@ package server.model.utils.mission;
 import com.google.gson.Gson;
 import org.jetbrains.annotations.NotNull;
 import server.model.CodexNaturalis;
-import server.model.utils.card.Card;
 import server.model.utils.card.GameCard;
 
 import java.util.ArrayList;

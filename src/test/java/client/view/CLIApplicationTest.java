@@ -4,6 +4,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import server.GameController;
 import server.model.Game;
+import server.model.Lobby;
 import server.model.User;
 import server.model.utils.card.GameCard;
 
@@ -38,7 +39,8 @@ class CLIApplicationTest {
         user3.setScore(25);
         user4.setScore(12);
         scores = new ArrayList<>();
-        game = new Game(4, players, user1);
+        Lobby lobby = new Lobby(players, user1, 4);
+        game = new Game(lobby);
         user1.getCodex().setTerrain(game.getBoard().getTerrainDeck().getFirst());
         user1.getCodex().placeCard(game.getBoard().getResourceDeck().get(1), "#1|1");
         user1.getCodex().placeCard(game.getBoard().getResourceDeck().get(3), "#-1|1");
@@ -96,6 +98,8 @@ class CLIApplicationTest {
 
     @Test
     void drawStatisticsBoard() {
+        //  CLIApplication.printContent(CLIApplication.drawStatisticsBoard(game.getHands()));
+
     }
 
     @Test
@@ -124,7 +128,7 @@ class CLIApplicationTest {
     @Test
     void end() {
         // OK
-        GameController g = new GameController(game.getPlayers().size(), game.getPlayers(), game.getPlayers().getFirst());
+        GameController g = new GameController(game.getLobby());
         g.setOrderedPlayers(this.game.randomPlayers());
         g.reorderPlayersByScore();
         scores.add(g.getOrderedPlayers().getFirst().getScore());

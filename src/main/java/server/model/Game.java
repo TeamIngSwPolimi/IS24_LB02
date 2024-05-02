@@ -4,6 +4,7 @@ import com.google.gson.Gson;
 import org.jetbrains.annotations.NotNull;
 import server.model.utils.Board;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Random;
 
@@ -12,34 +13,16 @@ import java.util.Random;
  */
 @SuppressWarnings("SpellCheckingInspection")
 
-public class Game {
-    private final int numPlayers;
-    private final ArrayList<User> players;
+public class Game implements Serializable {
     private boolean isEnding;
     private Board board;
+    private Lobby lobby;
 
-    /**
-     * Constructor for the Game class.
-     *
-     * @param playersNum The number of players in the game.
-     * @param players    The list of players.
-     * @param host       The host of the game.
-     */
-    public Game(int playersNum, @NotNull ArrayList<User> players, @NotNull User host) {
+    public Game(Lobby lobby) {
         this.isEnding = false;
-        this.numPlayers = playersNum;
-
-        host.setGame(this);
-        this.players = new ArrayList<>(playersNum);
-
-        for (int i = 0; i < playersNum; i++) {
-            User player = players.get(i);
-            player.setGame(this);
-            this.players.add(player);
-        }
-
+        this.lobby = lobby;
         this.board = new Board();
-        for (User player : players)
+        for (User player : this.lobby.getPlayers())
             player.getCodex().setBoard(this.board);
     }
 
@@ -61,7 +44,7 @@ public class Game {
      * @return The field of the specified player.
      */
     public CodexNaturalis getPlayerCodex(User player) {
-        return this.players.stream().filter(p -> p.equals(player)).findFirst().map(User::getCodex).orElseThrow(() -> new RuntimeException("Player field not found for the specified player"));
+        return this.lobby.getPlayers().stream().filter(p -> p.equals(player)).findFirst().map(User::getCodex).orElseThrow(() -> new RuntimeException("Player field not found for the specified player"));
     }
 
     /**
@@ -70,18 +53,18 @@ public class Game {
      * @return The randomized list of players.
      */
     public ArrayList<User> randomPlayers() {
-        ArrayList<User> order = new ArrayList<>(this.numPlayers);
+        ArrayList<User> order = new ArrayList<>(this.lobby.getNumOfPlayers());
         Random rdn = new Random();
         boolean[] checkedPlayers;
         checkedPlayers = new boolean[]{false, false, false, false};
         int position;
 
-        for (int i = 0; i < this.numPlayers; i++) {
+        for (int i = 0; i < this.lobby.getNumOfPlayers(); i++) {
             do {
-                position = rdn.nextInt(this.numPlayers);
+                position = rdn.nextInt(this.lobby.getNumOfPlayers());
             } while (checkedPlayers[position]);
             checkedPlayers[position] = true;
-            order.add(i, this.players.get(position));
+            order.add(i, this.lobby.getPlayers().get(position));
         }
         return order;
     }
@@ -114,13 +97,21 @@ public class Game {
         this.board = board;
     }
 
+    public Lobby getLobby() {
+        return this.lobby;
+    }
+
+    public void setLobby(Lobby lobby) {
+        this.lobby = lobby;
+    }
+
     /**
      * Retrieves the list of players.
      *
      * @return The list of players.
      */
     public ArrayList<User> getPlayers() {
-        return this.players;
+        return this.lobby.getPlayers();
     }
 
     /**

@@ -27,7 +27,6 @@ class UserTest {
         testCard2 = board.getResourceDeck().get(1);
         testCard3 = board.getGoldDeck().getFirst();
         terrainCard = board.getTerrainDeck().getFirst();
-
     }
 
     @Test

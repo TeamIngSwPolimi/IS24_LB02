@@ -24,7 +24,8 @@ class GameTest {
         player.add(user);
         player.add(user1);
         player.add(user2);
-        game = new Game(3, player, user);
+        Lobby lobby = new Lobby(player, user, 3);
+        game = new Game(lobby);
     }
 
     @Test

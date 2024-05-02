@@ -3,12 +3,10 @@ package server.model.utils.mission;
 import com.google.gson.Gson;
 import org.jetbrains.annotations.NotNull;
 import server.model.CodexNaturalis;
-import server.model.utils.card.GameCard;
 
 /**
  * Represents a simple position-based mission that calculates points based on the number of touched cards.
  */
-@SuppressWarnings("SpellCheckingInspection")
 public class SimplePositionMission extends Mission {
     /**
      * Constructor for the SimplePositionMission class.

@@ -5,6 +5,7 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
 import org.jetbrains.annotations.NotNull;
 import server.model.Game;
+import server.model.Lobby;
 import server.model.User;
 import server.model.utils.Board;
 import server.model.utils.card.GameCard;
@@ -25,19 +26,13 @@ import java.util.*;
 @SuppressWarnings("SpellCheckingInspection")
 public class GameController {
     private Game game;
-    private ArrayList<User> orderedPlayers;
     private User currentPlayer;
     private boolean endToken;
 
-    /**
-     * Constructor for GameController.
-     *
-     * @param playerNum Number of players.
-     * @param players   List of players.
-     * @param host      Host user.
-     */
-    public GameController(int playerNum, ArrayList<User> players, User host) {
-        this.game = new Game(playerNum, players, host);
+
+    public GameController(Lobby lobby) {
+        this.game = new Game(lobby);
+        this.getGame().getLobby().setPlayers(this.game.randomPlayers());
         endToken = false;
     }
 
@@ -62,7 +57,6 @@ public class GameController {
                 GameCard newFlippedCard = this.game.getBoard().getResourceDeck().getFirst();
                 deck.add(newFlippedCard);
                 this.game.getBoard().removeFirstResource();
-
             }
         } else {
             currentPlayer.drawCard(deck);
@@ -156,7 +150,7 @@ public class GameController {
 
             // Deserialize playerOrder
             String orderedPlayersJson = reader.readLine();
-            orderedPlayers = gson.fromJson(orderedPlayersJson, userType);
+            this.game.getLobby().setPlayers(gson.fromJson(orderedPlayersJson, userType));
 
             // Deserialize currentPlayer
             String currentPlayerJson = reader.readLine();
@@ -245,7 +239,7 @@ public class GameController {
             writer.newLine();
 
             // Serialize playerOrder
-            writer.write(gson.toJson(orderedPlayers));
+            writer.write(gson.toJson(this.game.getLobby().getPlayers()));
             writer.newLine();
 
             // Serialize currentPlayer
@@ -292,15 +286,14 @@ public class GameController {
             player.getCodex().setSecretObjectives(secretObjectives);
         }
 
-        // Players order is randomized
-        this.orderedPlayers = this.game.randomPlayers();
-        this.currentPlayer = this.orderedPlayers.getFirst();
-        this.currentPlayer.setTurnToken(true);
-
         // Each player gets a terrain
         for (User player : this.game.getPlayers()) {
             player.getCodex().setTerrain(this.game.getBoard().getTerrainDeck().getFirst());
         }
+
+        // First player gets set
+        this.currentPlayer = this.game.getLobby().getPlayers().getFirst();
+        this.currentPlayer.setTurnToken(true);
 
         // START -> NORMAL TURNs
         startTurn();
@@ -348,7 +341,7 @@ public class GameController {
      * Reorders players based on their scores.
      */
     public void reorderPlayersByScore() {
-        this.orderedPlayers.sort(Comparator.comparingInt(User::getScore).reversed());
+        this.game.getLobby().getPlayers().sort(Comparator.comparingInt(User::getScore).reversed());
     }
 
     /**
@@ -370,17 +363,19 @@ public class GameController {
         this.currentPlayer.setTurnToken(false);
 
         //// IF player is the last player AND THE GAME IS ENDING -> END GAME
-        if (this.endToken && this.game.isEnding() && this.currentPlayer == this.orderedPlayers.getLast()) endGame();
+        if (this.endToken && this.game.isEnding() && this.currentPlayer == this.game.getLobby().getPlayers().getLast())
+            endGame();
 
         //// IF score >= 20 START && this.currentPlayer == this.orderedPlayers.getLast() -> END GAME TURNs
         if (this.currentPlayer.getScore() >= 20) this.endToken = true;
 
-        if (this.endToken && this.currentPlayer == this.orderedPlayers.getLast())
+        if (this.endToken && this.currentPlayer == this.game.getLobby().getPlayers().getLast())
             this.game.setIsEnding(true); // THIS DISABLES THE ABILITY TO DRAW AND ENDS THE ROUND AFTER PLACING A CARD
 
-        if (this.currentPlayer == this.orderedPlayers.getLast()) this.currentPlayer = this.orderedPlayers.getFirst();
+        if (this.currentPlayer == this.game.getLobby().getPlayers().getLast())
+            this.currentPlayer = this.game.getLobby().getPlayers().getFirst();
         else {
-            ListIterator<User> iterator = this.orderedPlayers.listIterator();
+            ListIterator<User> iterator = this.game.getLobby().getPlayers().listIterator();
             while (iterator.hasNext()) if (iterator.next() == this.currentPlayer) {
                 this.currentPlayer = iterator.next();
                 break;
@@ -399,10 +394,10 @@ public class GameController {
     }
 
     public ArrayList<User> getOrderedPlayers() {
-        return this.orderedPlayers;
+        return this.game.getLobby().getPlayers();
     }
 
     public void setOrderedPlayers(ArrayList<User> users) {
-        this.orderedPlayers = users;
+        this.game.getLobby().setPlayers(users);
     }
 }

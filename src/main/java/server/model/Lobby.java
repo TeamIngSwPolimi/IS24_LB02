@@ -11,31 +11,49 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Lobby implements Serializable {
-    private List<User> players = new ArrayList<>();
+    private ArrayList<User> players;
     private User master;
     private int lobbySize;
 
-    /**
-     * return the lobby master
-     */
-    public User getMaster() {
-        return this.master;
+    public Lobby() {
+        players = new ArrayList<>();
     }
 
-
-
-    /**
-     * return the players list of the lobby
-     */
-    public List<User> getPlayers() {
-        return this.players;
+    public Lobby(ArrayList<User> players, User master, int lobbySize) {
+        this.players = players;
+        this.master = master;
+        this.lobbySize = lobbySize;
     }
 
     /**
-     * return the number of players that have joined the lobby
+     * add player to the lobby
+     *
+     * @param player is the username of the player
+     * @throws TooManyPlayerException
      */
-    public int getNumOfPlayers() {
-        return players.size();
+    public void addPlayerToLobby(User player) throws TooManyPlayerException {
+        if (players.size() < this.lobbySize) {
+            if (players.isEmpty()) {
+                this.master = player;
+            }
+            players.add(player);
+        } else {
+            throw new TooManyPlayerException("Too many players");
+        }
+    }
+
+    /**
+     * remove player from lobby
+     *
+     * @param player is the username of the player
+     * @throws EmptyLobbyException
+     */
+    public void removePlayerFromLobby(User player) throws EmptyLobbyException {
+        if (!players.isEmpty()) {
+            players.remove(player);
+        } else {
+            throw new EmptyLobbyException("Empty lobby");
+        }
     }
 
     /**
@@ -47,21 +65,30 @@ public class Lobby implements Serializable {
 
     /**
      * set the lobby size
+     *
      * @param lobbySize is the lobby size set by the master
      * @throws TooSpaciousLobbyException
      * @throws NegativeOrNullSizeLobbyException
      */
     public void setLobbySize(int lobbySize) throws TooSpaciousLobbyException, NegativeOrNullSizeLobbyException {
-        if(lobbySize <= 4) {
-            if(lobbySize > 0) {
+        if (lobbySize <= 4) {
+            if (lobbySize > 0) {
                 this.lobbySize = lobbySize;
             } else {
-                throw new NegativeOrNullSizeLobbyException("invalid lobby size: " + lobbySize + " players");
+                throw new NegativeOrNullSizeLobbyException(STR."Invalid lobby size: \{lobbySize} players");
             }
         } else {
-            throw new TooSpaciousLobbyException("too spacious lobby: " + lobbySize + " players");
+            throw new TooSpaciousLobbyException(STR."Too spacious lobby: \{lobbySize} players");
         }
     }
+
+    /**
+     * return the lobby master
+     */
+    public User getMaster() {
+        return this.master;
+    }
+
     /**
      * set the lobby master
      */
@@ -70,31 +97,20 @@ public class Lobby implements Serializable {
     }
 
     /**
-     * add player to the lobby
-     * @param player is the username of the player
-     * @throws TooManyPlayerException
+     * return the number of players that have joined the lobby
      */
-    public void addPlayerToLobby(User player) throws TooManyPlayerException {
-        if(players.size() < this.lobbySize) {
-            if(players.isEmpty()) {
-                this.master = player;
-            }
-            players.add(player);
-        } else {
-            throw new TooManyPlayerException("too many players");
-        }
+    public int getNumOfPlayers() {
+        return players.size();
     }
 
     /**
-     * remove player from lobby
-     * @param player is the username of the player
-     * @throws EmptyLobbyException
+     * return the players list of the lobby
      */
-    public void removePlayerFromLobby(User player) throws EmptyLobbyException {
-        if(!players.isEmpty()) {
-            players.remove(player);
-        } else {
-            throw new EmptyLobbyException("empty lobby");
-        }
+    public ArrayList<User> getPlayers() {
+        return this.players;
+    }
+
+    public void setPlayers(ArrayList<User> players) {
+        this.players = players;
     }
 }
