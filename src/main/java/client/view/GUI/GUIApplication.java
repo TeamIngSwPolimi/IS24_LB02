@@ -53,14 +53,14 @@ public class GUIApplication extends Application {
         gameAlreadyExist = gameAlreadyExistsParam;
     }
 
-    public static GameCreateController getGameCreateController() {
+    public static GameViewController getGameViewController() {
         return gameCreateController;
     }
 
     /**
      * Set the controller associated to the create game menu
      */
-    public static void setGameCreateController(GameCreateController controllerParam) {
+    public static void setGameViewController(GameCreateController controllerParam) {
         gameCreateController = controllerParam;
     }
 

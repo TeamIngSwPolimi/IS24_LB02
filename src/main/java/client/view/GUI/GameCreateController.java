@@ -2,6 +2,7 @@ package client.view.GUI;
 
 import client.Client;
 import javafx.animation.FadeTransition;
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -33,9 +34,33 @@ public class GameCreateController extends GameViewController {
     public Button createGameButton;
     @FXML
     public Button backButton;
-
+    @FXML
+    public Label playerMaster;
+    @FXML
+    public Label playerTwo;
+    @FXML
+    public Label playerThree;
+    @FXML
+    public Label playerFour;
     @FXML
     public Button startGameButton;
+
+    @FXML
+    public void setTextLabelPlayerMaster(String username) {
+        playerMaster.setText(username);
+    }
+
+    public void setTextLabelPlayerTwo(String username) {
+        playerTwo.setText(username);
+    }
+
+    public void setTextLabelPlayerThree(String username) {
+        playerThree.setText(username);
+    }
+
+    public void setTextLabelPlayerFour(String username) {
+        playerFour.setText(username);
+    }
 
     private final String[] numOfPlayers = new String[]{"2", "3", "4"};
 
