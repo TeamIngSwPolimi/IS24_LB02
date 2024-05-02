@@ -99,7 +99,15 @@ public class ClientHandler implements Runnable {
                         throw new RuntimeException(e);
                     }
                     try {
-                        player.setMaster(lobby.getNumOfPlayers() == 0);
+                        if(lobby.getNumOfPlayers() == 0) {
+                            player.setMaster(true);
+                            lobby.setMaster(player);
+                            sendObject("UPDATEPLAYER");
+                            sendObject(player);
+                            server.broadcast("SHOWALERT", "a lobby has just been created");
+                        } else {
+                            player.setMaster(false);
+                        }
                         lobby.addPlayerToLobby(this.player);
                         server.broadcast("UPDATELOBBY", lobby);
                         sendObject("GOTOWAITINGROOM");
@@ -157,6 +165,9 @@ public class ClientHandler implements Runnable {
     public void removePlayerFromLobby() throws EmptyLobbyException, IOException, InterruptedException {
         lobby.removePlayerFromLobby(this.player);
         server.broadcast("UPDATELOBBY", lobby);
+        player.setMaster(false);
+        sendObject("UPDATEPLAYER");
+        sendObject(player);
     }
 
     public void sendObject(Object object) throws IOException {

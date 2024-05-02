@@ -2,7 +2,6 @@ package client;
 
 import client.view.GUI.*;
 import client.view.CLIApplication;
-import client.view.View;
 import server.ConnectionUtil;
 import server.model.Lobby;
 import server.model.User;
@@ -19,13 +18,11 @@ public class Client implements Runnable
     private static PrintWriter out;
     private static ObjectInputStream in;
     private final Socket socket;
-    private View view;
     private boolean ping;
     private boolean disconnection;
     private static Lobby lobby;
-    private static User player;
-    private static final PlayGameController playGameController = new PlayGameController();
-    private static final GameCreateController gameCreateController = new GameCreateController();
+    private static User player = new User();
+    private static final GameCreateController gameViewController = new GameCreateController();
     private static ConnectionUtil conn;
 
     public Client(Socket socket) {
@@ -95,6 +92,32 @@ public class Client implements Runnable
                         throw new RuntimeException(e);
                     }
                     break;
+                case "SHOWALERT":
+                    /*try {
+                        String alert = (String) in.readObject();
+                        GUIApplication.showAlert(alert);
+                    } catch (IOException | ClassNotFoundException e) {
+                        throw new RuntimeException(e);
+                    }*/
+                    if(!player.getMaster())
+                        System.out.println("lobby startata");
+                    break;
+                case "GOTOWAITINGROOM":
+                    /*switch(lobby.getNumOfPlayers()) {
+                        case 1:
+                            gameViewController.setTextLabelPlayerMaster(player.getUsername());
+                            break;
+                        case 2:
+                            gameViewController.setTextLabelPlayerTwo(player.getUsername());
+                            break;
+                        case 3:
+                            gameViewController.setTextLabelPlayerThree(player.getUsername());
+                            break;
+                        case 4:
+                            gameViewController.setTextLabelPlayerFour(player.getUsername());
+                            break;
+                    }*/
+                    break;
                 case "CLOSE":
                     disconnection = true;
                     try {
@@ -112,6 +135,7 @@ public class Client implements Runnable
     {
         conn = new ConnectionUtil();
         Client client;
+        player.setMaster(false);
         try {
             Socket socket = new Socket(conn.host, conn.port);
             client = new Client(socket);
@@ -123,8 +147,7 @@ public class Client implements Runnable
 
         if(Objects.equals(mode, "GUI")) {
             GUIApplication.setClient(client);
-            GUIApplication.setPlayGameController(playGameController);
-            GUIApplication.setGameCreateController(gameCreateController);
+            GUIApplication.setGameCreateController(gameViewController);
             GUIApplication.main(args);
         } else {
             CLIApplication.launch();
