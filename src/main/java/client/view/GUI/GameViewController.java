@@ -43,8 +43,6 @@ public class GameViewController extends GUIApplication {
 
     public boolean isFullScreen;
 
-    @FXML
-    public Button startGameButton;
 
 
     /**
@@ -118,6 +116,43 @@ public class GameViewController extends GUIApplication {
 
         client.sendMessage("JOINLOBBY");
         client.sendMessage(username);
+
+    }
+
+    /**
+     * Method triggered when "< Back" button is clicked
+     * Switches back to the start screen from Game create screen.
+     *
+     * @param event the event that triggers this method is the button "< Back"
+     * @throws IOException if an I/O exception occurs while loading the StartScreen.fxml file
+     */
+    public void switchBackToStartScreen(ActionEvent event) throws IOException, EmptyLobbyException {
+        System.out.println(lobby);
+
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/StartScreen.fxml"));
+        Parent root = loader.load();
+
+        GameViewController gameViewController = loader.getController();
+        gameViewController.setFullScreenButtonText(fullScreenButton.getText());
+
+        stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+
+
+        boolean isFullScreenBefore = stage.isFullScreen();
+        Scene newScene = new Scene(root);
+
+
+        FadeTransition effect = new FadeTransition(Duration.millis(900), root);
+        effect.setFromValue(0.0);
+        effect.setToValue(1.5);
+        effect.play();
+        stage.setScene(newScene);
+        stage.setMinHeight(574);
+        stage.setMinWidth(1040);
+        stage.setFullScreen(isFullScreenBefore);
+        stage.show();
+
+        client.sendMessage("REMOVEPLAYERFROMLOBBY");
 
     }
 
