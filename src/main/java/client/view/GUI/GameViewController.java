@@ -9,6 +9,7 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
@@ -48,8 +49,13 @@ public class GameViewController extends GUIApplication {
     public TextField usernameField;
     @FXML
     public Label usernameWarning;
+    @FXML
+    public ChoiceBox<String> numberOfPlayers;
 
     public boolean isFullScreen;
+
+    private final String[] numOfPlayers = new String[]{"2", "3", "4"};
+
 
 
 
@@ -60,7 +66,14 @@ public class GameViewController extends GUIApplication {
      * - contains more than 12 characters;
      * - contains characters such as -> "*" "/" "(" ")" " ".
      */
+
+    @FXML
     public void initialize() {
+
+        if (numberOfPlayers != null) {
+            numberOfPlayers.getItems().addAll(numOfPlayers);
+        }
+
         playGameButton.setDisable(true);
         usernameWarning.setVisible(false);
 

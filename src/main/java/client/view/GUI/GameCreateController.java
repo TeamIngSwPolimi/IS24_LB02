@@ -33,8 +33,7 @@ public class GameCreateController extends GameViewController {
     public Button createGameButton;
     @FXML
     public Button backButton;
-    @FXML
-    public ChoiceBox<String> numberOfPlayers;
+
     @FXML
     public Button startGameButton;
 
