@@ -50,7 +50,7 @@
                     </cursor>
                 </Label>
                 <Button fx:id="closeGameButton" contentDisplay="CENTER" mnemonicParsing="false"
-                        onAction="#switchToWaitingRoomScreen" style="-fx-background-color: black;" text="Close"
+                        style="-fx-background-color: black;" text="Close"
                         textFill="#cfc395" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="3"
                         GridPane.valignment="CENTER">
                     <font>
