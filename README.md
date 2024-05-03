@@ -1,6 +1,6 @@
 # Prova finale Ingegneria del Software 2024
 
-![image](https://github.com/TommasoTosca02/IS24_LB02/assets/143168956/039076ee-47d0-4396-ab21-e1277bbbf158)
+![image](./src/main/resources/images/CodexNaturalisIcon.png)
 
 # IS24-LB02
 
