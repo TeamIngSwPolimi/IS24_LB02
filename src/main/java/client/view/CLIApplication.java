@@ -3,6 +3,7 @@ package client.view;
 
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import server.model.CodexNaturalis;
 import server.model.utils.card.Card;
 import server.model.utils.card.GameCard;
 import server.model.utils.card.TerrainCard;
@@ -276,8 +277,8 @@ public class CLIApplication implements View {
     }
 
     // Draw CodexNaturalis
-    public @NotNull ArrayList<StringBuilder> drawCodexNaturalis(ArrayList<GameCard> field) {
-        ArrayList<GameCard> orderedField = sortCardsField(field);
+    public @NotNull ArrayList<StringBuilder> drawCodexNaturalis(@NotNull CodexNaturalis codex) {
+        ArrayList<GameCard> orderedField = sortCardsField(codex.getField());
         int maxX = 0;
         int minX = 0;
         int row = orderedField.getFirst().getY();
@@ -288,17 +289,29 @@ public class CLIApplication implements View {
             if (card.getX() > maxX) maxX = card.getX();
             if (card.getX() < minX) minX = card.getX();
         }
-        for (int fieldIndex = 0; fieldIndex < field.size(); fieldIndex++) {
+        for (int fieldIndex = 0; fieldIndex < codex.getField().size(); fieldIndex++) {
             //Top
             for (int printIndex = 0; printIndex < 3; printIndex++) {
                 printingRow = new StringBuilder();
+
                 for (int placingIndex = minX, cardIndex = fieldIndex; placingIndex <= maxX; placingIndex++) {
                     if (orderedField.get(cardIndex).getX() == placingIndex) {
                         toString(orderedField, orderedField.get(cardIndex).getTLCorner(), orderedField.get(cardIndex).getTRCorner(), printingRow, printIndex, cardIndex, cornerNullTL, cornerNotNullTL, cornerNullTR, cornerNotNullTR);
                         cardIndex++;
-
-                    } else if (false) {
+                    } else if (codex.searchCardWithPosition(GameCard.updatePosition(STR."#\{placingIndex}|\{orderedField.get(cardIndex).getY()}", 0, 1)) != null) {
                         // CASE IF a CARD is right above
+
+                        if (printingRow.charAt(printingRow.length() - 1) == ' ') {
+                        }
+                        //  toString(orderedField, orderedField.get(cardIndex).getTLCorner(), orderedField.get(cardIndex).getTRCorner(), printingRow, printIndex, cardIndex, cornerNullTL, cornerNotNullTL);
+                        else printingRow.append(intersectionTL[printIndex]);                    // print intersection
+
+                        // if card on the right is not null
+                        //  toString(orderedField, orderedField.get(cardIndex).getTLCorner(), orderedField.get(cardIndex).getTRCorner(), printingRow, printIndex, cardIndex, cornerNullTR, cornerNotNullTR);
+                        // else
+                        // print intersection
+
+                        //cardIndex++; // ?
                     } else printingRow.append(nullNoCard);
                     heightDifference = cardIndex - fieldIndex;
                 }
@@ -326,8 +339,19 @@ public class CLIApplication implements View {
                     if (orderedField.get(cardIndex).getX() == placingIndex) {
                         toString(orderedField, orderedField.get(cardIndex).getBLCorner(), orderedField.get(cardIndex).getBRCorner(), printingRow, printIndex, cardIndex, cornerNullBL, cornerNotNullBL, cornerNullBR, cornerNotNullBR);
                         cardIndex++;
-                    } else if (false) {
+                    } else if (codex.searchCardWithPosition(GameCard.updatePosition(STR."#\{placingIndex}|\{orderedField.get(cardIndex).getY()}", 0, -1)) != null) {
                         // CASE IF a CARD is right under
+
+                        if (printingRow.charAt(printingRow.length() - 1) == ' ') {
+                        }                        //  toString(orderedField, orderedField.get(cardIndex).getBLCorner(), orderedField.get(cardIndex).getBRCorner(), printingRow, printIndex, cardIndex, cornerNullBL, cornerNotNullBL);
+                        else printingRow.append(intersectionBL[printIndex]);                    // print intersection
+
+                        // if card on the right is not null
+                        //   toString(orderedField, orderedField.get(cardIndex).getBLCorner(), orderedField.get(cardIndex).getBRCorner(), printingRow, printIndex, cardIndex,cornerNullBR, cornerNotNullBR);
+                        // else
+                        // print intersection
+
+                        //cardIndex++; // ?
                     } else printingRow.append(nullNoCard);
                 }
                 printingField.add(printingRow);

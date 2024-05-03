@@ -55,10 +55,10 @@ class CLIApplicationTest {
 
     @Test
     void drawCodexNaturalis() {
-        // NOT WORKINKG
+        // WIP
         System.out.println(game.getPlayers().getFirst().getUsername());
         game.getPlayers().getFirst().getCodex().updateAvailablePositions();
-        CLIApplication.printContent(cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex().getField()));
+        CLIApplication.printContent(cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex()));
     }
 
 
@@ -77,30 +77,37 @@ class CLIApplicationTest {
 
     @Test
     void testToString() {
+        // WIP
     }
 
     @Test
     void toStringObjective() {
+        // WIP
     }
 
     @Test
     void replacerMissionPoints() {
+        // WIP
     }
 
     @Test
     void replacerHelper() {
+        // WIP
     }
 
     @Test
     void drawDrawDecks() {
+        // WIP
     }
 
     @Test
     void drawHandAndObjectives() {
+        // WIP
     }
 
     @Test
     void drawStatisticsBoard() {
+        // WIP
         //  CLIApplication.printContent(CLIApplication.drawStatisticsBoard(game.getHands()));
 
     }
