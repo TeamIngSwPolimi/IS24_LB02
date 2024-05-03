@@ -1,0 +1,121 @@
+package it.polimi.ingsw.server.model;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import it.polimi.ingsw.server.model.Lobby;
+import it.polimi.ingsw.server.exceptions.EmptyLobbyException;
+import it.polimi.ingsw.server.exceptions.NegativeOrNullSizeLobbyException;
+import it.polimi.ingsw.server.exceptions.TooManyPlayerException;
+import it.polimi.ingsw.server.exceptions.TooSpaciousLobbyException;
+import it.polimi.ingsw.server.model.User;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+public class LobbyTest {
+
+    private Lobby lobby;
+    private User master;
+    private User player1;
+    private User player2;
+
+    @BeforeEach
+    public void setUp() {
+        master = new User("master");
+        player1 = new User("testUser1");
+        player2 = new User("testUser2");
+        lobby = new Lobby();
+    }
+
+    @Test
+    public void GetMaster() {
+        lobby.setMaster(master);
+        assertEquals(master, lobby.getMaster());
+    }
+
+    @Test
+    public void GetPlayers() throws TooManyPlayerException, TooSpaciousLobbyException, NegativeOrNullSizeLobbyException {
+        lobby.setLobbySize(3);
+        lobby.addPlayerToLobby(master);
+        lobby.addPlayerToLobby(player1);
+        lobby.addPlayerToLobby(player2);
+        assertEquals(3, lobby.getPlayers().size());
+        //test first user is master
+        assertEquals(master, lobby.getMaster());
+    }
+
+    @Test
+    public void GetNumOfPlayers() throws TooManyPlayerException, TooSpaciousLobbyException, NegativeOrNullSizeLobbyException {
+        assertEquals(0, lobby.getNumOfPlayers());
+        lobby.setLobbySize(2);
+        lobby.addPlayerToLobby(master);
+        lobby.addPlayerToLobby(player1);
+        assertEquals(2, lobby.getNumOfPlayers());
+    }
+
+    @Test
+    public void GetLobbySize() {
+        assertEquals(0, lobby.getLobbySize());
+        try {
+            lobby.setLobbySize(4);
+        } catch (TooSpaciousLobbyException | NegativeOrNullSizeLobbyException e) {
+            fail("Exception not expected: " + e.getMessage());
+        }
+        assertEquals(4, lobby.getLobbySize());
+    }
+
+    @Test
+    public void SetLobbySizeWithInvalidSize() {
+        assertThrows(NegativeOrNullSizeLobbyException.class, () -> lobby.setLobbySize(-3));
+    }
+
+    @Test
+    public void testSetLobbySizeWithTooSpaciousSize() {
+        assertThrows(TooSpaciousLobbyException.class, () -> lobby.setLobbySize(5));
+    }
+
+    @Test
+    public void testAddPlayerToLobby() {
+        try {
+            lobby.setLobbySize(2);
+            lobby.addPlayerToLobby(master);
+            lobby.addPlayerToLobby(player1);
+            assertEquals(2, lobby.getNumOfPlayers());
+        } catch (TooSpaciousLobbyException | NegativeOrNullSizeLobbyException | TooManyPlayerException e) {
+            fail("Exception not expected: " + e.getMessage());
+        }
+    }
+
+    @Test
+    public void AddPlayerToLobbyWithTooManyPlayers() {
+        try {
+            lobby.setLobbySize(1);
+            lobby.addPlayerToLobby(master);
+            assertThrows(TooManyPlayerException.class, () -> lobby.addPlayerToLobby(player1));
+        } catch (TooSpaciousLobbyException | NegativeOrNullSizeLobbyException e) {
+            fail("Exception not expected: " + e.getMessage());
+        } catch (TooManyPlayerException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @Test
+    public void RemovePlayerFromLobby() {
+        try {
+            lobby.setLobbySize(2);
+            lobby.addPlayerToLobby(master);
+            lobby.removePlayerFromLobby(master);
+            assertEquals(0, lobby.getNumOfPlayers());
+        } catch (EmptyLobbyException | TooManyPlayerException e) {
+            fail("Exception not expected: " + e.getMessage());
+        } catch (TooSpaciousLobbyException e) {
+            throw new RuntimeException(e);
+        } catch (NegativeOrNullSizeLobbyException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @Test
+    public void RemovePlayerFromEmptyLobby() {
+        assertThrows(EmptyLobbyException.class, () -> lobby.removePlayerFromLobby(master));
+    }
+}
