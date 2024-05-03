@@ -110,22 +110,22 @@ public class GameController {
     /**
      * Loads a game state from a file.
      *
-     * @param filePath Path to the saved game file.
+     * @param fileName Path to the saved game file.
      */
     // Load Game
-    public void loadGame(String filePath) {
-        deserializeJSON(filePath);
+    public void loadGame(String fileName) {
+        deserializeJSON(fileName);
         turnOnLoadManager();
     } // ------- needs testing
 
-    private void deserializeJSON(String filePath) {
+    private void deserializeJSON(String fileName) {
         Gson gson = new Gson();
         Type gameType = new TypeToken<Game>() {
         }.getType();
         Type intType = new TypeToken<Integer>() {
         }.getType();
 
-        try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
+        try (BufferedReader reader = new BufferedReader(new FileReader(STR."saves/\{fileName}"))) {
             JsonObject jsonData = gson.fromJson(reader, JsonObject.class);
 
             // Deserialize game
@@ -173,13 +173,13 @@ public class GameController {
             SimpleDateFormat dateFormat = new SimpleDateFormat("yyyyMMdd_HHmmss");
             String currentTimeStamp = dateFormat.format(new Date());
 
-            String fileName = STR."game_\{currentTimeStamp}.json";
+            String fileName = STR."gamesave_\{currentTimeStamp}.json";
 
             String filePath = STR."saves/\{fileName}";
 
             serializeJSON(filePath);
         } else {
-            String filePath = "saves/game.json"; // Path to existing file
+            String filePath = "saves/autosave.json"; // Path to existing file
 
             serializeJSON(filePath);
         }
