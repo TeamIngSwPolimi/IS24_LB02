@@ -6,16 +6,12 @@ import javafx.scene.control.Label;
 
 
 /**
- * Controller class for the game creation screen.
+ * Controller class for the waiting room screen.
  * Extends {@link GUIController}, which provides basic functionality for game-related views.
- * This controller handles user interactions and data manipulation specific to the game creation screen.
+ * This controller handles user interactions and data manipulation specific to the waiting room screen.
  */
 public class WaitingRoomController extends GUIController {
 
-    @FXML
-    public Label usernameTag;
-    @FXML
-    public Button createGameButton;
     @FXML
     public Button backButton;
     @FXML
@@ -26,11 +22,18 @@ public class WaitingRoomController extends GUIController {
     public Label playerThreeNameLabel;
     @FXML
     public Label playerFourNameLabel;
-    @FXML
-    public Button startGameButton;
 
+
+    /**
+     * Sets the name text label for the player in the waiting room screen based on the player's number.
+     *
+     * @param numOfPlayer The number representing the player whose label is to be set (1 for player master, 2 for player two, etc.).
+     * @param username     The username of the player to be displayed in the label.
+     */
     public void setTextLabel(int numOfPlayer, String username) {
+
         switch (numOfPlayer) {
+
             case 1:
                 playerMasterNameLabel.setText(username);
                 break;
@@ -44,23 +47,7 @@ public class WaitingRoomController extends GUIController {
                 playerFourNameLabel.setText(username);
                 break;
         }
-    }
 
-    public void setTextLabelPlayerMaster(String username) {
-        playerMasterNameLabel.setText(username);
     }
-
-    public void setTextLabelPlayerTwo(String username) {
-        playerTwoNameLabel.setText(username);
-    }
-
-    public void setTextLabelPlayerThree(String username) {
-        playerThreeNameLabel.setText(username);
-    }
-
-    public void setTextLabelPlayerFour(String username) {
-        playerFourNameLabel.setText(username);
-    }
-
 
 }

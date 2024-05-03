@@ -19,6 +19,11 @@ import org.jetbrains.annotations.NotNull;
 
 import java.io.IOException;
 
+
+/**
+ * General controller class for the different screens.
+ * Extends {@link GUIApplication}, which provides basic functionality for game-related views.
+ */
 public class GUIController extends GUIApplication {
 
     @FXML
@@ -31,15 +36,13 @@ public class GUIController extends GUIApplication {
     public ImageView imageView;
     @FXML
     public Button fullScreenButton;
-
     @FXML
     protected TextField usernameField;
-
     public boolean isFullScreen;
 
 
     /**
-     * Toggles the full-screen mode when the "Full Screen" button is clicked on the start screen.
+     * Toggles the full-screen mode when the "Full Screen" button is clicked on the screen.
      * Also, it listens for the ESC key press to exit full-screen mode.
      *
      * @param event the event that triggers this method, in this case, the click of the "Full Screen" button.
@@ -75,7 +78,7 @@ public class GUIController extends GUIApplication {
 
     /**
      * Method triggered when "< Back" button is clicked
-     * Switches back to the start screen from Game create screen.
+     * Switches back to the previous screen from present screen.
      *
      * @param event the event that triggers this method is the button "< Back"
      * @throws IOException if an I/O exception occurs while loading the StartScreen.fxml file

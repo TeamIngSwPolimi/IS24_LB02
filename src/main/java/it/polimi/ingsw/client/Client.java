@@ -23,7 +23,7 @@ public class Client implements Runnable {
     private static Lobby lobby;
     private static User player;
     private static WaitingRoomController waitingRoomController;
-    private static StartMenuController startMenuController;
+    private static StartScreenController startMenuController;
     private static ConnectionUtil conn;
 
     public Client(@NotNull Socket socket) {
