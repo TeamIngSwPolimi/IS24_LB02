@@ -1,10 +1,13 @@
 package it.polimi.ingsw.server.model;
 
+import com.google.gson.Gson;
 import it.polimi.ingsw.server.exceptions.EmptyLobbyException;
 import it.polimi.ingsw.server.exceptions.NegativeOrNullSizeLobbyException;
 import it.polimi.ingsw.server.exceptions.TooManyPlayerException;
 import it.polimi.ingsw.server.exceptions.TooSpaciousLobbyException;
 
+import java.io.FileReader;
+import java.io.IOException;
 import java.io.Serializable;
 import java.util.ArrayList;
 
@@ -51,6 +54,13 @@ public class Lobby implements Serializable {
             players.remove(player);
         } else {
             throw new EmptyLobbyException("Empty lobby");
+        }
+    }
+
+    public static Lobby deserialize(String filePath) throws IOException {
+        Gson gson = new Gson();
+        try (FileReader reader = new FileReader(filePath)) {
+            return gson.fromJson(reader, Lobby.class);
         }
     }
 

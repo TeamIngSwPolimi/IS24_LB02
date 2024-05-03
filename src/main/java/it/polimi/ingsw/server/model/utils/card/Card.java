@@ -68,16 +68,6 @@ public class Card {
     }
 
     /**
-     * Serializes the card object to a JSON string.
-     *
-     * @return The serialized JSON string.
-     */
-    public String serialize() {// needs GameController save/load testing
-        Gson gson = new Gson();
-        return gson.toJson(this);
-    }
-
-    /**
      * Retrieves the URL of the back image of the card.
      *
      * @return The back image URL.

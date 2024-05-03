@@ -21,7 +21,6 @@ public class CodexNaturalis implements Serializable {
     private Set<String> availablePositions = new LinkedHashSet<>();
     private int[] resources;
     private TerrainCard terrainCard;
-    private Board board;
 
     /**
      * Default constructor for CodexNaturalis.
@@ -97,25 +96,7 @@ public class CodexNaturalis implements Serializable {
      * Updates the public objective points based on the board.
      */
     public void publicObjectivePointsUpdater() {
-        this.objectivePoints = this.getBoard().getObjectives()[0].getMission().getPoints() + this.getBoard().getObjectives()[1].getMission().getPoints();
-    }
-
-    /**
-     * Retrieves the board associated with this CodexNaturalis.
-     *
-     * @return The board.
-     */
-    private Board getBoard() {
-        return this.board;
-    }
-
-    /**
-     * Sets the board for this CodexNaturalis.
-     *
-     * @param board The new board.
-     */
-    public void setBoard(Board board) {
-        this.board = board;
+        this.objectivePoints = Board.getObjectives()[0].getMission().getPoints() + Board.getObjectives()[1].getMission().getPoints();
     }
 
     /**
@@ -189,15 +170,6 @@ public class CodexNaturalis implements Serializable {
         this.secretObjectivePoints = this.secretObjectives.getFirst().getMission().getPoints();
     }
 
-    /**
-     * Serializes the CodexNaturalis object to JSON.
-     *
-     * @return The JSON representation of the CodexNaturalis object.
-     */
-    public String serialize() { // needs GameController save/load testing
-        Gson gson = new Gson();
-        return gson.toJson(this);
-    }
 
     /**
      * Updates the available positions on the board.

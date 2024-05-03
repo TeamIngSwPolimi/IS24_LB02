@@ -21,7 +21,7 @@ import java.lang.reflect.Type;
  * Represents the game board containing various decks of cards.
  */
 public class Board {
-    private final ObjectiveCard[] objectives;
+    private static ObjectiveCard[] objectives;
     protected ArrayList<GameCard> resourceDeck, flippedResources, goldDeck, flippedGolds;
     protected ArrayList<ObjectiveCard> objectiveDeck;
     protected ArrayList<TerrainCard> terrainDeck;
@@ -35,7 +35,7 @@ public class Board {
         this.goldDeck = createGameCardDeck("src/main/resources/json/cards/gold_cards.json");
         this.objectiveDeck = createObjectiveCardDeck();
         this.terrainDeck = createTerrainCardDeck();
-        this.objectives = new ObjectiveCard[2];
+        objectives = new ObjectiveCard[2];
     }
 
     /**
@@ -148,16 +148,6 @@ public class Board {
     }
 
     /**
-     * Serializes the board to a JSON string.
-     *
-     * @return The serialized JSON string.
-     */
-    public String serialize() {     // needs GameController save/load testing
-        Gson gson = new Gson();
-        return gson.toJson(this);
-    }
-
-    /**
      * Shuffles a deck of cards.
      *
      * @param deck The deck to shuffle.
@@ -233,7 +223,7 @@ public class Board {
      * @return The objective cards.
      */
     public ObjectiveCard[] getObjectiveCards() {
-        return this.objectives;
+        return objectives;
     }
 
     /**
@@ -242,8 +232,8 @@ public class Board {
      * @param objectiveCards The objectives to set.
      */
     public void setObjectiveCards(ObjectiveCard @NotNull [] objectiveCards) {
-        this.objectives[0] = objectiveCards[0];
-        this.objectives[1] = objectiveCards[1];
+        objectives[0] = objectiveCards[0];
+        objectives[1] = objectiveCards[1];
     }
 
     /**
@@ -264,8 +254,8 @@ public class Board {
      *
      * @return The objectives array.
      */
-    public ObjectiveCard[] getObjectives() {
-        return this.objectives;
+    public static ObjectiveCard[] getObjectives() {
+        return objectives;
     }
 
     /**

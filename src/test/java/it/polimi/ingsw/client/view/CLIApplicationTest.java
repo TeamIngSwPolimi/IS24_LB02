@@ -74,27 +74,6 @@ class CLIApplicationTest {
             System.out.println(card.getPosition());
     }
 
-
-    @Test
-    void testToString() {
-        // WIP
-    }
-
-    @Test
-    void toStringObjective() {
-        // WIP
-    }
-
-    @Test
-    void replacerMissionPoints() {
-        // WIP
-    }
-
-    @Test
-    void replacerHelper() {
-        // WIP
-    }
-
     @Test
     void drawDrawDecks() {
         // WIP
@@ -109,7 +88,6 @@ class CLIApplicationTest {
     void drawStatisticsBoard() {
         // WIP
         //  CLIApplication.printContent(CLIApplication.drawStatisticsBoard(game.getHands()));
-
     }
 
     @Test

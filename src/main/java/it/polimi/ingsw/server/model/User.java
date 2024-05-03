@@ -198,16 +198,6 @@ public class User implements Serializable {
     }
 
     /**
-     * Serializes the User object to JSON format.
-     *
-     * @return The serialized User object as a JSON string.
-     */
-    public String serialize() { // needs GameController save/load testing
-        Gson gson = new Gson();
-        return gson.toJson(this);
-    }
-
-    /**
      * Retrieves the codex (board) associated with the user.
      *
      * @return The user's codex.

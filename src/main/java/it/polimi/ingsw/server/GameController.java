@@ -2,11 +2,11 @@ package it.polimi.ingsw.server;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import com.google.gson.JsonObject;
 import com.google.gson.reflect.TypeToken;
 import it.polimi.ingsw.server.model.Game;
 import it.polimi.ingsw.server.model.Lobby;
 import it.polimi.ingsw.server.model.User;
-import it.polimi.ingsw.server.model.utils.Board;
 import org.jetbrains.annotations.NotNull;
 import it.polimi.ingsw.server.model.utils.card.GameCard;
 import it.polimi.ingsw.server.model.utils.card.ObjectiveCard;
@@ -26,13 +26,13 @@ import java.util.*;
 @SuppressWarnings("SpellCheckingInspection")
 public class GameController {
     private Game game;
-    private User currentPlayer;
+    private int currentPlayer;
     private boolean endToken;
 
 
     public GameController(Lobby lobby) {
         this.game = new Game(lobby);
-        this.getGame().getLobby().setPlayers(this.game.randomPlayers());
+        this.game.getLobby().setPlayers(this.game.randomPlayers());
         endToken = false;
     }
 
@@ -43,11 +43,12 @@ public class GameController {
      * @param deck Deck to draw from.
      */
     // Draw a card
-    public void drawCard(@NotNull GameCard card, @NotNull ArrayList<GameCard> deck) { // There will be GameController.get for the deck in the caller
+    public void drawCard(@NotNull GameCard card, @NotNull ArrayList<GameCard> deck) {
+        // There will be GameController.get for the deck in the caller
         //// IF you draw from one of the flipped cards => the Board draws one from the deck it flips it and places it on the same spot
         if (card.getFlipped()) {
             card.flip();
-            currentPlayer.drawCard(card);
+            this.game.getLobby().getPlayers().get(currentPlayer).drawCard(card);
             deck.remove(card);
             if (Objects.equals(card.getType(), 'g')) {
                 GameCard newFlippedCard = this.game.getBoard().getGoldDeck().getFirst();
@@ -59,7 +60,7 @@ public class GameController {
                 this.game.getBoard().removeFirstResource();
             }
         } else {
-            currentPlayer.drawCard(deck);
+            this.game.getLobby().getPlayers().get(currentPlayer).drawCard(deck);
             deck.removeFirst();
         }
         saveGame(false);
@@ -102,7 +103,7 @@ public class GameController {
         card.flip();
         if (!(card instanceof TerrainCard)) {
             if (card.getFlipped()) card.setCanBePlaced(true);
-            else this.currentPlayer.checkCardRequirements(card);
+            else this.game.getLobby().getPlayers().get(currentPlayer).checkCardRequirements(card);
         }
     }
 
@@ -119,53 +120,32 @@ public class GameController {
 
     private void deserializeJSON(String filePath) {
         Gson gson = new Gson();
-        Type listType = new TypeToken<ArrayList<GameCard>>() {
+        Type gameType = new TypeToken<Game>() {
         }.getType();
-        Type userType = new TypeToken<ArrayList<User>>() {
+        Type intType = new TypeToken<Integer>() {
         }.getType();
 
         try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
+            JsonObject jsonData = gson.fromJson(reader, JsonObject.class);
+
             // Deserialize game
-            game = gson.fromJson(reader.readLine(), Game.class);
-
-            // Deserialize resourceDeck
-            this.game.getBoard().setResourceDeck(gson.fromJson(reader.readLine(), listType));
-
-            // Deserialize goldDeck
-            this.game.getBoard().setGoldDeck(gson.fromJson(reader.readLine(), listType));
-
-            // Deserialize flipped cards
-            String flippedCardsJson = reader.readLine();
-            List<GameCard> flippedCards = gson.fromJson(flippedCardsJson, listType);
-            game.getBoard().setFlippedResourceCards(new ArrayList<>(flippedCards.subList(0, 2)));
-            game.getBoard().setFlippedGoldCards(new ArrayList<>(flippedCards.subList(2, 4)));
-
-            // Deserialize Board
-            String boardJson = reader.readLine();
-            game.setBoard(gson.fromJson(boardJson, Board.class));
-
-            // Deserialize objectiveCards
-            String objectiveCardsJson = reader.readLine();
-            game.getBoard().setObjectiveCards(gson.fromJson(objectiveCardsJson, listType));
-
-            // Deserialize playerOrder
-            String orderedPlayersJson = reader.readLine();
-            this.game.getLobby().setPlayers(gson.fromJson(orderedPlayersJson, userType));
+            game = gson.fromJson(jsonData.get("game"), gameType);
 
             // Deserialize currentPlayer
-            String currentPlayerJson = reader.readLine();
-            currentPlayer = gson.fromJson(currentPlayerJson, User.class);
-        } catch (IOException e) {
+            Integer currentPlayerValue = gson.fromJson(jsonData.get("currentPlayer"), intType);
+            currentPlayer = Objects.requireNonNullElse(currentPlayerValue, 0);
+        } catch (IOException | NullPointerException e) {
             e.printStackTrace();
         }
-    } // ------- needs testing
+    }
+
 
     /**
      * Manages turns during game loading.
      */
     private void turnOnLoadManager() {
-        if (this.currentPlayer.getTurnStartToken()) return;
-        if (this.currentPlayer.getTurnToken()) startTurn();
+        if (this.game.getLobby().getPlayers().get(currentPlayer).getTurnStartToken()) return;
+        if (this.game.getLobby().getPlayers().get(currentPlayer).getTurnToken()) startTurn();
     }
 
     /**
@@ -174,13 +154,13 @@ public class GameController {
     // Start Turn
     private void startTurn() {
         // Check your hand to see if you can place each card
-        this.currentPlayer.checkHandRequirements();
+        this.game.getLobby().getPlayers().get(currentPlayer).checkHandRequirements();
 
         // Check your CodexNaturalis to see all the available spaces
-        this.currentPlayer.getCodex().updateAvailablePositions();
+        this.game.getLobby().getPlayers().get(currentPlayer).getCodex().updateAvailablePositions();
 
         // Turn started
-        this.currentPlayer.setStartTurnToken(true);
+        this.game.getLobby().getPlayers().get(currentPlayer).setStartTurnToken(true);
         saveGame(false);
     }
 
@@ -195,11 +175,11 @@ public class GameController {
 
             String fileName = STR."game_\{currentTimeStamp}.json";
 
-            String filePath = STR."src/main/resources/json/saves\{fileName}";
+            String filePath = STR."saves/\{fileName}";
 
             serializeJSON(filePath);
         } else {
-            String filePath = "src/main/resources/json/saves/game.json"; // Path to existing file
+            String filePath = "saves/game.json"; // Path to existing file
 
             serializeJSON(filePath);
         }
@@ -211,44 +191,21 @@ public class GameController {
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath, false))) {
             // Pass false to FileWriter to overwrite existing file
 
+            JsonObject jsonData = new JsonObject();
+
             // Serialize game
-            writer.write(gson.toJson(game));
-            writer.newLine();
-
-            // Serialize resourceDeck
-            writer.write(gson.toJson(this.game.getBoard().getResourceDeck()));
-            writer.newLine();
-
-            // Serialize goldDeck
-            writer.write(gson.toJson(this.game.getBoard().getGoldDeck()));
-            writer.newLine();
-
-            // Serialize flipped cards
-            List<GameCard> flippedCards = new ArrayList<>();
-            flippedCards.addAll(game.getBoard().getFlippedResourceCards());
-            flippedCards.addAll(game.getBoard().getFlippedGoldCards());
-            writer.write(gson.toJson(flippedCards));
-            writer.newLine();
-
-            // Serialize Board
-            writer.write(gson.toJson(game.getBoard()));
-            writer.newLine();
-
-            // Serialize objectiveCards
-            writer.write(gson.toJson(game.getBoard().getObjectiveCards()));
-            writer.newLine();
-
-            // Serialize playerOrder
-            writer.write(gson.toJson(this.game.getLobby().getPlayers()));
-            writer.newLine();
+            jsonData.add("game", gson.toJsonTree(game));
 
             // Serialize currentPlayer
-            writer.write(gson.toJson(currentPlayer));
-            writer.newLine();
+            jsonData.addProperty("currentPlayer", currentPlayer);
+
+            // Write JSON data to file
+            writer.write(gson.toJson(jsonData));
         } catch (IOException e) {
             e.printStackTrace();
         }
     }
+
 
     /**
      * Starts a new game.
@@ -292,8 +249,8 @@ public class GameController {
         }
 
         // First player gets set
-        this.currentPlayer = this.game.getLobby().getPlayers().getFirst();
-        this.currentPlayer.setTurnToken(true);
+        currentPlayer = 0;
+        this.game.getLobby().getPlayers().get(currentPlayer).setTurnToken(true);
 
         // START -> NORMAL TURNs
         startTurn();
@@ -310,26 +267,26 @@ public class GameController {
     public void placeCard(@NotNull GameCard card, String position, int corner) {
         card.setFlip(true);
 
-        if (this.currentPlayer.getCodex().getAvailablePositions().contains(position))
-            this.currentPlayer.placeCard(card, position);
+        if (this.game.getLobby().getPlayers().get(currentPlayer).getCodex().getAvailablePositions().contains(position))
+            this.game.getLobby().getPlayers().get(currentPlayer).placeCard(card, position);
         else throw new RuntimeException(STR."Position is not available: \{position}");
 
-        currentPlayer.getCodex().resourcesUpdater();
+        this.game.getLobby().getPlayers().get(currentPlayer).getCodex().resourcesUpdater();
         switch (card.getMission().getId().charAt(0)) {
             case 's': {
-                currentPlayer.setScore(currentPlayer.getScore() + card.getMission().getPoints());
+                this.game.getLobby().getPlayers().get(currentPlayer).setScore(this.game.getLobby().getPlayers().get(currentPlayer).getScore() + card.getMission().getPoints());
                 break;
             }
             case 'o': {
-                currentPlayer.setScore(currentPlayer.getScore() + ((ObjectMission) card.getMission()).getPoints(this.currentPlayer.getCodex()));
+                this.game.getLobby().getPlayers().get(currentPlayer).setScore(this.game.getLobby().getPlayers().get(currentPlayer).getScore() + ((ObjectMission) card.getMission()).getPoints(this.game.getLobby().getPlayers().get(currentPlayer).getCodex()));
                 break;
             }
             case 'p': {
-                currentPlayer.setScore(currentPlayer.getScore() + ((SimplePositionMission) card.getMission()).getPoints(this.currentPlayer.getCodex(), position));
+                this.game.getLobby().getPlayers().get(currentPlayer).setScore(this.game.getLobby().getPlayers().get(currentPlayer).getScore() + ((SimplePositionMission) card.getMission()).getPoints(this.game.getLobby().getPlayers().get(currentPlayer).getCodex(), position));
                 break;
             }
             case 'h': {
-                currentPlayer.setScore(currentPlayer.getScore() + ((HardPositionMission) card.getMission()).getPoints(this.currentPlayer.getCodex()));
+                this.game.getLobby().getPlayers().get(currentPlayer).setScore(this.game.getLobby().getPlayers().get(currentPlayer).getScore() + ((HardPositionMission) card.getMission()).getPoints(this.game.getLobby().getPlayers().get(currentPlayer).getCodex()));
                 break;
             }
         }
@@ -359,34 +316,26 @@ public class GameController {
      * Manages turns during the game.
      */
     private void turnManager() {
-        this.currentPlayer.setStartTurnToken(false);
-        this.currentPlayer.setTurnToken(false);
+        this.game.getLobby().getPlayers().get(currentPlayer).setStartTurnToken(false);
+        this.game.getLobby().getPlayers().get(currentPlayer).setTurnToken(false);
 
         //// IF player is the last player AND THE GAME IS ENDING -> END GAME
-        if (this.endToken && this.game.isEnding() && this.currentPlayer == this.game.getLobby().getPlayers().getLast())
+        if (this.endToken && this.game.isEnding() && currentPlayer == this.game.getLobby().getPlayers().size() - 1)
             endGame();
 
-        //// IF score >= 20 START && this.currentPlayer == this.orderedPlayers.getLast() -> END GAME TURNs
-        if (this.currentPlayer.getScore() >= 20) this.endToken = true;
+        //// IF score >= 20 START && this.game.getLobby().getPlayers().get(currentPlayer) == this.orderedPlayers.getLast() -> END GAME TURNs
+        if (this.game.getLobby().getPlayers().get(currentPlayer).getScore() >= 20) this.endToken = true;
 
-        if (this.endToken && this.currentPlayer == this.game.getLobby().getPlayers().getLast())
+        if (this.endToken && currentPlayer == this.game.getLobby().getPlayers().size() - 1)
             this.game.setIsEnding(true); // THIS DISABLES THE ABILITY TO DRAW AND ENDS THE ROUND AFTER PLACING A CARD
 
-        if (this.currentPlayer == this.game.getLobby().getPlayers().getLast())
-            this.currentPlayer = this.game.getLobby().getPlayers().getFirst();
-        else {
-            ListIterator<User> iterator = this.game.getLobby().getPlayers().listIterator();
-            while (iterator.hasNext()) if (iterator.next() == this.currentPlayer) {
-                this.currentPlayer = iterator.next();
-                break;
-            }
-            saveGame(false);
-            startTurn();
-        }
+        if (currentPlayer == this.game.getLobby().getPlayers().size() - 1)
+            currentPlayer = 0;
+        else currentPlayer++;
     }
 
     public User getCurrentPlayer() {
-        return this.currentPlayer;
+        return this.game.getLobby().getPlayers().get(currentPlayer);
     }
 
     public Game getGame() {

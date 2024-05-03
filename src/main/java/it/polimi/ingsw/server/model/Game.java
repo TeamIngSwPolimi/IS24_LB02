@@ -21,8 +21,6 @@ public class Game implements Serializable {
         this.isEnding = false;
         this.lobby = lobby;
         this.board = new Board();
-        for (User player : this.lobby.getPlayers())
-            player.getCodex().setBoard(this.board);
     }
 
     /**
@@ -66,16 +64,6 @@ public class Game implements Serializable {
             order.add(i, this.lobby.getPlayers().get(position));
         }
         return order;
-    }
-
-    /**
-     * Serializes the game object to JSON.
-     *
-     * @return The JSON representation of the game.
-     */
-    public String serialize() { // needs GameController save/load testing
-        Gson gson = new Gson();
-        return gson.toJson(this);
     }
 
     /**

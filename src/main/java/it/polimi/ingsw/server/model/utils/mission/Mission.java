@@ -31,16 +31,6 @@ public class Mission {
     }
 
     /**
-     * Serializes the Mission object to a JSON string.
-     *
-     * @return The serialized JSON string representation of the Mission object.
-     */
-    public String serialize() {
-        Gson gson = new Gson();
-        return gson.toJson(this);
-    }
-
-    /**
      * Retrieves the number of butterflies required.
      *
      * @return The number of butterflies required.
