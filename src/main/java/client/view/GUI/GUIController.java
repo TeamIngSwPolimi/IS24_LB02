@@ -1,6 +1,5 @@
 package client.view.GUI;
 
-import client.Client;
 import javafx.animation.FadeTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -9,22 +8,17 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
-import javafx.scene.control.ChoiceBox;
-import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 import javafx.util.Duration;
-import server.model.Lobby;
 import server.exceptions.EmptyLobbyException;
-import server.model.User;
 
 import java.io.IOException;
-import java.util.List;
 
-public class GameViewController extends GUIApplication {
+public class GUIController extends GUIApplication {
 
     @FXML
     public Stage stage;
@@ -35,78 +29,14 @@ public class GameViewController extends GUIApplication {
     @FXML
     public ImageView imageView;
     @FXML
-    public Label playerMaster;
-    @FXML
-    public Label playerTwo;
-    @FXML
-    public Label playerThree;
-    @FXML
-    public Label playerFour;
-    @FXML
     public Button fullScreenButton;
+
     @FXML
-    public Button playGameButton;
-    @FXML
-    public TextField usernameField;
-    @FXML
-    public Label usernameWarning;
-    @FXML
-    public ChoiceBox<String> numberOfPlayers;
+    protected TextField usernameField;
 
     public boolean isFullScreen;
 
-    private final String[] numOfPlayers = new String[]{"2", "3", "4"};
 
-    @FXML
-    public Button startGameButton;
-
-
-    /**
-     * Sets the "Play game" button to DISABLED in the start screen, if username:
-     * - is empty;
-     * - contains at least 3 characters;
-     * - contains more than 12 characters;
-     * - contains characters such as -> "*" "/" "(" ")" " ".
-     */
-
-    @FXML
-    public void initialize() {
-
-        if (numberOfPlayers != null) {
-            numberOfPlayers.getItems().addAll(numOfPlayers);
-        }
-
-        playGameButton.setDisable(true);
-        usernameWarning.setVisible(false);
-
-        usernameField.textProperty().addListener((_, oldValue, newValue) -> {
-            if (newValue.length() > 12) {
-                usernameField.setText(oldValue);
-                usernameWarning.setVisible(true);
-            } else {
-                boolean isValid = newValue.matches("^[a-zA-Z0-9_-]{3,12}$");
-                playGameButton.setDisable(newValue.isEmpty() || !isValid);
-                usernameWarning.setVisible(!isValid);
-            }
-        });
-    }
-
-    @FXML
-    public void setTextLabelPlayerMaster(String username) {
-        playerMaster.setText(username);
-    }
-
-    public void setTextLabelPlayerTwo(String username) {
-        playerTwo.setText(username);
-    }
-
-    public void setTextLabelPlayerThree(String username) {
-        playerThree.setText(username);
-    }
-
-    public void setTextLabelPlayerFour(String username) {
-        playerFour.setText(username);
-    }
 
     /**
      * Toggles the full-screen mode when the "Full Screen" button is clicked on the start screen.
@@ -156,7 +86,7 @@ public class GameViewController extends GUIApplication {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/WaitingRoomScreen.fxml"));
         Parent root = loader.load();
 
-        GameViewController gameViewController = loader.getController();
+        GUIController gameViewController = loader.getController();
         gameViewController.setFullScreenButtonText(fullScreenButton.getText());
 
         stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
@@ -182,7 +112,6 @@ public class GameViewController extends GUIApplication {
 
     }
 
-
     /**
      * Method triggered when "< Back" button is clicked
      * Switches back to the start screen from Game create screen.
@@ -191,12 +120,11 @@ public class GameViewController extends GUIApplication {
      * @throws IOException if an I/O exception occurs while loading the StartScreen.fxml file
      */
     public void switchBackToStartScreen(ActionEvent event) throws IOException, EmptyLobbyException {
-        System.out.println(lobby);
 
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/StartScreen.fxml"));
         Parent root = loader.load();
 
-        GameViewController gameViewController = loader.getController();
+        GUIController gameViewController = loader.getController();
         gameViewController.setFullScreenButtonText(fullScreenButton.getText());
 
         stage = (Stage) ((Node) event.getSource()).getScene().getWindow();

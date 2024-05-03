@@ -4,7 +4,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 
-public class MainGameController extends GameViewController{
+public class MainGameController extends GUIController {
 
     @FXML
     public Button closeGameButton;

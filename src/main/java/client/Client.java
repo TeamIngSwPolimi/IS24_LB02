@@ -21,11 +21,13 @@ public class Client implements Runnable
     private boolean ping;
     private boolean disconnection;
     private static Lobby lobby;
-    private static User player = new User();
-    private static final GameCreateController gameViewController = new GameCreateController();
+    private static User player;
+    private static WaitingRoomController waitingRoomController;
     private static ConnectionUtil conn;
 
     public Client(Socket socket) {
+        waitingRoomController = new WaitingRoomController();
+        player = new User();
         this.socket = socket;
         try {
             out = new PrintWriter(socket.getOutputStream());
@@ -103,20 +105,24 @@ public class Client implements Runnable
                         System.out.println("lobby startata");
                     break;
                 case "GOTOWAITINGROOM":
-                    /*switch(lobby.getNumOfPlayers()) {
+                    switch(lobby.getNumOfPlayers()) {
                         case 1:
-                            gameViewController.setTextLabelPlayerMaster(player.getUsername());
+                            waitingRoomController.setTextLabelPlayerMaster(player.getUsername());
+                            //System.out.println("modifica label master");
                             break;
                         case 2:
-                            gameViewController.setTextLabelPlayerTwo(player.getUsername());
+                            //waitingRoomController.setTextLabelPlayerTwo(player.getUsername());
+                            System.out.println("modifica label player 2");
                             break;
                         case 3:
-                            gameViewController.setTextLabelPlayerThree(player.getUsername());
+                            //waitingRoomController.setTextLabelPlayerThree(player.getUsername());
+                            System.out.println("modifica label player 3");
                             break;
                         case 4:
-                            gameViewController.setTextLabelPlayerFour(player.getUsername());
+                            //waitingRoomController.setTextLabelPlayerFour(player.getUsername());
+                            System.out.println("modifica label player 4");
                             break;
-                    }*/
+                    }
                     break;
                 case "CLOSE":
                     disconnection = true;
@@ -135,10 +141,10 @@ public class Client implements Runnable
     {
         conn = new ConnectionUtil();
         Client client;
-        player.setMaster(false);
         try {
             Socket socket = new Socket(conn.host, conn.port);
             client = new Client(socket);
+            player.setMaster(false);
             Thread thread = new Thread(client);
             thread.start();
         } catch(IOException e) {
@@ -147,7 +153,7 @@ public class Client implements Runnable
 
         if(Objects.equals(mode, "GUI")) {
             GUIApplication.setClient(client);
-            GUIApplication.setGameCreateController(gameViewController);
+            GUIApplication.setGameViewController(waitingRoomController);
             GUIApplication.main(args);
         } else {
             CLIApplication.launch();

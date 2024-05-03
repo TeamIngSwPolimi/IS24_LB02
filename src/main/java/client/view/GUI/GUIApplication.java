@@ -14,7 +14,7 @@ import java.util.Objects;
 
 public class GUIApplication extends Application {
     protected static Client client;
-    private static GameCreateController gameCreateController;
+    private static WaitingRoomController waitingRoomController;
     protected static Lobby lobby;
     protected static User player;
     protected static boolean gameAlreadyExist;
@@ -53,15 +53,15 @@ public class GUIApplication extends Application {
         gameAlreadyExist = gameAlreadyExistsParam;
     }
 
-    public static GameCreateController getGameCreateController() {
-        return gameCreateController;
+    public static WaitingRoomController getGameViewController() {
+        return waitingRoomController;
     }
 
     /**
      * Set the controller associated to the create game menu
      */
-    public static void setGameCreateController(GameCreateController controllerParam) {
-        gameCreateController = controllerParam;
+    public static void setGameViewController(WaitingRoomController controllerParam) {
+        waitingRoomController = controllerParam;
     }
 
     public static Lobby getLobby() {
