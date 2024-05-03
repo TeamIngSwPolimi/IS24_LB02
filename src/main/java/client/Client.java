@@ -23,6 +23,7 @@ public class Client implements Runnable
     private static Lobby lobby;
     private static User player;
     private static WaitingRoomController waitingRoomController;
+    private static StartMenuController startMenuController;
     private static ConnectionUtil conn;
 
     public Client(Socket socket) {
@@ -71,7 +72,6 @@ public class Client implements Runnable
                 case "RESPONSELOBBYEMPTY":
                     try {
                         boolean gameAlreadyExists = (boolean)in.readObject();
-                        System.out.println(gameAlreadyExists);
                         GUIApplication.setGameAlreadyExist(gameAlreadyExists);
                     } catch (IOException | ClassNotFoundException e) {
                         throw new RuntimeException(e);
@@ -81,7 +81,6 @@ public class Client implements Runnable
                     try {
                         lobby = (Lobby) in.readObject();
                         GUIApplication.setLobby(lobby);
-                        System.out.println(GUIApplication.getLobby().getNumOfPlayers());
                     } catch (IOException | ClassNotFoundException e) {
                         throw new RuntimeException(e);
                     }
@@ -105,11 +104,8 @@ public class Client implements Runnable
                         System.out.println("lobby startata");
                     break;
                 case "GOTOWAITINGROOM":
+                    assert player != null;
                     switch(lobby.getNumOfPlayers()) {
-                        case 1:
-                            waitingRoomController.setTextLabelPlayerMaster(player.getUsername());
-                            //System.out.println("modifica label master");
-                            break;
                         case 2:
                             //waitingRoomController.setTextLabelPlayerTwo(player.getUsername());
                             System.out.println("modifica label player 2");
@@ -153,7 +149,8 @@ public class Client implements Runnable
 
         if(Objects.equals(mode, "GUI")) {
             GUIApplication.setClient(client);
-            GUIApplication.setGameViewController(waitingRoomController);
+            GUIApplication.setWaitingRoomController(waitingRoomController);
+            GUIApplication.setStartMenuController(startMenuController);
             GUIApplication.main(args);
         } else {
             CLIApplication.launch();

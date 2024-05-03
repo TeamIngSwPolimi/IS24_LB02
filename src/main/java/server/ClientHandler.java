@@ -59,6 +59,12 @@ public class ClientHandler implements Runnable {
             switch(request) {
                 case "CONNECTION":
                     new Thread(this::ping).start();
+                    try {
+                        sendObject("UPDATELOBBY");
+                        sendObject(lobby);
+                    } catch (IOException e) {
+                        throw new RuntimeException(e);
+                    }
                     break;
                 case "PONG":
                     pong=true;

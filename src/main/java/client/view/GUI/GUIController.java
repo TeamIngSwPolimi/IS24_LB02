@@ -73,44 +73,6 @@ public class GUIController extends GUIApplication {
     }
 
 
-    /**
-     * Method that if you're not the creator of the game:
-     * Switches the start screen to the waiting room screen when triggered the button "Play game".
-     *
-     * @throws IOException if an I/O exception occurs while loading the WaitingScreen.fxml file
-     */
-    public void switchToWaitingRoomScreen (ActionEvent event) throws IOException {
-
-        String username = usernameField.getText();
-
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/WaitingRoomScreen.fxml"));
-        Parent root = loader.load();
-
-        GUIController gameViewController = loader.getController();
-        gameViewController.setFullScreenButtonText(fullScreenButton.getText());
-
-        stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-
-        boolean isFullScreenBefore = stage.isFullScreen();
-
-        scene = new Scene(root);
-
-        FadeTransition effect = new FadeTransition(Duration.millis(700), root);
-        effect.setFromValue(0.0);
-        effect.setToValue(1.5);
-        effect.play();
-
-        stage.setScene(scene);
-        stage.setMinHeight(574);
-        stage.setMinWidth(1040);
-        stage.show();
-
-        stage.setFullScreen(isFullScreenBefore);
-
-        client.sendMessage("JOINLOBBY");
-        client.sendMessage(username);
-
-    }
 
     /**
      * Method triggered when "< Back" button is clicked

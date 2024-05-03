@@ -19,50 +19,48 @@ public class WaitingRoomController extends GUIController {
     @FXML
     public Button backButton;
     @FXML
-    public Label playerMaster;
+    public Label playerMasterNameLabel;
     @FXML
-    public Label playerTwo;
+    public Label playerTwoNameLabel;
     @FXML
-    public Label playerThree;
+    public Label playerThreeNameLabel;
     @FXML
-    public Label playerFour;
+    public Label playerFourNameLabel;
     @FXML
     public Button startGameButton;
 
-    @FXML
-    public void initialize() {
-        System.out.println(playerMaster);
+    public void setTextLabel(int numOfPlayer, String username) {
+        switch(numOfPlayer) {
+            case 1:
+                playerMasterNameLabel.setText(username);
+                break;
+            case 2:
+                playerTwoNameLabel.setText(username);
+                break;
+            case 3:
+                playerThreeNameLabel.setText(username);
+                break;
+            case 4:
+                playerFourNameLabel.setText(username);
+                break;
+        }
     }
-
-
     public void setTextLabelPlayerMaster(String username) {
-        playerMaster.setText(username);
+        playerMasterNameLabel.setText(username);
     }
 
     public void setTextLabelPlayerTwo(String username) {
-        playerTwo.setText(username);
+        playerTwoNameLabel.setText(username);
     }
 
     public void setTextLabelPlayerThree(String username) {
-        playerThree.setText(username);
+        playerThreeNameLabel.setText(username);
     }
 
     public void setTextLabelPlayerFour(String username) {
-        playerFour.setText(username);
+        playerFourNameLabel.setText(username);
     }
 
-
-
-
-    /**
-     * Displays the username on the screen in uppercase.
-     *
-     * @param username the username to be displayed
-     */
-    @FXML
-    public void displayUsername(String username){
-        usernameTag.setText(STR."Username: \{username}");
-    }
 
 
 }
