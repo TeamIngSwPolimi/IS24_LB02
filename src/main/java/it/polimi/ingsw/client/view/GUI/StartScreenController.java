@@ -17,23 +17,27 @@ import org.jetbrains.annotations.NotNull;
 
 import java.io.IOException;
 
-public class StartMenuController extends GUIController {
+/**
+ * Controller class for the start screen.
+ * Extends {@link GUIController}, which provides basic functionality for game-related views.
+ * This controller handles user interactions and data manipulation specific to the start screen.
+ */
+public class StartScreenController extends GUIController {
     @FXML
     public ChoiceBox<String> numberOfPlayers;
     @FXML
     public Button playGameButton;
     @FXML
     public Label usernameWarning;
-
     private final String[] numOfPlayers = new String[]{"2", "3", "4"};
 
 
     /**
      * Sets the "Play game" button to DISABLED in the start screen, if username:
      * - is empty;
-     * - contains at least 3 characters;
+     * - contains less than 3 characters;
      * - contains more than 12 characters;
-     * - contains characters such as -> "*" "/" "(" ")" " ".
+     * - contains non-alphanumeric characters (only characters from A-Z, a-z, and 0-9 are accepted).
      */
     @FXML
     public void initialize() {
@@ -60,9 +64,9 @@ public class StartMenuController extends GUIController {
         });
     }
 
+
     /**
-     * Method that if you're not the creator of the game:
-     * Switches the start screen to the waiting room screen when triggered the button "Play game".
+     * Method that switches the start screen to the waiting room screen when triggered the button "Play game".
      *
      * @throws IOException if an I/O exception occurs while loading the WaitingScreen.fxml file
      */
@@ -101,19 +105,35 @@ public class StartMenuController extends GUIController {
 
     }
 
+
+    /**
+     * Method that sets the text labels of players' name in the waiting room screen based on the number of players in the lobby.
+     *
+     * @param loader   The FXMLLoader used to load the WaitingRoomController.
+     * @param username The chosen username of the player to be added to the waiting room.
+     */
     public void setWaitingRoomLabelText(@NotNull FXMLLoader loader, String username) {
+
         WaitingRoomController waitingRoomController = loader.getController();
+
         if (lobby.getNumOfPlayers() == 0) {
+
             waitingRoomController.setTextLabel(1, STR."PLAYER 1: \{username}");
+
         } else {
+
             System.out.println("else");
             int cont = 1;
+
             for (User player : lobby.getPlayers()) {
                 System.out.println("dentro");
                 waitingRoomController.setTextLabel(cont, STR."PLAYER \{cont}: \{player.getUsername()}");
                 cont++;
             }
+
             waitingRoomController.setTextLabel(cont, STR."PLAYER \{cont}: \{username}");
         }
+
     }
+
 }
