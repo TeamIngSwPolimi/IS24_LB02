@@ -42,12 +42,12 @@ class CLIApplicationTest {
         scores = new ArrayList<>();
         Lobby lobby = new Lobby(players, user1, 4);
         game = new Game(lobby);
+        TerrainCard t = game.getBoard().getTerrainDeck().get(3);
+        t.flip();
         user1.getCodex().setTerrain(game.getBoard().getTerrainDeck().getFirst());
         user1.getCodex().placeCard(game.getBoard().getGoldDeck().get(38), "#1|-1");
         user1.getCodex().placeCard(game.getBoard().getGoldDeck().get(11), "#-1|1");
         user1.getCodex().placeCard(game.getBoard().getGoldDeck().get(39), "#-1|-1");
-        TerrainCard t = game.getBoard().getTerrainDeck().get(3);
-        t.flip();
         // System.out.println(t.getFlipped());
         user1.getCodex().placeCard(t, "#1|1");
         cli = new CLIApplication();
@@ -95,7 +95,7 @@ class CLIApplicationTest {
         // OK
         usernames.add(user1.getUsername());
         usernames.add(user1.getUsername());
-        //usernames.add(user1.getUsername());
+        // usernames.add(user1.getUsername());
         // usernames.add(user1.getUsername());
         CLIApplication.printContent(CLIApplication.lobby(4, usernames));
     }
