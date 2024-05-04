@@ -67,7 +67,7 @@ public class WaitingRoomController extends GUIController {
      */
     public void setWaitingRoomLabelText() {
         for (int i=0; i< lobby.getNumOfPlayers(); i++)
-            setTextLabel(i+1, "PLAYER " + i + ": " + lobby.getPlayers().get(i).getUsername());
+            setTextLabel(i+1, "PLAYER " + (i+1) + ": " + lobby.getPlayers().get(i).getUsername());
         for (int i=lobby.getNumOfPlayers(); i< 4-lobby.getNumOfPlayers(); i++)
             setTextLabel(i+1, "PLAYER " + i + ": NAME");
 
