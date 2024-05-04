@@ -17,8 +17,6 @@ import java.util.Objects;
 
 public class GUIApplication extends Application {
     protected static Client client;
-    private static WaitingRoomController waitingRoomController;
-    private static StartScreenController startScreenController;
     protected static Lobby lobby;
     protected static User player;
     protected static boolean gameAlreadyExist;
@@ -26,8 +24,6 @@ public class GUIApplication extends Application {
     @Override
     public void start(@NotNull Stage stage) {
         try {
-            startScreenController = new StartScreenController();
-            waitingRoomController = new WaitingRoomController();
             if(lobby.getLobbySize() == 0) {
                 try {
                     lobby.setLobbySize(1);
@@ -66,25 +62,6 @@ public class GUIApplication extends Application {
 
     public static void setGameAlreadyExist(boolean gameAlreadyExistsParam) {
         gameAlreadyExist = gameAlreadyExistsParam;
-    }
-
-    public static WaitingRoomController getWaitingRoomController() {
-        return waitingRoomController;
-    }
-
-    /**
-     * Set the controller associated to the create game menu
-     */
-    public static void setWaitingRoomController(WaitingRoomController controllerParam) {
-        waitingRoomController = controllerParam;
-    }
-
-    public static StartScreenController getStartScreenController() {
-        return startScreenController;
-    }
-
-    public static void setStartMenuController(StartScreenController controllerParam) {
-        startScreenController = controllerParam;
     }
 
     public static Lobby getLobby() {

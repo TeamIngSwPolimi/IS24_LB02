@@ -9,6 +9,7 @@ import javafx.scene.control.Label;
 import org.jetbrains.annotations.NotNull;
 
 import java.io.IOException;
+import java.util.ArrayList;
 
 
 /**
@@ -28,6 +29,15 @@ public class WaitingRoomController extends GUIController {
     public Label playerThreeNameLabel;
     @FXML
     public Label playerFourNameLabel;
+    /*ArrayList<Label> waitingRoomLabel;
+
+    public WaitingRoomController() {
+        waitingRoomLabel = new ArrayList<>();
+        waitingRoomLabel.add(playerMasterNameLabel);
+        waitingRoomLabel.add(playerTwoNameLabel);
+        waitingRoomLabel.add(playerThreeNameLabel);
+        waitingRoomLabel.add(playerFourNameLabel);
+    }*/
 
 
     /**
@@ -36,7 +46,7 @@ public class WaitingRoomController extends GUIController {
      * @param numOfPlayer The number representing the player whose label is to be set (1 for player master, 2 for player two, etc.).
      * @param username     The username of the player to be displayed in the label.
      */
-    public void setTextLabel(int numOfPlayer, String username) {
+    private void setTextLabel(int numOfPlayer, String username) {
         Platform.runLater(new Runnable() {
             @Override
             public void run() {
@@ -66,10 +76,12 @@ public class WaitingRoomController extends GUIController {
      *
      */
     public void setWaitingRoomLabelText() {
-        for (int i=0; i< lobby.getNumOfPlayers(); i++)
+        for (int i=0; i< lobby.getNumOfPlayers(); i++) {
             setTextLabel(i+1, "PLAYER " + (i+1) + ": " + lobby.getPlayers().get(i).getUsername());
-        for (int i=lobby.getNumOfPlayers(); i< 4-lobby.getNumOfPlayers(); i++)
+        }
+        for (int i=lobby.getNumOfPlayers(); i< 4; i++) {
             setTextLabel(i+1, "PLAYER " + i + ": NAME");
+        }
 
     }
 

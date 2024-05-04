@@ -142,7 +142,7 @@ public class Client implements Runnable {
 
         if (Objects.equals(mode, "GUI")) {
             GUIApplication.setClient(client);
-            GUIApplication.setStartMenuController(startScreenController);
+            startScreenController = new StartScreenController();
             GUIApplication.main(args);
         } else {
             CLIApplication.launch();
