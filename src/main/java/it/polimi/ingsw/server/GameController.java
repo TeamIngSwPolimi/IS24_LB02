@@ -125,7 +125,7 @@ public class GameController {
         Type intType = new TypeToken<Integer>() {
         }.getType();
 
-        try (BufferedReader reader = new BufferedReader(new FileReader(STR."saves/\{fileName}"))) {
+        try (BufferedReader reader = new BufferedReader(new FileReader("saves/" + fileName))) {
             JsonObject jsonData = gson.fromJson(reader, JsonObject.class);
 
             // Deserialize game
@@ -135,7 +135,7 @@ public class GameController {
             Integer currentPlayerValue = gson.fromJson(jsonData.get("currentPlayer"), intType);
             currentPlayer = Objects.requireNonNullElse(currentPlayerValue, 0);
         } catch (IOException | NullPointerException e) {
-            e.printStackTrace();
+            System.err.println("Error: " + e);
         }
     }
 
@@ -172,15 +172,10 @@ public class GameController {
         if (createNewFile) {
             SimpleDateFormat dateFormat = new SimpleDateFormat("yyyyMMdd_HHmmss");
             String currentTimeStamp = dateFormat.format(new Date());
-
-            String fileName = STR."gamesave_\{currentTimeStamp}.json";
-
-            String filePath = STR."saves/\{fileName}";
-
+            String filePath = "saves/gamesave_" + currentTimeStamp + ".json";
             serializeJSON(filePath);
         } else {
             String filePath = "saves/autosave.json"; // Path to existing file
-
             serializeJSON(filePath);
         }
     }
@@ -202,7 +197,7 @@ public class GameController {
             // Write JSON data to file
             writer.write(gson.toJson(jsonData));
         } catch (IOException e) {
-            e.printStackTrace();
+            System.err.println("Error: " + e);
         }
     }
 
@@ -269,7 +264,7 @@ public class GameController {
 
         if (this.game.getLobby().getPlayers().get(currentPlayer).getCodex().getAvailablePositions().contains(position))
             this.game.getLobby().getPlayers().get(currentPlayer).placeCard(card, position);
-        else throw new RuntimeException(STR."Position is not available: \{position}");
+        else throw new RuntimeException("Position is not available: " + position);
 
         this.game.getLobby().getPlayers().get(currentPlayer).getCodex().resourcesUpdater();
         switch (card.getMission().getId().charAt(0)) {
@@ -289,6 +284,9 @@ public class GameController {
                 this.game.getLobby().getPlayers().get(currentPlayer).setScore(this.game.getLobby().getPlayers().get(currentPlayer).getScore() + ((HardPositionMission) card.getMission()).getPoints(this.game.getLobby().getPlayers().get(currentPlayer).getCodex()));
                 break;
             }
+            default:
+                System.err.println("Invalid mission Id");
+                break;
         }
         saveGame(false);
         if (this.game.isEnding()) turnManager();

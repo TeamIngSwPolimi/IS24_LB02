@@ -30,24 +30,20 @@ public class Lobby implements Serializable {
      * add player to the lobby
      *
      * @param player is the username of the player
-     * @throws TooManyPlayerException
      */
     public void addPlayerToLobby(User player) throws TooManyPlayerException {
         if (players.size() < this.lobbySize) {
-            if (players.isEmpty()) {
+            if (players.isEmpty())
                 this.master = player;
-            }
             players.add(player);
-        } else {
-            throw new TooManyPlayerException(STR."Too many players: numPLayers=\{players.size()+1}, lobbySize=\{this.lobbySize}");
-        }
+        } else
+            throw new TooManyPlayerException("Too many players: numPlayers=" + (players.size() + 1) + ", lobbySize=" + this.lobbySize);
     }
 
     /**
      * remove player from lobby
      *
      * @param player is the username of the player
-     * @throws EmptyLobbyException
      */
     public void removePlayerFromLobby(User player) throws EmptyLobbyException {
         if (!players.isEmpty()) {
@@ -75,19 +71,15 @@ public class Lobby implements Serializable {
      * set the lobby size
      *
      * @param lobbySize is the lobby size set by the master
-     * @throws TooSpaciousLobbyException
-     * @throws NegativeOrNullSizeLobbyException
      */
     public void setLobbySize(int lobbySize) throws TooSpaciousLobbyException, NegativeOrNullSizeLobbyException {
-        if (lobbySize <= 4) {
-            if (lobbySize > 0) {
+        if (lobbySize <= 4)
+            if (lobbySize > 0)
                 this.lobbySize = lobbySize;
-            } else {
-                throw new NegativeOrNullSizeLobbyException(STR."Invalid lobby size: \{lobbySize} players");
-            }
-        } else {
-            throw new TooSpaciousLobbyException(STR."Too spacious lobby: \{lobbySize} players");
-        }
+            else
+                throw new NegativeOrNullSizeLobbyException("Invalid lobby size: " + lobbySize + " players");
+        else
+            throw new TooSpaciousLobbyException("Too spacious lobby: " + lobbySize + " players");
     }
 
     /**

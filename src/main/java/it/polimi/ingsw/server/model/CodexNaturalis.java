@@ -67,7 +67,7 @@ public class CodexNaturalis implements Serializable {
         String[] parts = position.split("\\|");
         int newX = Integer.parseInt(parts[0].substring(1)) + offsetX;
         int newY = Integer.parseInt(parts[1]) + offsetY;
-        return searchCardWithPosition(STR."#\{newX}|\{newY}");
+        return searchCardWithPosition("#" + newX + "|" + newY);
     }
 
     /**
@@ -149,6 +149,9 @@ public class CodexNaturalis implements Serializable {
             case "I":
                 this.resources[6]++;
                 break;
+            default: // Handle invalid resource
+                System.err.println("Invalid resource!");
+                break;
         }
     }
 
@@ -196,18 +199,22 @@ public class CodexNaturalis implements Serializable {
                 if (isValidPosition(card, cornerNumber)) {
                     switch (cornerNumber) {
                         case 0:
-                            availablePositions.add(STR."#\{card.getX() - 1}|\{card.getY() + 1}");
+                            availablePositions.add("#" + (card.getX() - 1) + "|" + (card.getY() + 1));
                             break;
                         case 1:
-                            availablePositions.add(STR."#\{card.getX() + 1}|\{card.getY() + 1}");
+                            availablePositions.add("#" + (card.getX() + 1) + "|" + (card.getY() + 1));
                             break;
                         case 2:
-                            availablePositions.add(STR."#\{card.getX() - 1}|\{card.getY() - 1}");
+                            availablePositions.add("#" + (card.getX() - 1) + "|" + (card.getY() - 1));
                             break;
                         case 3:
-                            availablePositions.add(STR."#\{card.getX() + 1}|\{card.getY() - 1}");
+                            availablePositions.add("#" + (card.getX() + 1) + "|" + (card.getY() - 1));
+                            break;
+                        default: // Handle invalid corner
+                            System.err.println("Invalid corner!");
                             break;
                     }
+
                 }
             }
         }
@@ -282,7 +289,7 @@ public class CodexNaturalis implements Serializable {
     private GameCard getCardAtRelativePosition(@NotNull GameCard baseCard, int offsetX, int offsetY) {
         int newX = baseCard.getX() + offsetX;
         int newY = baseCard.getY() + offsetY;
-        return searchCardWithPosition(STR."#\{newX}|\{newY}");
+        return searchCardWithPosition("#" + newX + "|" + newY);
     }
 
     /**

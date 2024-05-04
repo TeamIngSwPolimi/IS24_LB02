@@ -151,7 +151,7 @@ public class ObjectMission extends Mission {
             case 4 -> "Q";
             case 5 -> "P";
             case 6 -> "I";
-            default -> throw new IllegalStateException(STR."Invalid simpleSeed value: \{simpleSeed}");
+            default -> throw new IllegalStateException("Invalid simpleSeed value: " + simpleSeed);
         };
     }
 

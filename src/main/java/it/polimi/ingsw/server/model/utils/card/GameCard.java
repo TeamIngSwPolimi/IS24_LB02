@@ -42,7 +42,7 @@ public class GameCard extends Card {
     public static String updatePosition(String startingPosition, int xDifference, int yDifference) {
         int x = getX(startingPosition) + xDifference;
         int y = getY(startingPosition) + yDifference;
-        return STR."#\{x}|\{y}";
+        return "#" + x + "|" + y;
     }
 
     /**

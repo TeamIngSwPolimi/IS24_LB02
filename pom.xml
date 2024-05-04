@@ -18,12 +18,12 @@
         <org.jetbrains>24.1.0</org.jetbrains>
         <!-- https://mvnrepository.com/artifact/com.google.code.gson/gson -->
         <com.google.code.gson>2.10.1</com.google.code.gson>
-        <!-- https://mvnrepository.com/artifact/org.apache.maven.plugins/maven-compiler-plugin -->
-        <org.apache.maven.plugins>3.11.0</org.apache.maven.plugins>
         <!-- https://github.com/openjfx/javafx-maven-plugin -->
         <javafx-maven-plugin>0.0.8</javafx-maven-plugin>
         <!-- https://mvnrepository.com/artifact/org.codehaus.mojo/exec-maven-plugin -->
         <exec-maven-plugin>3.1.1</exec-maven-plugin>
+        <!-- https://mvnrepository.com/artifact/org.apache.maven.plugins/maven-compiler-plugin -->
+        <org.apache.maven.plugins>3.11.0</org.apache.maven.plugins>
     </properties>
     <dependencies>
         <dependency>
@@ -68,16 +68,6 @@
     <build>
         <plugins>
             <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-compiler-plugin</artifactId>
-                <version>${org.apache.maven.plugins}</version>
-                <configuration>
-                    <source>22</source>
-                    <target>22</target>
-                    <compilerArgs>--enable-preview</compilerArgs>
-                </configuration>
-            </plugin>
-            <plugin>
                 <groupId>org.openjfx</groupId>
                 <artifactId>javafx-maven-plugin</artifactId>
                 <version>${javafx-maven-plugin}</version>
@@ -111,6 +101,17 @@
                         </configuration>
                     </execution>
                 </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>${org.apache.maven.plugins}</version>
+                <configuration>
+                    <source>21</source>
+                    <target>21</target>
+                    <release>21</release>
+                    <compilerArgs>--enable-preview</compilerArgs>
+                </configuration>
             </plugin>
         </plugins>
     </build>

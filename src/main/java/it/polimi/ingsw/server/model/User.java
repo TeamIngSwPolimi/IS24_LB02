@@ -183,7 +183,10 @@ public class User implements Serializable {
      * @param card The card to be removed.
      */
     public void removeCardFromHand(GameCard card) {
-        int index = IntStream.range(0, this.hand.size()).filter(i -> this.hand.get(i).getId().equals(card.getId())).findFirst().orElseThrow(() -> new RuntimeException(STR."Card not found with the specified ID: \{card.getId()}"));
+        int index = IntStream.range(0, this.hand.size())
+                .filter(i -> this.hand.get(i).getId().equals(card.getId()))
+                .findFirst()
+                .orElseThrow(() -> new RuntimeException("Card not found with the specified ID: " + card.getId()));
         this.hand.remove(index);
     }
 

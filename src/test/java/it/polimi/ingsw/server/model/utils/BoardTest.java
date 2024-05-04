@@ -50,7 +50,7 @@ class BoardTest {
         objectiveDeck = board.createObjectiveCardDeck();
         assertEquals(16, objectiveDeck.size());
         for (int i = 0; i < 16; i++)
-            System.out.println(STR."\{objectiveDeck.get(i).getId()} \{objectiveDeck.get(i).getBackUrl()} \{objectiveDeck.get(i).getFrontUrl()} \{objectiveDeck.get(i).getMissionId()}");
+            System.out.println(objectiveDeck.get(i).getId() + " " + objectiveDeck.get(i).getBackUrl() + " " + objectiveDeck.get(i).getFrontUrl() + " " + objectiveDeck.get(i).getMissionId());
     }
 
     @Test
@@ -58,7 +58,7 @@ class BoardTest {
         terrainDeck = board.createTerrainCardDeck();
         assertEquals(6, terrainDeck.size());
         for (int i = 0; i < 6; i++)
-            System.out.println(STR."\{terrainDeck.get(i).getId()} \{terrainDeck.get(i).getBackUrl()} \{terrainDeck.get(i).getFrontUrl()} \{terrainDeck.get(i).getMissionId()} \{terrainDeck.get(i).getTerrainToString()}");
+            System.out.println(terrainDeck.get(i).getId() + " " + terrainDeck.get(i).getBackUrl() + " " + terrainDeck.get(i).getFrontUrl() + " " + terrainDeck.get(i).getMissionId() + " " + terrainDeck.get(i).getTerrainToString());
     }
 
     @Test
@@ -72,7 +72,6 @@ class BoardTest {
         terrainDeck = board.createTerrainCardDeck();
         terrainDeck = board.shuffleDeck(terrainDeck);
         for (int i = 0; i < 16; i++)
-            System.out.println(STR."\{objectiveDeck.get(i).getId()} \{objectiveDeck.get(i).getBackUrl()} \{objectiveDeck.get(i).getFrontUrl()} \{objectiveDeck.get(i).getMissionId()}");
-
+            System.out.println(objectiveDeck.get(i).getId() + " " + objectiveDeck.get(i).getBackUrl() + " " + objectiveDeck.get(i).getFrontUrl() + " " + objectiveDeck.get(i).getMissionId());
     }
 }

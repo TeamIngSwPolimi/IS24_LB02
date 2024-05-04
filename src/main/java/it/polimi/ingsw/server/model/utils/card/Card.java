@@ -135,6 +135,9 @@ public class Card {
                 this.mission = (HardPositionMission) missionSearch(missionId);
                 break;
             }
+            default:
+                System.err.println("Invalid Mission Id");
+                break;
         }
         return this.mission;
     }
@@ -190,9 +193,12 @@ public class Card {
                     }
                     break;
                 }
+                default:
+                    System.err.println("Invalid mission Id!");
+                    break;
             }
         } catch (IOException e) {
-            e.printStackTrace();
+            System.err.println("An error occurred while reading a file: " + e.getMessage());
         }
         return null;
     }

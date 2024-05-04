@@ -105,14 +105,6 @@ public class Mission {
                         if (count == 1) result.append(" ");
                     }
                 break;
-            case 3:
-            case 5:
-                for (int i = 0; i < requirements.length; i++)
-                    while (requirements[i] > 0) {
-                        result.append(indexToChar.get(i));
-                        requirements[i]--;
-                    }
-                break;
             case 4:
                 count = 0;
                 for (int i = 0; i < requirements.length; i++)
@@ -123,8 +115,13 @@ public class Mission {
                         if (count == 2) result.append(" ");
                     }
                 break;
-            default:
-                throw new IllegalArgumentException(STR."Invalid number of requirements: \{getRequirementsNumber()}");
+            default: // 3 and 5
+                for (int i = 0; i < requirements.length; i++)
+                    while (requirements[i] > 0) {
+                        result.append(indexToChar.get(i));
+                        requirements[i]--;
+                    }
+                break;
         }
 
 
