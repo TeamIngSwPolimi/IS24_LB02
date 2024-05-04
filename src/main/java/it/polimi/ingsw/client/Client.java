@@ -107,6 +107,10 @@ public class Client implements Runnable {
                 case "GOTOWAITINGROOM":
                     assert player != null;
                     switch (lobby.getNumOfPlayers()) {
+                        case 1:
+                            //waitingRoomController.setTextLabelPlayerTwo(player.getUsername());
+                            System.out.println("modifica label playerMaster");
+                            break;
                         case 2:
                             //waitingRoomController.setTextLabelPlayerTwo(player.getUsername());
                             System.out.println("modifica label player 2");
@@ -180,5 +184,9 @@ public class Client implements Runnable {
     public void sendMessage(String message) {
         out.println(message);
         out.flush();
+    }
+
+    public void waitResponseFromServer() throws IOException, ClassNotFoundException {
+        Object wait = in.readObject();
     }
 }

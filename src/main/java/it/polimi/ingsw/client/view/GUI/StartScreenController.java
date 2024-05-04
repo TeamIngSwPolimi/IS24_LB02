@@ -74,13 +74,14 @@ public class StartScreenController extends GUIController {
 
         String username = usernameField.getText();
 
+        player = new User();
+        player.setUsername(username);
+
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/WaitingRoomScreen.fxml"));
         Parent root = loader.load();
 
         GUIController gameViewController = loader.getController();
         gameViewController.setFullScreenButtonText(fullScreenButton.getText());
-
-        setWaitingRoomLabelText(loader, username);
 
         stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
 
@@ -105,35 +106,28 @@ public class StartScreenController extends GUIController {
 
     }
 
+}
 
-    /**
-     * Method that sets the text labels of players' name in the waiting room screen based on the number of players in the lobby.
-     *
-     * @param loader   The FXMLLoader used to load the WaitingRoomController.
-     * @param username The chosen username of the player to be added to the waiting room.
-     */
-    public void setWaitingRoomLabelText(@NotNull FXMLLoader loader, String username) {
+/*public void setWaitingRoomLabelText(@NotNull FXMLLoader loader, String username) {
 
-        WaitingRoomController waitingRoomController = loader.getController();
+    WaitingRoomController waitingRoomController = loader.getController();
 
-        if (lobby.getNumOfPlayers() == 0) {
+    if (lobby.getNumOfPlayers() == 0) {
 
-            waitingRoomController.setTextLabel(1, STR."PLAYER 1: \{username}");
+        waitingRoomController.setTextLabel(1, STR."PLAYER 1: \{username}");
 
-        } else {
+    } else {
 
-            System.out.println("else");
-            int cont = 1;
+        System.out.println("else");
+        int cont = 1;
 
-            for (User player : lobby.getPlayers()) {
-                System.out.println("dentro");
-                waitingRoomController.setTextLabel(cont, STR."PLAYER \{cont}: \{player.getUsername()}");
-                cont++;
-            }
-
-            waitingRoomController.setTextLabel(cont, STR."PLAYER \{cont}: \{username}");
+        for (User player : lobby.getPlayers()) {
+            System.out.println("dentro");
+            waitingRoomController.setTextLabel(cont, STR."PLAYER \{cont}: \{player.getUsername()}");
+            cont++;
         }
 
+        waitingRoomController.setTextLabel(cont, STR."PLAYER \{cont}: \{username}");
     }
 
-}
+} */

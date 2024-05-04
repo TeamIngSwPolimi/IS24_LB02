@@ -39,7 +39,7 @@ public class Lobby implements Serializable {
             }
             players.add(player);
         } else {
-            throw new TooManyPlayerException("Too many players");
+            throw new TooManyPlayerException(STR."Too many players: numPLayers=\{players.size()+1}, lobbySize=\{this.lobbySize}");
         }
     }
 
