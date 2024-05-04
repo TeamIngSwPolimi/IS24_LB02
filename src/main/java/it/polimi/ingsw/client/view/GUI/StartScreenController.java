@@ -80,8 +80,10 @@ public class StartScreenController extends GUIController {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/WaitingRoomScreen.fxml"));
         Parent root = loader.load();
 
-        GUIController gameViewController = loader.getController();
-        gameViewController.setFullScreenButtonText(fullScreenButton.getText());
+        WaitingRoomController waitingRoomController = loader.getController();
+        waitingRoomController.setFullScreenButtonText(fullScreenButton.getText());
+
+        client.setWaitingRoomController(waitingRoomController);
 
         stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
 
@@ -107,27 +109,3 @@ public class StartScreenController extends GUIController {
     }
 
 }
-
-/*public void setWaitingRoomLabelText(@NotNull FXMLLoader loader, String username) {
-
-    WaitingRoomController waitingRoomController = loader.getController();
-
-    if (lobby.getNumOfPlayers() == 0) {
-
-        waitingRoomController.setTextLabel(1, STR."PLAYER 1: \{username}");
-
-    } else {
-
-        System.out.println("else");
-        int cont = 1;
-
-        for (User player : lobby.getPlayers()) {
-            System.out.println("dentro");
-            waitingRoomController.setTextLabel(cont, STR."PLAYER \{cont}: \{player.getUsername()}");
-            cont++;
-        }
-
-        waitingRoomController.setTextLabel(cont, STR."PLAYER \{cont}: \{username}");
-    }
-
-} */
