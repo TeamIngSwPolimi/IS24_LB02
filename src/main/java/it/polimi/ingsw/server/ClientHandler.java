@@ -139,7 +139,6 @@ public class ClientHandler implements Runnable {
                     } catch (EmptyLobbyException | IOException | InterruptedException e) {
                         throw new RuntimeException(e);
                     }
-                    System.out.println(lobby.getNumOfPlayers());
                     System.out.println("it.polimi.ingsw.client disconnected");
                     break;
                 default:
