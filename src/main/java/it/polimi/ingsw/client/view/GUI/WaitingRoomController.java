@@ -1,8 +1,13 @@
 package it.polimi.ingsw.client.view.GUI;
 
+import it.polimi.ingsw.server.exceptions.TooManyPlayerException;
+import it.polimi.ingsw.server.model.User;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import org.jetbrains.annotations.NotNull;
+
+import java.io.IOException;
 
 
 /**
@@ -23,6 +28,16 @@ public class WaitingRoomController extends GUIController {
     @FXML
     public Label playerFourNameLabel;
 
+    @FXML
+    public void initialize() {
+        try {
+            lobby.addPlayerToLobby(player);
+        } catch (TooManyPlayerException e) {
+            throw new RuntimeException(e);
+        }
+        setWaitingRoomLabelText();
+    }
+
 
     /**
      * Sets the name text label for the player in the waiting room screen based on the player's number.
@@ -33,7 +48,6 @@ public class WaitingRoomController extends GUIController {
     public void setTextLabel(int numOfPlayer, String username) {
 
         switch (numOfPlayer) {
-
             case 1:
                 playerMasterNameLabel.setText(username);
                 break;
@@ -46,6 +60,20 @@ public class WaitingRoomController extends GUIController {
             case 4:
                 playerFourNameLabel.setText(username);
                 break;
+        }
+
+    }
+
+    /**
+     * Method that sets the text labels of players' name in the waiting room screen based on the number of players in the lobby.
+     *
+     */
+    public void setWaitingRoomLabelText() {
+        for (int i=0; i< lobby.getNumOfPlayers(); i++) {
+            setTextLabel(i+1, STR."PLAYER \{i+1}: \{lobby.getPlayers().get(i).getUsername()}");
+        }
+        for (int i=lobby.getNumOfPlayers(); i< 4-lobby.getNumOfPlayers(); i++) {
+            setTextLabel(i+1, STR."PLAYER \{i+1}: NAME");
         }
 
     }
