@@ -109,7 +109,6 @@ public class GUIController extends GUIApplication {
         stage.show();
 
         client.sendMessage("REMOVEPLAYERFROMLOBBY");
-
     }
 
 }

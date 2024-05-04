@@ -119,10 +119,10 @@ public class ClientHandler implements Runnable {
                         server.broadcast("UPDATELOBBY", lobby);
                         sendObject("GOTOWAITINGROOM");
                     } catch (TooManyPlayerException | IOException e) {
-                        System.out.println(STR."\{this.player.getUsername()} can't join lobby: the lobby is full");
+                        System.out.println(this.player.getUsername() + " can't join lobby: the lobby is full");
                         break;
                     }
-                    System.out.println(STR."\{this.player.getUsername()} join lobby");
+                    System.out.println(this.player.getUsername() + " join lobby");
                     System.out.println(lobby.getNumOfPlayers());
                     break;
                 case "REMOVEPLAYERFROMLOBBY":
@@ -141,6 +141,9 @@ public class ClientHandler implements Runnable {
                     }
                     System.out.println(lobby.getNumOfPlayers());
                     System.out.println("it.polimi.ingsw.client disconnected");
+                    break;
+                default:
+                    System.err.println("error");
                     break;
             }
         }

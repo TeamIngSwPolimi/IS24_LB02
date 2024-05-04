@@ -23,7 +23,7 @@ public class Client implements Runnable {
     private static Lobby lobby;
     private static User player;
     private static WaitingRoomController waitingRoomController;
-    private static StartScreenController startMenuController;
+    private static StartScreenController startScreenController;
     private static ConnectionUtil conn;
 
     public Client(@NotNull Socket socket) {
@@ -81,7 +81,11 @@ public class Client implements Runnable {
                 case "UPDATELOBBY":
                     try {
                         lobby = (Lobby) in.readObject();
+                        System.out.println(lobby.getNumOfPlayers());
                         GUIApplication.setLobby(lobby);
+                        if(waitingRoomController.playerMasterNameLabel != null) {
+                            waitingRoomController.setWaitingRoomLabelText();
+                        }
                     } catch (IOException | ClassNotFoundException e) {
                         throw new RuntimeException(e);
                     }
@@ -105,25 +109,7 @@ public class Client implements Runnable {
                         System.out.println("lobby startata");
                     break;
                 case "GOTOWAITINGROOM":
-                    assert player != null;
-                    switch (lobby.getNumOfPlayers()) {
-                        case 1:
-                            //waitingRoomController.setTextLabelPlayerTwo(player.getUsername());
-                            System.out.println("modifica label playerMaster");
-                            break;
-                        case 2:
-                            //waitingRoomController.setTextLabelPlayerTwo(player.getUsername());
-                            System.out.println("modifica label player 2");
-                            break;
-                        case 3:
-                            //waitingRoomController.setTextLabelPlayerThree(player.getUsername());
-                            System.out.println("modifica label player 3");
-                            break;
-                        case 4:
-                            //waitingRoomController.setTextLabelPlayerFour(player.getUsername());
-                            System.out.println("modifica label player 4");
-                            break;
-                    }
+                    //si farà cose belle
                     break;
                 case "CLOSE":
                     disconnection = true;
@@ -133,6 +119,9 @@ public class Client implements Runnable {
                         throw new RuntimeException(e);
                     }
                     System.out.println("server closed");
+                    break;
+                default:
+                    System.err.println("error");
                     break;
             }
         }
@@ -153,8 +142,7 @@ public class Client implements Runnable {
 
         if (Objects.equals(mode, "GUI")) {
             GUIApplication.setClient(client);
-            GUIApplication.setWaitingRoomController(waitingRoomController);
-            GUIApplication.setStartMenuController(startMenuController);
+            GUIApplication.setStartMenuController(startScreenController);
             GUIApplication.main(args);
         } else {
             CLIApplication.launch();
@@ -188,5 +176,21 @@ public class Client implements Runnable {
 
     public void waitResponseFromServer() throws IOException, ClassNotFoundException {
         Object wait = in.readObject();
+    }
+
+    public StartScreenController getStartScreenController() {
+        return startScreenController;
+    }
+
+    public void setStartScreenController(StartScreenController controllerParam) {
+        startScreenController = controllerParam;
+    }
+
+    public WaitingRoomController getWaitingRoomController() {
+        return waitingRoomController;
+    }
+
+    public void setWaitingRoomController(WaitingRoomController controllerParam) {
+        waitingRoomController = controllerParam;
     }
 }
