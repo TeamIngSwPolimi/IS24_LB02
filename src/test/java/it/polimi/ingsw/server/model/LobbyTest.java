@@ -2,12 +2,10 @@ package it.polimi.ingsw.server.model;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import it.polimi.ingsw.server.model.Lobby;
 import it.polimi.ingsw.server.exceptions.EmptyLobbyException;
 import it.polimi.ingsw.server.exceptions.NegativeOrNullSizeLobbyException;
 import it.polimi.ingsw.server.exceptions.TooManyPlayerException;
 import it.polimi.ingsw.server.exceptions.TooSpaciousLobbyException;
-import it.polimi.ingsw.server.model.User;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -107,9 +105,7 @@ public class LobbyTest {
             assertEquals(0, lobby.getNumOfPlayers());
         } catch (EmptyLobbyException | TooManyPlayerException e) {
             fail("Exception not expected: " + e.getMessage());
-        } catch (TooSpaciousLobbyException e) {
-            throw new RuntimeException(e);
-        } catch (NegativeOrNullSizeLobbyException e) {
+        } catch (TooSpaciousLobbyException | NegativeOrNullSizeLobbyException e) {
             throw new RuntimeException(e);
         }
     }

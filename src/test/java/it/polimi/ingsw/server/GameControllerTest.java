@@ -1,6 +1,5 @@
 package it.polimi.ingsw.server;
 
-import it.polimi.ingsw.server.GameController;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import it.polimi.ingsw.server.model.Lobby;
@@ -16,14 +15,14 @@ public class GameControllerTest {
 
     private GameController gameController;
     private GameCard card;
-    private ArrayList<User> players = new ArrayList<>();
+    private ArrayList<User> players;
     private User player1;
     private User player2;
     private Board board;
 
     @BeforeEach
     void setUp() {
-
+        players = new ArrayList<>();
         player1 = new User("testPlayer1");
         player2 = new User("testPlayer2");
         players.add(player1);
@@ -48,9 +47,7 @@ public class GameControllerTest {
         assertTrue(gameController.getCurrentPlayer().getHand().contains(card));
         assertFalse(board.getGoldDeck().contains(card));
     }
-
      */
-
 
     @Test
     void loadGame() {
@@ -74,7 +71,6 @@ public class GameControllerTest {
     void placeCard() {
     }
 
-
     @Test
     void secretObjectiveSelection() {
     }
@@ -86,5 +82,4 @@ public class GameControllerTest {
     @Test
     void getOrderedPlayers() {
     }
-
 }
