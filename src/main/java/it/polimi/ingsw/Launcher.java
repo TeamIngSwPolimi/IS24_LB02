@@ -1,26 +1,29 @@
 package it.polimi.ingsw;
 
 import it.polimi.ingsw.client.Client;
-import org.jetbrains.annotations.NotNull;
 import it.polimi.ingsw.server.Server;
-
-import java.util.Scanner;
+import org.jetbrains.annotations.NotNull;
 
 public class Launcher {
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
-        System.out.print("Mode: ");
-        String mode = scanner.next().toLowerCase(); // Convert input to lowercase to avoid case sensitivity
-        scanner.close();
+        String mode = "gui"; // Default mode is GUI
 
-        if (isPartialMatch(mode, "server")) {
-            Server.launch();
-        } else if (isPartialMatch(mode, "gui")) {
-            Client.launch("GUI", args);
-        } else if (isPartialMatch(mode, "cli")) {
-            Client.launch("CLI", args);
-        } else {
-            System.out.println("Invalid input. Please enter a valid mode.");
+        try {
+            if (args != null && args.length > 0) {
+                mode = args[0].toLowerCase(); // If args is provided, use the first argument as mode
+            }
+
+            if (isPartialMatch(mode, "gui") || mode.isEmpty()) {
+                Client.launch("GUI", args);
+            } else if (isPartialMatch(mode, "server")) {
+                Server.launch();
+            } else if (isPartialMatch(mode, "cli")) {
+                Client.launch("CLI", args);
+            } else {
+                System.out.println("Invalid input. Please enter a valid mode.");
+            }
+        } catch (Exception e) {
+            Server.launch(); // Launch the server in case of error
         }
     }
 
