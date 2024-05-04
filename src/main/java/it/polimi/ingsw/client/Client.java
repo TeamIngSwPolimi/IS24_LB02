@@ -109,25 +109,7 @@ public class Client implements Runnable {
                         System.out.println("lobby startata");
                     break;
                 case "GOTOWAITINGROOM":
-                    assert player != null;
-                    switch (lobby.getNumOfPlayers()) {
-                        case 1:
-                            //waitingRoomController.setTextLabelPlayerTwo(player.getUsername());
-                            System.out.println("modifica label playerMaster");
-                            break;
-                        case 2:
-                            //waitingRoomController.setTextLabelPlayerTwo(player.getUsername());
-                            System.out.println("modifica label player 2");
-                            break;
-                        case 3:
-                            //waitingRoomController.setTextLabelPlayerThree(player.getUsername());
-                            System.out.println("modifica label player 3");
-                            break;
-                        case 4:
-                            //waitingRoomController.setTextLabelPlayerFour(player.getUsername());
-                            System.out.println("modifica label player 4");
-                            break;
-                    }
+                    //si farà cose belle
                     break;
                 case "CLOSE":
                     disconnection = true;
@@ -137,6 +119,9 @@ public class Client implements Runnable {
                         throw new RuntimeException(e);
                     }
                     System.out.println("server closed");
+                    break;
+                default:
+                    System.err.println("error");
                     break;
             }
         }
