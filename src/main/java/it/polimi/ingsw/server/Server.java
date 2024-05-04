@@ -24,7 +24,7 @@ public class Server implements Runnable {
         ConnectionUtil conn = new ConnectionUtil();
         try {
             serverSocket = new ServerSocket(conn.port);
-            System.out.println(STR."Listening on port \{conn.port}");
+            System.out.println("Listening on port " + conn.port + "...");
             while (true) {
                 Socket clientSocket = serverSocket.accept();
                 ClientHandler client = new ClientHandler(this, clientSocket, lobby);
@@ -53,7 +53,8 @@ public class Server implements Runnable {
     public void broadcast(String message, Object object) throws IOException {
         for (ClientHandler client : clientList) {
             client.sendObject(message);
-            client.sendObject(object);
+            if(object != null)
+                client.sendObject(object);
         }
     }
 }
