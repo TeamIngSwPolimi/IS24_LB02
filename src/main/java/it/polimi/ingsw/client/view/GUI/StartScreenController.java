@@ -52,7 +52,7 @@ public class StartScreenController extends GUIController {
         playGameButton.setDisable(true);
         usernameWarning.setVisible(false);
 
-        usernameField.textProperty().addListener((_, oldValue, newValue) -> {
+        usernameField.textProperty().addListener((observableValue, oldValue, newValue) -> {
             if (newValue.length() > 12) {
                 usernameField.setText(oldValue);
                 usernameWarning.setVisible(true);
