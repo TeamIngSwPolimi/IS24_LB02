@@ -149,8 +149,7 @@ public class CodexNaturalis implements Serializable {
             case "I":
                 this.resources[6]++;
                 break;
-            default: // Handle invalid resource
-                System.err.println("Invalid resource!");
+            default:
                 break;
         }
     }
@@ -211,8 +210,7 @@ public class CodexNaturalis implements Serializable {
                             availablePositions.add("#" + (card.getX() + 1) + "|" + (card.getY() - 1));
                             break;
                         default: // Handle invalid corner
-                            System.err.println("Invalid corner!");
-                            break;
+                            throw new IllegalArgumentException("Invalid corner!");
                     }
 
                 }
