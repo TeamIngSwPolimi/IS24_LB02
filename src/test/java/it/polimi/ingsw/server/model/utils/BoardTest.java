@@ -1,6 +1,5 @@
 package it.polimi.ingsw.server.model.utils;
 
-import it.polimi.ingsw.server.model.utils.Board;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import it.polimi.ingsw.server.model.utils.card.Card;

@@ -1,5 +1,6 @@
 package it.polimi.ingsw.server.model;
 
+import it.polimi.ingsw.server.model.utils.card.ObjectiveCard;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import it.polimi.ingsw.server.model.utils.Board;
@@ -7,7 +8,6 @@ import it.polimi.ingsw.server.model.utils.card.GameCard;
 import it.polimi.ingsw.server.model.utils.card.TerrainCard;
 
 import java.util.ArrayList;
-import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -55,10 +55,7 @@ class UserTest {
 
     @Test
     public void drawCard() {
-        List<GameCard> deck = new ArrayList<>();
-        deck.add(testCard1);
-
-        user.drawCard(deck);
+        user.drawCard(board.getResourceDeck());
         assertEquals(1, user.getHand().size());
         assertTrue(user.getHand().contains(testCard1));
     }
@@ -95,7 +92,24 @@ class UserTest {
         user.placeCard(testCard3, "#1|-1");
         assertEquals(terrainCard.getBRCorner(), testCard3.getId());
     }
-
+    /*@Test
+    void selectSecreteObjectiveCard(){
+        ArrayList<ObjectiveCard> secreteObjectiveCards=new ArrayList<>();
+        secreteObjectiveCards.add(board.getObjectiveDeck().getFirst());
+        secreteObjectiveCards.add(board.getObjectiveDeck().getFirst());
+        user.selectSecretObjectiveCard(secreteObjectiveCards,1);
+        assertEquals(secreteObjectiveCards.get(1),user.getCodex().getSecretObjectiveCards());
+    }*/
+    @Test
+    void getHand(){
+        user.addCardToHand(testCard1);
+        user.addCardToHand(testCard2);
+        user.addCardToHand(testCard3);
+        assertEquals(3, user.getHand().size());
+        assertEquals(testCard1, user.getHand().get(0));
+        assertEquals(testCard2, user.getHand().get(1));
+        assertEquals(testCard3, user.getHand().get(2));
+    }
     @Test
     void getGame() {
         Game game = user.getGame();
@@ -137,5 +151,38 @@ class UserTest {
     void setScore() {
         user.setScore(10);
         assertEquals(10, user.getScore());
+    }
+    @Test
+    void getMaster() {
+        assertFalse(user.getMaster());
+        user.setMaster(true);
+        assertTrue(user.getMaster());
+    }
+    @Test
+    void setMaster() {
+        user.setMaster(true);
+        assertTrue(user.getMaster());
+    }
+    @Test
+    void getTurnStartToken(){
+        assertFalse(user.getTurnStartToken());
+        user.setStartTurnToken(true);
+        assertTrue(user.getTurnStartToken());
+    }
+    @Test
+    void setStartTurnToken() {
+        user.setStartTurnToken(true);
+        assertTrue(user.getTurnStartToken());
+    }
+    @Test
+    void getTurnToken(){
+        assertFalse(user.getTurnToken());
+        user.setTurnToken(true);
+        assertTrue(user.getTurnToken());
+    }
+    @Test
+    void setTurnToken(){
+        user.setTurnToken(true);
+        assertTrue(user.getTurnToken());
     }
 }
