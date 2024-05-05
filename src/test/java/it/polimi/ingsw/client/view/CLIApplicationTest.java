@@ -25,6 +25,7 @@ class CLIApplicationTest {
 
     @BeforeEach
     public void setUp() {
+        cli = new CLIApplication();
         user1 = new User("TestUser");
         user2 = new User("Soscaso");
         user3 = new User("Sas");
@@ -42,17 +43,17 @@ class CLIApplicationTest {
         scores = new ArrayList<>();
         Lobby lobby = new Lobby(players, user1, 4);
         game = new Game(lobby);
-        TerrainCard t = game.getBoard().getTerrainDeck().get(3);
-        TerrainCard t2 = game.getBoard().getTerrainDeck().get(1);
-        t2.flip();
-        t.flip();
-        //  user1.getCodex().placeCard(game.getBoard().getGoldDeck().get(38), "#1|-1");
-        user1.getCodex().placeCard(game.getBoard().getGoldDeck().get(11), "#-1|1");
-        // user1.getCodex().placeCard(game.getBoard().getGoldDeck().get(39), "#-1|-1");
-        // System.out.println(t.getFlipped());
-        user1.getCodex().placeCard(t, "#1|1");
+        TerrainCard t1 = game.getBoard().getTerrainDeck().get(1);
+        TerrainCard t2 = game.getBoard().getTerrainDeck().get(3);
+        user1.getCodex().placeCard(game.getBoard().getGoldDeck().get(38), "#1|-1");     // NEEDS FIX    //|
+        user1.getCodex().placeCard(game.getBoard().getGoldDeck().get(39), "#-1|-1");    // OK           //|OK
+        user1.getCodex().placeCard(t1, "#1|1");                                         // NEEDS FIX          //|
+        user1.getCodex().placeCard(game.getBoard().getGoldDeck().get(11), "#-1|1");     // OK                 //| NEEDS FIX
+
+        // CREATE FIRST TOP DRAWER
+        // CHECk IF FIRST DRAWED CARD IS AT LOWEST X POSSIBLE
+
         //  user1.getCodex().placeCard(t2, "#0|0");
-        cli = new CLIApplication();
         user1.getCodex().setTerrain(t2);
     }
 

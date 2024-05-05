@@ -78,7 +78,7 @@ public class CodexNaturalis implements Serializable {
      */
     public void placeCard(@NotNull GameCard card, String position) {
         card.setPosition(position);
-        if (card.isFlipped())
+        if (card.isFlipped())       // if (card.isFlipped() && card.getId().charAt(0) != 't')
             card.setCorners(new String[]{" ", " ", " ", " "});
         addCardTable(card);
     }

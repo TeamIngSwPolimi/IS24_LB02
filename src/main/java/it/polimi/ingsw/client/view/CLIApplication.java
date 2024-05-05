@@ -163,12 +163,12 @@ public class CLIApplication implements View {
                     } else {
                         GameCard cardAbove = codex.searchCardWithPosition(GameCard.updatePosition("#" + placingIndex + "|" + orderedField.get(cardIndex).getY(), 0, 1));
                         if (cardAbove != null) {
-
                             int cardAboveIndex = orderedField.indexOf(cardAbove);
+                            System.out.println(cardAboveIndex);
                             // CASE IF a CARD is right above
                             if (printingRow.charAt(printingRow.length() - 1) == ' ') { // printingRow.length() >= 5 &&
                                 if (printingRow.length() >= 8 && printingRow.substring(printingRow.length() - 8).equals("        "))
-                                    if (placingIndex == minX + 1)
+                                    if (cardIndex == minX + 1) // CHECK
                                         printingRow.setLength(printingRow.length() - 5);
                                     else
                                         printingRow.setLength(printingRow.length() - 10);
@@ -237,30 +237,29 @@ public class CLIApplication implements View {
                         GameCard cardUnder = codex.searchCardWithPosition(GameCard.updatePosition("#" + placingIndex + "|" + orderedField.get(cardIndex).getY(), 0, -1));
                         if (cardUnder != null) {
                             int cardUnderIndex = orderedField.indexOf(cardUnder);
+                            System.out.println(cardUnderIndex);
                             // CASE IF a CARD is right under
                             if (printingRow.charAt(printingRow.length() - 1) == ' ') { // printingRow.length() >= 5 &&
                                 if (printingRow.length() >= 8 && printingRow.substring(printingRow.length() - 8).equals("        "))
-                                    if (placingIndex == minX + 1)
+                                    if (cardIndex == minX + 1) // CHECK
                                         printingRow.setLength(printingRow.length() - 5);
                                     else
                                         printingRow.setLength(printingRow.length() - 10);
-                                if (printingRow.length() >= 8 && printingRow.substring(printingRow.length() - 8).equals("        "))
-                                    printingRow.setLength(printingRow.length() - 5);
                                 switch (cardUnder.getTLCorner()) {
                                     case "N":
-                                        printingRow.append(cornerNullBL[printIndex]);
+                                        printingRow.append(cornerNullTL[printIndex]);
                                         break;
                                     default:
                                         if (orderedField.get(cardUnderIndex).getTLCorner().length() == 1) {
                                             if (printIndex == 1) {
-                                                printingRow.append(cornerNotNullBL[printIndex].replace("R", cardUnder.getTLCorner()));
+                                                printingRow.append(cornerNotNullTL[printIndex].replace("R", cardUnder.getTLCorner()));
                                                 break;
                                             }
-                                            printingRow.append(cornerNotNullBL[printIndex]);
+                                            printingRow.append(cornerNotNullTL[printIndex]);
                                         }
                                         break;
                                 }
-                            } else printingRow.append(intersectionBL[printIndex]);
+                            } else printingRow.append(intersectionTL[printIndex]);
 
                             // if card on the right is not null
                             if (codex.searchCardWithPosition("#" + orderedField.get(cardIndex).getX() + "|" + orderedField.get(cardIndex).getY()) == null) {
@@ -276,7 +275,7 @@ public class CLIApplication implements View {
                                         printingRow.append(cornerNullTR[printIndex]);
                                         break;
                                     default:
-                                        replacerMissionPoints(orderedField, cardUnder.getBRCorner(), printingRow, printIndex, cardUnderIndex, cornerNotNullBR);
+                                        replacerMissionPoints(orderedField, cardUnder.getBRCorner(), printingRow, printIndex, cardUnderIndex, cornerNotNullTR);
                                         break;
                                 }
                             } else
