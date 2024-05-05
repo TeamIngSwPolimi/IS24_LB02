@@ -5,10 +5,10 @@
     "frontUrl": "src/main/resource/images/cards/terrain/t0.png",
     "backUrl": "src/main/resource/images/cards/terrain/t0b.png",
     "corners": [
-      "V",
+      " ",
       "L",
       "B",
-      "V"
+      " "
     ],
     "back": [
       "M",
@@ -30,8 +30,8 @@
     "backUrl": "src/main/resource/images/cards/terrain/t1b.png",
     "corners": [
       "W",
-      "V",
-      "V",
+      " ",
+      " ",
       "M"
     ],
     "back": [
@@ -53,10 +53,10 @@
     "frontUrl": "src/main/resource/images/cards/terrain/t2.png",
     "backUrl": "src/main/resource/images/cards/terrain/t2b.png",
     "corners": [
-      "V",
-      "V",
-      "V",
-      "V"
+      " ",
+      " ",
+      " ",
+      " "
     ],
     "back": [
       "B",
@@ -77,10 +77,10 @@
     "frontUrl": "src/main/resource/images/cards/terrain/t3.png",
     "backUrl": "src/main/resource/images/cards/terrain/t3b.png",
     "corners": [
-      "V",
-      "V",
-      "V",
-      "V"
+      " ",
+      " ",
+      " ",
+      " "
     ],
     "back": [
       "L",
@@ -101,8 +101,8 @@
     "frontUrl": "src/main/resource/images/cards/terrain/t4.png",
     "backUrl": "src/main/resource/images/cards/terrain/t4b.png",
     "corners": [
-      "V",
-      "V",
+      " ",
+      " ",
       "N",
       "N"
     ],
@@ -125,8 +125,8 @@
     "frontUrl": "src/main/resource/images/cards/terrain/t5.png",
     "backUrl": "src/main/resource/images/cards/terrain/t5b.png",
     "corners": [
-      "V",
-      "V",
+      " ",
+      " ",
       "N",
       "N"
     ],

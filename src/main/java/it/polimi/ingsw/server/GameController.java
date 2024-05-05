@@ -46,7 +46,7 @@ public class GameController {
     public void drawCard(@NotNull GameCard card, @NotNull ArrayList<GameCard> deck) {
         // There will be GameController.get for the deck in the caller
         //// IF you draw from one of the flipped cards => the Board draws one from the deck it flips it and places it on the same spot
-        if (card.getFlipped()) {
+        if (card.isFlipped()) {
             card.flip();
             this.game.getLobby().getPlayers().get(currentPlayer).drawCard(card);
             deck.remove(card);
@@ -102,7 +102,7 @@ public class GameController {
     public void flipCard(@NotNull GameCard card) {
         card.flip();
         if (!(card instanceof TerrainCard)) {
-            if (card.getFlipped()) card.setCanBePlaced(true);
+            if (card.isFlipped()) card.setCanBePlaced(true);
             else this.game.getLobby().getPlayers().get(currentPlayer).checkCardRequirements(card);
         }
     }

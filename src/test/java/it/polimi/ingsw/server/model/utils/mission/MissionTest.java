@@ -18,12 +18,12 @@ class MissionTest {
     public void setUp() {
         Board board = new Board();
         GameCard testCard1 = board.getGoldDeck().getFirst();
-        GameCard testCard2 = new GameCard("mr7", "src/main/resource/images/cards/resource/mr7.png", "src/main/resource/images/cards/resource/mrb", new String[]{"V", "M", "V", "N"}, "sm0");
-        GameCard testCard3 = new GameCard("mg5", "src/main/resource/images/cards/resource/mg5.png", "src/main/resource/images/cards/resource/mgb", new String[]{"V", "N", "V", "V"}, "pm11");
+        GameCard testCard2 = new GameCard("mr7", "src/main/resource/images/cards/resource/mr7.png", "src/main/resource/images/cards/resource/mrb", new String[]{" ", "M", " ", "N"}, "sm0");
+        GameCard testCard3 = new GameCard("mg5", "src/main/resource/images/cards/resource/mg5.png", "src/main/resource/images/cards/resource/mgb", new String[]{" ", "N", " ", " "}, "pm11");
         mission1 = testCard1.getMission();
         mission2 = testCard2.getMission();
         mission3 = testCard3.getMission();
-        mission4 = new GameCard("mr7", "src/main/resource/images/cards/resource/mr7.png", "src/main/resource/images/cards/resource/mrb", new String[]{"V", "M", "V", "N"}, "sm3").getMission();
+        mission4 = new GameCard("mr7", "src/main/resource/images/cards/resource/mr7.png", "src/main/resource/images/cards/resource/mrb", new String[]{" ", "M", " ", "N"}, "sm3").getMission();
     }
 
     @Test

@@ -39,7 +39,7 @@ class GameTest {
 
     @Test
     void getPlayerField() {
-        user.getCodex().addCardTable(new GameCard("mr7", "src/main/resource/images/cards/resource/mr7.png", "src/main/resource/images/cards/resource/mrb", new String[]{"V", "M", "V", "N"}, "sm1"));
+        user.getCodex().addCardTable(new GameCard("mr7", "src/main/resource/images/cards/resource/mr7.png", "src/main/resource/images/cards/resource/mrb", new String[]{" ", "M", " ", "N"}, "sm1"));
         assertEquals(user.getCodex().getField().getFirst().getId(), game.getPlayerCodex(user).getField().getFirst().getId());
     }
 

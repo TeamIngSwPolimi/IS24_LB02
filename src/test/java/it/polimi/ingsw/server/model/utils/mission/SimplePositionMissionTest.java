@@ -21,7 +21,7 @@ class SimplePositionMissionTest {
         GameCard testCard1 = board.getResourceDeck().getFirst();
         GameCard testCard2 = board.getResourceDeck().get(1);
         GameCard testCard3 = board.getResourceDeck().get(2);
-        GameCard testMissionCard = new GameCard("mg3", "s", "s", new String[]{"V", "V", "N", "V"}, "pm9");
+        GameCard testMissionCard = new GameCard("mg3", "s", "s", new String[]{" ", " ", "N", " "}, "pm9");
         TerrainCard terrainCard = board.getTerrainDeck().getFirst();
         user.drawCard(testCard1);
         user.drawCard(testCard2);

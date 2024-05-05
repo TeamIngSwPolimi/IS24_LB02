@@ -78,8 +78,8 @@ public class CodexNaturalis implements Serializable {
      */
     public void placeCard(@NotNull GameCard card, String position) {
         card.setPosition(position);
-        if (card.getFlipped())
-            card.setCorners(new String[]{"V", "V", "V", "V"});
+        if (card.isFlipped())
+            card.setCorners(new String[]{" ", " ", " ", " "});
         addCardTable(card);
     }
 
@@ -159,7 +159,7 @@ public class CodexNaturalis implements Serializable {
      */
     public void addTerrainResources() {
         for (int resourceIndex = 0; resourceIndex < 4; resourceIndex++)
-            if (this.terrainCard.getFlipped()) {
+            if (this.terrainCard.isFlipped()) {
                 this.resources[resourceIndex] += this.terrainCard.getTerrain()[resourceIndex];
                 updateResourceCount(this.terrainCard.getBack()[resourceIndex]);
             } else updateResourceCount(this.terrainCard.getCorners()[resourceIndex]);
@@ -235,7 +235,7 @@ public class CodexNaturalis implements Serializable {
         GameCard cardRight = getCardAtRelativePosition(card, 2, 0);
 
         String thisAngle;
-        if (card instanceof TerrainCard && card.getFlipped()) thisAngle = ((TerrainCard) card).getBack()[cornerNumber];
+        if (card instanceof TerrainCard && card.isFlipped()) thisAngle = ((TerrainCard) card).getBack()[cornerNumber];
         else thisAngle = card.getCorners()[cornerNumber];
 
         switch (cornerNumber) {

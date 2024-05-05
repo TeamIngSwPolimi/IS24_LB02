@@ -43,14 +43,17 @@ class CLIApplicationTest {
         Lobby lobby = new Lobby(players, user1, 4);
         game = new Game(lobby);
         TerrainCard t = game.getBoard().getTerrainDeck().get(3);
+        TerrainCard t2 = game.getBoard().getTerrainDeck().get(1);
+        t2.flip();
         t.flip();
-        user1.getCodex().setTerrain(game.getBoard().getTerrainDeck().getFirst());
-        user1.getCodex().placeCard(game.getBoard().getGoldDeck().get(38), "#1|-1");
+        //  user1.getCodex().placeCard(game.getBoard().getGoldDeck().get(38), "#1|-1");
         user1.getCodex().placeCard(game.getBoard().getGoldDeck().get(11), "#-1|1");
-        user1.getCodex().placeCard(game.getBoard().getGoldDeck().get(39), "#-1|-1");
+        // user1.getCodex().placeCard(game.getBoard().getGoldDeck().get(39), "#-1|-1");
         // System.out.println(t.getFlipped());
         user1.getCodex().placeCard(t, "#1|1");
+        //  user1.getCodex().placeCard(t2, "#0|0");
         cli = new CLIApplication();
+        user1.getCodex().setTerrain(t2);
     }
 
     @Test
@@ -60,7 +63,6 @@ class CLIApplicationTest {
         game.getPlayers().getFirst().getCodex().updateAvailablePositions();
         CLIApplication.printContent(cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex()));
     }
-
 
     @Test
     void sortCardsField() {

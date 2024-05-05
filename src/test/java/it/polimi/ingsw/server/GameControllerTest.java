@@ -37,7 +37,7 @@ public class GameControllerTest {
     @Test
     void flipCard() {
         gameController.flipCard(card);
-        assertTrue(card.getFlipped());
+        assertTrue(card.isFlipped());
     }
 
     /*@Test

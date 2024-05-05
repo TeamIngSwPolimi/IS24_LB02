@@ -5,7 +5,7 @@
     "backUrl": "src/main/resource/images/cards/resource/mrb",
     "corners": [
       "M",
-      "V",
+      " ",
       "M",
       "N"
     ],
@@ -19,7 +19,7 @@
       "M",
       "M",
       "N",
-      "V"
+      " "
     ],
     "missionId": "sm0"
   },
@@ -28,7 +28,7 @@
     "frontUrl": "src/main/resource/images/cards/resource/mr2.png",
     "backUrl": "src/main/resource/images/cards/resource/mrb",
     "corners": [
-      "V",
+      " ",
       "N",
       "M",
       "M"
@@ -42,7 +42,7 @@
     "corners": [
       "N",
       "M",
-      "V",
+      " ",
       "M"
     ],
     "missionId": "sm0"
@@ -79,7 +79,7 @@
       "M",
       "B",
       "P",
-      "V"
+      " "
     ],
     "missionId": "sm0"
   },
@@ -88,9 +88,9 @@
     "frontUrl": "src/main/resource/images/cards/resource/mr7.png",
     "backUrl": "src/main/resource/images/cards/resource/mrb",
     "corners": [
-      "V",
+      " ",
       "M",
-      "V",
+      " ",
       "N"
     ],
     "missionId": "sm1"
@@ -102,8 +102,8 @@
     "corners": [
       "M",
       "N",
-      "V",
-      "V"
+      " ",
+      " "
     ],
     "missionId": "sm1"
   },
@@ -113,9 +113,9 @@
     "backUrl": "src/main/resource/images/cards/resource/mrb",
     "corners": [
       "N",
-      "V",
+      " ",
       "M",
-      "V"
+      " "
     ],
     "missionId": "sm1"
   },
@@ -125,7 +125,7 @@
     "backUrl": "src/main/resource/images/cards/resource/lrb",
     "corners": [
       "L",
-      "V",
+      " ",
       "L",
       "N"
     ],
@@ -139,7 +139,7 @@
       "L",
       "L",
       "N",
-      "V"
+      " "
     ],
     "missionId": "sm0"
   },
@@ -148,7 +148,7 @@
     "frontUrl": "src/main/resource/images/cards/resource/lr2.png",
     "backUrl": "src/main/resource/images/cards/resource/lrb",
     "corners": [
-      "V",
+      " ",
       "N",
       "L",
       "L"
@@ -162,7 +162,7 @@
     "corners": [
       "N",
       "L",
-      "V",
+      " ",
       "L"
     ],
     "missionId": "sm0"
@@ -208,8 +208,8 @@
     "frontUrl": "src/main/resource/images/cards/resource/lr7.png",
     "backUrl": "src/main/resource/images/cards/resource/lrb",
     "corners": [
-      "V",
-      "V",
+      " ",
+      " ",
       "L",
       "N"
     ],
@@ -220,8 +220,8 @@
     "frontUrl": "src/main/resource/images/cards/resource/lr8.png",
     "backUrl": "src/main/resource/images/cards/resource/lrb",
     "corners": [
-      "V",
-      "V",
+      " ",
+      " ",
       "N",
       "L"
     ],
@@ -234,8 +234,8 @@
     "corners": [
       "N",
       "L",
-      "V",
-      "V"
+      " ",
+      " "
     ],
     "missionId": "sm1"
   },
@@ -246,7 +246,7 @@
     "corners": [
       "W",
       "W",
-      "V",
+      " ",
       "N"
     ],
     "missionId": "sm0"
@@ -257,7 +257,7 @@
     "backUrl": "src/main/resource/images/cards/resource/wrb",
     "corners": [
       "N",
-      "V",
+      " ",
       "W",
       "W"
     ],
@@ -271,7 +271,7 @@
       "W",
       "N",
       "W",
-      "V"
+      " "
     ],
     "missionId": "sm0"
   },
@@ -280,7 +280,7 @@
     "frontUrl": "src/main/resource/images/cards/resource/wr3.png",
     "backUrl": "src/main/resource/images/cards/resource/wrb",
     "corners": [
-      "V",
+      " ",
       "W",
       "N",
       "W"
@@ -329,9 +329,9 @@
     "backUrl": "src/main/resource/images/cards/resource/wrb",
     "corners": [
       "N",
-      "V",
+      " ",
       "W",
-      "V"
+      " "
     ],
     "missionId": "sm1"
   },
@@ -341,9 +341,9 @@
     "backUrl": "src/main/resource/images/cards/resource/wrb",
     "corners": [
       "N",
-      "V",
+      " ",
       "W",
-      "V"
+      " "
     ],
     "missionId": "sm1"
   },
@@ -352,9 +352,9 @@
     "frontUrl": "src/main/resource/images/cards/resource/wr9.png",
     "backUrl": "src/main/resource/images/cards/resource/wrb",
     "corners": [
-      "V",
+      " ",
       "W",
-      "V",
+      " ",
       "N"
     ],
     "missionId": "sm1"
@@ -366,7 +366,7 @@
     "corners": [
       "B",
       "B",
-      "V",
+      " ",
       "N"
     ],
     "missionId": "sm0"
@@ -377,7 +377,7 @@
     "backUrl": "src/main/resource/images/cards/resource/brb",
     "corners": [
       "N",
-      "V",
+      " ",
       "B",
       "B"
     ],
@@ -391,7 +391,7 @@
       "B",
       "N",
       "B",
-      "V"
+      " "
     ],
     "missionId": "sm0"
   },
@@ -400,7 +400,7 @@
     "frontUrl": "src/main/resource/images/cards/resource/br3.png",
     "backUrl": "src/main/resource/images/cards/resource/brb",
     "corners": [
-      "V",
+      " ",
       "B",
       "N",
       "B"
@@ -450,8 +450,8 @@
     "corners": [
       "B",
       "N",
-      "V",
-      "V"
+      " ",
+      " "
     ],
     "missionId": "sm1"
   },
@@ -460,8 +460,8 @@
     "frontUrl": "src/main/resource/images/cards/resource/br8.png",
     "backUrl": "src/main/resource/images/cards/resource/brb",
     "corners": [
-      "V",
-      "V",
+      " ",
+      " ",
       "N",
       "B"
     ],
@@ -474,8 +474,8 @@
     "corners": [
       "N",
       "B",
-      "V",
-      "V"
+      " ",
+      " "
     ],
     "missionId": "sm1"
   }

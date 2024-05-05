@@ -68,7 +68,7 @@ public class TerrainCard extends GameCard {
     public String getTerrainToString() {
         StringBuilder result = new StringBuilder();
         Map<Integer, Character> indexToChar = CodexNaturalis.generateIndexToCharMap();
-        if (this.flipped) switch (getTerrainSum()) {
+        if (!this.flipped) switch (getTerrainSum()) {
             case 1:
             case 3:
                 for (int i = 0; i < this.terrain.length; i++)
@@ -98,4 +98,13 @@ public class TerrainCard extends GameCard {
         return sum;
     }
 
+    @Override
+    public void flip() {
+        for (int i = 0; i < 4; i++) {
+            String temp = corners[i];
+            corners[i] = back[i];
+            back[i] = temp;
+        }
+        super.flip();
+    }
 }

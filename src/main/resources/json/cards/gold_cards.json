@@ -5,8 +5,8 @@
     "backUrl": "src/main/resource/images/cards/gold/mgb.png",
     "corners": [
       "N",
-      "V",
-      "V",
+      " ",
+      " ",
       "Q"
     ],
     "missionId": "om0"
@@ -16,10 +16,10 @@
     "frontUrl": "src/main/resource/images/cards/gold/mg1.png",
     "backUrl": "src/main/resource/images/cards/gold/mgb.png",
     "corners": [
-      "V",
+      " ",
       "I",
       "N",
-      "V"
+      " "
     ],
     "missionId": "om1"
   },
@@ -29,8 +29,8 @@
     "backUrl": "src/main/resource/images/cards/gold/mgb.png",
     "corners": [
       "P",
-      "V",
-      "V",
+      " ",
+      " ",
       "N"
     ],
     "missionId": "om2"
@@ -40,10 +40,10 @@
     "frontUrl": "src/main/resource/images/cards/gold/mg3.png",
     "backUrl": "src/main/resource/images/cards/gold/mgb.png",
     "corners": [
-      "V",
-      "V",
+      " ",
+      " ",
       "N",
-      "V"
+      " "
     ],
     "missionId": "pm9"
   },
@@ -52,9 +52,9 @@
     "frontUrl": "src/main/resource/images/cards/gold/mg4.png",
     "backUrl": "src/main/resource/images/cards/gold/mgb.png",
     "corners": [
-      "V",
-      "V",
-      "V",
+      " ",
+      " ",
+      " ",
       "N"
     ],
     "missionId": "pm10"
@@ -64,10 +64,10 @@
     "frontUrl": "src/main/resource/images/cards/gold/mg5.png",
     "backUrl": "src/main/resource/images/cards/gold/mgb.png",
     "corners": [
-      "V",
+      " ",
       "N",
-      "V",
-      "V"
+      " ",
+      " "
     ],
     "missionId": "pm11"
   },
@@ -76,7 +76,7 @@
     "frontUrl": "src/main/resource/images/cards/gold/mg6.png",
     "backUrl": "src/main/resource/images/cards/gold/mgb.png",
     "corners": [
-      "V",
+      " ",
       "N",
       "I",
       "N"
@@ -89,7 +89,7 @@
     "backUrl": "src/main/resource/images/cards/gold/mgb.png",
     "corners": [
       "Q",
-      "V",
+      " ",
       "N",
       "N"
     ],
@@ -103,7 +103,7 @@
       "N",
       "P",
       "N",
-      "V"
+      " "
     ],
     "missionId": "sm2"
   },
@@ -112,9 +112,9 @@
     "frontUrl": "src/main/resource/images/cards/gold/mg9.png",
     "backUrl": "src/main/resource/images/cards/gold/mgb.png",
     "corners": [
-      "V",
+      " ",
       "N",
-      "V",
+      " ",
       "N"
     ],
     "missionId": "sm3"
@@ -125,8 +125,8 @@
     "backUrl": "src/main/resource/images/cards/gold/lgb.png",
     "corners": [
       "Q",
-      "V",
-      "V",
+      " ",
+      " ",
       "N"
     ],
     "missionId": "om3"
@@ -136,10 +136,10 @@
     "frontUrl": "src/main/resource/images/cards/gold/lg1.png",
     "backUrl": "src/main/resource/images/cards/gold/lgb.png",
     "corners": [
-      "V",
+      " ",
       "P",
       "N",
-      "V"
+      " "
     ],
     "missionId": "om4"
   },
@@ -148,10 +148,10 @@
     "frontUrl": "src/main/resource/images/cards/gold/lg2.png",
     "backUrl": "src/main/resource/images/cards/gold/lgb.png",
     "corners": [
-      "V",
+      " ",
       "N",
       "I",
-      "V"
+      " "
     ],
     "missionId": "om5"
   },
@@ -161,9 +161,9 @@
     "backUrl": "src/main/resource/images/cards/gold/lgb.png",
     "corners": [
       "N",
-      "V",
-      "V",
-      "V"
+      " ",
+      " ",
+      " "
     ],
     "missionId": "pm6"
   },
@@ -172,9 +172,9 @@
     "frontUrl": "src/main/resource/images/cards/gold/lg4.png",
     "backUrl": "src/main/resource/images/cards/gold/lgb.png",
     "corners": [
-      "V",
-      "V",
-      "V",
+      " ",
+      " ",
+      " ",
       "N"
     ],
     "missionId": "pm7"
@@ -184,10 +184,10 @@
     "frontUrl": "src/main/resource/images/cards/gold/lg5.png",
     "backUrl": "src/main/resource/images/cards/gold/lgb.png",
     "corners": [
-      "V",
+      " ",
       "N",
-      "V",
-      "V"
+      " ",
+      " "
     ],
     "missionId": "pm8"
   },
@@ -196,7 +196,7 @@
     "frontUrl": "src/main/resource/images/cards/gold/lg6.png",
     "backUrl": "src/main/resource/images/cards/gold/lgb.png",
     "corners": [
-      "V",
+      " ",
       "N",
       "Q",
       "N"
@@ -209,7 +209,7 @@
     "backUrl": "src/main/resource/images/cards/gold/lgb.png",
     "corners": [
       "P",
-      "V",
+      " ",
       "N",
       "N"
     ],
@@ -223,7 +223,7 @@
       "N",
       "I",
       "N",
-      "V"
+      " "
     ],
     "missionId": "sm2"
   },
@@ -232,8 +232,8 @@
     "frontUrl": "src/main/resource/images/cards/gold/lg9.png",
     "backUrl": "src/main/resource/images/cards/gold/lgb.png",
     "corners": [
-      "V",
-      "V",
+      " ",
+      " ",
       "N",
       "N"
     ],
@@ -245,8 +245,8 @@
     "backUrl": "src/main/resource/images/cards/gold/wgb.png",
     "corners": [
       "I",
-      "V",
-      "V",
+      " ",
+      " ",
       "N"
     ],
     "missionId": "om6"
@@ -257,8 +257,8 @@
     "backUrl": "src/main/resource/images/cards/gold/wgb.png",
     "corners": [
       "N",
-      "V",
-      "V",
+      " ",
+      " ",
       "P"
     ],
     "missionId": "om7"
@@ -268,10 +268,10 @@
     "frontUrl": "src/main/resource/images/cards/gold/wg2.png",
     "backUrl": "src/main/resource/images/cards/gold/wgb.png",
     "corners": [
-      "V",
+      " ",
       "N",
       "Q",
-      "V"
+      " "
     ],
     "missionId": "om8"
   },
@@ -280,10 +280,10 @@
     "frontUrl": "src/main/resource/images/cards/gold/wg3.png",
     "backUrl": "src/main/resource/images/cards/gold/wgb.png",
     "corners": [
-      "V",
-      "V",
+      " ",
+      " ",
       "N",
-      "V"
+      " "
     ],
     "missionId": "pm3"
   },
@@ -292,10 +292,10 @@
     "frontUrl": "src/main/resource/images/cards/gold/wg4.png",
     "backUrl": "src/main/resource/images/cards/gold/wgb.png",
     "corners": [
-      "V",
+      " ",
       "N",
-      "V",
-      "V"
+      " ",
+      " "
     ],
     "missionId": "pm4"
   },
@@ -305,9 +305,9 @@
     "backUrl": "src/main/resource/images/cards/gold/wgb.png",
     "corners": [
       "N",
-      "V",
-      "V",
-      "V"
+      " ",
+      " ",
+      " "
     ],
     "missionId": "pm5"
   },
@@ -316,7 +316,7 @@
     "frontUrl": "src/main/resource/images/cards/gold/wg6.png",
     "backUrl": "src/main/resource/images/cards/gold/wgb.png",
     "corners": [
-      "V",
+      " ",
       "N",
       "P",
       "N"
@@ -328,7 +328,7 @@
     "frontUrl": "src/main/resource/images/cards/gold/wg7.png",
     "backUrl": "src/main/resource/images/cards/gold/wgb.png",
     "corners": [
-      "V",
+      " ",
       "I",
       "N",
       "N"
@@ -341,7 +341,7 @@
     "backUrl": "src/main/resource/images/cards/gold/wgb.png",
     "corners": [
       "N",
-      "V",
+      " ",
       "N",
       "Q"
     ],
@@ -353,9 +353,9 @@
     "backUrl": "src/main/resource/images/cards/gold/wgb.png",
     "corners": [
       "N",
-      "V",
+      " ",
       "N",
-      "V"
+      " "
     ],
     "missionId": "sm7"
   },
@@ -364,10 +364,10 @@
     "frontUrl": "src/main/resource/images/cards/gold/bg0.png",
     "backUrl": "src/main/resource/images/cards/gold/bgb.png",
     "corners": [
-      "V",
+      " ",
       "Q",
       "N",
-      "V"
+      " "
     ],
     "missionId": "om9"
   },
@@ -376,10 +376,10 @@
     "frontUrl": "src/main/resource/images/cards/gold/bg1.png",
     "backUrl": "src/main/resource/images/cards/gold/bgb.png",
     "corners": [
-      "V",
+      " ",
       "N",
       "P",
-      "V"
+      " "
     ],
     "missionId": "om10"
   },
@@ -389,8 +389,8 @@
     "backUrl": "src/main/resource/images/cards/gold/bgb.png",
     "corners": [
       "N",
-      "V",
-      "V",
+      " ",
+      " ",
       "I"
     ],
     "missionId": "om11"
@@ -400,10 +400,10 @@
     "frontUrl": "src/main/resource/images/cards/gold/bg3.png",
     "backUrl": "src/main/resource/images/cards/gold/bgb.png",
     "corners": [
-      "V",
-      "V",
+      " ",
+      " ",
       "N",
-      "V"
+      " "
     ],
     "missionId": "pm0"
   },
@@ -412,9 +412,9 @@
     "frontUrl": "src/main/resource/images/cards/gold/bg4.png",
     "backUrl": "src/main/resource/images/cards/gold/bgb.png",
     "corners": [
-      "V",
-      "V",
-      "V",
+      " ",
+      " ",
+      " ",
       "N"
     ],
     "missionId": "pm1"
@@ -424,10 +424,10 @@
     "frontUrl": "src/main/resource/images/cards/gold/bg5.png",
     "backUrl": "src/main/resource/images/cards/gold/bgb.png",
     "corners": [
-      "V",
+      " ",
       "N",
-      "V",
-      "V"
+      " ",
+      " "
     ],
     "missionId": "pm2"
   },
@@ -438,7 +438,7 @@
     "corners": [
       "I",
       "N",
-      "V",
+      " ",
       "N"
     ],
     "missionId": "sm8"
@@ -448,7 +448,7 @@
     "frontUrl": "src/main/resource/images/cards/gold/bg7.png",
     "backUrl": "src/main/resource/images/cards/gold/bgb.png",
     "corners": [
-      "V",
+      " ",
       "P",
       "N",
       "N"
@@ -463,7 +463,7 @@
       "N",
       "N",
       "Q",
-      "V"
+      " "
     ],
     "missionId": "sm8"
   },
@@ -472,8 +472,8 @@
     "frontUrl": "src/main/resource/images/cards/gold/bg9.png",
     "backUrl": "src/main/resource/images/cards/gold/bgb.png",
     "corners": [
-      "V",
-      "V",
+      " ",
+      " ",
       "N",
       "N"
     ],

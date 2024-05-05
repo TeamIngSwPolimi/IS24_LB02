@@ -81,7 +81,7 @@ public class Card {
      *
      * @return True if the card is flipped, false otherwise.
      */
-    public boolean getFlipped() {
+    public boolean isFlipped() {
         return this.flipped;
     }
 
