@@ -83,6 +83,12 @@ public class WaitingRoomController extends GUIController {
             setTextLabel(i+1, "Waiting player " + (i+1) + "...");
         }
 
+        if(lobby.getLobbySize() < 4) {
+            playerFourNameLabel.setVisible(false);
+            if(lobby.getLobbySize() == 2)
+                playerThreeNameLabel.setVisible(false);
+        }
+
     }
 
 }

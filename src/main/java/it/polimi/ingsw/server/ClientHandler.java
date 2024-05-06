@@ -81,26 +81,15 @@ public class ClientHandler implements Runnable {
                     }
                     break;
                 case "JOINLOBBY":
-                    String username = "";
                     try {
-                        username = in.readLine(); //player's username
+                        String username = in.readLine(); //player's username
                         if(checkUsername(username)) {
                             sendObject("INVALIDUSERNAME");
                             break;
                         }
-                    } catch (IOException e) {
-                        System.out.println("it.polimi.ingsw.client disconnected");
-                        disconnection = true;
-                    }
-                    this.player = new User(username);
-                    try {
-                        this.lobby.setLobbySize(3);
-                    } catch (TooSpaciousLobbyException | NegativeOrNullSizeLobbyException e) {
-                        throw new RuntimeException(e);
-                    }
-                    try {
+                        this.player = new User(username);
                         addPlayerToLobbyAndNotifyAllClients();
-                    } catch (TooManyPlayerException | IOException e) {
+                    } catch (TooManyPlayerException | TooSpaciousLobbyException | NegativeOrNullSizeLobbyException | IOException e) {
                         System.out.println(this.player.getUsername() + " can't join lobby: the lobby is full");
                         break;
                     }
@@ -174,12 +163,14 @@ public class ClientHandler implements Runnable {
         return invalid;
     }
 
-    public void addPlayerToLobbyAndNotifyAllClients() throws IOException, TooManyPlayerException {
+    public void addPlayerToLobbyAndNotifyAllClients() throws IOException, TooManyPlayerException, TooSpaciousLobbyException, NegativeOrNullSizeLobbyException {
+        int lobbySize = Integer.parseInt(in.readLine());
         if (lobby.getNumOfPlayers() == 0) {
             player.setMaster(true);
             lobby.setMaster(player);
             sendObject("UPDATEPLAYER");
             sendObject(player);
+            this.lobby.setLobbySize(lobbySize);
             server.broadcast("RESPONSELOBBYEMPTY", true);
             server.broadcast("SHOWALERT", "a lobby has just been created");
         } else {
