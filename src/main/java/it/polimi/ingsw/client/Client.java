@@ -94,17 +94,14 @@ public class Client implements Runnable {
                     }
                     break;
                 case "SHOWALERT":
-                    /*try {
+                    try {
                         String alert = (String) in.readObject();
                         GUIApplication.showAlert(alert);
                     } catch (IOException | ClassNotFoundException e) {
                         throw new RuntimeException(e);
-                    }*/
+                    }
                     if (!player.getMaster())
                         System.out.println("lobby startata");
-                    break;
-                case "GOTOWAITINGROOM":
-                    //si farà cose belle
                     break;
                 case "CLOSE":
                     disconnection = true;
@@ -166,10 +163,6 @@ public class Client implements Runnable {
     public void sendMessage(String message) {
         out.println(message);
         out.flush();
-    }
-
-    public void waitResponseFromServer() throws IOException, ClassNotFoundException {
-        Object wait = in.readObject();
     }
 
     public StartScreenController getStartScreenController() {

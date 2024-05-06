@@ -148,8 +148,6 @@ public class ClientHandler implements Runnable {
         player.setMaster(false);
         sendObject("UPDATEPLAYER");
         sendObject(player);
-        /*sendObject("RESPONSELOBBYEMPTY");
-        sendObject(false);*/
     }
 
     public boolean checkUsername(String username) {
@@ -178,7 +176,6 @@ public class ClientHandler implements Runnable {
         }
         lobby.addPlayerToLobby(this.player);
         server.broadcast("UPDATELOBBY", lobby);
-        sendObject("GOTOWAITINGROOM");
     }
 
     public void sendObject(Object object) throws IOException {

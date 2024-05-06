@@ -4,9 +4,11 @@ import it.polimi.ingsw.client.Client;
 import it.polimi.ingsw.server.exceptions.NegativeOrNullSizeLobbyException;
 import it.polimi.ingsw.server.exceptions.TooSpaciousLobbyException;
 import javafx.application.Application;
+import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.stage.Stage;
 import it.polimi.ingsw.server.model.Lobby;
 import it.polimi.ingsw.server.model.User;
@@ -74,5 +76,14 @@ public class GUIApplication extends Application {
 
     public static void setPlayer(User playerParam) {
         player = playerParam;
+    }
+
+    public static void showAlert(String textAlert) {
+        Platform.runLater(() -> {
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setHeaderText(null);
+            alert.setContentText(textAlert);
+            alert.showAndWait();
+        });
     }
 }
