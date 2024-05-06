@@ -77,7 +77,9 @@ public class Mission {
     public int getPoints() {
         return this.points;
     }
-
+    public int getPoints(CodexNaturalis codex) {
+        return this.points;
+    }
     /**
      * Retrieves the requirements of the mission.
      *

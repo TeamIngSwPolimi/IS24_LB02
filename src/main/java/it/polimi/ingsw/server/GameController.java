@@ -256,10 +256,9 @@ public class GameController {
      *
      * @param card     Card to place.
      * @param position Position to place the card.
-     * @param corner   Corner of the card.
      */
     // Place a card
-    public void placeCard(@NotNull GameCard card, String position, int corner) {
+    public void placeCard(@NotNull GameCard card, String position) {
         card.setFlip(true);
 
         if (this.game.getLobby().getPlayers().get(currentPlayer).getCodex().getAvailablePositions().contains(position))

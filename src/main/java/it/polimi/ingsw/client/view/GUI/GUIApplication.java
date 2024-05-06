@@ -4,9 +4,11 @@ import it.polimi.ingsw.client.Client;
 import it.polimi.ingsw.server.exceptions.NegativeOrNullSizeLobbyException;
 import it.polimi.ingsw.server.exceptions.TooSpaciousLobbyException;
 import javafx.application.Application;
+import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.stage.Stage;
 import it.polimi.ingsw.server.model.Lobby;
 import it.polimi.ingsw.server.model.User;
@@ -19,7 +21,6 @@ public class GUIApplication extends Application {
     protected static Client client;
     protected static Lobby lobby;
     protected static User player;
-    protected static boolean gameAlreadyExist;
 
     @Override
     public void start(@NotNull Stage stage) {
@@ -31,9 +32,14 @@ public class GUIApplication extends Application {
                     throw new RuntimeException(e);
                 }
             }
+
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/StartScreen.fxml"));
+            Parent root = loader.load();
+
+            StartScreenController startScreenController = loader.getController();
+            client.setStartScreenController(startScreenController);
+
             client.sendMessage("ASKIFEMPTYLOBBY");
-            //ora gameAlreadyExists sarà false se la lobby non è stata creata, altrimenti true
-            Parent root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("/fxml/StartScreen.fxml")));
 
             stage.setScene(new Scene(root));
             stage.setMinHeight(570);
@@ -56,14 +62,6 @@ public class GUIApplication extends Application {
         client = player;
     }
 
-    public boolean getGameAlreadyExist() {
-        return gameAlreadyExist;
-    }
-
-    public static void setGameAlreadyExist(boolean gameAlreadyExistsParam) {
-        gameAlreadyExist = gameAlreadyExistsParam;
-    }
-
     public static Lobby getLobby() {
         return lobby;
     }
@@ -78,5 +76,14 @@ public class GUIApplication extends Application {
 
     public static void setPlayer(User playerParam) {
         player = playerParam;
+    }
+
+    public static void showAlert(String textAlert) {
+        Platform.runLater(() -> {
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setHeaderText(null);
+            alert.setContentText(textAlert);
+            alert.showAndWait();
+        });
     }
 }

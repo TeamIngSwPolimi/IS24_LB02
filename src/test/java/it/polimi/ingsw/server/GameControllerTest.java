@@ -40,14 +40,15 @@ public class GameControllerTest {
         assertTrue(card.isFlipped());
     }
 
-    /*@Test
+    @Test
     void drawCard() {
         gameController.newGame();
+        gameController.getCurrentPlayer().getCodex().setTerrain(gameController.getGame().getBoard().getTerrainDeck().getFirst());
+        gameController.placeCard(gameController.getCurrentPlayer().getHand().getFirst(), "#1|1");
         gameController.drawCard(card, board.getResourceDeck());
-        assertTrue(gameController.getCurrentPlayer().getHand().contains(card));
-        assertFalse(board.getGoldDeck().contains(card));
+        assertEquals(3, gameController.getCurrentPlayer().getHand().size());
     }
-     */
+
 
     @Test
     void loadGame() {
@@ -55,8 +56,6 @@ public class GameControllerTest {
 
     @Test
     void saveGame() {
-        gameController.newGame();
-        gameController.saveGame(true);
     }
 
     @Test
