@@ -1,6 +1,7 @@
 package it.polimi.ingsw.client.view.GUI;
 
 import javafx.animation.FadeTransition;
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -29,6 +30,7 @@ public class StartScreenController extends GUIController {
     public Button playGameButton;
     @FXML
     public Label usernameWarning;
+
     private final String[] numOfPlayers = new String[]{"2", "3", "4"};
 
 

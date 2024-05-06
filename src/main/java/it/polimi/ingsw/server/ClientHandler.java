@@ -71,13 +71,11 @@ public class ClientHandler implements Runnable {
                     pong = true;
                     break;
                 case "ASKIFEMPTYLOBBY":
+                    boolean gameAlreadyExists = false;
                     try {
-                        sendObject("RESPONSELOBBYEMPTY");
-                        if (lobby.getNumOfPlayers() == 0) {
-                            sendObject(false);
-                        } else {
-                            sendObject(true);
-                        }
+                        if (lobby.getNumOfPlayers() > 0)
+                            gameAlreadyExists = true;
+                        server.broadcast("RESPONSELOBBYEMPTY", gameAlreadyExists);
                     } catch (IOException e) {
                         throw new RuntimeException(e);
                     }
@@ -86,15 +84,10 @@ public class ClientHandler implements Runnable {
                     String username = "";
                     try {
                         username = in.readLine(); //player's username
-                        boolean invalid = false;
-                        for (User player : this.lobby.getPlayers()) {
-                            if (username.equalsIgnoreCase(player.getUsername())) {
-                                invalid = true;
-                                sendObject("INVALIDUSERNAME");
-                            }
-                        }
-                        if (invalid)
+                        if(checkUsername(username)) {
+                            sendObject("INVALIDUSERNAME");
                             break;
+                        }
                     } catch (IOException e) {
                         System.out.println("it.polimi.ingsw.client disconnected");
                         disconnection = true;
@@ -106,18 +99,7 @@ public class ClientHandler implements Runnable {
                         throw new RuntimeException(e);
                     }
                     try {
-                        if (lobby.getNumOfPlayers() == 0) {
-                            player.setMaster(true);
-                            lobby.setMaster(player);
-                            sendObject("UPDATEPLAYER");
-                            sendObject(player);
-                            server.broadcast("SHOWALERT", "a lobby has just been created");
-                        } else {
-                            player.setMaster(false);
-                        }
-                        lobby.addPlayerToLobby(this.player);
-                        server.broadcast("UPDATELOBBY", lobby);
-                        sendObject("GOTOWAITINGROOM");
+                        addPlayerToLobbyAndNotifyAllClients();
                     } catch (TooManyPlayerException | IOException e) {
                         System.out.println(this.player.getUsername() + " can't join lobby: the lobby is full");
                         break;
@@ -177,6 +159,34 @@ public class ClientHandler implements Runnable {
         player.setMaster(false);
         sendObject("UPDATEPLAYER");
         sendObject(player);
+        /*sendObject("RESPONSELOBBYEMPTY");
+        sendObject(false);*/
+    }
+
+    public boolean checkUsername(String username) {
+        boolean invalid = false;
+        for (User player : this.lobby.getPlayers()) {
+            if (username.equalsIgnoreCase(player.getUsername())) {
+                invalid = true;
+            }
+        }
+        return invalid;
+    }
+
+    public void addPlayerToLobbyAndNotifyAllClients() throws IOException, TooManyPlayerException {
+        if (lobby.getNumOfPlayers() == 0) {
+            player.setMaster(true);
+            lobby.setMaster(player);
+            sendObject("UPDATEPLAYER");
+            sendObject(player);
+            server.broadcast("RESPONSELOBBYEMPTY", true);
+            server.broadcast("SHOWALERT", "a lobby has just been created");
+        } else {
+            player.setMaster(false);
+        }
+        lobby.addPlayerToLobby(this.player);
+        server.broadcast("UPDATELOBBY", lobby);
+        sendObject("GOTOWAITINGROOM");
     }
 
     public void sendObject(Object object) throws IOException {
