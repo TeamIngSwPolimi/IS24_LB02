@@ -197,7 +197,7 @@ public class User implements Serializable {
      * @param position             The position of the card to be selected.
      */
     public void selectSecretObjectiveCard(@NotNull ArrayList<ObjectiveCard> secretObjectiveCards, int position) {
-        this.codex.setSecretObjective(secretObjectiveCards.get(position));
+        this.codex.setSecretObjective(position);
     }
 
     /**

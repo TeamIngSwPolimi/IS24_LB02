@@ -2,6 +2,7 @@ package it.polimi.ingsw.server.model;
 
 import com.google.gson.Gson;
 import it.polimi.ingsw.server.model.utils.Board;
+import it.polimi.ingsw.server.model.utils.mission.ObjectMission;
 import org.jetbrains.annotations.NotNull;
 import it.polimi.ingsw.server.model.utils.card.GameCard;
 import it.polimi.ingsw.server.model.utils.card.ObjectiveCard;
@@ -18,7 +19,7 @@ public class CodexNaturalis implements Serializable {
     private final ArrayList<GameCard> field;
     private int objectivePoints, secretObjectivePoints;
     private ArrayList<ObjectiveCard> secretObjectives;
-    private Set<String> availablePositions = new LinkedHashSet<>();
+    private Set<String> availablePositions;
     private int[] resources;
     private TerrainCard terrainCard;
 
@@ -27,6 +28,8 @@ public class CodexNaturalis implements Serializable {
      */
     public CodexNaturalis() {
         this.field = new ArrayList<>();
+        this.secretObjectives = new ArrayList<>();
+        this.availablePositions = new LinkedHashSet<>();
         this.resources = new int[]{0, 0, 0, 0, 0, 0, 0};
     }
 
@@ -96,7 +99,8 @@ public class CodexNaturalis implements Serializable {
      * Updates the public objective points based on the board.
      */
     public void publicObjectivePointsUpdater() {
-        this.objectivePoints = Board.getObjectives()[0].getMission().getPoints() + Board.getObjectives()[1].getMission().getPoints();
+        this.objectivePoints = Board.getObjectives()[0].getMission().getPoints(this)
+                + Board.getObjectives()[1].getMission().getPoints(this);
     }
 
     /**
@@ -169,7 +173,7 @@ public class CodexNaturalis implements Serializable {
      * Updates the secret objective points based on the secret objectives.
      */
     public void secretObjectivePointsUpdater() {
-        this.secretObjectivePoints = this.secretObjectives.getFirst().getMission().getPoints();
+        this.secretObjectivePoints = this.secretObjectives.getFirst().getMission().getPoints(this);
     }
 
 
@@ -440,13 +444,13 @@ public class CodexNaturalis implements Serializable {
         return this.resources[2];
     }
 
-    /**
-     * Sets a secret objective as completed.
-     *
-     * @param objectiveCard The secret objective to set as completed.
-     */
-    public void setSecretObjective(ObjectiveCard objectiveCard) {
-        this.secretObjectives.remove(objectiveCard);
+    public void setSecretObjective(int indexSecret) {
+
+        if (indexSecret == 0)
+            this.secretObjectives.remove(1);
+
+        else
+            this.secretObjectives.removeFirst();
     }
 
     /**
