@@ -7,6 +7,8 @@ import it.polimi.ingsw.server.exceptions.NegativeOrNullSizeLobbyException;
 import it.polimi.ingsw.server.exceptions.TooManyPlayerException;
 import it.polimi.ingsw.server.exceptions.TooSpaciousLobbyException;
 
+import java.util.ArrayList;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 public class LobbyTest {
@@ -113,5 +115,13 @@ public class LobbyTest {
     @Test
     public void RemovePlayerFromEmptyLobby() {
         assertThrows(EmptyLobbyException.class, () -> lobby.removePlayerFromLobby(master));
+    }
+    @Test
+    void setPlayers(){
+        ArrayList<User> users = new ArrayList<>();
+        users.add(new User("p1"));
+        users.add(new User("p2"));
+        lobby.setPlayers(users);
+        assertEquals(users, lobby.getPlayers());
     }
 }

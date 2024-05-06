@@ -13,7 +13,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 
 class UserTest {
-    private User user;
+    private User user, user2;
     private GameCard testCard1;
     private GameCard testCard2;
     private GameCard testCard3;
@@ -21,8 +21,9 @@ class UserTest {
     private TerrainCard terrainCard;
 
     @BeforeEach
-    public void setUp() {
+    void setUp() {
         user = new User("TestUser");
+        user2 = new User("TestUser2");
         board = new Board();
         testCard1 = board.getResourceDeck().getFirst();
         testCard2 = board.getResourceDeck().get(1);
@@ -31,7 +32,7 @@ class UserTest {
     }
 
     @Test
-    public void removeCardFromHand() {
+    void removeCardFromHand() {
         user.addCardToHand(testCard1);
         user.addCardToHand(testCard2);
         assertEquals(2, user.getHand().size());
@@ -46,15 +47,18 @@ class UserTest {
     }
 
     @Test
-    public void addCardToHand() {
+    void addCardToHand() {
         user.addCardToHand(testCard1);
         assertEquals(1, user.getHand().size());
         assertTrue(user.getHand().contains(testCard1));
     }
-
-
     @Test
-    public void drawCard() {
+    void drawCard(){
+        user.drawCard(testCard1);
+        assertEquals(1, user.getHand().size());
+    }
+    @Test
+    void drawCardFromDeck() {
         user.drawCard(board.getResourceDeck());
         assertEquals(1, user.getHand().size());
         assertTrue(user.getHand().contains(testCard1));
@@ -92,14 +96,15 @@ class UserTest {
         user.placeCard(testCard3, "#1|-1");
         assertEquals(terrainCard.getBRCorner(), testCard3.getId());
     }
-    /*@Test
+    @Test
     void selectSecreteObjectiveCard(){
-        ArrayList<ObjectiveCard> secreteObjectiveCards=new ArrayList<>();
-        secreteObjectiveCards.add(board.getObjectiveDeck().getFirst());
-        secreteObjectiveCards.add(board.getObjectiveDeck().getFirst());
-        user.selectSecretObjectiveCard(secreteObjectiveCards,1);
-        assertEquals(secreteObjectiveCards.get(1),user.getCodex().getSecretObjectiveCards());
-    }*/
+        ArrayList<ObjectiveCard> secretObjectiveCards=new ArrayList<>();
+        secretObjectiveCards.add(board.getObjectiveDeck().getFirst());
+        secretObjectiveCards.add(board.getObjectiveDeck().getFirst());
+        user.getCodex().setSecretObjectives(secretObjectiveCards);
+        user.selectSecretObjectiveCard(secretObjectiveCards,1);
+        assertEquals(secretObjectiveCards,user.getCodex().getSecretObjectiveCards());
+    }
     @Test
     void getHand(){
         user.addCardToHand(testCard1);
@@ -184,5 +189,42 @@ class UserTest {
     void setTurnToken(){
         user.setTurnToken(true);
         assertTrue(user.getTurnToken());
+    }
+    @Test
+    void equalsSameObject() {
+        User user = new User("testUser");
+        boolean equals = user.equals(user);
+        assertTrue(equals);
+    }
+
+    @Test
+    void equalsNullObject() {
+        boolean equals = user.equals(null);
+        assertFalse(equals);
+    }
+
+    @Test
+    void equalsDifferentClass() {
+        boolean equals= user.equals(user2);
+        assertFalse(equals);
+    }
+
+    @Test
+    void equalsSameUsername() {
+        user2.setUsername(user.getUsername());
+        boolean equals = user.equals(user2);
+        assertTrue(equals);
+    }
+
+    @Test
+    void equalsDifferentUsername() {
+        assertNotEquals(user, user2);
+    }
+    @Test
+    void deserializeValidJson() {
+        String json = "{\"username\":\"testUser1\"}";
+        User user = User.deserialize(json);
+        assertNotNull(user);
+        assertEquals("testUser1", user.getUsername());
     }
 }

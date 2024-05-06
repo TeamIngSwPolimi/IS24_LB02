@@ -1,11 +1,13 @@
 package it.polimi.ingsw.server.model;
 
-import it.polimi.ingsw.server.model.User;
+import it.polimi.ingsw.server.model.utils.card.ObjectiveCard;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import it.polimi.ingsw.server.model.utils.Board;
 import it.polimi.ingsw.server.model.utils.card.GameCard;
 import it.polimi.ingsw.server.model.utils.card.TerrainCard;
+
+import java.util.ArrayList;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -14,14 +16,21 @@ class CodexNaturalisTest {
     private User user;
     private GameCard testCard1;
     private GameCard testCard2;
+    private GameCard testCard3;
+    private ObjectiveCard objectiveCard1;
+    private ObjectiveCard objectiveCard2;
     private TerrainCard terrainCard;
+    private Board board;
 
     @BeforeEach
     void setUp() {
         user = new User("TestUser");
-        Board board = new Board();
+        board = new Board();
         testCard1 = board.getResourceDeck().getFirst();
         testCard2 = board.getResourceDeck().get(1);
+        testCard3 = board.getGoldDeck().get(7);
+        objectiveCard1=board.getObjectiveDeck().get(8);
+        objectiveCard2=board.getObjectiveDeck().getFirst();
         terrainCard = board.getTerrainDeck().getFirst();
     }
 
@@ -32,11 +41,34 @@ class CodexNaturalisTest {
 
     @Test
     void publicObjectivePointsUpdater() {
-
+        user.getCodex().setTerrain(terrainCard);
+        user.addCardToHand(testCard1);
+        user.addCardToHand(testCard2);
+        user.addCardToHand(testCard3);
+        board.setFirstObjective(objectiveCard1);
+        board.setSecondObjective(objectiveCard2);
+        user.placeCard(testCard1, "#1|1");
+        user.placeCard(testCard2, "#2|2");
+        user.placeCard(testCard3, "#3|3");
+        user.getCodex().publicObjectivePointsUpdater();
+        assertEquals(4, user.getCodex().getObjectivePoints());
     }
 
     @Test
     void secretObjectivePointsUpdater() {
+        user.getCodex().setTerrain(terrainCard);
+        user.addCardToHand(testCard1);
+        user.addCardToHand(testCard2);
+        user.addCardToHand(testCard3);
+        ArrayList <ObjectiveCard> objectiveCards = new ArrayList<>();
+        objectiveCards.add(objectiveCard1);
+        objectiveCards.add(objectiveCard2);
+        user.getCodex().setSecretObjectives(objectiveCards);
+        user.getCodex().setSecretObjective(0);
+        user.placeCard(testCard1,"#1|1");
+        user.placeCard(testCard2,"#2|2");
+        user.getCodex().secretObjectivePointsUpdater();
+        assertEquals(2,user.getCodex().getSecretObjectivePoints());
     }
 
     @Test
@@ -75,6 +107,12 @@ class CodexNaturalisTest {
 
     @Test
     void countTouchedCards() {
+        user.getCodex().setTerrain(terrainCard);
+        user.drawCard(testCard1);
+        user.placeCard(testCard1, "#1|1");
+        user.drawCard(testCard2);
+        user.placeCard(testCard2, "#2|2");
+        assertEquals(2,user.getCodex().countTouchedCards("#1|1"));
     }
 
     @Test
@@ -101,5 +139,24 @@ class CodexNaturalisTest {
         assertEquals(6, user.getCodex().getRequirementResources()[2]);
         assertEquals(7, user.getCodex().getRequirementResources()[3]);
     }
+
+    @Test
+    void getResources(){
+        user.getCodex().setResources(new int[]{4, 5, 6, 7, 5, 6, 7});
+        assertEquals(4,user.getCodex().getMushrooms());
+        assertEquals(5,user.getCodex().getLeaves());
+        assertEquals(6,user.getCodex().getWolves());
+        assertEquals(7,user.getCodex().getButterflies());
+        assertEquals(5,user.getCodex().getQuills());
+        assertEquals(6,user.getCodex().getParchments());
+        assertEquals(7,user.getCodex().getInkwells());
+    }
+
+    @Test
+    void getObjectivePoints(){
+        assertEquals(0, user.getCodex().getObjectivePoints());
+        assertEquals(0, user.getCodex().getSecretObjectivePoints());
+    }
+
 
 }
