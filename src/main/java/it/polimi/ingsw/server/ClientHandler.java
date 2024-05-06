@@ -168,6 +168,7 @@ public class ClientHandler implements Runnable {
         for (User player : this.lobby.getPlayers()) {
             if (username.equalsIgnoreCase(player.getUsername())) {
                 invalid = true;
+                break;
             }
         }
         return invalid;
