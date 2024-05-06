@@ -103,9 +103,6 @@ public class Client implements Runnable {
                     if (!player.getMaster())
                         System.out.println("lobby startata");
                     break;
-                case "GOTOWAITINGROOM":
-                    //si farà cose belle
-                    break;
                 case "CLOSE":
                     disconnection = true;
                     try {

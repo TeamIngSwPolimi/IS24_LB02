@@ -114,4 +114,11 @@ public class Lobby implements Serializable {
     public void setPlayers(ArrayList<User> players) {
         this.players = players;
     }
+
+    public ArrayList<String> getPlayersUsernames() {
+        ArrayList<String> usernames = new ArrayList<>();
+        for(User player: this.players)
+            usernames.add(player.getUsername());
+        return usernames;
+    }
 }

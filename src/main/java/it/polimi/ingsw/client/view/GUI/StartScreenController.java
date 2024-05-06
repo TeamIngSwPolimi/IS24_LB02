@@ -77,38 +77,43 @@ public class StartScreenController extends GUIController {
         if(lobby.getNumOfPlayers() < lobby.getLobbySize()) {
             String username = usernameField.getText();
 
-            player = new User();
-            player.setUsername(username);
+            if(!lobby.getPlayersUsernames().contains(username)) {
+                player = new User();
+                player.setUsername(username);
 
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/WaitingRoomScreen.fxml"));
-            Parent root = loader.load();
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/WaitingRoomScreen.fxml"));
+                Parent root = loader.load();
 
-            WaitingRoomController waitingRoomController = loader.getController();
-            waitingRoomController.setFullScreenButtonText(fullScreenButton.getText());
+                WaitingRoomController waitingRoomController = loader.getController();
+                waitingRoomController.setFullScreenButtonText(fullScreenButton.getText());
 
-            client.setWaitingRoomController(waitingRoomController);
+                client.setWaitingRoomController(waitingRoomController);
 
-            stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+                stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
 
-            boolean isFullScreenBefore = stage.isFullScreen();
+                boolean isFullScreenBefore = stage.isFullScreen();
 
-            scene = new Scene(root);
+                scene = new Scene(root);
 
-            FadeTransition effect = new FadeTransition(Duration.millis(700), root);
-            effect.setFromValue(0.0);
-            effect.setToValue(1.5);
-            effect.play();
+                FadeTransition effect = new FadeTransition(Duration.millis(700), root);
+                effect.setFromValue(0.0);
+                effect.setToValue(1.5);
+                effect.play();
 
-            stage.setScene(scene);
-            stage.setMinHeight(574);
-            stage.setMinWidth(1040);
-            stage.show();
+                stage.setScene(scene);
+                stage.setMinHeight(574);
+                stage.setMinWidth(1040);
+                stage.show();
 
-            stage.setFullScreen(isFullScreenBefore);
+                stage.setFullScreen(isFullScreenBefore);
 
-            client.sendMessage("JOINLOBBY");
-            client.sendMessage(username);
-            client.sendMessage(numberOfPlayers.getValue());
+                client.sendMessage("JOINLOBBY");
+                client.sendMessage(username);
+                client.sendMessage(numberOfPlayers.getValue());
+            } else {
+                showAlert("this username is already been taken");
+            }
+
         } else {
             showAlert("the lobby is full");
         }

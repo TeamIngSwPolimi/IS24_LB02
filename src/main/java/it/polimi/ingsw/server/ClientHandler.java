@@ -176,7 +176,6 @@ public class ClientHandler implements Runnable {
         }
         lobby.addPlayerToLobby(this.player);
         server.broadcast("UPDATELOBBY", lobby);
-        sendObject("GOTOWAITINGROOM");
     }
 
     public void sendObject(Object object) throws IOException {
