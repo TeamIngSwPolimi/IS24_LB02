@@ -88,8 +88,12 @@ public class GUIController extends GUIApplication {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/StartScreen.fxml"));
         Parent root = loader.load();
 
-        GUIController gameViewController = loader.getController();
-        gameViewController.setFullScreenButtonText(fullScreenButton.getText());
+        StartScreenController startScreenController = loader.getController();
+        startScreenController.setFullScreenButtonText(fullScreenButton.getText());
+        client.setStartScreenController(startScreenController);
+
+        client.sendMessage("REMOVEPLAYERFROMLOBBY");
+        client.sendMessage("ASKIFEMPTYLOBBY");
 
         stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
 
@@ -107,8 +111,6 @@ public class GUIController extends GUIApplication {
         stage.setMinWidth(1040);
         stage.setFullScreen(isFullScreenBefore);
         stage.show();
-
-        client.sendMessage("REMOVEPLAYERFROMLOBBY");
     }
 
 }

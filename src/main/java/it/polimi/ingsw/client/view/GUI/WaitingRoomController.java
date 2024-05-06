@@ -48,7 +48,6 @@ public class WaitingRoomController extends GUIController {
      * @param username     The username of the player to be displayed in the label.
      */
     private void setTextLabel(int numOfPlayer, String username) {
-
         Platform.runLater(() -> {
             switch (numOfPlayer) {
                 case 1:

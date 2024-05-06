@@ -73,19 +73,14 @@ public class Client implements Runnable {
                 case "RESPONSELOBBYEMPTY":
                     try {
                         boolean gameAlreadyExists = (boolean) in.readObject();
-                        GUIApplication.setGameAlreadyExist(gameAlreadyExists);
+                        startScreenController.numberOfPlayers.setVisible(!gameAlreadyExists);
                     } catch (IOException | ClassNotFoundException e) {
                         throw new RuntimeException(e);
                     }
                     break;
                 case "UPDATELOBBY":
                     try {
-                        lobby = (Lobby) in.readObject();
-                        System.out.println(lobby.getNumOfPlayers());
-                        GUIApplication.setLobby(lobby);
-                        if(waitingRoomController.playerMasterNameLabel != null) {
-                            waitingRoomController.setWaitingRoomLabelText();
-                        }
+                        updateLobby();
                     } catch (IOException | ClassNotFoundException e) {
                         throw new RuntimeException(e);
                     }
@@ -142,7 +137,6 @@ public class Client implements Runnable {
 
         if (Objects.equals(mode, "GUI")) {
             GUIApplication.setClient(client);
-            startScreenController = new StartScreenController();
             GUIApplication.main(args);
         } else {
             CLIApplication.launch();
@@ -192,5 +186,13 @@ public class Client implements Runnable {
 
     public void setWaitingRoomController(WaitingRoomController controllerParam) {
         waitingRoomController = controllerParam;
+    }
+
+    public void updateLobby() throws IOException, ClassNotFoundException {
+        lobby = (Lobby) in.readObject();
+        GUIApplication.setLobby(lobby);
+        if(waitingRoomController.playerMasterNameLabel != null) {
+            waitingRoomController.setWaitingRoomLabelText();
+        }
     }
 }
