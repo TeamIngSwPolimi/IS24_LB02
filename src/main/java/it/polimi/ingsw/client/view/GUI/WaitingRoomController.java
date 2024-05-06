@@ -29,6 +29,7 @@ public class WaitingRoomController extends GUIController {
     public Label playerThreeNameLabel;
     @FXML
     public Label playerFourNameLabel;
+
     /*ArrayList<Label> waitingRoomLabel;
 
     public WaitingRoomController() {
@@ -47,26 +48,24 @@ public class WaitingRoomController extends GUIController {
      * @param username     The username of the player to be displayed in the label.
      */
     private void setTextLabel(int numOfPlayer, String username) {
-        Platform.runLater(new Runnable() {
-            @Override
-            public void run() {
-                switch (numOfPlayer) {
-                    case 1:
-                        playerMasterNameLabel.setText(username);
-                        break;
-                    case 2:
-                        playerTwoNameLabel.setText(username);
-                        break;
-                    case 3:
-                        playerThreeNameLabel.setText(username);
-                        break;
-                    case 4:
-                        playerFourNameLabel.setText(username);
-                        break;
-                    default:
-                        System.err.println("error");
-                        break;
-                }
+
+        Platform.runLater(() -> {
+            switch (numOfPlayer) {
+                case 1:
+                    playerMasterNameLabel.setText(username);
+                    break;
+                case 2:
+                    playerTwoNameLabel.setText(username);
+                    break;
+                case 3:
+                    playerThreeNameLabel.setText(username);
+                    break;
+                case 4:
+                    playerFourNameLabel.setText(username);
+                    break;
+                default:
+                    System.err.println("error");
+                    break;
             }
         });
     }
@@ -76,11 +75,13 @@ public class WaitingRoomController extends GUIController {
      *
      */
     public void setWaitingRoomLabelText() {
+
         for (int i=0; i< lobby.getNumOfPlayers(); i++) {
             setTextLabel(i+1, (i+1) + ". " + lobby.getPlayers().get(i).getUsername());
         }
+
         for (int i=lobby.getNumOfPlayers(); i< 4; i++) {
-            setTextLabel(i+1, "Waiting player " + i + "...");
+            setTextLabel(i+1, "Waiting player " + (i+1) + "...");
         }
 
     }
