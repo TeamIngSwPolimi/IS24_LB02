@@ -38,7 +38,7 @@
             </rowConstraints>
             <children>
                 <Label alignment="CENTER" maxHeight="50.0" maxWidth="180.0" style="-fx-background-color: green;"
-                       text="Waiting . . ." textFill="#cfc395" GridPane.columnIndex="1" GridPane.halignment="CENTER">
+                       text="WAITING ROOM" textFill="#cfc395" GridPane.columnIndex="1" GridPane.halignment="CENTER">
                     <font>
                         <Font name="Comfortaa Medium" size="28.0"/>
                     </font>
