@@ -22,6 +22,8 @@ class CLIApplicationTest {
     CLIApplication cli;
     ArrayList<String> usernames;
     ArrayList<Integer> scores;
+    TerrainCard t1;
+    TerrainCard t2;
 
     @BeforeEach
     public void setUp() {
@@ -43,24 +45,204 @@ class CLIApplicationTest {
         scores = new ArrayList<>();
         Lobby lobby = new Lobby(players, user1, 4);
         game = new Game(lobby);
-        TerrainCard t1 = game.getBoard().getTerrainDeck().get(1);
-        TerrainCard t2 = game.getBoard().getTerrainDeck().get(3);
-        user1.getCodex().placeCard(game.getBoard().getGoldDeck().get(38), "#1|-1");     // NEEDS FIX    //|
-        user1.getCodex().placeCard(game.getBoard().getGoldDeck().get(39), "#-1|-1");    // OK           //|OK
-        user1.getCodex().placeCard(t1, "#1|1");                                         // NEEDS FIX          //|
-        user1.getCodex().placeCard(game.getBoard().getGoldDeck().get(11), "#-1|1");     // OK                 //| NEEDS FIX
-
-        // CREATE FIRST TOP DRAWER
-        // CHECk IF FIRST DRAWED CARD IS AT LOWEST X POSSIBLE
-
-        //  user1.getCodex().placeCard(t2, "#0|0");
-        user1.getCodex().setTerrain(t2);
+        t1 = game.getBoard().getTerrainDeck().get(1);
+        t2 = game.getBoard().getTerrainDeck().get(3);
+        // FIX PLACEMENT ORDER
     }
 
     @Test
-    void drawCodexNaturalis() {
-        // WIP
+    void drawCodexNaturalis1Card() {
+        // OK
+        System.out.println("1 Card:\n");
+        user1.getCodex().setTerrain(t2);
+        game.getPlayers().getFirst().getCodex().updateAvailablePositions();
+        CLIApplication.printContent(cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex()));
+    }
+
+    @Test
+    void drawCodexNaturalis2CardsTL() {
+        // OK
+        System.out.println("2 Cards TL:\n");
+        user1.getCodex().setTerrain(t2);
+        user1.getCodex().placeCard(game.getBoard().getGoldDeck().get(38), "#-1|1");
+        game.getPlayers().getFirst().getCodex().updateAvailablePositions();
+        CLIApplication.printContent(cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex()));
+    }
+
+    @Test
+    void drawCodexNaturalis2CardsTR() {
+        // OK
+        System.out.println("2 Cards TR:\n");
+        user1.getCodex().setTerrain(t2);
+        user1.getCodex().placeCard(game.getBoard().getGoldDeck().get(38), "#1|1");
+        game.getPlayers().getFirst().getCodex().updateAvailablePositions();
+        CLIApplication.printContent(cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex()));
+    }
+
+    @Test
+    void drawCodexNaturalis2CardsBL() {
+        // OK
+        System.out.println("2 Cards BL:\n");
+        user1.getCodex().setTerrain(t2);
+        user1.getCodex().placeCard(game.getBoard().getGoldDeck().get(38), "#-1|-1");
+        game.getPlayers().getFirst().getCodex().updateAvailablePositions();
+        CLIApplication.printContent(cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex()));
+    }
+
+    @Test
+    void drawCodexNaturalis2CardsBR() {
+        // OK
+        System.out.println("2 Cards BR:\n");
+        user1.getCodex().setTerrain(t2);
+        user1.getCodex().placeCard(game.getBoard().getGoldDeck().get(38), "#1|-1");
+        game.getPlayers().getFirst().getCodex().updateAvailablePositions();
+        CLIApplication.printContent(cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex()));
+    }
+
+    @Test
+    void drawCodexNaturalis3CardTop() {
+        // OK
+        System.out.println("3 Cards Top:\n");
+        user1.getCodex().setTerrain(t2);
+        user1.getCodex().placeCard(game.getBoard().getGoldDeck().get(38), "#1|1");
+        user1.getCodex().placeCard(game.getBoard().getGoldDeck().get(39), "#-1|1");
+        game.getPlayers().getFirst().getCodex().updateAvailablePositions();
+        CLIApplication.printContent(cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex()));
+    }
+
+    @Test
+    void drawCodexNaturalis3CardBottom() {
+        // OK
+        System.out.println("3 Cards Bottom:\n");
+        user1.getCodex().setTerrain(t2);
+        user1.getCodex().placeCard(game.getBoard().getGoldDeck().get(38), "#1|-1");
+        user1.getCodex().placeCard(game.getBoard().getGoldDeck().get(39), "#-1|-1");
+        game.getPlayers().getFirst().getCodex().updateAvailablePositions();
+        CLIApplication.printContent(cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex()));
+    }
+
+    @Test
+    void drawCodexNaturalis4CardsTop1() {
+        //  NO
+        System.out.println("4 Cards Top1:\n");
+        user1.getCodex().setTerrain(t2);
+        user1.getCodex().placeCard(game.getBoard().getGoldDeck().get(38), "#2|0");
+        user1.getCodex().placeCard(t1, "#1|1");
+        user1.getCodex().placeCard(game.getBoard().getGoldDeck().get(11), "#-1|1");
         System.out.println(game.getPlayers().getFirst().getUsername());
+        game.getPlayers().getFirst().getCodex().updateAvailablePositions();
+        CLIApplication.printContent(cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex()));
+    }
+
+    @Test
+    void drawCodexNaturalis4CardsTop2() {
+        //  NO
+        System.out.println("4 Cards Top1:\n");
+        user1.getCodex().setTerrain(t2);
+        user1.getCodex().placeCard(game.getBoard().getGoldDeck().get(38), "#2|0");
+        user1.getCodex().placeCard(t1, "#1|1");
+        user1.getCodex().placeCard(game.getBoard().getGoldDeck().get(11), "#-1|1");
+        System.out.println(game.getPlayers().getFirst().getUsername());
+        game.getPlayers().getFirst().getCodex().updateAvailablePositions();
+        CLIApplication.printContent(cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex()));
+    }
+
+    @Test
+    void drawCodexNaturalis4CardsTL() {
+        //  OK
+        System.out.println("4 Cards TL:\n");
+        user1.getCodex().setTerrain(t2);
+        user1.getCodex().placeCard(game.getBoard().getGoldDeck().get(38), "#1|-1");
+        user1.getCodex().placeCard(game.getBoard().getGoldDeck().get(39), "#-1|-1");
+        user1.getCodex().placeCard(t1, "#1|1");
+        game.getPlayers().getFirst().getCodex().updateAvailablePositions();
+        CLIApplication.printContent(cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex()));
+    }
+
+    @Test
+    void drawCodexNaturalis4CardsTR() {
+        //  OK
+        System.out.println("4 Cards TR:\n");
+        user1.getCodex().setTerrain(t2);
+        user1.getCodex().placeCard(game.getBoard().getGoldDeck().get(38), "#1|-1");
+        user1.getCodex().placeCard(game.getBoard().getGoldDeck().get(39), "#-1|-1");
+        user1.getCodex().placeCard(t1, "#-1|1");
+        game.getPlayers().getFirst().getCodex().updateAvailablePositions();
+        CLIApplication.printContent(cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex()));
+    }
+
+    @Test
+    void drawCodexNaturalis4CardsBL() {
+        //  NO
+        System.out.println("4 Cards BL:\n");
+        user1.getCodex().setTerrain(t2);
+        user1.getCodex().placeCard(game.getBoard().getGoldDeck().get(38), "#1|-1");
+        user1.getCodex().placeCard(game.getBoard().getGoldDeck().get(39), "#1|1");
+        user1.getCodex().placeCard(t1, "#-1|1");
+        game.getPlayers().getFirst().getCodex().updateAvailablePositions();
+        CLIApplication.printContent(cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex()));
+    }
+
+    @Test
+    void drawCodexNaturalis4CardsBR() {
+        //  NO
+        System.out.println("4 Cards BR:\n");
+        user1.getCodex().setTerrain(t2);
+        user1.getCodex().placeCard(game.getBoard().getGoldDeck().get(38), "#-1|-1");
+        user1.getCodex().placeCard(game.getBoard().getGoldDeck().get(39), "#1|1");
+        user1.getCodex().placeCard(t1, "#-1|1");
+        game.getPlayers().getFirst().getCodex().updateAvailablePositions();
+        CLIApplication.printContent(cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex()));
+    }
+
+    @Test
+    void drawCodexNaturalis5CardsCubic() {
+        // OK
+        System.out.println("5 Cards Cubic:\n");
+        user1.getCodex().setTerrain(t2);
+        user1.getCodex().placeCard(game.getBoard().getGoldDeck().get(38), "#1|-1");
+        user1.getCodex().placeCard(game.getBoard().getGoldDeck().get(39), "#-1|-1");
+        user1.getCodex().placeCard(t1, "#1|1");
+        user1.getCodex().placeCard(game.getBoard().getGoldDeck().get(11), "#-1|1");
+        game.getPlayers().getFirst().getCodex().updateAvailablePositions();
+        CLIApplication.printContent(cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex()));
+    }
+
+    @Test
+    void drawCodexNaturalis5Cards1() {
+        // NO
+        System.out.println("5 Cards A:\n");
+        user1.getCodex().setTerrain(t2);
+        user1.getCodex().placeCard(game.getBoard().getGoldDeck().get(38), "#1|-1");
+        user1.getCodex().placeCard(game.getBoard().getGoldDeck().get(39), "#2|0");
+        user1.getCodex().placeCard(t1, "#1|1");
+        user1.getCodex().placeCard(game.getBoard().getGoldDeck().get(11), "#-1|1");
+        game.getPlayers().getFirst().getCodex().updateAvailablePositions();
+        CLIApplication.printContent(cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex()));
+    }
+
+    @Test
+    void drawCodexNaturalis5Cards2() {
+        // NO
+        System.out.println("5 Cards B:\n");
+        user1.getCodex().setTerrain(t2);
+        user1.getCodex().placeCard(game.getBoard().getGoldDeck().get(38), "#1|-1");
+        user1.getCodex().placeCard(game.getBoard().getGoldDeck().get(39), "#-2|0");
+        user1.getCodex().placeCard(t1, "#1|1");
+        user1.getCodex().placeCard(game.getBoard().getGoldDeck().get(11), "#-1|1");
+        game.getPlayers().getFirst().getCodex().updateAvailablePositions();
+        CLIApplication.printContent(cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex()));
+    }
+
+    @Test
+    void drawCodexNaturalis5Cards3() {
+        // NO
+        System.out.println("5 Cards C:\n");
+        user1.getCodex().setTerrain(t2);
+        user1.getCodex().placeCard(game.getBoard().getGoldDeck().get(38), "#1|-1");
+        user1.getCodex().placeCard(game.getBoard().getGoldDeck().get(39), "#-1|-2");
+        user1.getCodex().placeCard(t1, "#1|1");
+        user1.getCodex().placeCard(game.getBoard().getGoldDeck().get(11), "#-1|1");
         game.getPlayers().getFirst().getCodex().updateAvailablePositions();
         CLIApplication.printContent(cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex()));
     }
@@ -92,7 +274,7 @@ class CLIApplicationTest {
         // WIP
         //  CLIApplication.printContent(CLIApplication.drawStatisticsBoard(game.getHands()));
     }
-
+/*
     @Test
     void lobby() {
         // OK
@@ -132,4 +314,6 @@ class CLIApplicationTest {
         usernames.add(g.getOrderedPlayers().get(3).getUsername());
         CLIApplication.printContent(CLIApplication.end(4, usernames, scores));
     }
+
+ */
 }
