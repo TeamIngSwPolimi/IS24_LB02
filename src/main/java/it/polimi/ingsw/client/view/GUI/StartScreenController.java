@@ -109,6 +109,8 @@ public class StartScreenController extends GUIController {
             client.sendMessage("JOINLOBBY");
             client.sendMessage(username);
             client.sendMessage(numberOfPlayers.getValue());
+        } else {
+            showAlert("the lobby is full");
         }
 
     }

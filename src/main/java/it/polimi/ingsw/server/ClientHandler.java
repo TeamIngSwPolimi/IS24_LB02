@@ -148,8 +148,6 @@ public class ClientHandler implements Runnable {
         player.setMaster(false);
         sendObject("UPDATEPLAYER");
         sendObject(player);
-        /*sendObject("RESPONSELOBBYEMPTY");
-        sendObject(false);*/
     }
 
     public boolean checkUsername(String username) {
