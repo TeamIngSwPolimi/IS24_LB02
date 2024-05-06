@@ -29,7 +29,6 @@ Legend:
 | CLI            | 🟡     |
 | GUI            | 🟡     |
 | Persistence    | 🟡     |
-| Chat           | 🔴     |
 
 ## Documentation
 WIP
