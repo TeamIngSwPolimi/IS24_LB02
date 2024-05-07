@@ -14,7 +14,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="633.0" prefWidth="1141.0" stylesheets="@../css/BackgroundStartScreen.css" xmlns="http://javafx.com/javafx/21.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.polimi.ingsw.client.view.GUI.WaitingRoomController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="697.0" prefWidth="1227.0" stylesheets="@../css/WaitingRoom.css" xmlns="http://javafx.com/javafx/21.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.polimi.ingsw.client.view.GUI.WaitingRoomController">
     <children>
         <Pane opacity="0.74" prefHeight="633.0" prefWidth="1141.0" style="-fx-background-color: grey;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
             <effect>
@@ -46,6 +46,14 @@
                 </Label>
                 <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="40.0" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER">
                     <children>
+                  <Label fx:id="playerTwoNameLabel1" alignment="CENTER" contentDisplay="CENTER" layoutX="225.0" layoutY="147.0" maxWidth="1000.0" text="Lobby has been closed by the host!" textFill="WHITE" visible="false">
+                     <font>
+                        <Font name="Comfortaa SemiBold" size="30.0" />
+                     </font>
+                     <cursor>
+                        <Cursor fx:constant="TEXT" />
+                     </cursor>
+                  </Label>
                         <Label fx:id="playerMasterNameLabel" maxWidth="1000.0" prefHeight="38.0" prefWidth="397.0" text="Waiting player 1..." textFill="WHITE">
                             <font>
                                 <Font name="Comfortaa SemiBold" size="30.0" />
