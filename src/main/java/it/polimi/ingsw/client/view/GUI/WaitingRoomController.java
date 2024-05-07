@@ -3,7 +3,9 @@ package it.polimi.ingsw.client.view.GUI;
 import it.polimi.ingsw.server.exceptions.TooManyPlayerException;
 import it.polimi.ingsw.server.model.User;
 import javafx.application.Platform;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import org.jetbrains.annotations.NotNull;
@@ -40,6 +42,7 @@ public class WaitingRoomController extends GUIController {
         waitingRoomLabel.add(playerFourNameLabel);
     }*/
 
+    
 
     /**
      * Sets the name text label for the player in the waiting room screen based on the player's number.
@@ -68,6 +71,7 @@ public class WaitingRoomController extends GUIController {
             }
         });
     }
+
 
     /**
      * Method that sets the text labels of players' name in the waiting room screen based on the number of players in the lobby.
