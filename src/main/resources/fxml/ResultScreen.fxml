@@ -14,225 +14,191 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="746.0"
-            prefWidth="1199.0" stylesheets="@../css/BackgroundStartScreen.css" xmlns="http://javafx.com/javafx/21.0.1"
-            xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.polimi.ingsw.client.view.GUI.MainGameController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="746.0" prefWidth="1199.0" stylesheets="@../css/StartScreen.css" xmlns="http://javafx.com/javafx/21.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.polimi.ingsw.client.view.GUI.GUIController">
     <children>
-        <Pane opacity="0.79" prefHeight="746.0" prefWidth="1199.0" style="-fx-background-color: grey;"
-              AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0"
-              AnchorPane.topAnchor="0.0">
+        <Pane opacity="0.79" prefHeight="746.0" prefWidth="1199.0" style="-fx-background-color: grey;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
             <effect>
-                <ColorAdjust brightness="-0.52" contrast="-0.11" hue="-0.1" saturation="-0.41"/>
+                <ColorAdjust brightness="-0.52" contrast="-0.11" hue="-0.1" saturation="-0.41" />
             </effect>
         </Pane>
-        <GridPane layoutX="581.0" layoutY="322.0" prefHeight="746.0" prefWidth="1199.0" AnchorPane.bottomAnchor="0.0"
-                  AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+        <GridPane layoutX="581.0" layoutY="322.0" prefHeight="746.0" prefWidth="1199.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
             <columnConstraints>
-                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0"/>
-                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0"/>
-                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0"/>
+                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
             </columnConstraints>
             <rowConstraints>
-                <RowConstraints maxHeight="254.0" minHeight="10.0" prefHeight="107.0" vgrow="SOMETIMES"/>
-                <RowConstraints maxHeight="442.0" minHeight="10.0" prefHeight="86.0" vgrow="SOMETIMES"/>
-                <RowConstraints maxHeight="436.0" minHeight="10.0" prefHeight="393.0" vgrow="SOMETIMES"/>
-                <RowConstraints maxHeight="258.0" minHeight="10.0" prefHeight="183.0" vgrow="SOMETIMES"/>
+                <RowConstraints maxHeight="254.0" minHeight="10.0" prefHeight="107.0" vgrow="SOMETIMES" />
+                <RowConstraints maxHeight="442.0" minHeight="10.0" prefHeight="86.0" vgrow="SOMETIMES" />
+                <RowConstraints maxHeight="475.0" minHeight="10.0" prefHeight="475.0" vgrow="SOMETIMES" />
+                <RowConstraints maxHeight="258.0" minHeight="10.0" prefHeight="90.0" vgrow="SOMETIMES" />
             </rowConstraints>
             <children>
-                <Label alignment="CENTER" contentDisplay="CENTER" maxHeight="50.0" maxWidth="220.0"
-                       style="-fx-background-color: green;" text="GAME RESULTS" textFill="#cfc395"
-                       GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+                <Label alignment="CENTER" contentDisplay="CENTER" maxHeight="50.0" maxWidth="220.0" style="-fx-background-color: oldlace;" text="GAME RESULTS" textFill="#1e1b10" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
                     <font>
-                        <Font name="Comfortaa Medium" size="23.0"/>
+                        <Font name="Comfortaa Medium" size="23.0" />
                     </font>
                     <cursor>
-                        <Cursor fx:constant="TEXT"/>
+                        <Cursor fx:constant="TEXT" />
                     </cursor>
                 </Label>
-                <Button fx:id="closeGameButton" contentDisplay="CENTER" mnemonicParsing="false"
-                        style="-fx-background-color: black;" text="Close"
-                        textFill="#cfc395" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="3"
-                        GridPane.valignment="CENTER">
+                <Button fx:id="closeGameButton" contentDisplay="CENTER" mnemonicParsing="false" style="-fx-background-color: black;" text="Close" textFill="#cfc395" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="BOTTOM">
                     <font>
-                        <Font name="Comfortaa Medium" size="25.0"/>
+                        <Font name="Comfortaa Medium" size="25.0" />
                     </font>
                     <effect>
                         <Lighting bumpInput="$null" diffuseConstant="1.47">
                         </Lighting>
                     </effect>
                     <cursor>
-                        <Cursor fx:constant="CLOSED_HAND"/>
+                        <Cursor fx:constant="CLOSED_HAND" />
+                    </cursor>
+               <GridPane.margin>
+                  <Insets bottom="5.0" />
+               </GridPane.margin>
+                </Button>
+                <Button fx:id="fullScreenButton" alignment="CENTER" minHeight="20.0" minWidth="100.0" mnemonicParsing="false" onAction="#toggleFullScreen" prefHeight="35.0" prefWidth="180.0" style="-fx-background-color: black;" text="Full Screen" textAlignment="CENTER" textFill="#cfc395" GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.valignment="TOP">
+                    <font>
+                        <Font name="Comfortaa Medium" size="16.0" />
+                    </font>
+                    <cursor>
+                        <Cursor fx:constant="CLOSED_HAND" />
                     </cursor>
                 </Button>
-                <Button fx:id="fullScreenButton" alignment="CENTER" minHeight="20.0" minWidth="100.0"
-                        mnemonicParsing="false" onAction="#toggleFullScreen" prefHeight="35.0" prefWidth="180.0"
-                        style="-fx-background-color: black;" text="Full Screen" textAlignment="CENTER"
-                        textFill="#cfc395" GridPane.columnIndex="2" GridPane.halignment="RIGHT"
-                        GridPane.valignment="TOP">
+                <Label alignment="CENTER" contentDisplay="CENTER" layoutX="500.0" layoutY="34.0" maxHeight="50.0" maxWidth="220.0" style="-fx-background-color: grey;" text="Player name" textFill="#cfc395" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER">
                     <font>
-                        <Font name="Comfortaa Medium" size="16.0"/>
+                        <Font name="Comfortaa Medium" size="23.0" />
                     </font>
                     <cursor>
-                        <Cursor fx:constant="CLOSED_HAND"/>
-                    </cursor>
-                </Button>
-                <Label alignment="CENTER" contentDisplay="CENTER" layoutX="500.0" layoutY="34.0" maxHeight="50.0"
-                       maxWidth="220.0" style="-fx-background-color: grey;" text="Player name" textFill="#cfc395"
-                       GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1"
-                       GridPane.valignment="CENTER">
-                    <font>
-                        <Font name="Comfortaa Medium" size="23.0"/>
-                    </font>
-                    <cursor>
-                        <Cursor fx:constant="TEXT"/>
+                        <Cursor fx:constant="TEXT" />
                     </cursor>
                 </Label>
-                <Label alignment="CENTER" contentDisplay="CENTER" layoutX="500.0" layoutY="120.0" maxHeight="50.0"
-                       maxWidth="220.0" style="-fx-background-color: grey;" text="Ranking" textFill="#cfc395"
-                       GridPane.halignment="CENTER" GridPane.rowIndex="1">
+                <Label alignment="CENTER" contentDisplay="CENTER" layoutX="500.0" layoutY="120.0" maxHeight="50.0" maxWidth="220.0" style="-fx-background-color: grey;" text="Ranking" textFill="#cfc395" GridPane.halignment="CENTER" GridPane.rowIndex="1">
                     <font>
-                        <Font name="Comfortaa Medium" size="23.0"/>
+                        <Font name="Comfortaa Medium" size="23.0" />
                     </font>
                     <cursor>
-                        <Cursor fx:constant="TEXT"/>
+                        <Cursor fx:constant="TEXT" />
                     </cursor>
                 </Label>
-                <Label alignment="CENTER" contentDisplay="CENTER" layoutX="500.0" layoutY="120.0" maxHeight="50.0"
-                       maxWidth="220.0" style="-fx-background-color: grey;" text="Score points" textFill="#cfc395"
-                       GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="1"
-                       GridPane.valignment="CENTER">
+                <Label alignment="CENTER" contentDisplay="CENTER" layoutX="500.0" layoutY="120.0" maxHeight="50.0" maxWidth="220.0" style="-fx-background-color: grey;" text="Score points" textFill="#cfc395" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER">
                     <font>
-                        <Font name="Comfortaa Medium" size="23.0"/>
+                        <Font name="Comfortaa Medium" size="23.0" />
                     </font>
                     <cursor>
-                        <Cursor fx:constant="TEXT"/>
+                        <Cursor fx:constant="TEXT" />
                     </cursor>
                 </Label>
-                <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="50.0"
-                      GridPane.halignment="CENTER" GridPane.rowIndex="2">
+                <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="50.0" GridPane.halignment="CENTER" GridPane.rowIndex="2">
                     <children>
-                        <Label fx:id="firstPlaceLabel" alignment="CENTER" contentDisplay="CENTER" maxHeight="50.0"
-                               maxWidth="220.0" text="1st place" textFill="WHITE">
+                        <Label fx:id="firstPlaceLabel" alignment="CENTER" contentDisplay="CENTER" maxHeight="50.0" maxWidth="220.0" text="1st place" textFill="WHITE">
                             <font>
-                                <Font name="Comfortaa Medium" size="23.0"/>
+                                <Font name="Comfortaa Medium" size="23.0" />
                             </font>
                             <cursor>
-                                <Cursor fx:constant="TEXT"/>
+                                <Cursor fx:constant="TEXT" />
                             </cursor>
                             <VBox.margin>
-                                <Insets/>
+                                <Insets />
                             </VBox.margin>
                         </Label>
-                        <Label fx:id="secondPlaceLabel" alignment="CENTER" contentDisplay="CENTER" layoutX="30.0"
-                               layoutY="20.0" maxHeight="50.0" maxWidth="220.0" text="2nd place" textFill="WHITE">
+                        <Label fx:id="secondPlaceLabel" alignment="CENTER" contentDisplay="CENTER" layoutX="30.0" layoutY="20.0" maxHeight="50.0" maxWidth="220.0" text="2nd place" textFill="WHITE">
                             <font>
-                                <Font name="Comfortaa Medium" size="23.0"/>
+                                <Font name="Comfortaa Medium" size="23.0" />
                             </font>
                             <cursor>
-                                <Cursor fx:constant="TEXT"/>
+                                <Cursor fx:constant="TEXT" />
                             </cursor>
                         </Label>
-                        <Label fx:id="thirdPlaceLabel" alignment="CENTER" contentDisplay="CENTER" layoutX="10.0"
-                               layoutY="50.0" maxHeight="50.0" maxWidth="220.0" text="3rd place" textFill="WHITE">
+                        <Label fx:id="thirdPlaceLabel" alignment="CENTER" contentDisplay="CENTER" layoutX="10.0" layoutY="50.0" maxHeight="50.0" maxWidth="220.0" text="3rd place" textFill="WHITE">
                             <font>
-                                <Font name="Comfortaa Medium" size="23.0"/>
+                                <Font name="Comfortaa Medium" size="23.0" />
                             </font>
                             <cursor>
-                                <Cursor fx:constant="TEXT"/>
+                                <Cursor fx:constant="TEXT" />
                             </cursor>
                         </Label>
-                        <Label fx:id="fourthPlaceLabel" alignment="CENTER" contentDisplay="CENTER" layoutX="10.0"
-                               layoutY="80.0" maxHeight="50.0" maxWidth="220.0" text="4th place" textFill="WHITE">
+                        <Label fx:id="fourthPlaceLabel" alignment="CENTER" contentDisplay="CENTER" layoutX="10.0" layoutY="80.0" maxHeight="50.0" maxWidth="220.0" text="4th place" textFill="WHITE">
                             <font>
-                                <Font name="Comfortaa Medium" size="23.0"/>
+                                <Font name="Comfortaa Medium" size="23.0" />
                             </font>
                             <cursor>
-                                <Cursor fx:constant="TEXT"/>
+                                <Cursor fx:constant="TEXT" />
                             </cursor>
                         </Label>
                     </children>
                 </VBox>
-                <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="50.0" GridPane.columnIndex="1"
-                      GridPane.halignment="CENTER" GridPane.rowIndex="2">
+                <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="50.0" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2">
                     <children>
-                        <Label fx:id="firstPlacePlayerName" alignment="CENTER" contentDisplay="CENTER" maxHeight="50.0"
-                               maxWidth="220.0" text="1" textFill="WHITE">
+                        <Label fx:id="firstPlacePlayerName" alignment="CENTER" contentDisplay="CENTER" maxHeight="50.0" maxWidth="220.0" text="1" textFill="WHITE">
                             <font>
-                                <Font name="Comfortaa Medium" size="23.0"/>
+                                <Font name="Comfortaa Medium" size="23.0" />
                             </font>
                             <cursor>
-                                <Cursor fx:constant="TEXT"/>
+                                <Cursor fx:constant="TEXT" />
                             </cursor>
                         </Label>
-                        <Label fx:id="secondPlacePlayerName" alignment="CENTER" contentDisplay="CENTER" layoutX="10.0"
-                               layoutY="10.0" maxHeight="50.0" maxWidth="220.0" text="2" textFill="WHITE">
+                        <Label fx:id="secondPlacePlayerName" alignment="CENTER" contentDisplay="CENTER" layoutX="10.0" layoutY="10.0" maxHeight="50.0" maxWidth="220.0" text="2" textFill="WHITE">
                             <font>
-                                <Font name="Comfortaa Medium" size="23.0"/>
+                                <Font name="Comfortaa Medium" size="23.0" />
                             </font>
                             <cursor>
-                                <Cursor fx:constant="TEXT"/>
+                                <Cursor fx:constant="TEXT" />
                             </cursor>
                         </Label>
-                        <Label fx:id="thirdPlacePlayerName" alignment="CENTER" contentDisplay="CENTER" layoutX="10.0"
-                               layoutY="40.0" maxHeight="50.0" maxWidth="220.0" text="3" textFill="WHITE">
+                        <Label fx:id="thirdPlacePlayerName" alignment="CENTER" contentDisplay="CENTER" layoutX="10.0" layoutY="40.0" maxHeight="50.0" maxWidth="220.0" text="3" textFill="WHITE">
                             <font>
-                                <Font name="Comfortaa Medium" size="23.0"/>
+                                <Font name="Comfortaa Medium" size="23.0" />
                             </font>
                             <cursor>
-                                <Cursor fx:constant="TEXT"/>
+                                <Cursor fx:constant="TEXT" />
                             </cursor>
                         </Label>
-                        <Label fx:id="fourthPlacePlayerName" alignment="CENTER" contentDisplay="CENTER" layoutX="10.0"
-                               layoutY="70.0" maxHeight="50.0" maxWidth="220.0" text="4" textFill="WHITE">
+                        <Label fx:id="fourthPlacePlayerName" alignment="CENTER" contentDisplay="CENTER" layoutX="10.0" layoutY="70.0" maxHeight="50.0" maxWidth="220.0" text="4" textFill="WHITE">
                             <font>
-                                <Font name="Comfortaa Medium" size="23.0"/>
+                                <Font name="Comfortaa Medium" size="23.0" />
                             </font>
                             <cursor>
-                                <Cursor fx:constant="TEXT"/>
+                                <Cursor fx:constant="TEXT" />
                             </cursor>
                             <VBox.margin>
-                                <Insets/>
+                                <Insets />
                             </VBox.margin>
                         </Label>
                     </children>
                 </VBox>
-                <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="50.0" GridPane.columnIndex="2"
-                      GridPane.halignment="CENTER" GridPane.rowIndex="2">
+                <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="50.0" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="2">
                     <children>
-                        <Label fx:id="firstPlaceScore" alignment="CENTER" contentDisplay="CENTER" maxHeight="50.0"
-                               maxWidth="220.0" text="22" textFill="WHITE">
+                        <Label fx:id="firstPlaceScoreLabel" alignment="CENTER" contentDisplay="CENTER" maxHeight="50.0" maxWidth="220.0" text="22" textFill="WHITE">
                             <font>
-                                <Font name="Comfortaa Medium" size="23.0"/>
+                                <Font name="Comfortaa Medium" size="23.0" />
                             </font>
                             <cursor>
-                                <Cursor fx:constant="TEXT"/>
+                                <Cursor fx:constant="TEXT" />
                             </cursor>
                         </Label>
-                        <Label fx:id="secondPlaceScore" alignment="CENTER" contentDisplay="CENTER" layoutX="10.0"
-                               layoutY="10.0" maxHeight="50.0" maxWidth="220.0" text="45" textFill="WHITE">
+                        <Label fx:id="secondPlaceScoreLabel" alignment="CENTER" contentDisplay="CENTER" layoutX="10.0" layoutY="10.0" maxHeight="50.0" maxWidth="220.0" text="45" textFill="WHITE">
                             <font>
-                                <Font name="Comfortaa Medium" size="23.0"/>
+                                <Font name="Comfortaa Medium" size="23.0" />
                             </font>
                             <cursor>
-                                <Cursor fx:constant="TEXT"/>
+                                <Cursor fx:constant="TEXT" />
                             </cursor>
                         </Label>
-                        <Label fx:id="thirdPlaceScore" alignment="CENTER" contentDisplay="CENTER" maxHeight="50.0"
-                               maxWidth="220.0" text="232" textFill="WHITE">
+                        <Label fx:id="thirdPlaceScoreLabel" alignment="CENTER" contentDisplay="CENTER" maxHeight="50.0" maxWidth="220.0" text="232" textFill="WHITE">
                             <font>
-                                <Font name="Comfortaa Medium" size="23.0"/>
+                                <Font name="Comfortaa Medium" size="23.0" />
                             </font>
                             <cursor>
-                                <Cursor fx:constant="TEXT"/>
+                                <Cursor fx:constant="TEXT" />
                             </cursor>
                         </Label>
-                        <Label fx:id="fourthPlaceScore" alignment="CENTER" contentDisplay="CENTER" layoutX="10.0"
-                               layoutY="70.0" maxHeight="50.0" maxWidth="220.0" text="1221" textFill="WHITE">
+                        <Label fx:id="fourthPlaceScoreLabel" alignment="CENTER" contentDisplay="CENTER" layoutX="10.0" layoutY="70.0" maxHeight="50.0" maxWidth="220.0" text="1221" textFill="WHITE">
                             <font>
-                                <Font name="Comfortaa Medium" size="23.0"/>
+                                <Font name="Comfortaa Medium" size="23.0" />
                             </font>
                             <cursor>
-                                <Cursor fx:constant="TEXT"/>
+                                <Cursor fx:constant="TEXT" />
                             </cursor>
                         </Label>
                     </children>
