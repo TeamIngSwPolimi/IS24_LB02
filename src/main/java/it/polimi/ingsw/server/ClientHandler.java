@@ -143,7 +143,12 @@ public class ClientHandler implements Runnable {
     }
 
     public void removePlayerFromLobby() throws EmptyLobbyException, IOException, InterruptedException {
-        lobby.removePlayerFromLobby(this.player);
+        if(this.player.getMaster()) {
+            lobby.removeAllPlayers();
+            server.broadcast("LOBBYCLOSED", null);
+        }
+        else
+            lobby.removePlayerFromLobby(this.player);
         server.broadcast("UPDATELOBBY", lobby);
         player.setMaster(false);
         sendObject("UPDATEPLAYER");
