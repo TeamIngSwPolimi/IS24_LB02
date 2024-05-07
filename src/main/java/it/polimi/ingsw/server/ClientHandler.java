@@ -83,13 +83,13 @@ public class ClientHandler implements Runnable {
                 case "JOINLOBBY":
                     try {
                         String username = in.readLine(); //player's username
-                        if(checkUsername(username)) {
+                        if (checkUsername(username)) {
                             sendObject("INVALIDUSERNAME");
                             break;
                         }
                         this.player = new User(username);
                         addPlayerToLobbyAndNotifyAllClients();
-                    } catch (TooManyPlayerException | TooSpaciousLobbyException | NegativeOrNullSizeLobbyException | IOException e) {
+                    } catch (Exception e) {
                         System.out.println(this.player.getUsername() + " can't join lobby: the lobby is full");
                         break;
                     }
@@ -161,7 +161,7 @@ public class ClientHandler implements Runnable {
         return invalid;
     }
 
-    public void addPlayerToLobbyAndNotifyAllClients() throws IOException, TooManyPlayerException, TooSpaciousLobbyException, NegativeOrNullSizeLobbyException {
+    public void addPlayerToLobbyAndNotifyAllClients() throws Exception {
         int lobbySize = Integer.parseInt(in.readLine());
         if (lobby.getNumOfPlayers() == 0) {
             player.setMaster(true);

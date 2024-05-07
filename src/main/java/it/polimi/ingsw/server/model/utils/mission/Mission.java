@@ -3,6 +3,7 @@ package it.polimi.ingsw.server.model.utils.mission;
 import com.google.gson.Gson;
 import it.polimi.ingsw.server.model.CodexNaturalis;
 
+import java.util.Arrays;
 import java.util.Map;
 
 /**
@@ -77,9 +78,11 @@ public class Mission {
     public int getPoints() {
         return this.points;
     }
+
     public int getPoints(CodexNaturalis codex) {
         return this.points;
     }
+
     /**
      * Retrieves the requirements of the mission.
      *
@@ -89,57 +92,83 @@ public class Mission {
         return this.requirements;
     }
 
+    /*
+        public String getRequirementsToString() {
+            int count;
+            int[] requirements = this.requirements;
+            StringBuilder result = new StringBuilder();
+            Map<Integer, Character> indexToChar = CodexNaturalis.generateIndexToCharMap();
+            switch (getRequirementsNumber()) {
+                case 0:
+                    return "";
+                case 2:
+                    count = 0;
+                    for (int i = 0; i < requirements.length; i++)
+                        while (requirements[i] > 0) {
+                            result.append(indexToChar.get(i));
+                            requirements[i]--;
+                            count++;
+                            if (count == 1) result.append(" ");
+                        }
+                    break;
+                case 4:
+                    count = 0;
+                    for (int i = 0; i < requirements.length; i++)
+                        while (requirements[i] > 0) {
+                            result.append(indexToChar.get(i));
+                            requirements[i]--;
+                            count++;
+                            if (count == 2) result.append(" ");
+                        }
+                    break;
+                default: // 3 and 5
+                    for (int i = 0; i < requirements.length; i++)
+                        while (requirements[i] > 0) {
+                            result.append(indexToChar.get(i));
+                            requirements[i]--;
+                        }
+                    break;
+            }
+
+
+            return result.toString();
+        }
+
+     */ // if new code gives problems check out the old one
     public String getRequirementsToString() {
-        int count;
         int[] requirements = this.requirements;
         StringBuilder result = new StringBuilder();
         Map<Integer, Character> indexToChar = CodexNaturalis.generateIndexToCharMap();
-        switch (getRequirementsNumber()) {
-            case 0:
-                return "";
-            case 2:
-                count = 0;
-                for (int i = 0; i < requirements.length; i++)
-                    while (requirements[i] > 0) {
-                        result.append(indexToChar.get(i));
-                        requirements[i]--;
-                        count++;
-                        if (count == 1) result.append(" ");
-                    }
-                break;
-            case 4:
-                count = 0;
-                for (int i = 0; i < requirements.length; i++)
-                    while (requirements[i] > 0) {
-                        result.append(indexToChar.get(i));
-                        requirements[i]--;
-                        count++;
-                        if (count == 2) result.append(" ");
-                    }
-                break;
-            default: // 3 and 5
-                for (int i = 0; i < requirements.length; i++)
-                    while (requirements[i] > 0) {
-                        result.append(indexToChar.get(i));
-                        requirements[i]--;
-                    }
-                break;
-        }
 
+        for (int i = 0; i < requirements.length; i++) {
+            while (requirements[i] > 0) {
+                result.append(indexToChar.get(i));
+                requirements[i]--;
+                if ((getRequirementsNumber() == 2 && result.length() == 1) ||
+                        (getRequirementsNumber() == 4 && result.length() == 2)) {
+                    result.append(" ");
+                }
+            }
+        }
 
         return result.toString();
     }
 
-    public int getRequirementsNumber() {
-        if (this.requirements == null) {
-            return 0;
+    /*
+        public int getRequirementsNumber() {
+            if (this.requirements == null) {
+                return 0;
+            }
+            int sum = 0;
+            for (int num : this.requirements) {
+                sum += num;
+            }
+            return sum;
         }
 
-        int sum = 0;
-        for (int num : this.requirements) {
-            sum += num;
-        }
-        return sum;
+     */ // if new code gives problems check out the old one
+    public int getRequirementsNumber() {
+        return this.requirements == null ? 0 : Arrays.stream(this.requirements).sum();
     }
 
     /**

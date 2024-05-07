@@ -3,6 +3,7 @@ package it.polimi.ingsw.server.model;
 import com.google.gson.Gson;
 import it.polimi.ingsw.server.model.utils.Board;
 
+import java.io.IOException;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Random;
@@ -17,7 +18,7 @@ public class Game implements Serializable {
     private Board board;
     private Lobby lobby;
 
-    public Game(Lobby lobby) {
+    public Game(Lobby lobby) throws IOException {
         this.isEnding = false;
         this.lobby = lobby;
         this.board = new Board();
@@ -55,7 +56,6 @@ public class Game implements Serializable {
         boolean[] checkedPlayers;
         checkedPlayers = new boolean[]{false, false, false, false};
         int position;
-
         for (int i = 0; i < this.lobby.getNumOfPlayers(); i++) {
             do {
                 position = rdn.nextInt(this.lobby.getNumOfPlayers());

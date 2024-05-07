@@ -5,6 +5,7 @@ import it.polimi.ingsw.server.model.utils.mission.StaticMission;
 
 import com.google.gson.Gson;
 
+import java.util.Arrays;
 import java.util.Map;
 
 /**
@@ -65,37 +66,75 @@ public class TerrainCard extends GameCard {
         return this.terrain;
     }
 
+    /*
+        public String getTerrainToString() {
+            StringBuilder result = new StringBuilder();
+            Map<Integer, Character> indexToChar = CodexNaturalis.generateIndexToCharMap();
+            if (!this.flipped) switch (getTerrainSum()) {
+                case 1:
+                case 3:
+                    for (int i = 0; i < this.terrain.length; i++)
+                        if (this.terrain[i] > 0) result.append(indexToChar.get(i));
+                    break;
+                case 2:
+                    int count = 0;
+                    for (int i = 0; i < this.terrain.length; i++)
+                        if (this.terrain[i] > 0) {
+                            result.append(indexToChar.get(i));
+                            count++;
+                            if (count == 1) result.append(" ");
+                        }
+                    break;
+                default:
+                    throw new IllegalArgumentException("Invalid terrain sum");
+            }
+            else result.append(" ");
+            return result.toString();
+        }
+
+     */ // check old code id any problem appears
     public String getTerrainToString() {
         StringBuilder result = new StringBuilder();
         Map<Integer, Character> indexToChar = CodexNaturalis.generateIndexToCharMap();
-        if (!this.flipped) switch (getTerrainSum()) {
-            case 1:
-            case 3:
-                for (int i = 0; i < this.terrain.length; i++)
-                    if (this.terrain[i] > 0) result.append(indexToChar.get(i));
-                break;
-            case 2:
-                int count = 0;
-                for (int i = 0; i < this.terrain.length; i++)
-                    if (this.terrain[i] > 0) {
-                        result.append(indexToChar.get(i));
-                        count++;
-                        if (count == 1) result.append(" ");
-                    }
-                break;
-            default:
-                throw new IllegalArgumentException("Invalid terrain sum");
-        }
-        else result.append(" ");
+        if (!this.flipped)
+            if (getTerrainSum() == 2)
+                appendNonZeroTerrainCharsWithSpace(result, indexToChar);
+            else
+                appendNonZeroTerrainChars(result, indexToChar);
+        else
+            result.append(" ");
         return result.toString();
     }
 
-    private int getTerrainSum() {
-        int sum = 0;
-        for (int value : terrain) {
-            sum += value;
+    private void appendNonZeroTerrainChars(StringBuilder result, Map<Integer, Character> indexToChar) {
+        for (int i = 0; i < this.terrain.length; i++)
+            if (this.terrain[i] > 0)
+                result.append(indexToChar.get(i));
+    }
+
+    private void appendNonZeroTerrainCharsWithSpace(StringBuilder result, Map<Integer, Character> indexToChar) {
+        int count = 0;
+        for (int i = 0; i < this.terrain.length; i++)
+            if (this.terrain[i] > 0) {
+                result.append(indexToChar.get(i));
+                count++;
+                if (count == 1)
+                    result.append(" ");
+            }
+    }
+
+    /*
+        private int getTerrainSum() {
+            int sum = 0;
+            for (int value : terrain) {
+                sum += value;
+            }
+            return sum;
         }
-        return sum;
+
+     */ // if new code gives problems check out the old one
+    private int getTerrainSum() {
+        return Arrays.stream(terrain).sum();
     }
 
     @Override

@@ -4,7 +4,6 @@ import com.google.gson.Gson;
 import org.jetbrains.annotations.NotNull;
 
 import it.polimi.ingsw.server.model.utils.card.GameCard;
-import it.polimi.ingsw.server.model.utils.card.ObjectiveCard;
 
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -107,10 +106,8 @@ public class User implements Serializable {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == null || getClass() != obj.getClass()) {
+        if (obj == null || getClass() != obj.getClass())
             return false;
-        }
-
         User user = (User) obj;
         return Objects.equals(this.username, user.getUsername());
     }
@@ -170,7 +167,6 @@ public class User implements Serializable {
      */
     public void updateCorners(String position, GameCard placingCard) {
         GameCard[] corners = {codex.searchCardWithPosition(GameCard.updatePosition(position, -1, 1)), codex.searchCardWithPosition(GameCard.updatePosition(position, 1, 1)), codex.searchCardWithPosition(GameCard.updatePosition(position, -1, -1)), codex.searchCardWithPosition(GameCard.updatePosition(position, 1, -1))};
-
         if (corners[0] != null) corners[0].setBRCorner(placingCard.getId());
         if (corners[1] != null) corners[1].setBLCorner(placingCard.getId());
         if (corners[2] != null) corners[2].setTRCorner(placingCard.getId());
@@ -193,10 +189,9 @@ public class User implements Serializable {
     /**
      * Selects a secret objective card.
      *
-     * @param secretObjectiveCards The list of secret objective cards.
-     * @param position             The position of the card to be selected.
+     * @param position The position of the card to be selected.
      */
-    public void selectSecretObjectiveCard(@NotNull ArrayList<ObjectiveCard> secretObjectiveCards, int position) {
+    public void selectSecretObjectiveCard(int position) {
         this.codex.setSecretObjective(position);
     }
 

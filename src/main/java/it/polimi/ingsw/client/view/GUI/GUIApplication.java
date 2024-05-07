@@ -25,10 +25,10 @@ public class GUIApplication extends Application {
     @Override
     public void start(@NotNull Stage stage) {
         try {
-            if(lobby.getLobbySize() == 0) {
+            if (lobby.getLobbySize() == 0) {
                 try {
                     lobby.setLobbySize(1);
-                } catch (TooSpaciousLobbyException | NegativeOrNullSizeLobbyException e) {
+                } catch (Exception e) {
                     throw new RuntimeException(e);
                 }
             }

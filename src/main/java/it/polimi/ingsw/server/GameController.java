@@ -4,15 +4,15 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonObject;
 import com.google.gson.reflect.TypeToken;
+import it.polimi.ingsw.server.model.CodexNaturalis;
 import it.polimi.ingsw.server.model.Game;
 import it.polimi.ingsw.server.model.Lobby;
 import it.polimi.ingsw.server.model.User;
+import it.polimi.ingsw.server.model.utils.Board;
 import org.jetbrains.annotations.NotNull;
 import it.polimi.ingsw.server.model.utils.card.GameCard;
 import it.polimi.ingsw.server.model.utils.card.ObjectiveCard;
 import it.polimi.ingsw.server.model.utils.card.TerrainCard;
-import it.polimi.ingsw.server.model.utils.mission.HardPositionMission;
-import it.polimi.ingsw.server.model.utils.mission.ObjectMission;
 import it.polimi.ingsw.server.model.utils.mission.SimplePositionMission;
 
 import java.io.*;
@@ -30,63 +30,10 @@ public class GameController {
     private boolean endToken;
 
 
-    public GameController(Lobby lobby) {
+    public GameController(Lobby lobby) throws IOException {
         this.game = new Game(lobby);
         this.game.getLobby().setPlayers(this.game.randomPlayers());
         endToken = false;
-    }
-
-    /**
-     * Draws a card from the deck.
-     *
-     * @param card Card to draw.
-     * @param deck Deck to draw from.
-     */
-    // Draw a card
-    public void drawCard(@NotNull GameCard card, @NotNull ArrayList<GameCard> deck) {
-        // There will be GameController.get for the deck in the caller
-        //// IF you draw from one of the flipped cards => the Board draws one from the deck it flips it and places it on the same spot
-        if (card.isFlipped()) {
-            card.flip();
-            this.game.getLobby().getPlayers().get(currentPlayer).drawCard(card);
-            deck.remove(card);
-            if (Objects.equals(card.getType(), 'g')) {
-                GameCard newFlippedCard = this.game.getBoard().getGoldDeck().getFirst();
-                deck.add(newFlippedCard);
-                this.game.getBoard().removeFirstGold();
-            } else {
-                GameCard newFlippedCard = this.game.getBoard().getResourceDeck().getFirst();
-                deck.add(newFlippedCard);
-                this.game.getBoard().removeFirstResource();
-            }
-        } else {
-            this.game.getLobby().getPlayers().get(currentPlayer).drawCard(deck);
-            deck.removeFirst();
-        }
-        saveGame(false);
-        // AFTER DRAWING AUTOMATICALLY END TURN
-        // Next Player
-        turnManager();
-    }
-
-    /**
-     * Ends the game and calculates scores.
-     */
-    // End Game
-    private void endGame() {
-        for (User player : this.game.getPlayers()) {
-            // Calculates secretPoints
-            player.getCodex().secretObjectivePointsUpdater();
-            // Calculates objectivePoints
-            player.getCodex().publicObjectivePointsUpdater();
-            // player.Points += secretPoints + objectivePoints
-            player.setScore(player.getScore() + player.getCodex().getSecretObjectivePoints() + player.getCodex().getObjectivePoints());
-            saveGame(false);
-        }
-
-        // Order players by player.getScore()
-        reorderPlayersByScore();
-        saveGame(false);
     }
 
     //Lobby & Pregame
@@ -94,18 +41,77 @@ public class GameController {
     //// IF LOAD START -> LOAD GAME
 
     /**
-     * Flips a card.
-     *
-     * @param card Card to flip.
+     * Starts a new game.
      */
-    //// IF you flip a card in your hand card.isPlaceable = true
-    public void flipCard(@NotNull GameCard card) {
-        card.flip();
-        if (!(card instanceof TerrainCard)) {
-            if (card.isFlipped()) card.setCanBePlaced(true);
-            else this.game.getLobby().getPlayers().get(currentPlayer).checkCardRequirements(card);
+    // NEW GAME
+    public void newGame() {
+        Board board = this.game.getBoard();
+        shuffleDecks(board);
+
+        drawAndFlipCards(board);
+
+        giveCardsToPlayers(board);
+
+        shuffleObjectiveDeck(board);
+        giveObjectivesToGame(board);
+
+        giveSecretObjectivesToPlayers(board);
+
+        giveTerrainToPlayers(board);
+
+        setFirstPlayer();
+        startTurn();
+    }
+
+    private void shuffleDecks(@NotNull Board board) {
+        board.setResourceDeck(board.shuffleDeck(board.getResourceDeck()));
+        board.setGoldDeck(board.shuffleDeck(board.getGoldDeck()));
+        board.setObjectiveDeck(board.shuffleDeck(board.getObjectiveDeck()));
+    }
+
+    private void drawAndFlipCards(@NotNull Board board) {
+        board.setFlippedResourceCards(board.createFlippedCardsBoard(board.getResourceDeck()));
+        board.setFlippedGoldCards(board.createFlippedCardsBoard(board.getGoldDeck()));
+    }
+
+    private void giveCardsToPlayers(Board board) {
+        for (User player : game.getPlayers())
+            player.firstDraw(board.getResourceDeck(), board.getGoldDeck());
+    }
+
+    private void shuffleObjectiveDeck(@NotNull Board board) {
+        board.setObjectiveDeck(board.shuffleDeck(board.getObjectiveDeck()));
+    }
+
+    private void giveObjectivesToGame(@NotNull Board board) {
+        board.setFirstObjective(board.getObjectiveDeck().getFirst());
+        board.removeFirstObjective();
+        board.setSecondObjective(board.getObjectiveDeck().getFirst());
+        board.removeFirstObjective();
+    }
+
+    private void giveSecretObjectivesToPlayers(Board board) {
+        for (User player : this.game.getPlayers()) {
+            ArrayList<ObjectiveCard> secretObjectives = new ArrayList<>(2);
+            secretObjectives.add(board.getObjectiveDeck().getFirst());
+            board.removeFirstObjective();
+            secretObjectives.add(board.getObjectiveDeck().getFirst());
+            board.removeFirstObjective();
+            player.getCodex().setSecretObjectives(secretObjectives);
         }
     }
+
+    private void giveTerrainToPlayers(Board board) {
+        for (User player : this.game.getPlayers())
+            player.getCodex().setTerrain(board.getTerrainDeck().getFirst());
+    }
+
+    private void setFirstPlayer() {
+        currentPlayer = 0;
+        this.game.getLobby().getPlayers().get(currentPlayer).setTurnToken(true);
+    }
+
+    // LOAD GAME
 
     /**
      * Loads a game state from a file.
@@ -124,6 +130,8 @@ public class GameController {
         }.getType();
         Type intType = new TypeToken<Integer>() {
         }.getType();
+        Type booleanType = new TypeToken<Boolean>() {
+        }.getType(); // Add this line
 
         try (BufferedReader reader = new BufferedReader(new FileReader("saves/" + fileName))) {
             JsonObject jsonData = gson.fromJson(reader, JsonObject.class);
@@ -134,6 +142,10 @@ public class GameController {
             // Deserialize currentPlayer
             Integer currentPlayerValue = gson.fromJson(jsonData.get("currentPlayer"), intType);
             currentPlayer = Objects.requireNonNullElse(currentPlayerValue, 0);
+
+            // Deserialize endToken
+            Boolean endTokenValue = gson.fromJson(jsonData.get("endToken"), booleanType);
+            endToken = Objects.requireNonNullElse(endTokenValue, false);
         } catch (IOException | NullPointerException e) {
             System.err.println("Error: " + e);
         }
@@ -144,25 +156,191 @@ public class GameController {
      * Manages turns during game loading.
      */
     private void turnOnLoadManager() {
-        if (this.game.getLobby().getPlayers().get(currentPlayer).getTurnStartToken()) return;
-        if (this.game.getLobby().getPlayers().get(currentPlayer).getTurnToken()) startTurn();
+        User player = this.game.getLobby().getPlayers().get(currentPlayer);
+        if (player.getTurnStartToken()) return;
+        if (player.getTurnToken()) startTurn();
     }
 
     /**
      * Starts a player's turn.
      */
-    // Start Turn
+    // START TURN
     private void startTurn() {
-        // Check your hand to see if you can place each card
-        this.game.getLobby().getPlayers().get(currentPlayer).checkHandRequirements();
-
-        // Check your CodexNaturalis to see all the available spaces
-        this.game.getLobby().getPlayers().get(currentPlayer).getCodex().updateAvailablePositions();
-
-        // Turn started
-        this.game.getLobby().getPlayers().get(currentPlayer).setStartTurnToken(true);
+        User player = this.game.getLobby().getPlayers().get(currentPlayer);
+        player.checkHandRequirements(); // Check your hand to see if you can place each card
+        player.getCodex().updateAvailablePositions();  // Check your CodexNaturalis to see all the available spaces
+        player.setStartTurnToken(true); // Turn started
         saveGame(false);
     }
+
+    // SECRET OBJECTIVES SELECTION
+
+    /**
+     * Player selects a secret objective.
+     *
+     * @param player   Player selecting the objective.
+     * @param position position of the selected card.
+     */
+    // Player chooses one secretObjective out of the two
+    public void secretObjectiveSelection(@NotNull User player, int position) {
+        player.selectSecretObjectiveCard(position);
+    }
+
+    // IF FLIP THE TERRAIN
+    private void flipTerrain() {
+        // TODO
+    }
+
+    // FLIP A CARD
+
+    /**
+     * Flips a card.
+     *
+     * @param card Card to flip.
+     */
+    //// IF you flip a card in your hand card.isPlaceable = true
+    public void flipCard(@NotNull GameCard card) {
+        card.flip();
+        if (card.getId().charAt(0) != 't') {
+            if (card.isFlipped()) card.setCanBePlaced(true);
+            else this.game.getLobby().getPlayers().get(currentPlayer).checkCardRequirements(card);
+        }
+    }
+
+    // DRAW CARD
+    /*
+    // Draw a card
+    public void drawCard(@NotNull GameCard card, @NotNull ArrayList<GameCard> deck) {
+        User player = this.game.getLobby().getPlayers().get(currentPlayer);
+        Board board = this.game.getBoard();
+        // There will be GameController.get for the deck in the caller
+        //// IF you draw from one of the flipped cards => the Board draws one from the deck it flips it and places it on the same spot
+        if (card.isFlipped()) {
+            card.flip();
+            player.drawCard(card);
+            deck.remove(card);
+            if (Objects.equals(card.getType(), 'g')) {
+                GameCard newFlippedCard = board.getGoldDeck().getFirst();
+                deck.add(newFlippedCard);
+                board.removeFirstGold();
+            } else {
+                GameCard newFlippedCard = board.getResourceDeck().getFirst();
+                deck.add(newFlippedCard);
+                board.removeFirstResource();
+            }
+        } else {
+            player.drawCard(deck);
+            deck.removeFirst();
+        }
+        saveGame(false);
+        // AFTER DRAWING AUTOMATICALLY END TURN
+        // Next Player
+        turnManager();
+    }
+     */
+
+    /**
+     * Draws a card from the deck.
+     *
+     * @param card Card to draw.
+     * @param deck Deck to draw from.
+     */
+    public void drawCard(@NotNull GameCard card, @NotNull ArrayList<GameCard> deck) {
+        User player = this.game.getLobby().getPlayers().get(currentPlayer);
+        Board board = this.game.getBoard();
+        if (card.isFlipped())
+            handleFlippedCardDraw(card, deck, player, board);
+        else
+            handleRegularCardDraw(deck, player);
+        saveGame(false);
+        turnManager();
+    }
+
+    private void handleFlippedCardDraw(@NotNull GameCard card, @NotNull ArrayList<GameCard> deck, @NotNull User player, Board board) {
+        card.flip();
+        player.drawCard(card);
+        deck.remove(card);
+        GameCard newFlippedCard = card.getType() == 'g' ? board.getGoldDeck().getFirst() : board.getResourceDeck().getFirst();
+        deck.add(newFlippedCard);
+        if (card.getType() == 'g')
+            board.removeFirstGold();
+        else
+            board.removeFirstResource();
+    }
+
+    private void handleRegularCardDraw(ArrayList<GameCard> deck, @NotNull User player) {
+        player.drawCard(deck);
+        deck.removeFirst();
+    }
+
+    // PLACE CARD
+    /*
+    public void placeCard(@NotNull GameCard card, String position) {
+        char missionId = card.getMission().getId().charAt(0);
+        User player = this.game.getLobby().getPlayers().get(currentPlayer);
+        if (player.getCodex().getAvailablePositions().contains(position))
+            player.placeCard(card, position);
+        else throw new RuntimeException("Position is not available: " + position);
+        player.getCodex().resourcesUpdater();
+        switch (missionId) {
+            case 's':
+                player.setScore(player.getScore() + card.getMission().getPoints());
+                break;
+            case 'p':
+                int points = ((SimplePositionMission) card.getMission()).getPoints(player.getCodex(), position);
+                player.setScore(player.getScore() + points);
+                break;
+            default: // 'o' and 'h'
+                player.setScore(player.getScore() + card.getMission().getPoints(player.getCodex()));
+                break;
+        }
+        saveGame(false);
+        if (this.game.isEnding()) turnManager();
+    }
+
+     */
+
+    /**
+     * Places a card on the board.
+     *
+     * @param card     Card to place.
+     * @param position Position to place the card.
+     */
+    public void placeCard(@NotNull GameCard card, String position) {
+        User player = this.game.getLobby().getPlayers().get(currentPlayer);
+        if (!player.getCodex().getAvailablePositions().contains(position))
+            throw new RuntimeException("Position is not available: " + position);
+        player.placeCard(card, position);
+        player.getCodex().resourcesUpdater();
+        char missionId = card.getMission().getId().charAt(0);
+        int pointsToAdd = switch (missionId) {
+            case 's' -> card.getMission().getPoints();
+            case 'p' -> ((SimplePositionMission) card.getMission()).getPoints(player.getCodex(), position);
+            default -> card.getMission().getPoints(player.getCodex()); // 'o' and 'h'
+        };
+        player.setScore(player.getScore() + pointsToAdd);
+        saveGame(false);
+        if (this.game.isEnding())
+            turnManager();
+    }
+
+    /**
+     * Ends the game and calculates scores.
+     */
+    // End Game
+    private void endGame() {
+        CodexNaturalis codex;
+        for (User player : this.game.getPlayers()) {
+            codex = player.getCodex();
+            codex.secretObjectivePointsUpdater(); // Calculates secretPoints
+            codex.publicObjectivePointsUpdater();  // Calculates objectivePoints
+            player.setScore(player.getScore() + codex.getSecretObjectivePoints() + codex.getObjectivePoints()); // player.Points += secretPoints + objectivePoints
+            saveGame(false);
+        }
+        reorderPlayersByScore(); // Order players by player.getScore()
+        saveGame(false);
+    }
+
 
     /**
      * Saves the current game state to a file.
@@ -175,120 +353,59 @@ public class GameController {
             String filePath = "saves/gamesave_" + currentTimeStamp + ".json";
             serializeJSON(filePath);
         } else {
-            String filePath = "saves/autosave.json"; // Path to existing file
+            String filePath = "saves/autosave.json"; // Path to existing "autosave" file
             serializeJSON(filePath);
         }
     }
 
     private void serializeJSON(String filePath) {
         Gson gson = new GsonBuilder().setPrettyPrinting().create();
-
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath, false))) {
-            // Pass false to FileWriter to overwrite existing file
-
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath, false))) { // Pass false to FileWriter to overwrite existing file
             JsonObject jsonData = new JsonObject();
-
-            // Serialize game
-            jsonData.add("game", gson.toJsonTree(game));
-
-            // Serialize currentPlayer
-            jsonData.addProperty("currentPlayer", currentPlayer);
-
-            // Write JSON data to file
-            writer.write(gson.toJson(jsonData));
+            jsonData.add("game", gson.toJsonTree(game));      // Serialize game
+            jsonData.addProperty("currentPlayer", currentPlayer); // Serialize currentPlayer
+            jsonData.addProperty("endToken", endToken); // Serialize endToken
+            writer.write(gson.toJson(jsonData));  // Write JSON data to file
         } catch (IOException e) {
             System.err.println("Error: " + e);
         }
     }
 
-
-    /**
-     * Starts a new game.
-     */
-    // New Game
-    public void newGame() {
-        // Shuffle resourceDeck and goldDeck
-        this.game.getBoard().setResourceDeck(this.game.getBoard().shuffleDeck(this.game.getBoard().getResourceDeck()));
-        this.game.getBoard().setGoldDeck(this.game.getBoard().shuffleDeck(this.game.getBoard().getGoldDeck()));
-
-        // Draws 2 Cards per deck and flips them
-        this.game.getBoard().setFlippedResourceCards(this.game.getBoard().createFlippedCardsBoard(this.game.getBoard().getResourceDeck()));
-        this.game.getBoard().setFlippedGoldCards(this.game.getBoard().createFlippedCardsBoard(this.game.getBoard().getGoldDeck()));
-
-        // Gives 2 ResourceCard and 1 GoldCard to each player
-        for (User player : game.getPlayers())
-            player.firstDraw(this.game.getBoard().getResourceDeck(), this.game.getBoard().getGoldDeck());
-
-        // Shuffle objectiveDeck
-        this.game.getBoard().setObjectiveDeck(this.game.getBoard().shuffleDeck(this.game.getBoard().getObjectiveDeck()));
-
-        // Gives 2 ObjectiveCard to the game
-        this.game.getBoard().setFirstObjective(this.game.getBoard().getObjectiveDeck().getFirst());
-        this.game.getBoard().removeFirstObjective();
-        this.game.getBoard().setSecondObjective(this.game.getBoard().getObjectiveDeck().getFirst());
-        this.game.getBoard().removeFirstObjective();
-
-        // Gives 2 (Secret) ObjectiveCards to each player
-        for (User player : this.game.getPlayers()) {
-            ArrayList<ObjectiveCard> secretObjectives = new ArrayList<>(2);
-            secretObjectives.add(this.game.getBoard().getObjectiveDeck().getFirst());
-            this.game.getBoard().removeFirstObjective();
-            secretObjectives.add(this.game.getBoard().getObjectiveDeck().getFirst());
-            this.game.getBoard().removeFirstObjective();
-            player.getCodex().setSecretObjectives(secretObjectives);
-        }
-
-        // Each player gets a terrain
-        for (User player : this.game.getPlayers()) {
-            player.getCodex().setTerrain(this.game.getBoard().getTerrainDeck().getFirst());
-        }
-
-        // First player gets set
-        currentPlayer = 0;
-        this.game.getLobby().getPlayers().get(currentPlayer).setTurnToken(true);
-
-        // START -> NORMAL TURNs
-        startTurn();
+    /*
+    private void turnManager() {
+        User player = this.game.getLobby().getPlayers().get(currentPlayer);
+        int last = this.game.getLobby().getPlayers().size() - 1;
+        player.setStartTurnToken(false);
+        player.setTurnToken(false);
+        //// IF player is the last player AND THE GAME IS ENDING -> END GAME
+        if (this.endToken && this.game.isEnding() && currentPlayer == last)
+            endGame();
+        //// IF score >= 20 START && this.game.getLobby().getPlayers().get(currentPlayer) == this.orderedPlayers.getLast() -> END GAME TURNs
+        if (player.getScore() >= 20) this.endToken = true;
+        if (this.endToken && currentPlayer == last)
+            this.game.setIsEnding(true); // THIS DISABLES THE ABILITY TO DRAW AND ENDS THE ROUND AFTER PLACING A CARD
+      // if (currentPlayer == last)
+      //      currentPlayer = 0;
+      // else currentPlayer++;
+        this.currentPlayer = (this.currentPlayer + 1) % this.game.getLobby().getPlayers().size(); // if it doesn't work just use commented code instead
     }
+     */ // check old if any new problem emerge
 
     /**
-     * Places a card on the board.
-     *
-     * @param card     Card to place.
-     * @param position Position to place the card.
+     * Manages turns during the game.
      */
-    // Place a card
-    public void placeCard(@NotNull GameCard card, String position) {
-        card.setFlip(true);
-
-        if (this.game.getLobby().getPlayers().get(currentPlayer).getCodex().getAvailablePositions().contains(position))
-            this.game.getLobby().getPlayers().get(currentPlayer).placeCard(card, position);
-        else throw new RuntimeException("Position is not available: " + position);
-
-        this.game.getLobby().getPlayers().get(currentPlayer).getCodex().resourcesUpdater();
-        switch (card.getMission().getId().charAt(0)) {
-            case 's': {
-                this.game.getLobby().getPlayers().get(currentPlayer).setScore(this.game.getLobby().getPlayers().get(currentPlayer).getScore() + card.getMission().getPoints());
-                break;
-            }
-            case 'o': {
-                this.game.getLobby().getPlayers().get(currentPlayer).setScore(this.game.getLobby().getPlayers().get(currentPlayer).getScore() + ((ObjectMission) card.getMission()).getPoints(this.game.getLobby().getPlayers().get(currentPlayer).getCodex()));
-                break;
-            }
-            case 'p': {
-                this.game.getLobby().getPlayers().get(currentPlayer).setScore(this.game.getLobby().getPlayers().get(currentPlayer).getScore() + ((SimplePositionMission) card.getMission()).getPoints(this.game.getLobby().getPlayers().get(currentPlayer).getCodex(), position));
-                break;
-            }
-            case 'h': {
-                this.game.getLobby().getPlayers().get(currentPlayer).setScore(this.game.getLobby().getPlayers().get(currentPlayer).getScore() + ((HardPositionMission) card.getMission()).getPoints(this.game.getLobby().getPlayers().get(currentPlayer).getCodex()));
-                break;
-            }
-            default:
-                System.err.println("Invalid mission Id");
-                break;
-        }
-        saveGame(false);
-        if (this.game.isEnding()) turnManager();
+    private void turnManager() {
+        int lastPlayerIndex = this.game.getLobby().getPlayers().size() - 1;
+        User currentPlayer = this.game.getLobby().getPlayers().get(this.currentPlayer);
+        currentPlayer.setStartTurnToken(false);
+        currentPlayer.setTurnToken(false);
+        if (this.endToken && this.game.isEnding() && this.currentPlayer == lastPlayerIndex)
+            endGame();
+        if (currentPlayer.getScore() >= 20)
+            this.endToken = true;
+        if (this.endToken && this.currentPlayer == lastPlayerIndex)
+            this.game.setIsEnding(true);
+        this.currentPlayer = (this.currentPlayer + 1) % (lastPlayerIndex + 1);
     }
 
     /**
@@ -296,39 +413,6 @@ public class GameController {
      */
     public void reorderPlayersByScore() {
         this.game.getLobby().getPlayers().sort(Comparator.comparingInt(User::getScore).reversed());
-    }
-
-    /**
-     * Player selects a secret objective.
-     *
-     * @param player   Player selecting the objective.
-     * @param position position of the selected card.
-     */
-    // Player chooses one secretObjective out of the two
-    public void secretObjectiveSelection(@NotNull User player, int position) {
-        player.selectSecretObjectiveCard(game.getPlayerCodex(player).getSecretObjectiveCards(), position);
-    }
-
-    /**
-     * Manages turns during the game.
-     */
-    private void turnManager() {
-        this.game.getLobby().getPlayers().get(currentPlayer).setStartTurnToken(false);
-        this.game.getLobby().getPlayers().get(currentPlayer).setTurnToken(false);
-
-        //// IF player is the last player AND THE GAME IS ENDING -> END GAME
-        if (this.endToken && this.game.isEnding() && currentPlayer == this.game.getLobby().getPlayers().size() - 1)
-            endGame();
-
-        //// IF score >= 20 START && this.game.getLobby().getPlayers().get(currentPlayer) == this.orderedPlayers.getLast() -> END GAME TURNs
-        if (this.game.getLobby().getPlayers().get(currentPlayer).getScore() >= 20) this.endToken = true;
-
-        if (this.endToken && currentPlayer == this.game.getLobby().getPlayers().size() - 1)
-            this.game.setIsEnding(true); // THIS DISABLES THE ABILITY TO DRAW AND ENDS THE ROUND AFTER PLACING A CARD
-
-        if (currentPlayer == this.game.getLobby().getPlayers().size() - 1)
-            currentPlayer = 0;
-        else currentPlayer++;
     }
 
     public User getCurrentPlayer() {

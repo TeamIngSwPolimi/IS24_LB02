@@ -9,6 +9,7 @@ import it.polimi.ingsw.server.model.utils.card.GameCard;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.io.IOException;
 import java.util.ArrayList;
 
 public class GameControllerTest {
@@ -21,7 +22,7 @@ public class GameControllerTest {
     private Board board;
 
     @BeforeEach
-    void setUp() {
+    void setUp() throws IOException {
         players = new ArrayList<>();
         player1 = new User("testPlayer1");
         player2 = new User("testPlayer2");

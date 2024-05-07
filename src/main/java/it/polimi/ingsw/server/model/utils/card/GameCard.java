@@ -39,10 +39,8 @@ public class GameCard extends Card {
      * @param yDifference      The difference in y-coordinate.
      * @return The updated position.
      */
-    public static String updatePosition(String startingPosition, int xDifference, int yDifference) {
-        int x = getX(startingPosition) + xDifference;
-        int y = getY(startingPosition) + yDifference;
-        return "#" + x + "|" + y;
+    public static @NotNull String updatePosition(String startingPosition, int xDifference, int yDifference) {
+        return "#" + (getX(startingPosition) + xDifference) + "|" + (getY(startingPosition) + yDifference);
     }
 
     /**
@@ -87,10 +85,7 @@ public class GameCard extends Card {
     public boolean checkRequirements(int[] fieldResources) {
         int[] missionRequirements = getMission().getRequirements();
         if (missionRequirements == null) return true;
-
-        for (int i = 0; i < 4; i++)
-            if (fieldResources[i] < missionRequirements[i]) return false;
-
+        for (int i = 0; i < 4; i++) if (fieldResources[i] < missionRequirements[i]) return false;
         return true;
     }
 

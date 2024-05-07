@@ -7,6 +7,7 @@ import it.polimi.ingsw.server.model.utils.card.GameCard;
 import it.polimi.ingsw.server.model.utils.card.ObjectiveCard;
 import it.polimi.ingsw.server.model.utils.card.TerrainCard;
 
+import java.io.IOException;
 import java.util.ArrayList;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -18,7 +19,7 @@ class BoardTest {
     private Board board;
 
     @BeforeEach
-    public void setUp() {
+    public void setUp() throws IOException {
         board = new Board();
         goldDeck = new ArrayList<>();
         resourceDeck = new ArrayList<>();
@@ -27,7 +28,7 @@ class BoardTest {
     }
 
     @Test
-    void createGameCardDeck() {
+    void createGameCardDeck() throws IOException {
         resourceDeck = board.createGameCardDeck("src/main/resources/json/cards/resource_cards.json");
         assertEquals(40, resourceDeck.size());
         goldDeck = board.createGameCardDeck("src/main/resources/json/cards/gold_cards.json");
@@ -35,7 +36,7 @@ class BoardTest {
     }
 
     @Test
-    void createFlippedCardsBoard() {
+    void createFlippedCardsBoard() throws IOException {
         resourceDeck = board.createGameCardDeck("src/main/resources/json/cards/resource_cards.json");
         Card card1 = resourceDeck.getFirst();
         Card card2 = resourceDeck.get(1);
@@ -45,7 +46,7 @@ class BoardTest {
     }
 
     @Test
-    void createObjectiveCardDeck() {
+    void createObjectiveCardDeck() throws IOException {
         objectiveDeck = board.createObjectiveCardDeck();
         assertEquals(16, objectiveDeck.size());
         for (int i = 0; i < 16; i++)
@@ -53,7 +54,7 @@ class BoardTest {
     }
 
     @Test
-    void createTerrainCardDeck() {
+    void createTerrainCardDeck() throws IOException {
         terrainDeck = board.createTerrainCardDeck();
         assertEquals(6, terrainDeck.size());
         for (int i = 0; i < 6; i++)
@@ -61,7 +62,7 @@ class BoardTest {
     }
 
     @Test
-    void shuffleDeck() {
+    void shuffleDeck() throws IOException {
         resourceDeck = board.createGameCardDeck("src/main/resources/json/cards/resource_cards.json");
         resourceDeck = board.shuffleDeck(resourceDeck);
         goldDeck = board.createGameCardDeck("src/main/resources/json/cards/gold_cards.json");

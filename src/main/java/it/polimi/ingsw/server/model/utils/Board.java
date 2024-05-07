@@ -1,6 +1,7 @@
 package it.polimi.ingsw.server.model.utils;
 
 
+import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -30,7 +31,7 @@ public class Board {
     /**
      * Initializes the game board with default decks.
      */
-    public Board() {
+    public Board() throws IOException {
         this.resourceDeck = createGameCardDeck("src/main/resources/json/cards/resource_cards.json");
         this.goldDeck = createGameCardDeck("src/main/resources/json/cards/gold_cards.json");
         this.objectiveDeck = createObjectiveCardDeck();
@@ -44,18 +45,17 @@ public class Board {
      * @param fileName The path to the JSON file containing the cards.
      * @return The created deck.
      */
-    public @NotNull ArrayList<GameCard> createGameCardDeck(String fileName) {
-        ArrayList<GameCard> deck = new ArrayList<>();
+    public @NotNull ArrayList<GameCard> createGameCardDeck(String fileName) throws IOException {
         Gson gson = new Gson();
         try (FileReader reader = new FileReader(fileName)) {
             Type cardListType = new TypeToken<ArrayList<GameCard>>() {
             }.getType();
-            deck = gson.fromJson(reader, cardListType);
+            return gson.fromJson(reader, cardListType);
+        } catch (FileNotFoundException e) {
+            throw new FileNotFoundException("File not found: " + fileName);
         } catch (IOException e) {
-            e.printStackTrace();
+            throw new IOException("Error reading file: " + fileName, e);
         }
-
-        return deck;
     }
 
     /**
@@ -63,17 +63,19 @@ public class Board {
      *
      * @return The created deck.
      */
-    @NotNull ArrayList<ObjectiveCard> createObjectiveCardDeck() {
+    @NotNull
+    ArrayList<ObjectiveCard> createObjectiveCardDeck() throws IOException {
         ArrayList<ObjectiveCard> deck = new ArrayList<>();
         Gson gson = new Gson();
         try (FileReader reader = new FileReader("src/main/resources/json/cards/objective_cards.json")) {
             Type cardListType = new TypeToken<ArrayList<ObjectiveCard>>() {
             }.getType();
             deck = gson.fromJson(reader, cardListType);
+        } catch (FileNotFoundException e) {
+            throw new FileNotFoundException("File not found: objective_cards.json");
         } catch (IOException e) {
-            e.printStackTrace();
+            throw new IOException("Error reading objective cards file", e);
         }
-
         return deck;
     }
 
@@ -82,7 +84,8 @@ public class Board {
      *
      * @return The created deck.
      */
-    @NotNull ArrayList<TerrainCard> createTerrainCardDeck() {
+    @NotNull
+    ArrayList<TerrainCard> createTerrainCardDeck() throws IOException {
         ArrayList<TerrainCard> deck = new ArrayList<>();
         Gson gson = new Gson();
         try (FileReader reader = new FileReader("src/main/resources/json/cards/terrain_cards.json")) {
@@ -90,10 +93,11 @@ public class Board {
             }.getType();
             deck = gson.fromJson(reader, cardListType);
             deck.forEach(card -> card.setMissionId("sm0"));
+        } catch (FileNotFoundException e) {
+            throw new FileNotFoundException("File not found: terrain_cards.json");
         } catch (IOException e) {
-            e.printStackTrace();
+            throw new IOException("Error reading terrain cards file", e);
         }
-
         return deck;
     }
 
@@ -156,15 +160,12 @@ public class Board {
      */
     public <T extends Card> ArrayList<T> shuffleDeck(ArrayList<T> deck) {
         ArrayList<T> shuffledDeck = new ArrayList<>(deck);
-
         for (int i = shuffledDeck.size() - 1; i > 0; i--) {
             int j = (int) (Math.random() * (i + 1));
-
             T temp = shuffledDeck.get(i);
             shuffledDeck.set(i, shuffledDeck.get(j));
             shuffledDeck.set(j, temp);
         }
-
         return shuffledDeck;
     }
 

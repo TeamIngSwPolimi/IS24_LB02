@@ -258,7 +258,8 @@ public class CLIApplication implements View {
                             compound++;
                         else if (cardIndex == orderedField.size() - 1)
                             compound++;
-
+                        //      else if (cardIndex < orderedField.size() - 1 && ) // FIX
+                        //          compound++;
                         GameCard cardUnder = codex.searchCardWithPosition("#" + placingIndex + "|" + (orderedField.get(cardIndex).getY() - 1 + compound));
                         if (printingRow.length() > 1 && cardUnder != null) {
                             int cardUnderIndex = orderedField.indexOf(cardUnder);

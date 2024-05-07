@@ -7,6 +7,7 @@ import it.polimi.ingsw.server.model.utils.Board;
 import it.polimi.ingsw.server.model.utils.card.GameCard;
 import it.polimi.ingsw.server.model.utils.card.TerrainCard;
 
+import java.io.IOException;
 import java.util.ArrayList;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -21,7 +22,7 @@ class UserTest {
     private TerrainCard terrainCard;
 
     @BeforeEach
-    void setUp() {
+    void setUp() throws IOException {
         user = new User("TestUser");
         user2 = new User("TestUser2");
         board = new Board();
@@ -52,11 +53,13 @@ class UserTest {
         assertEquals(1, user.getHand().size());
         assertTrue(user.getHand().contains(testCard1));
     }
+
     @Test
-    void drawCard(){
+    void drawCard() {
         user.drawCard(testCard1);
         assertEquals(1, user.getHand().size());
     }
+
     @Test
     void drawCardFromDeck() {
         user.drawCard(board.getResourceDeck());
@@ -96,17 +99,19 @@ class UserTest {
         user.placeCard(testCard3, "#1|-1");
         assertEquals(terrainCard.getBRCorner(), testCard3.getId());
     }
+
     @Test
-    void selectSecreteObjectiveCard(){
-        ArrayList<ObjectiveCard> secretObjectiveCards=new ArrayList<>();
+    void selectSecreteObjectiveCard() {
+        ArrayList<ObjectiveCard> secretObjectiveCards = new ArrayList<>();
         secretObjectiveCards.add(board.getObjectiveDeck().getFirst());
         secretObjectiveCards.add(board.getObjectiveDeck().getFirst());
         user.getCodex().setSecretObjectives(secretObjectiveCards);
-        user.selectSecretObjectiveCard(secretObjectiveCards,1);
-        assertEquals(secretObjectiveCards,user.getCodex().getSecretObjectiveCards());
+        user.selectSecretObjectiveCard(1);
+        assertEquals(secretObjectiveCards, user.getCodex().getSecretObjectiveCards());
     }
+
     @Test
-    void getHand(){
+    void getHand() {
         user.addCardToHand(testCard1);
         user.addCardToHand(testCard2);
         user.addCardToHand(testCard3);
@@ -115,6 +120,7 @@ class UserTest {
         assertEquals(testCard2, user.getHand().get(1));
         assertEquals(testCard3, user.getHand().get(2));
     }
+
     @Test
     void getGame() {
         Game game = user.getGame();
@@ -157,39 +163,46 @@ class UserTest {
         user.setScore(10);
         assertEquals(10, user.getScore());
     }
+
     @Test
     void getMaster() {
         assertFalse(user.getMaster());
         user.setMaster(true);
         assertTrue(user.getMaster());
     }
+
     @Test
     void setMaster() {
         user.setMaster(true);
         assertTrue(user.getMaster());
     }
+
     @Test
-    void getTurnStartToken(){
+    void getTurnStartToken() {
         assertFalse(user.getTurnStartToken());
         user.setStartTurnToken(true);
         assertTrue(user.getTurnStartToken());
     }
+
     @Test
     void setStartTurnToken() {
         user.setStartTurnToken(true);
         assertTrue(user.getTurnStartToken());
     }
+
     @Test
-    void getTurnToken(){
+    void getTurnToken() {
         assertFalse(user.getTurnToken());
         user.setTurnToken(true);
         assertTrue(user.getTurnToken());
     }
+
     @Test
-    void setTurnToken(){
+    void setTurnToken() {
         user.setTurnToken(true);
         assertTrue(user.getTurnToken());
     }
+
     @Test
     void equalsSameObject() {
         User user = new User("testUser");
@@ -205,7 +218,7 @@ class UserTest {
 
     @Test
     void equalsDifferentClass() {
-        boolean equals= user.equals(user2);
+        boolean equals = user.equals(user2);
         assertFalse(equals);
     }
 
@@ -220,6 +233,7 @@ class UserTest {
     void equalsDifferentUsername() {
         assertNotEquals(user, user2);
     }
+
     @Test
     void deserializeValidJson() {
         String json = "{\"username\":\"testUser1\"}";

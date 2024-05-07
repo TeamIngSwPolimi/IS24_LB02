@@ -118,29 +118,11 @@ public class Card {
      * @return The mission.
      */
     public Mission getMission() {
-        if (this.mission == null) switch (this.missionId.charAt(0)) {
-            case 's': {
-                this.mission = (StaticMission) missionSearch(missionId);
-                break;
-            }
-            case 'o': {
-                this.mission = (ObjectMission) missionSearch(missionId);
-                break;
-            }
-            case 'p': {
-                this.mission = (SimplePositionMission) missionSearch(missionId);
-                break;
-            }
-            case 'h': {
-                this.mission = (HardPositionMission) missionSearch(missionId);
-                break;
-            }
-            default:
-                System.err.println("Invalid Mission Id");
-                break;
-        }
+        if (this.mission == null)
+            this.mission = (Mission) missionSearch(missionId);
         return this.mission;
     }
+
 
     /**
      * Searches for a mission based on the given mission ID.
@@ -148,6 +130,7 @@ public class Card {
      * @param missionId The ID of the mission to search for.
      * @return The corresponding mission object.
      */
+    /*
     protected Object missionSearch(@NotNull String missionId) {
         Gson gson = new Gson();
         try {
@@ -197,6 +180,50 @@ public class Card {
                     System.err.println("Invalid mission Id!");
                     break;
             }
+        } catch (IOException e) {
+            System.err.println("An error occurred while reading a file: " + e.getMessage());
+        }
+        return null;
+    }
+
+     */ // check old code if new one gives problems
+    protected Object missionSearch(@NotNull String missionId) {
+        Gson gson = new Gson();
+        try {
+            String filePath = "";
+            Class<?> missionClass = null;
+
+            switch (missionId.charAt(0)) {
+                case 's':
+                    filePath = "src/main/resources/json/missions/static_missions.json";
+                    missionClass = StaticMission[].class;
+                    break;
+                case 'o':
+                    filePath = "src/main/resources/json/missions/object_missions.json";
+                    missionClass = ObjectMission[].class;
+                    break;
+                case 'p':
+                    filePath = "src/main/resources/json/missions/simple_position_missions.json";
+                    missionClass = SimplePositionMission[].class;
+                    break;
+                case 'h':
+                    filePath = "src/main/resources/json/missions/hard_position_missions.json";
+                    missionClass = HardPositionMission[].class;
+                    break;
+                default:
+                    System.err.println("Invalid mission Id!");
+                    return null;
+            }
+
+            JsonReader reader = new JsonReader(new FileReader(filePath));
+            Object[] missions = gson.fromJson(reader, missionClass);
+
+            for (Object mission : missions) {
+                if (mission instanceof Mission && ((Mission) mission).getId().equals(missionId)) {
+                    return mission;
+                }
+            }
+
         } catch (IOException e) {
             System.err.println("An error occurred while reading a file: " + e.getMessage());
         }

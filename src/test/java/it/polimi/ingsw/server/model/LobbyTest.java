@@ -33,7 +33,7 @@ public class LobbyTest {
     }
 
     @Test
-    public void GetPlayers() throws TooManyPlayerException, TooSpaciousLobbyException, NegativeOrNullSizeLobbyException {
+    public void GetPlayers() throws Exception {
         lobby.setLobbySize(3);
         lobby.addPlayerToLobby(master);
         lobby.addPlayerToLobby(player1);
@@ -44,7 +44,7 @@ public class LobbyTest {
     }
 
     @Test
-    public void GetNumOfPlayers() throws TooManyPlayerException, TooSpaciousLobbyException, NegativeOrNullSizeLobbyException {
+    public void GetNumOfPlayers() throws Exception {
         assertEquals(0, lobby.getNumOfPlayers());
         lobby.setLobbySize(2);
         lobby.addPlayerToLobby(master);
@@ -57,7 +57,7 @@ public class LobbyTest {
         assertEquals(0, lobby.getLobbySize());
         try {
             lobby.setLobbySize(4);
-        } catch (TooSpaciousLobbyException | NegativeOrNullSizeLobbyException e) {
+        } catch (Exception e) {
             fail("Exception not expected: " + e.getMessage());
         }
         assertEquals(4, lobby.getLobbySize());
@@ -82,6 +82,8 @@ public class LobbyTest {
             assertEquals(2, lobby.getNumOfPlayers());
         } catch (TooSpaciousLobbyException | NegativeOrNullSizeLobbyException | TooManyPlayerException e) {
             fail("Exception not expected: " + e.getMessage());
+        } catch (Exception e) {
+            throw new RuntimeException(e);
         }
     }
 
@@ -93,7 +95,7 @@ public class LobbyTest {
             assertThrows(TooManyPlayerException.class, () -> lobby.addPlayerToLobby(player1));
         } catch (TooSpaciousLobbyException | NegativeOrNullSizeLobbyException e) {
             fail("Exception not expected: " + e.getMessage());
-        } catch (TooManyPlayerException e) {
+        } catch (Exception e) {
             throw new RuntimeException(e);
         }
     }
@@ -107,7 +109,7 @@ public class LobbyTest {
             assertEquals(0, lobby.getNumOfPlayers());
         } catch (EmptyLobbyException | TooManyPlayerException e) {
             fail("Exception not expected: " + e.getMessage());
-        } catch (TooSpaciousLobbyException | NegativeOrNullSizeLobbyException e) {
+        } catch (Exception e) {
             throw new RuntimeException(e);
         }
     }
@@ -116,8 +118,9 @@ public class LobbyTest {
     public void RemovePlayerFromEmptyLobby() {
         assertThrows(EmptyLobbyException.class, () -> lobby.removePlayerFromLobby(master));
     }
+
     @Test
-    void setPlayers(){
+    void setPlayers() {
         ArrayList<User> users = new ArrayList<>();
         users.add(new User("p1"));
         users.add(new User("p2"));

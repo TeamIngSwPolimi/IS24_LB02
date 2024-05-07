@@ -9,6 +9,7 @@ import it.polimi.ingsw.server.model.User;
 import it.polimi.ingsw.server.model.utils.card.GameCard;
 import it.polimi.ingsw.server.model.utils.card.TerrainCard;
 
+import java.io.IOException;
 import java.util.ArrayList;
 
 @SuppressWarnings("SpellCheckingInspection")
@@ -26,7 +27,7 @@ class CLIApplicationTest {
     TerrainCard t2;
 
     @BeforeEach
-    public void setUp() {
+    public void setUp() throws IOException {
         cli = new CLIApplication();
         user1 = new User("TestUser");
         user2 = new User("Soscaso");

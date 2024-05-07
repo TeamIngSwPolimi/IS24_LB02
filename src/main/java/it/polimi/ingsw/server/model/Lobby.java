@@ -10,6 +10,7 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.stream.Collectors;
 
 public class Lobby implements Serializable {
     private ArrayList<User> players;
@@ -73,15 +74,14 @@ public class Lobby implements Serializable {
      *
      * @param lobbySize is the lobby size set by the master
      */
-    public void setLobbySize(int lobbySize) throws TooSpaciousLobbyException, NegativeOrNullSizeLobbyException {
-        if (lobbySize <= 4)
-            if (lobbySize > 0)
-                this.lobbySize = lobbySize;
-            else
-                throw new NegativeOrNullSizeLobbyException("Invalid lobby size: " + lobbySize + " players");
-        else
-            throw new TooSpaciousLobbyException("Too spacious lobby: " + lobbySize + " players");
+    public void setLobbySize(int lobbySize) throws Exception {
+        if (lobbySize <= 0 || lobbySize > 4)
+            throw lobbySize <= 0
+                    ? new NegativeOrNullSizeLobbyException("Invalid lobby size: " + lobbySize + " players")
+                    : new TooSpaciousLobbyException("Too spacious lobby: " + lobbySize + " players");
+        this.lobbySize = lobbySize;
     }
+
 
     /**
      * return the lobby master
@@ -116,9 +116,9 @@ public class Lobby implements Serializable {
     }
 
     public ArrayList<String> getPlayersUsernames() {
-        ArrayList<String> usernames = new ArrayList<>();
-        for(User player: this.players)
-            usernames.add(player.getUsername());
-        return usernames;
+        return players.stream()
+                .map(User::getUsername)
+                .collect(Collectors.toCollection(ArrayList::new));
     }
+
 }

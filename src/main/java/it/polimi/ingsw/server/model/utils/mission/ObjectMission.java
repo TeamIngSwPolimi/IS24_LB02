@@ -57,7 +57,6 @@ public class ObjectMission extends Mission {
     private static int lcdOfArrays(int[] resourcesPlanted, int @NotNull [] seeds) {
         int lcd = Integer.MAX_VALUE;
         boolean validLCDExists = false;
-
         for (int i = 0; i < seeds.length; i++) {
             if (seeds[i] != 0) {
                 int tempLCD = resourcesPlanted[i] / seeds[i];
@@ -65,7 +64,6 @@ public class ObjectMission extends Mission {
                 validLCDExists = true;
             }
         }
-
         return validLCDExists ? lcd : 0;
     }
 
