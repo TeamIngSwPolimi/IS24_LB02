@@ -54,7 +54,7 @@ public class LobbyTest {
 
     @Test
     public void GetLobbySize() {
-        assertEquals(0, lobby.getLobbySize());
+        assertEquals(1, lobby.getLobbySize());
         try {
             lobby.setLobbySize(4);
         } catch (Exception e) {

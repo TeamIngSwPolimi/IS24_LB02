@@ -6,6 +6,8 @@ import org.junit.jupiter.api.Test;
 import it.polimi.ingsw.server.model.User;
 import it.polimi.ingsw.server.model.utils.Board;
 
+import java.io.IOException;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class GameCardTest {
@@ -14,7 +16,7 @@ class GameCardTest {
     private GameCard testCard1;
 
     @BeforeEach
-    public void setUp() {
+    public void setUp() throws IOException {
         user = new User("TestUser");
         Board board = new Board();
         testCard1 = board.getGoldDeck().getFirst();

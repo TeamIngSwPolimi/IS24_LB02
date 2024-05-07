@@ -1,6 +1,5 @@
 package it.polimi.ingsw.server.model.utils.mission;
-
-import it.polimi.ingsw.server.model.utils.mission.HardPositionMission;
+ 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import it.polimi.ingsw.server.model.User;
@@ -9,13 +8,15 @@ import it.polimi.ingsw.server.model.utils.card.GameCard;
 import it.polimi.ingsw.server.model.utils.card.ObjectiveCard;
 import it.polimi.ingsw.server.model.utils.card.TerrainCard;
 
+import java.io.IOException;
+
 class HardPositionMissionTest {
     private User user;
     private HardPositionMission mission1;
     private HardPositionMission mission2;
 
     @BeforeEach
-    void setUp() {
+    void setUp() throws IOException {
         user = new User("TestUser");
         Board board = new Board();
         GameCard testCard1 = board.getResourceDeck().getFirst();

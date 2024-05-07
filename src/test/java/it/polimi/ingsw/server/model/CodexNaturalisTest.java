@@ -7,6 +7,7 @@ import it.polimi.ingsw.server.model.utils.Board;
 import it.polimi.ingsw.server.model.utils.card.GameCard;
 import it.polimi.ingsw.server.model.utils.card.TerrainCard;
 
+import java.io.IOException;
 import java.util.ArrayList;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -23,14 +24,14 @@ class CodexNaturalisTest {
     private Board board;
 
     @BeforeEach
-    void setUp() {
+    void setUp() throws IOException {
         user = new User("TestUser");
         board = new Board();
         testCard1 = board.getResourceDeck().getFirst();
         testCard2 = board.getResourceDeck().get(1);
         testCard3 = board.getGoldDeck().get(7);
-        objectiveCard1=board.getObjectiveDeck().get(8);
-        objectiveCard2=board.getObjectiveDeck().getFirst();
+        objectiveCard1 = board.getObjectiveDeck().get(8);
+        objectiveCard2 = board.getObjectiveDeck().getFirst();
         terrainCard = board.getTerrainDeck().getFirst();
     }
 
@@ -60,15 +61,15 @@ class CodexNaturalisTest {
         user.addCardToHand(testCard1);
         user.addCardToHand(testCard2);
         user.addCardToHand(testCard3);
-        ArrayList <ObjectiveCard> objectiveCards = new ArrayList<>();
+        ArrayList<ObjectiveCard> objectiveCards = new ArrayList<>();
         objectiveCards.add(objectiveCard1);
         objectiveCards.add(objectiveCard2);
         user.getCodex().setSecretObjectives(objectiveCards);
         user.getCodex().setSecretObjective(0);
-        user.placeCard(testCard1,"#1|1");
-        user.placeCard(testCard2,"#2|2");
+        user.placeCard(testCard1, "#1|1");
+        user.placeCard(testCard2, "#2|2");
         user.getCodex().secretObjectivePointsUpdater();
-        assertEquals(2,user.getCodex().getSecretObjectivePoints());
+        assertEquals(2, user.getCodex().getSecretObjectivePoints());
     }
 
     @Test
@@ -96,10 +97,10 @@ class CodexNaturalisTest {
         user.drawCard(testCard2);
         user.placeCard(testCard1, "#1|1");
         user.placeCard(testCard2, "#0|2");
-        System.out.println(user.getCodex().isValidPosition(testCard2, 0));
-        System.out.println(user.getCodex().isValidPosition(testCard2, 1));
-        System.out.println(user.getCodex().isValidPosition(testCard2, 2));
-        System.out.println(user.getCodex().isValidPosition(testCard2, 3));
+        System.out.println(user.getCodex().isValidPosition(testCard1, 0));
+        System.out.println(user.getCodex().isValidPosition(testCard1, 1));
+        System.out.println(user.getCodex().isValidPosition(testCard1, 2));
+        System.out.println(user.getCodex().isValidPosition(testCard1, 3));
         assertFalse(user.getCodex().isValidPosition(testCard1, 3));
         assertFalse(user.getCodex().isValidPosition(terrainCard, 0));
         assertTrue(user.getCodex().isValidPosition(testCard2, 1));
@@ -112,7 +113,7 @@ class CodexNaturalisTest {
         user.placeCard(testCard1, "#1|1");
         user.drawCard(testCard2);
         user.placeCard(testCard2, "#2|2");
-        assertEquals(2,user.getCodex().countTouchedCards("#1|1"));
+        assertEquals(2, user.getCodex().countTouchedCards("#1|1"));
     }
 
     @Test
@@ -141,22 +142,20 @@ class CodexNaturalisTest {
     }
 
     @Test
-    void getResources(){
+    void getResources() {
         user.getCodex().setResources(new int[]{4, 5, 6, 7, 5, 6, 7});
-        assertEquals(4,user.getCodex().getMushrooms());
-        assertEquals(5,user.getCodex().getLeaves());
-        assertEquals(6,user.getCodex().getWolves());
-        assertEquals(7,user.getCodex().getButterflies());
-        assertEquals(5,user.getCodex().getQuills());
-        assertEquals(6,user.getCodex().getParchments());
-        assertEquals(7,user.getCodex().getInkwells());
+        assertEquals(4, user.getCodex().getMushrooms());
+        assertEquals(5, user.getCodex().getLeaves());
+        assertEquals(6, user.getCodex().getWolves());
+        assertEquals(7, user.getCodex().getButterflies());
+        assertEquals(5, user.getCodex().getQuills());
+        assertEquals(6, user.getCodex().getParchments());
+        assertEquals(7, user.getCodex().getInkwells());
     }
 
     @Test
-    void getObjectivePoints(){
+    void getObjectivePoints() {
         assertEquals(0, user.getCodex().getObjectivePoints());
         assertEquals(0, user.getCodex().getSecretObjectivePoints());
     }
-
-
 }

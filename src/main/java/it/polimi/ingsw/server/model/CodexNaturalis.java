@@ -111,10 +111,8 @@ public class CodexNaturalis implements Serializable {
             for (String cornerValue : card.getCorners())
                 updateResourceCount(cornerValue);
         if (!this.terrainCard.isFlipped())
-            for (int resourceIndex = 0; resourceIndex < 4; resourceIndex++) {
+            for (int resourceIndex = 0; resourceIndex < 4; resourceIndex++)
                 this.resources[resourceIndex] += this.terrainCard.getTerrain()[resourceIndex];
-                updateResourceCount(this.terrainCard.getBack()[resourceIndex]);
-            }
     }
 
 
@@ -230,7 +228,7 @@ public class CodexNaturalis implements Serializable {
      * @param cornerNumber The corner number to check.
      * @return True if the position is valid, false otherwise.
      */
-    /*
+
     public boolean isValidPosition(@NotNull GameCard card, int cornerNumber) {
         GameCard cardTop = getCardAtRelativePosition(card, 0, 2);
         GameCard cardBottom = getCardAtRelativePosition(card, 0, -2);
@@ -278,29 +276,7 @@ public class CodexNaturalis implements Serializable {
                 return false;
         }
     }
-     */ // old code; if new doesen't work use parts of the old one
-    public boolean isValidPosition(@NotNull GameCard card, int cornerNumber) {
-        GameCard cardTop = getCardAtRelativePosition(card, 0, 2);
-        GameCard cardBottom = getCardAtRelativePosition(card, 0, -2);
-        GameCard cardLeft = getCardAtRelativePosition(card, -2, 0);
-        GameCard cardRight = getCardAtRelativePosition(card, 2, 0);
-        String thisAngle = card.getCorners()[cornerNumber];
-        return switch (cornerNumber) {
-            case 0 -> checkCorner(card, cardTop, cardLeft, thisAngle, 3, 2, 1);
-            case 1 -> checkCorner(card, cardTop, cardRight, thisAngle, 2, 3, 0);
-            case 2 -> checkCorner(card, cardBottom, cardLeft, thisAngle, 1, 0, 3);
-            case 3 -> checkCorner(card, cardBottom, cardRight, thisAngle, 0, 1, 2);
-            default -> false;
-        };
-    }
 
-    private boolean checkCorner(GameCard card, GameCard adjacentCard, GameCard sideCard, String thisAngle, int adjacentCornerIndex, int sideCornerIndex, int oppositeCornerIndex) {
-        if (getCardAtRelativePosition(card, (adjacentCornerIndex % 2 == 0) ? 1 : -1, (adjacentCornerIndex / 2 == 0) ? -1 : 1) != null)
-            return false;
-        String adjacentCorner = (adjacentCard != null) ? adjacentCard.getCorners()[adjacentCornerIndex] : " ";
-        String sideCorner = (sideCard != null) ? sideCard.getCorners()[sideCornerIndex] : " ";
-        return !adjacentCorner.equals("N") && !sideCorner.equals("N") && !thisAngle.equals("N") && adjacentCorner.length() == 1 && sideCorner.length() == 1 && thisAngle.length() == 1;
-    }
 
     /**
      * Retrieves the card at a relative position to a base card.

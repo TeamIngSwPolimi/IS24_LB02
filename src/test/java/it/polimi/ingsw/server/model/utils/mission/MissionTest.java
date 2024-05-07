@@ -6,6 +6,8 @@ import org.junit.jupiter.api.Test;
 import it.polimi.ingsw.server.model.utils.Board;
 import it.polimi.ingsw.server.model.utils.card.GameCard;
 
+import java.io.IOException;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class MissionTest {
@@ -15,7 +17,7 @@ class MissionTest {
     private Mission mission4;
 
     @BeforeEach
-    public void setUp() {
+    public void setUp() throws IOException {
         Board board = new Board();
         GameCard testCard1 = board.getGoldDeck().getFirst();
         GameCard testCard2 = new GameCard("mr7", "src/main/resource/images/cards/resource/mr7.png", "src/main/resource/images/cards/resource/mrb", new String[]{" ", "M", " ", "N"}, "sm0");

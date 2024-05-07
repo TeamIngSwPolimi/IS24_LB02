@@ -2,6 +2,7 @@ package it.polimi.ingsw.server.model.utils.mission;
 
 import com.google.gson.Gson;
 import it.polimi.ingsw.server.model.CodexNaturalis;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.Arrays;
 import java.util.Map;
@@ -139,18 +140,18 @@ public class Mission {
         int[] requirements = this.requirements;
         StringBuilder result = new StringBuilder();
         Map<Integer, Character> indexToChar = CodexNaturalis.generateIndexToCharMap();
-
-        for (int i = 0; i < requirements.length; i++) {
+        int requirementsNumber = getRequirementsNumber();
+        if (requirementsNumber == 0)
+            return "";
+        int count = 0;
+        for (int i = 0; i < requirements.length; i++)
             while (requirements[i] > 0) {
                 result.append(indexToChar.get(i));
                 requirements[i]--;
-                if ((getRequirementsNumber() == 2 && result.length() == 1) ||
-                        (getRequirementsNumber() == 4 && result.length() == 2)) {
+                count++;
+                if (count == 2 && requirementsNumber == 4)
                     result.append(" ");
-                }
             }
-        }
-
         return result.toString();
     }
 

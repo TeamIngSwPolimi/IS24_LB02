@@ -8,6 +8,8 @@ import it.polimi.ingsw.server.model.utils.Board;
 import it.polimi.ingsw.server.model.utils.card.GameCard;
 import it.polimi.ingsw.server.model.utils.card.TerrainCard;
 
+import java.io.IOException;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class SimplePositionMissionTest {
@@ -15,7 +17,7 @@ class SimplePositionMissionTest {
     SimplePositionMission mission;
 
     @BeforeEach
-    public void setUp() {
+    public void setUp() throws IOException {
         user = new User("TestUser");
         Board board = new Board();
         GameCard testCard1 = board.getResourceDeck().getFirst();
