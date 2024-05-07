@@ -1,6 +1,6 @@
 package it.polimi.ingsw.client.view.GUI;
 
-import javafx.animation.FadeTransition;
+
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -13,10 +13,8 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
-import javafx.util.Duration;
 import it.polimi.ingsw.server.exceptions.EmptyLobbyException;
 import org.jetbrains.annotations.NotNull;
-
 import java.io.IOException;
 
 
@@ -103,10 +101,6 @@ public class GUIController extends GUIApplication {
         Scene newScene = new Scene(root);
 
 
-        FadeTransition effect = new FadeTransition(Duration.millis(900), root);
-        effect.setFromValue(0.0);
-        effect.setToValue(1.5);
-        effect.play();
         stage.setScene(newScene);
         stage.setMinHeight(574);
         stage.setMinWidth(1040);

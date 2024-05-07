@@ -1,7 +1,6 @@
 package it.polimi.ingsw.client.view.GUI;
 
-import javafx.animation.FadeTransition;
-import javafx.application.Platform;
+
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -12,7 +11,6 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import javafx.stage.Stage;
-import javafx.util.Duration;
 import it.polimi.ingsw.server.model.User;
 import org.jetbrains.annotations.NotNull;
 
@@ -87,6 +85,8 @@ public class StartScreenController extends GUIController {
                 WaitingRoomController waitingRoomController = loader.getController();
                 waitingRoomController.setFullScreenButtonText(fullScreenButton.getText());
 
+
+
                 client.setWaitingRoomController(waitingRoomController);
 
                 stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
@@ -95,10 +95,6 @@ public class StartScreenController extends GUIController {
 
                 scene = new Scene(root);
 
-                FadeTransition effect = new FadeTransition(Duration.millis(700), root);
-                effect.setFromValue(0.0);
-                effect.setToValue(1.5);
-                effect.play();
 
                 stage.setScene(scene);
                 stage.setMinHeight(574);
@@ -110,6 +106,7 @@ public class StartScreenController extends GUIController {
                 client.sendMessage("JOINLOBBY");
                 client.sendMessage(username);
                 client.sendMessage(numberOfPlayers.getValue());
+
             } else {
                 showAlert("this username is already been taken");
             }
