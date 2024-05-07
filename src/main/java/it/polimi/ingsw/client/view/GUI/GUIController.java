@@ -33,6 +33,8 @@ public class GUIController extends GUIApplication {
     @FXML
     public ImageView imageView;
     @FXML
+    public Button backButton;
+    @FXML
     public Button fullScreenButton;
     @FXML
     protected TextField usernameField;
@@ -102,8 +104,8 @@ public class GUIController extends GUIApplication {
 
 
         stage.setScene(newScene);
-        stage.setMinHeight(574);
-        stage.setMinWidth(1040);
+        stage.setMinHeight(710);
+        stage.setMinWidth(850);
         stage.setFullScreen(isFullScreenBefore);
         stage.show();
     }

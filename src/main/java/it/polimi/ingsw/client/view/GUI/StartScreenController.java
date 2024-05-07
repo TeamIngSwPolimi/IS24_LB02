@@ -76,6 +76,7 @@ public class StartScreenController extends GUIController {
             String username = usernameField.getText();
 
             if(!lobby.getPlayersUsernames().contains(username)) {
+
                 player = new User();
                 player.setUsername(username);
 
@@ -89,22 +90,26 @@ public class StartScreenController extends GUIController {
                 waitingRoomController.setFullScreenButtonText(fullScreenButton.getText());
 
 
-
                 client.setWaitingRoomController(waitingRoomController);
 
                 stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
 
                 boolean isFullScreenBefore = stage.isFullScreen();
 
+                stage.fullScreenProperty().addListener((observable, oldValue, newValue) -> {
+                    waitingRoomController.setFullScreenBefore(newValue);
+                });
+
                 scene = new Scene(root);
 
-
                 stage.setScene(scene);
-                stage.setMinHeight(574);
-                stage.setMinWidth(1040);
-                stage.show();
+                stage.setMinHeight(700);
+                stage.setMinWidth(1200);
+
 
                 stage.setFullScreen(isFullScreenBefore);
+
+                stage.show();
 
                 client.sendMessage("JOINLOBBY");
                 client.sendMessage(username);

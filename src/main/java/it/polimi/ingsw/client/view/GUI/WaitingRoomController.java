@@ -4,6 +4,8 @@ import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
 
 
 /**
@@ -13,8 +15,6 @@ import javafx.scene.control.Label;
  */
 public class WaitingRoomController extends GUIController {
 
-    @FXML
-    public Button backButton;
     @FXML
     public Button startGameButton;
     @FXML
@@ -27,6 +27,9 @@ public class WaitingRoomController extends GUIController {
     public Label playerThreeNameLabel;
     @FXML
     public Label playerFourNameLabel;
+    private double originalBackButtonWidth;
+    private double originalBackButtonHeight;
+
 
     /*ArrayList<Label> waitingRoomLabel;
 
@@ -40,8 +43,29 @@ public class WaitingRoomController extends GUIController {
 
     @FXML
     public void initialize() {
+
         startGameButton.setVisible(player.getMaster());
+        originalBackButtonWidth = backButton.getPrefWidth();
+        originalBackButtonHeight = backButton.getPrefHeight();
+
     }
+
+    public void setFullScreenBefore(boolean isFullScreenBefore) {
+        if (isFullScreenBefore) {
+            backButton.setPrefWidth(150);
+            backButton.setPrefHeight(80);
+            backButton.setFont(Font.font(backButton.getFont().getFamily(), FontWeight.BOLD, 30));
+
+        } else {
+            backButton.setPrefWidth(originalBackButtonWidth);
+            backButton.setPrefHeight(originalBackButtonHeight);
+            backButton.setFont(Font.font(backButton.getFont().getFamily(), FontWeight.BOLD, 20));
+
+        }
+    }
+
+
+
 
     /**
      * Sets the name text label for the player in the waiting room screen based on the player's number.
