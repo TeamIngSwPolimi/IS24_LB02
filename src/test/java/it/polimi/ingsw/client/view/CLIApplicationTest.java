@@ -48,7 +48,7 @@ class CLIApplicationTest {
         game = new Game(lobby);
         t1 = game.getBoard().getTerrainDeck().get(1);
         t2 = game.getBoard().getTerrainDeck().get(3);
-        // FIX PLACEMENT ORDER
+        // FIX PLACEMENT ORDER by confronting index in orderedField
     }
 
     @Test
@@ -140,7 +140,7 @@ class CLIApplicationTest {
         //  NO
         System.out.println("4 Cards Top1:\n");
         user1.getCodex().setTerrain(t2);
-        user1.getCodex().placeCard(game.getBoard().getGoldDeck().get(38), "#2|0");
+        user1.getCodex().placeCard(game.getBoard().getGoldDeck().get(38), "#-2|0");
         user1.getCodex().placeCard(t1, "#1|1");
         user1.getCodex().placeCard(game.getBoard().getGoldDeck().get(11), "#-1|1");
         System.out.println(game.getPlayers().getFirst().getUsername());
@@ -241,7 +241,21 @@ class CLIApplicationTest {
         System.out.println("5 Cards C:\n");
         user1.getCodex().setTerrain(t2);
         user1.getCodex().placeCard(game.getBoard().getGoldDeck().get(38), "#1|-1");
-        user1.getCodex().placeCard(game.getBoard().getGoldDeck().get(39), "#-1|-2");
+        user1.getCodex().placeCard(game.getBoard().getGoldDeck().get(39), "#-1|-1");
+        user1.getCodex().placeCard(t1, "#1|1");
+        user1.getCodex().placeCard(game.getBoard().getGoldDeck().get(11), "#-2|-2");
+        game.getPlayers().getFirst().getCodex().updateAvailablePositions();
+        CLIApplication.printContent(cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex()));
+    }
+
+    @Test
+    void drawCodexNaturalis6Cards2() {
+        // NO
+        System.out.println("6 Cards B:\n");
+        user1.getCodex().setTerrain(t2);
+        user1.getCodex().placeCard(game.getBoard().getGoldDeck().get(38), "#1|-1");
+        user1.getCodex().placeCard(game.getBoard().getGoldDeck().get(39), "#-2|0");
+        user1.getCodex().placeCard(game.getBoard().getGoldDeck().get(3), "#2|2");
         user1.getCodex().placeCard(t1, "#1|1");
         user1.getCodex().placeCard(game.getBoard().getGoldDeck().get(11), "#-1|1");
         game.getPlayers().getFirst().getCodex().updateAvailablePositions();
