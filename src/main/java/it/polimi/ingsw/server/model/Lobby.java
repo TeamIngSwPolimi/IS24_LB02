@@ -55,6 +55,10 @@ public class Lobby implements Serializable {
         }
     }
 
+    public void removeAllPlayers() {
+        this.players = new ArrayList<>();
+    }
+
     public static Lobby deserialize(String filePath) throws IOException {
         Gson gson = new Gson();
         try (FileReader reader = new FileReader(filePath)) {

@@ -1,15 +1,11 @@
 package it.polimi.ingsw.client.view.GUI;
 
-import it.polimi.ingsw.server.exceptions.TooManyPlayerException;
-import it.polimi.ingsw.server.model.User;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import org.jetbrains.annotations.NotNull;
-
-import java.io.IOException;
-import java.util.ArrayList;
+import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
 
 
 /**
@@ -20,7 +16,9 @@ import java.util.ArrayList;
 public class WaitingRoomController extends GUIController {
 
     @FXML
-    public Button backButton;
+    public Button startGameButton;
+    @FXML
+    public Label lobbyClosedLabel;
     @FXML
     public Label playerMasterNameLabel;
     @FXML
@@ -29,6 +27,9 @@ public class WaitingRoomController extends GUIController {
     public Label playerThreeNameLabel;
     @FXML
     public Label playerFourNameLabel;
+    private double originalBackButtonWidth;
+    private double originalBackButtonHeight;
+
 
     /*ArrayList<Label> waitingRoomLabel;
 
@@ -39,6 +40,31 @@ public class WaitingRoomController extends GUIController {
         waitingRoomLabel.add(playerThreeNameLabel);
         waitingRoomLabel.add(playerFourNameLabel);
     }*/
+
+    @FXML
+    public void initialize() {
+
+        startGameButton.setVisible(player.getMaster());
+        originalBackButtonWidth = backButton.getPrefWidth();
+        originalBackButtonHeight = backButton.getPrefHeight();
+
+    }
+
+    public void setFullScreenBefore(boolean isFullScreenBefore) {
+        if (isFullScreenBefore) {
+            backButton.setPrefWidth(150);
+            backButton.setPrefHeight(80);
+            backButton.setFont(Font.font(backButton.getFont().getFamily(), FontWeight.BOLD, 30));
+
+        } else {
+            backButton.setPrefWidth(originalBackButtonWidth);
+            backButton.setPrefHeight(originalBackButtonHeight);
+            backButton.setFont(Font.font(backButton.getFont().getFamily(), FontWeight.BOLD, 20));
+
+        }
+    }
+
+
 
 
     /**
@@ -68,6 +94,7 @@ public class WaitingRoomController extends GUIController {
             }
         });
     }
+
 
     /**
      * Method that sets the text labels of players' name in the waiting room screen based on the number of players in the lobby.
