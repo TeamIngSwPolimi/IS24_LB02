@@ -24,6 +24,8 @@ public class WaitingRoomController extends GUIController {
     @FXML
     public Button backButton;
     @FXML
+    public Button startGameButton;
+    @FXML
     public Label lobbyClosedLabel;
     @FXML
     public Label playerMasterNameLabel;
@@ -44,7 +46,10 @@ public class WaitingRoomController extends GUIController {
         waitingRoomLabel.add(playerFourNameLabel);
     }*/
 
-    
+    @FXML
+    public void initialize() {
+        startGameButton.setVisible(player.getMaster());
+    }
 
     /**
      * Sets the name text label for the player in the waiting room screen based on the player's number.
