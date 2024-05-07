@@ -46,7 +46,7 @@
                 </Label>
                 <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="40.0" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER">
                     <children>
-                  <Label fx:id="playerTwoNameLabel1" alignment="CENTER" contentDisplay="CENTER" layoutX="225.0" layoutY="147.0" maxWidth="1000.0" text="Lobby has been closed by the host!" textFill="WHITE" visible="false">
+                  <Label fx:id="lobbyClosedLabel" alignment="CENTER" contentDisplay="CENTER" layoutX="225.0" layoutY="147.0" maxWidth="1000.0" text="Lobby has been closed by the host!" textFill="WHITE" visible="false">
                      <font>
                         <Font name="Comfortaa SemiBold" size="30.0" />
                      </font>

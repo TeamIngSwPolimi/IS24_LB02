@@ -24,6 +24,8 @@ public class WaitingRoomController extends GUIController {
     @FXML
     public Button backButton;
     @FXML
+    public Label lobbyClosedLabel;
+    @FXML
     public Label playerMasterNameLabel;
     @FXML
     public Label playerTwoNameLabel;

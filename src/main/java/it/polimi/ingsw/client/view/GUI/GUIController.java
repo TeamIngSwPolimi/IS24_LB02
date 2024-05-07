@@ -92,7 +92,8 @@ public class GUIController extends GUIApplication {
         startScreenController.setFullScreenButtonText(fullScreenButton.getText());
         client.setStartScreenController(startScreenController);
 
-        client.sendMessage("REMOVEPLAYERFROMLOBBY");
+        if(lobby.getNumOfPlayers() > 0)
+            client.sendMessage("REMOVEPLAYERFROMLOBBY");
         client.sendMessage("ASKIFEMPTYLOBBY");
 
         stage = (Stage) ((Node) event.getSource()).getScene().getWindow();

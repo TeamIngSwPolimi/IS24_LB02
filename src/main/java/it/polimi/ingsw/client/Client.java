@@ -66,10 +66,6 @@ public class Client implements Runnable {
                     ping = true;
                     sendMessage("PONG");
                     break;
-                case "INVALIDUSERNAME":
-                    System.out.println("invalid username");
-                    //set start menu stage and show alert
-                    break;
                 case "RESPONSELOBBYEMPTY":
                     try {
                         boolean gameAlreadyExists = (boolean) in.readObject();
@@ -96,12 +92,14 @@ public class Client implements Runnable {
                 case "SHOWALERT":
                     try {
                         String alert = (String) in.readObject();
-                        GUIApplication.showAlert(alert);
+                        if(!(Objects.equals(alert, "a lobby has just been created") && player.getMaster()))
+                            GUIApplication.showAlert(alert);
                     } catch (IOException | ClassNotFoundException e) {
                         throw new RuntimeException(e);
                     }
-                    if (!player.getMaster())
-                        System.out.println("lobby startata");
+                    break;
+                case "LOBBYCLOSED":
+                    showLobbyClosedLabel();
                     break;
                 case "CLOSE":
                     disconnection = true;
@@ -187,5 +185,13 @@ public class Client implements Runnable {
         if(waitingRoomController.playerMasterNameLabel != null) {
             waitingRoomController.setWaitingRoomLabelText();
         }
+    }
+
+    public void showLobbyClosedLabel() {
+        waitingRoomController.lobbyClosedLabel.setVisible(true);
+        waitingRoomController.playerMasterNameLabel.setVisible(false);
+        waitingRoomController.playerTwoNameLabel.setVisible(false);
+        waitingRoomController.playerThreeNameLabel.setVisible(false);
+        waitingRoomController.playerFourNameLabel.setVisible(false);
     }
 }
