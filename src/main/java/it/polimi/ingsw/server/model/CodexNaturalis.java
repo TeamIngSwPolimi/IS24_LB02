@@ -228,7 +228,7 @@ public class CodexNaturalis implements Serializable {
      * @param cornerNumber The corner number to check.
      * @return True if the position is valid, false otherwise.
      */
-
+    /*
     public boolean isValidPosition(@NotNull GameCard card, int cornerNumber) {
         GameCard cardTop = getCardAtRelativePosition(card, 0, 2);
         GameCard cardBottom = getCardAtRelativePosition(card, 0, -2);
@@ -275,6 +275,30 @@ public class CodexNaturalis implements Serializable {
             default:
                 return false;
         }
+    }
+     */ // old code; if new doesn't work use parts of the old one
+    public boolean isValidPosition(@NotNull GameCard card, int cornerNumber) {
+        GameCard cardTop = getCardAtRelativePosition(card, 0, 2);
+        GameCard cardBottom = getCardAtRelativePosition(card, 0, -2);
+        GameCard cardLeft = getCardAtRelativePosition(card, -2, 0);
+        GameCard cardRight = getCardAtRelativePosition(card, 2, 0);
+        String thisAngle = card.getCorners()[cornerNumber];
+        return switch (cornerNumber) {
+            case 0 -> isValidCorner(card, cardTop, cardLeft, thisAngle, -1, 1);
+            case 1 -> isValidCorner(card, cardTop, cardRight, thisAngle, 1, 1);
+            case 2 -> isValidCorner(card, cardBottom, cardLeft, thisAngle, -1, -1);
+            case 3 -> isValidCorner(card, cardBottom, cardRight, thisAngle, 1, -1);
+            default -> false;
+        };
+    }
+
+    private boolean isValidCorner(GameCard card, GameCard adjacentCard1, GameCard adjacentCard2, String thisAngle, int offsetX, int offsetY) {
+        if (getCardAtRelativePosition(card, offsetX, offsetY) != null) return false;
+        if (adjacentCard1 != null && adjacentCard1.getCorners().length > (3 - offsetX)) return false;
+        if (adjacentCard2 != null && adjacentCard2.getCorners().length > (2 + offsetY)) return false;
+        String adjacentCorner1 = (adjacentCard1 != null) ? adjacentCard1.getCorners()[3 - Math.abs(offsetX)] : " ";
+        String adjacentCorner2 = (adjacentCard2 != null) ? adjacentCard2.getCorners()[2 + offsetY] : " ";
+        return !adjacentCorner1.equals("N") && !adjacentCorner2.equals("N") && !thisAngle.equals("N") && adjacentCorner1.length() == 1 && adjacentCorner2.length() == 1 && thisAngle.length() == 1;
     }
 
 
