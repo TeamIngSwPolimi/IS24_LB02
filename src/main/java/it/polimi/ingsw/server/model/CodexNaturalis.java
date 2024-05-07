@@ -489,4 +489,8 @@ public class CodexNaturalis implements Serializable {
         this.field.add(terrain);
         this.terrainCard = terrain;
     }
+
+    public TerrainCard getTerrain() {
+        return this.terrainCard;
+    }
 }

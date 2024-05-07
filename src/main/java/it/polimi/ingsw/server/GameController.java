@@ -131,21 +131,14 @@ public class GameController {
         Type intType = new TypeToken<Integer>() {
         }.getType();
         Type booleanType = new TypeToken<Boolean>() {
-        }.getType(); // Add this line
-
+        }.getType();
         try (BufferedReader reader = new BufferedReader(new FileReader("saves/" + fileName))) {
             JsonObject jsonData = gson.fromJson(reader, JsonObject.class);
-
-            // Deserialize game
-            game = gson.fromJson(jsonData.get("game"), gameType);
-
-            // Deserialize currentPlayer
-            Integer currentPlayerValue = gson.fromJson(jsonData.get("currentPlayer"), intType);
-            currentPlayer = Objects.requireNonNullElse(currentPlayerValue, 0);
-
-            // Deserialize endToken
-            Boolean endTokenValue = gson.fromJson(jsonData.get("endToken"), booleanType);
-            endToken = Objects.requireNonNullElse(endTokenValue, false);
+            this.game = gson.fromJson(jsonData.get("game"), gameType); // Deserialize game
+            Integer currentPlayerValue = gson.fromJson(jsonData.get("currentPlayer"), intType); // Deserialize currentPlayer
+            this.currentPlayer = Objects.requireNonNullElse(currentPlayerValue, 0);
+            Boolean endTokenValue = gson.fromJson(jsonData.get("endToken"), booleanType); // Deserialize endToken
+            this.endToken = Objects.requireNonNullElse(endTokenValue, false);
         } catch (IOException | NullPointerException e) {
             System.err.println("Error: " + e);
         }
@@ -188,7 +181,12 @@ public class GameController {
 
     // IF FLIP THE TERRAIN
     private void flipTerrain() {
-        // TODO
+        CodexNaturalis codex = this.game.getLobby().getPlayers().get(currentPlayer).getCodex();
+        if (codex.getField().size() > 1) return;
+        TerrainCard playerTerrain = codex.getTerrain();
+        codex.getField().removeFirst();
+        playerTerrain.flip();
+        codex.setTerrain(playerTerrain);
     }
 
     // FLIP A CARD
