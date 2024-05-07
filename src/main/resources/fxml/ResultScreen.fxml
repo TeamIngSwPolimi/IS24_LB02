@@ -14,7 +14,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="746.0" prefWidth="1199.0" stylesheets="@../css/StartScreen.css" xmlns="http://javafx.com/javafx/21.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.polimi.ingsw.client.view.GUI.GUIController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="746.0" prefWidth="1199.0" stylesheets="@../css/StartScreen.css" xmlns="http://javafx.com/javafx/21.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.polimi.ingsw.client.view.GUI.ResultScreenController">
     <children>
         <Pane opacity="0.79" prefHeight="746.0" prefWidth="1199.0" style="-fx-background-color: grey;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
             <effect>
@@ -42,7 +42,7 @@
                         <Cursor fx:constant="TEXT" />
                     </cursor>
                 </Label>
-                <Button fx:id="closeGameButton" contentDisplay="CENTER" mnemonicParsing="false" style="-fx-background-color: black;" text="Close" textFill="#cfc395" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="BOTTOM">
+                <Button fx:id="closeGameButton" contentDisplay="CENTER" mnemonicParsing="false" onAction="#closeResultWindow" style="-fx-background-color: black;" text="Close" textFill="#cfc395" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="BOTTOM">
                     <font>
                         <Font name="Comfortaa Medium" size="25.0" />
                     </font>
