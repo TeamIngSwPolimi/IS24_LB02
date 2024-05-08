@@ -9,6 +9,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.stage.Stage;
@@ -36,10 +37,18 @@ public class WaitingRoomController extends GUIController {
     public Label playerThreeNameLabel;
     @FXML
     public Label playerFourNameLabel;
+    @FXML
+    public Label waitingRoomLabel;
+    @FXML
+    public VBox vBoxWaitingRoom;
     private double originalBackButtonWidth;
     private double originalBackButtonHeight;
     private double originalStartButtonWidth;
     private double originalStartButtonHeight;
+    private double originalWaitingRoomLabelWidth;
+    private double originalWaitingRoomLabelHeight;
+    private double originalPlayerNameLabelWidth;
+    private double originalPlayerNameLabelHeight;
 
 
     /*ArrayList<Label> waitingRoomLabel;
@@ -56,10 +65,17 @@ public class WaitingRoomController extends GUIController {
     public void initialize() {
 
         startGameButton.setVisible(player.getMaster());
+
+        vBoxWaitingRoom.setVisible(true);
+
         originalBackButtonWidth = backButton.getPrefWidth();
         originalBackButtonHeight = backButton.getPrefHeight();
         originalStartButtonWidth = startGameButton.getPrefWidth();
         originalStartButtonHeight = startGameButton.getPrefHeight();
+        originalWaitingRoomLabelWidth = waitingRoomLabel.getPrefWidth();
+        originalWaitingRoomLabelHeight = waitingRoomLabel.getPrefHeight();
+        originalPlayerNameLabelWidth = playerMasterNameLabel.getPrefWidth();
+        originalPlayerNameLabelHeight = playerMasterNameLabel.getPrefHeight();
 
     }
 
@@ -69,16 +85,30 @@ public class WaitingRoomController extends GUIController {
         button.setFont(Font.font(button.getFont().getFamily(), FontWeight.BOLD, fontSize));
     }
 
-    public void setFullScreenBefore(boolean isFullScreenBefore) {
+    public void setLabelProperties(Label label, double width, double height, double fontSize) {
+        label.setPrefWidth(width);
+        label.setPrefHeight(height);
+        label.setFont(Font.font(label.getFont().getFamily(), FontWeight.BOLD, fontSize));
+    }
 
+    public void setFullScreenBefore(boolean isFullScreenBefore) {
         if (isFullScreenBefore) {
             setButtonProperties(backButton, 150, 80, 30);
             setButtonProperties(startGameButton, 250, 80, 30);
+            setLabelProperties(waitingRoomLabel, 410, 100, 42);
+            setLabelProperties(playerMasterNameLabel, 370, 80, 40);
+            setLabelProperties(playerTwoNameLabel, 370, 80, 40);
+            setLabelProperties(playerThreeNameLabel, 370, 80, 40);
+            setLabelProperties(playerFourNameLabel, 370, 80, 40);
         } else {
             setButtonProperties(backButton, originalBackButtonWidth, originalBackButtonHeight, 20);
             setButtonProperties(startGameButton, originalStartButtonWidth, originalStartButtonHeight, 20);
+            setLabelProperties(waitingRoomLabel, originalWaitingRoomLabelWidth, originalWaitingRoomLabelHeight, 28);
+            setLabelProperties(playerMasterNameLabel, originalPlayerNameLabelWidth, originalPlayerNameLabelHeight, 30);
+            setLabelProperties(playerTwoNameLabel, originalPlayerNameLabelWidth, originalPlayerNameLabelHeight, 30);
+            setLabelProperties(playerThreeNameLabel, originalPlayerNameLabelWidth, originalPlayerNameLabelHeight, 30);
+            setLabelProperties(playerFourNameLabel, originalPlayerNameLabelWidth, originalPlayerNameLabelHeight, 30);
         }
-
     }
 
 
