@@ -125,4 +125,8 @@ public class WaitingRoomController extends GUIController {
 
     }
 
+    public void startGame() {
+        client.sendMessage("READYTOPLAY");
+    }
+
 }

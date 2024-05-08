@@ -60,25 +60,15 @@ public class ClientHandler implements Runnable {
             switch (request) {
                 case "CONNECTION":
                     new Thread(this::ping).start();
-                    try {
-                        sendObject("UPDATELOBBY");
-                        sendObject(lobby);
-                    } catch (IOException e) {
-                        throw new RuntimeException(e);
-                    }
+                    sendObject("UPDATELOBBY");
+                    sendObject(lobby);
                     break;
                 case "PONG":
                     pong = true;
                     break;
                 case "ASKIFEMPTYLOBBY":
-                    boolean gameAlreadyExists = false;
-                    try {
-                        if (lobby.getNumOfPlayers() > 0)
-                            gameAlreadyExists = true;
-                        server.broadcast("RESPONSELOBBYEMPTY", gameAlreadyExists);
-                    } catch (IOException e) {
-                        throw new RuntimeException(e);
-                    }
+                    boolean gameAlreadyExists = lobby.getNumOfPlayers() > 0;
+                    server.broadcast("RESPONSELOBBYEMPTY", gameAlreadyExists);
                     break;
                 case "JOINLOBBY":
                     try {
@@ -97,19 +87,14 @@ public class ClientHandler implements Runnable {
                     System.out.println(lobby.getNumOfPlayers());
                     break;
                 case "REMOVEPLAYERFROMLOBBY":
-                    try {
-                        removePlayerFromLobby();
-                    } catch (EmptyLobbyException | IOException | InterruptedException e) {
-                        throw new RuntimeException(e);
-                    }
+                    removePlayerFromLobby();
+                    break;
+                case "READYTOPLAY":
+                    server.broadcast("STARTGAME", null);
                     break;
                 case "CLOSE":
                     disconnection = true;
-                    try {
-                        removePlayerFromLobby();
-                    } catch (EmptyLobbyException | IOException | InterruptedException e) {
-                        throw new RuntimeException(e);
-                    }
+                    removePlayerFromLobby();
                     System.out.println("it.polimi.ingsw.client disconnected");
                     break;
                 default:
@@ -129,11 +114,7 @@ public class ClientHandler implements Runnable {
             public void run() {
                 if (pong) {
                     pong = false;
-                    try {
-                        sendObject("PING");
-                    } catch (IOException e) {
-                        throw new RuntimeException(e);
-                    }
+                    sendObject("PING");
                 } else {
                     System.out.println("it.polimi.ingsw.client disconnected");
                     disconnection = true;
@@ -142,13 +123,18 @@ public class ClientHandler implements Runnable {
         }, 10000);
     }
 
-    public void removePlayerFromLobby() throws EmptyLobbyException, IOException, InterruptedException {
+    public void removePlayerFromLobby(){
         if(this.player.getMaster()) {
             lobby.removeAllPlayers();
             server.broadcast("LOBBYCLOSED", null);
         }
-        else
-            lobby.removePlayerFromLobby(this.player);
+        else {
+            try {
+                lobby.removePlayerFromLobby(this.player);
+            } catch (EmptyLobbyException e) {
+                throw new RuntimeException(e);
+            }
+        }
         server.broadcast("UPDATELOBBY", lobby);
         player.setMaster(false);
         sendObject("UPDATEPLAYER");
@@ -183,10 +169,14 @@ public class ClientHandler implements Runnable {
         server.broadcast("UPDATELOBBY", lobby);
     }
 
-    public void sendObject(Object object) throws IOException {
-        out.writeObject(object);
-        out.reset();
-        out.flush();
+    public void sendObject(Object object) {
+        try {
+            out.writeObject(object);
+            out.reset();
+            out.flush();
+        } catch(IOException e) {
+            throw new RuntimeException();
+        }
     }
 
     public Socket getSocket() {
