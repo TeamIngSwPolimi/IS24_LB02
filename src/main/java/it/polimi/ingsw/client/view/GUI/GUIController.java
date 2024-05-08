@@ -89,7 +89,7 @@ public class GUIController extends GUIApplication {
      * @param event the event that triggers this method is the button "< Back"
      * @throws IOException if an I/O exception occurs while loading the StartScreen.fxml file
      */
-    public void switchBackToStartScreen(@NotNull ActionEvent event) throws IOException, EmptyLobbyException {
+    public void switchBackToStartScreen(@NotNull ActionEvent event) throws IOException {
 
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/StartScreen.fxml"));
         Parent root = loader.load();

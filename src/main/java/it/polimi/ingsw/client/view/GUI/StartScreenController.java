@@ -104,7 +104,7 @@ public class StartScreenController extends GUIController {
 
                 stage.setScene(scene);
                 stage.setMinHeight(700);
-                stage.setMinWidth(1200);
+                stage.setMinWidth(1225);
 
 
                 stage.setFullScreen(isFullScreenBefore);
