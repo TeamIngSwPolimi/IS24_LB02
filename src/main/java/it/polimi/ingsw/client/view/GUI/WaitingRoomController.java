@@ -1,11 +1,20 @@
 package it.polimi.ingsw.client.view.GUI;
 
 import javafx.application.Platform;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
+import javafx.stage.Stage;
+import org.jetbrains.annotations.NotNull;
+
+import java.io.IOException;
 
 
 /**
@@ -29,6 +38,8 @@ public class WaitingRoomController extends GUIController {
     public Label playerFourNameLabel;
     private double originalBackButtonWidth;
     private double originalBackButtonHeight;
+    private double originalStartButtonWidth;
+    private double originalStartButtonHeight;
 
 
     /*ArrayList<Label> waitingRoomLabel;
@@ -47,23 +58,28 @@ public class WaitingRoomController extends GUIController {
         startGameButton.setVisible(player.getMaster());
         originalBackButtonWidth = backButton.getPrefWidth();
         originalBackButtonHeight = backButton.getPrefHeight();
+        originalStartButtonWidth = startGameButton.getPrefWidth();
+        originalStartButtonHeight = startGameButton.getPrefHeight();
 
+    }
+
+    public void setButtonProperties(Button button, double width, double height, double fontSize) {
+        button.setPrefWidth(width);
+        button.setPrefHeight(height);
+        button.setFont(Font.font(button.getFont().getFamily(), FontWeight.BOLD, fontSize));
     }
 
     public void setFullScreenBefore(boolean isFullScreenBefore) {
+
         if (isFullScreenBefore) {
-            backButton.setPrefWidth(150);
-            backButton.setPrefHeight(80);
-            backButton.setFont(Font.font(backButton.getFont().getFamily(), FontWeight.BOLD, 30));
-
+            setButtonProperties(backButton, 150, 80, 30);
+            setButtonProperties(startGameButton, 250, 80, 30);
         } else {
-            backButton.setPrefWidth(originalBackButtonWidth);
-            backButton.setPrefHeight(originalBackButtonHeight);
-            backButton.setFont(Font.font(backButton.getFont().getFamily(), FontWeight.BOLD, 20));
-
+            setButtonProperties(backButton, originalBackButtonWidth, originalBackButtonHeight, 20);
+            setButtonProperties(startGameButton, originalStartButtonWidth, originalStartButtonHeight, 20);
         }
-    }
 
+    }
 
 
 
@@ -103,11 +119,11 @@ public class WaitingRoomController extends GUIController {
     public void setWaitingRoomLabelText() {
 
         for (int i=0; i< lobby.getNumOfPlayers(); i++) {
-            setTextLabel(i+1, (i+1) + ". " + lobby.getPlayers().get(i).getUsername());
+            setTextLabel(i+1, "Player " + (i+1) + ": " + lobby.getPlayers().get(i).getUsername());
         }
 
         for (int i=lobby.getNumOfPlayers(); i< 4; i++) {
-            setTextLabel(i+1, "Waiting player " + (i+1) + "...");
+            setTextLabel(i+1, "Waiting Player " + (i+1) + "...");
         }
 
         if(lobby.getLobbySize() < 4) {
@@ -118,8 +134,25 @@ public class WaitingRoomController extends GUIController {
 
     }
 
-    public void startGame() {
+    public void startGame(@NotNull ActionEvent event) throws IOException {
         client.sendMessage("READYTOPLAY");
+    }
+
+    public static void changeScene(String fxmlFileName) {
+        Platform.runLater(() -> {
+            try {
+                FXMLLoader loader = new FXMLLoader(GUIApplication.class.getResource(fxmlFileName));
+                Parent root = loader.load();
+                Scene scene = new Scene(root);
+
+                System.out.println(stage);
+
+                stage.setScene(scene);
+                stage.show();
+            } catch (IOException e) {
+                throw new RuntimeException();
+            }
+        });
     }
 
 }

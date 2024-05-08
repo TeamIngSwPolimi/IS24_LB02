@@ -70,7 +70,7 @@
                         <Font name="Comfortaa Medium" size="20.0" />
                     </font>
                     <GridPane.margin>
-                        <Insets bottom="2.0" />
+                        <Insets bottom="5.0" />
                     </GridPane.margin>
                     <cursor>
                         <Cursor fx:constant="CLOSED_HAND" />
