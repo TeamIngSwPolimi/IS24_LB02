@@ -7,9 +7,12 @@
 <?import javafx.scene.effect.ColorAdjust?>
 <?import javafx.scene.effect.DropShadow?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
@@ -30,7 +33,7 @@
             <rowConstraints>
                 <RowConstraints maxHeight="201.0" minHeight="10.0" prefHeight="186.0" vgrow="SOMETIMES" />
                 <RowConstraints maxHeight="424.0" minHeight="10.0" prefHeight="373.0" vgrow="NEVER" />
-                <RowConstraints maxHeight="205.0" minHeight="10.0" prefHeight="130.0" vgrow="ALWAYS" />
+                <RowConstraints fillHeight="false" maxHeight="205.0" minHeight="10.0" prefHeight="130.0" vgrow="SOMETIMES" />
             </rowConstraints>
             <children>
                 <Label fx:id="waitingRoomLabel" alignment="CENTER" prefWidth="280.0" style="-fx-background-color: cornsilk;" text="WAITING ROOM" textFill="#141003" GridPane.columnIndex="1" GridPane.halignment="CENTER">
@@ -91,7 +94,11 @@
                         </Label>
                     </children>
                 </VBox>
-                <Button fx:id="fullScreenButton" alignment="CENTER" minHeight="20.0" minWidth="100.0" mnemonicParsing="false" onAction="#toggleFullScreen" prefHeight="35.0" prefWidth="180.0" style="-fx-background-color: black;" text="Full Screen" textAlignment="CENTER" textFill="#cfc395" GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.valignment="TOP">
+            </children>
+        </GridPane>
+      <BorderPane prefHeight="697.0" prefWidth="1227.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <top>
+                <Button fx:id="fullScreenButton" alignment="CENTER" minHeight="20.0" minWidth="100.0" mnemonicParsing="false" onAction="#toggleFullScreen" prefHeight="35.0" prefWidth="180.0" style="-fx-background-color: black;" text="Full Screen" textAlignment="CENTER" textFill="#cfc395" BorderPane.alignment="TOP_RIGHT">
                     <font>
                         <Font name="Comfortaa Medium" size="16.0" />
                     </font>
@@ -99,26 +106,33 @@
                         <Cursor fx:constant="CLOSED_HAND" />
                     </cursor>
                 </Button>
-                <Button fx:id="startGameButton" alignment="CENTER" contentDisplay="CENTER" disable="true" mnemonicParsing="false" style="-fx-background-color: Black;" text="Start game &gt;" textFill="#cfc395" GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.rowIndex="2" GridPane.valignment="BOTTOM" GridPane.vgrow="NEVER">
-                    <font>
-                        <Font name="Comfortaa Medium" size="20.0" />
-                    </font>
-                    <cursor>
-                        <Cursor fx:constant="CLOSED_HAND" />
-                    </cursor>
-                    <GridPane.margin>
+         </top>
+         <bottom>
+            <HBox prefHeight="60.0" prefWidth="1227.0" spacing="10.0" BorderPane.alignment="BOTTOM_CENTER">
+               <children>
+                      <Button fx:id="backButton" mnemonicParsing="false" onAction="#switchBackToStartScreen" style="-fx-background-color: Black;" text="&lt; Back" textFill="#cfc395">
+                          <font>
+                              <Font name="Comfortaa Medium" size="20.0" />
+                          </font>
+                          <cursor>
+                              <Cursor fx:constant="CLOSED_HAND" />
+                          </cursor>
+                      </Button>
+                   <Region prefHeight="17.0" prefWidth="953.0" HBox.hgrow="ALWAYS" />
+                      <Button fx:id="startGameButton" alignment="CENTER" contentDisplay="CENTER" disable="true" mnemonicParsing="false" style="-fx-background-color: Black;" text="Start game &gt;" textFill="#cfc395">
+                          <font>
+                              <Font name="Comfortaa Medium" size="20.0" />
+                          </font>
+                          <cursor>
+                              <Cursor fx:constant="CLOSED_HAND" />
+                          </cursor>
+                     <HBox.margin>
                         <Insets />
-                    </GridPane.margin>
-                </Button>
-                <Button fx:id="backButton" mnemonicParsing="false" onAction="#switchBackToStartScreen" style="-fx-background-color: Black;" text="&lt; Back" textFill="#cfc395" GridPane.halignment="LEFT" GridPane.rowIndex="2" GridPane.valignment="BOTTOM">
-                    <font>
-                        <Font name="Comfortaa Medium" size="20.0" />
-                    </font>
-                    <cursor>
-                        <Cursor fx:constant="CLOSED_HAND" />
-                    </cursor>
-                </Button>
-            </children>
-        </GridPane>
+                     </HBox.margin>
+                      </Button>
+               </children>
+            </HBox>
+         </bottom>
+      </BorderPane>
     </children>
 </AnchorPane>
