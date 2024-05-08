@@ -1,5 +1,7 @@
 package it.polimi.ingsw.server;
 
+import it.polimi.ingsw.server.model.utils.card.ObjectiveCard;
+import it.polimi.ingsw.server.model.utils.card.TerrainCard;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import it.polimi.ingsw.server.model.Lobby;
@@ -53,10 +55,15 @@ public class GameControllerTest {
 
     @Test
     void loadGame() {
+        gameController.loadGame("autosave.json");
+        assertEquals("testPlayer1", gameController.getGame().getLobby().getMaster().getUsername());
     }
 
     @Test
     void saveGame() {
+        gameController.newGame();
+        gameController.saveGame(true);
+        assertEquals("testPlayer1", gameController.getGame().getLobby().getMaster().getUsername());
     }
 
     @Test
@@ -67,19 +74,50 @@ public class GameControllerTest {
         assertNotNull(gameController.getCurrentPlayer());
     }
 
-    @Test
-    void placeCard() {
-    }
-
-    @Test
-    void secretObjectiveSelection() {
-    }
 
     @Test
     void getGame() {
+        assertFalse(gameController.getGame().isEnding());
+        assertEquals(2,gameController.getGame().getLobby().getLobbySize());
     }
 
     @Test
     void getOrderedPlayers() {
+        assertTrue(gameController.getOrderedPlayers().contains(player1));
+        assertTrue(gameController.getOrderedPlayers().contains(player2));
+    }
+    @Test
+    void setOrderedPlayers(){
+        gameController.setOrderedPlayers(players);
+        assertEquals(players,gameController.getOrderedPlayers());
+    }
+    @Test
+    void endGame(){
+        gameController.newGame();
+        gameController.getGame().getLobby().getMaster().setScore(19);
+        gameController.endGame();
+        assertEquals(player1,gameController.getOrderedPlayers().getFirst());
+    }
+    @Test
+    void flipTerrain(){
+        gameController.newGame();
+        TerrainCard test=gameController.getCurrentPlayer().getCodex().getTerrain();
+        test.flip();
+        assertTrue(test.isFlipped());
+        gameController.flipTerrain();
+        assertEquals(test,gameController.getCurrentPlayer().getCodex().getTerrain());
+    }
+    @Test
+    void secretObjectiveSelection(){
+        gameController.newGame();
+        ObjectiveCard test=gameController.getCurrentPlayer().getCodex().getSecretObjectiveCards().get(1);
+        gameController.secretObjectiveSelection(gameController.getCurrentPlayer(),1);
+        assertEquals(test, gameController.getCurrentPlayer().getCodex().getSecretObjective());
+    }
+    @Test
+    void handleFlippedCardDraw(){
+        gameController.newGame();
+        gameController.handleFlippedCardDraw(card,board.getGoldDeck(),gameController.getCurrentPlayer(),board);
+        assertTrue(gameController.getCurrentPlayer().getHand().contains(card));
     }
 }
