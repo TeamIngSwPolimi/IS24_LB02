@@ -4,9 +4,7 @@ package it.polimi.ingsw.server;
 import it.polimi.ingsw.server.model.Lobby;
 import it.polimi.ingsw.server.model.User;
 import it.polimi.ingsw.server.exceptions.EmptyLobbyException;
-import it.polimi.ingsw.server.exceptions.NegativeOrNullSizeLobbyException;
-import it.polimi.ingsw.server.exceptions.TooManyPlayerException;
-import it.polimi.ingsw.server.exceptions.TooSpaciousLobbyException;
+import javafx.stage.Stage;
 import org.jetbrains.annotations.NotNull;
 
 import java.io.*;
@@ -17,7 +15,7 @@ import java.util.TimerTask;
 @SuppressWarnings("SpellCheckingInspection")
 public class ClientHandler implements Runnable {
     private final Socket clientSocket;
-    private final BufferedReader in;
+    private final ObjectInputStream in;
     private final ObjectOutputStream out;
     private GameController controller;
     private boolean pong;
@@ -33,7 +31,7 @@ public class ClientHandler implements Runnable {
         this.server = server;
         pong = true;
         try {
-            this.in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
+            this.in = new ObjectInputStream(socket.getInputStream());
             this.out = new ObjectOutputStream(socket.getOutputStream());
         } catch (IOException e) {
             throw new RuntimeException(e);
@@ -47,8 +45,8 @@ public class ClientHandler implements Runnable {
 
         while (!disconnection) {
             try {
-                request = in.readLine();
-            } catch (IOException e) {
+                request = (String)in.readObject();
+            } catch (IOException | ClassNotFoundException e) {
                 System.out.println("it.polimi.ingsw.client disconnected");
                 disconnection = true;
             }
@@ -72,7 +70,7 @@ public class ClientHandler implements Runnable {
                     break;
                 case "JOINLOBBY":
                     try {
-                        String username = in.readLine(); //player's username
+                        String username = (String)in.readObject(); //player's username
                         if (checkUsername(username)) {
                             sendObject("INVALIDUSERNAME");
                             break;
@@ -153,17 +151,21 @@ public class ClientHandler implements Runnable {
     }
 
     public void addPlayerToLobbyAndNotifyAllClients() throws Exception {
-        int lobbySize = Integer.parseInt(in.readLine());
+        int lobbySize = Integer.parseInt((String)in.readObject());
         if (lobby.getNumOfPlayers() == 0) {
             player.setMaster(true);
             lobby.setMaster(player);
-            sendObject("UPDATEPLAYER");
-            sendObject(player);
             this.lobby.setLobbySize(lobbySize);
             server.broadcast("RESPONSELOBBYEMPTY", true);
+            sendObject("UPDATEPLAYER");
+            sendObject(player);
             server.broadcast("SHOWALERT", "a lobby has just been created");
         } else {
             player.setMaster(false);
+        }
+        if(lobby.getNumOfPlayers() > 0) {
+            sendObject("UPDATEPLAYER");
+            sendObject(player);
         }
         lobby.addPlayerToLobby(this.player);
         server.broadcast("UPDATELOBBY", lobby);

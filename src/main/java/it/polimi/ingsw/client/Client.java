@@ -5,6 +5,7 @@ import it.polimi.ingsw.client.view.CLIApplication;
 import it.polimi.ingsw.server.ConnectionUtil;
 import it.polimi.ingsw.server.model.Lobby;
 import it.polimi.ingsw.server.model.User;
+import javafx.stage.Stage;
 import org.jetbrains.annotations.NotNull;
 
 import java.io.*;
@@ -15,7 +16,7 @@ import java.util.TimerTask;
 
 @SuppressWarnings("SpellCheckingInspection")
 public class Client implements Runnable {
-    private static PrintWriter out;
+    private static ObjectOutputStream out;
     private static ObjectInputStream in;
     private final Socket socket;
     private boolean ping;
@@ -31,7 +32,7 @@ public class Client implements Runnable {
         player = new User();
         this.socket = socket;
         try {
-            out = new PrintWriter(socket.getOutputStream());
+            out = new ObjectOutputStream(socket.getOutputStream());
             in = new ObjectInputStream(socket.getInputStream());
         } catch (IOException e) {
             throw new RuntimeException(e);
@@ -77,6 +78,7 @@ public class Client implements Runnable {
                 case "UPDATELOBBY":
                     try {
                         updateLobby();
+                        System.out.println(lobby.getNumOfPlayers());
                     } catch (IOException | ClassNotFoundException e) {
                         throw new RuntimeException(e);
                     }
@@ -102,7 +104,8 @@ public class Client implements Runnable {
                     showLobbyClosedLabel();
                     break;
                 case "STARTGAME":
-                    GUIApplication.changeScene("/fxml/GameScreen.fxml");
+                    if(lobby.getPlayers().contains(player))
+                        WaitingRoomController.changeScene("/fxml/GameScreen.fxml");
                     break;
                 case "CLOSE":
                     disconnection = true;
@@ -161,9 +164,14 @@ public class Client implements Runnable {
     /**
      * send message to the server
      */
-    public void sendMessage(String message) {
-        out.println(message);
-        out.flush();
+    public void sendMessage(Object message) {
+        try {
+            out.writeObject(message);
+            out.reset();
+            out.flush();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     public StartScreenController getStartScreenController() {
