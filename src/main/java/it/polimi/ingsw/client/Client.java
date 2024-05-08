@@ -105,7 +105,7 @@ public class Client implements Runnable {
                     break;
                 case "STARTGAME":
                     if(lobby.getPlayers().contains(player))
-                        WaitingRoomController.changeScene("/fxml/GameScreen.fxml");
+                        WaitingRoomController.changeScene("/fxml/GameScreen.fxml", GUIController.stage);
                     break;
                 case "CLOSE":
                     disconnection = true;
@@ -195,6 +195,7 @@ public class Client implements Runnable {
         GUIApplication.setLobby(lobby);
         if(waitingRoomController.playerMasterNameLabel != null) {
             waitingRoomController.setWaitingRoomLabelText();
+            waitingRoomController.startGameButton.setDisable(lobby.getNumOfPlayers() <= 1);
         }
     }
 
