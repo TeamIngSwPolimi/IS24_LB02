@@ -180,7 +180,7 @@ public class GameController {
     }
 
     // IF FLIP THE TERRAIN
-    private void flipTerrain() {
+    public void flipTerrain() {
         CodexNaturalis codex = this.game.getLobby().getPlayers().get(currentPlayer).getCodex();
         if (codex.getField().size() > 1) return;
         TerrainCard playerTerrain = codex.getTerrain();
@@ -254,7 +254,7 @@ public class GameController {
         turnManager();
     }
 
-    private void handleFlippedCardDraw(@NotNull GameCard card, @NotNull ArrayList<GameCard> deck, @NotNull User player, Board board) {
+    public void handleFlippedCardDraw(@NotNull GameCard card, @NotNull ArrayList<GameCard> deck, @NotNull User player, Board board) {
         card.flip();
         player.drawCard(card);
         deck.remove(card);
@@ -326,7 +326,7 @@ public class GameController {
      * Ends the game and calculates scores.
      */
     // End Game
-    private void endGame() {
+    public void endGame() {
         CodexNaturalis codex;
         for (User player : this.game.getPlayers()) {
             codex = player.getCodex();
