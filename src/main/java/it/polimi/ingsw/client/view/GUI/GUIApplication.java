@@ -47,7 +47,7 @@ public class GUIApplication extends Application {
             stage.show();
 
         } catch (IOException e) {
-            e.printStackTrace();
+            throw new RuntimeException();
         }
     }
 
@@ -85,25 +85,5 @@ public class GUIApplication extends Application {
             alert.setContentText(textAlert);
             alert.showAndWait();
         });
-    }
-
-    public static void changeScene(String fxmlFileName) {
-        try {
-            FXMLLoader loader = new FXMLLoader(GUIApplication.class.getResource(fxmlFileName));
-            Parent root = loader.load();
-            Scene scene = new Scene(root);
-
-            assert root!=null;
-            assert root.getScene() != null;
-            assert root.getScene().getWindow() != null;
-            assert (Stage) root.getScene().getWindow() != null;
-
-            Stage stage = (Stage) root.getScene().getWindow();
-
-            stage.setScene(scene);
-            stage.show();
-        } catch (IOException e) {
-            throw new RuntimeException();
-        }
     }
 }

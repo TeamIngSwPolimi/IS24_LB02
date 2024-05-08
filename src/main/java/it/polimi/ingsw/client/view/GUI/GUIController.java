@@ -25,9 +25,9 @@ import java.io.IOException;
 public class GUIController extends GUIApplication {
 
     @FXML
-    public Stage stage;
+    public static Stage stage;
     @FXML
-    public Scene scene;
+    public static Scene scene;
     @FXML
     public AnchorPane anchorPane;
     @FXML
@@ -39,6 +39,12 @@ public class GUIController extends GUIApplication {
     @FXML
     protected TextField usernameField;
     public boolean isFullScreen;
+
+
+    @FXML
+    public void initialize() {
+        stage = new Stage();
+    }
 
 
     /**
