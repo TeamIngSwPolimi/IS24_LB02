@@ -50,7 +50,7 @@ public class Server implements Runnable {
     /**
      * send message and object to all it.polimi.ingsw.client
      */
-    public void broadcast(String message, Object object) throws IOException {
+    public void broadcast(String message, Object object) {
         for (ClientHandler client : clientList) {
             client.sendObject(message);
             if(object != null)

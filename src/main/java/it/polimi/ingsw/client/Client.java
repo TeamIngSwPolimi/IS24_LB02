@@ -101,6 +101,9 @@ public class Client implements Runnable {
                 case "LOBBYCLOSED":
                     showLobbyClosedLabel();
                     break;
+                case "STARTGAME":
+                    GUIApplication.changeScene("/fxml/GameScreen.fxml");
+                    break;
                 case "CLOSE":
                     disconnection = true;
                     try {
@@ -188,10 +191,14 @@ public class Client implements Runnable {
     }
 
     public void showLobbyClosedLabel() {
-        waitingRoomController.lobbyClosedLabel.setVisible(true);
-        waitingRoomController.playerMasterNameLabel.setVisible(false);
-        waitingRoomController.playerTwoNameLabel.setVisible(false);
-        waitingRoomController.playerThreeNameLabel.setVisible(false);
-        waitingRoomController.playerFourNameLabel.setVisible(false);
+        if(waitingRoomController != null) {
+            if(waitingRoomController.lobbyClosedLabel != null) {
+                waitingRoomController.lobbyClosedLabel.setVisible(true);
+                waitingRoomController.playerMasterNameLabel.setVisible(false);
+                waitingRoomController.playerTwoNameLabel.setVisible(false);
+                waitingRoomController.playerThreeNameLabel.setVisible(false);
+                waitingRoomController.playerFourNameLabel.setVisible(false);
+            }
+        }
     }
 }

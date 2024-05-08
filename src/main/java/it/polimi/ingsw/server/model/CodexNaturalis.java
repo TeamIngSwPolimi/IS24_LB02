@@ -2,7 +2,6 @@ package it.polimi.ingsw.server.model;
 
 import com.google.gson.Gson;
 import it.polimi.ingsw.server.model.utils.Board;
-import it.polimi.ingsw.server.model.utils.mission.ObjectMission;
 import org.jetbrains.annotations.NotNull;
 import it.polimi.ingsw.server.model.utils.card.GameCard;
 import it.polimi.ingsw.server.model.utils.card.ObjectiveCard;
@@ -469,7 +468,7 @@ public class CodexNaturalis implements Serializable {
     public void setSecretObjective(int indexSecret) {
         this.secretObjectives.remove(indexSecret == 0 ? 1 : 0);
     }
-
+    public ObjectiveCard getSecretObjective(){return this.secretObjectives.getFirst();}
     /**
      * Sets the secret objectives.
      *
