@@ -168,17 +168,15 @@ public class WaitingRoomController extends GUIController {
         client.sendMessage("READYTOPLAY");
     }
 
-    public static void changeScene(String fxmlFileName) {
+    public static void changeScene(String fxmlFileName, Stage newStage) {
         Platform.runLater(() -> {
             try {
                 FXMLLoader loader = new FXMLLoader(GUIApplication.class.getResource(fxmlFileName));
                 Parent root = loader.load();
                 Scene scene = new Scene(root);
 
-                System.out.println(stage);
-
-                stage.setScene(scene);
-                stage.show();
+                newStage.setScene(scene);
+                newStage.show();
             } catch (IOException e) {
                 throw new RuntimeException();
             }
