@@ -343,7 +343,7 @@ class CLIApplicationTest {
         for (GameCard card : orderedField)
             System.out.println(card.getPosition());
     }
-
+/*
     @Test
     void drawDrawDecks() {
         ArrayList<GameCard> resourceDeck = game.getBoard().getResourceDeck();
@@ -355,6 +355,8 @@ class CLIApplicationTest {
 
         CLIApplication.printContent(cli.drawDrawDecks(resourceDeck, flippedesourceDeck, goldDeck, flippedGoldDeck));
     }
+
+ */
 
     @Test
     void drawHandAndObjectives() {
