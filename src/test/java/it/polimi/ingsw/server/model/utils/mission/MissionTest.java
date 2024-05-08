@@ -1,6 +1,6 @@
 package it.polimi.ingsw.server.model.utils.mission;
 
-import it.polimi.ingsw.server.model.utils.mission.Mission;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import it.polimi.ingsw.server.model.utils.Board;
@@ -42,5 +42,62 @@ class MissionTest {
         assertEquals(0, mission2.getRequirementsNumber());
         assertEquals(4, mission3.getRequirementsNumber());
     }
+    @Test
+    void deserializeValidJsonReturnsMissionObject() {
+        String json = "{\"points\": 10, \"id\": \"mission1\", \"requirements\": [2, 3, 1, 0]}";
+        Mission mission = Mission.deserialize(json);
+        assertNotNull(mission);
+        assertEquals(10, mission.getPoints());
+        assertEquals("mission1", mission.getId());
+        assertArrayEquals(new int[]{2, 3, 1, 0}, mission.getRequirements());
+    }
 
+    @Test
+    void getButterfliesRequiredValidRequirementsReturnsCorrectValue() {
+        Mission mission = new Mission();
+        mission.requirements = new int[]{0, 2, 0, 3}; // Assuming butterflies requirement is at index 3
+        assertEquals(3, mission.getButterfliesRequired());
+    }
+
+    @Test
+    void getLeavesRequiredValidRequirementsReturnsCorrectValue() {
+        Mission mission = new Mission();
+        mission.requirements = new int[]{0, 2, 4, 3}; // Assuming leaves requirement is at index 1
+        assertEquals(2, mission.getLeavesRequired());
+    }
+
+    @Test
+    void getMushroomsRequiredValidRequirementsReturnsCorrectValue() {
+        Mission mission = new Mission();
+        mission.requirements = new int[]{3, 2, 4, 1}; // Assuming mushrooms requirement is at index 0
+        assertEquals(3, mission.getMushroomsRequired());
+    }
+
+    @Test
+    void getWolvesRequiredValidRequirementsReturnsCorrectValue() {
+        Mission mission = new Mission();
+        mission.requirements = new int[]{0, 2, 4, 3}; // Assuming wolves requirement is at index 2
+        assertEquals(4, mission.getWolvesRequired());
+    }
+
+    @Test
+    void getRequirementsToStringValidRequirementsReturnsCorrectString() {
+        Mission mission = new Mission();
+        mission.requirements = new int[]{2, 3, 1, 0}; // Sample requirements
+        assertEquals("MMLLLW", mission.getRequirementsToString());
+    }
+
+    @Test
+    void getRequirementsNumberNullRequirements_ReturnsZero() {
+        Mission mission = new Mission();
+        mission.requirements = null;
+        assertEquals(0, mission.getRequirementsNumber());
+    }
+
+    @Test
+    void getRequirementsNumberValidRequirementsReturnsSum() {
+        Mission mission = new Mission();
+        mission.requirements = new int[]{2, 3, 1, 0}; // Sample requirements
+        assertEquals(6, mission.getRequirementsNumber());
+    }
 }
