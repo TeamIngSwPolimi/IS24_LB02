@@ -2,7 +2,6 @@ package it.polimi.ingsw.server.model.utils.card;
 
 import org.jetbrains.annotations.NotNull;
 import com.google.gson.Gson;
-
 /**
  * Represents an Objective Card in the game.
  */
@@ -21,17 +20,14 @@ public class ObjectiveCard extends Card {
         this.backUrl = backUrl;
         this.missionId = missionId;
     }
-
     /**
      * Deserializes a JSON string to an ObjectiveCard object.
      *
      * @param json The JSON string to deserialize.
      * @return The deserialized ObjectiveCard object.
      */
-    public static ObjectiveCard deserialize(String json) {// needs GameController save/load testing
+    public static ObjectiveCard deserialize(String json) {
         Gson gson = new Gson();
         return gson.fromJson(json, ObjectiveCard.class);
     }
-
-
 }

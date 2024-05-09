@@ -4,6 +4,7 @@ package it.polimi.ingsw.server.model.utils;
 import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
+import java.io.Serializable;
 import java.util.ArrayList;
 
 import it.polimi.ingsw.server.model.utils.card.Card;
@@ -21,13 +22,11 @@ import java.lang.reflect.Type;
 /**
  * Represents the game board containing various decks of cards.
  */
-public class Board {
+public class Board implements Serializable {
     private static ObjectiveCard[] objectives;
     protected ArrayList<GameCard> resourceDeck, flippedResources, goldDeck, flippedGolds;
     protected ArrayList<ObjectiveCard> objectiveDeck;
     protected ArrayList<TerrainCard> terrainDeck;
-
-
     /**
      * Initializes the game board with default decks.
      */
@@ -38,7 +37,6 @@ public class Board {
         this.terrainDeck = createTerrainCardDeck();
         objectives = new ObjectiveCard[2];
     }
-
     /**
      * Creates a deck of game cards from a JSON file.
      *
@@ -57,7 +55,6 @@ public class Board {
             throw new IOException("Error reading file: " + fileName, e);
         }
     }
-
     /**
      * Creates a deck of objective cards from a JSON file.
      *
@@ -78,7 +75,6 @@ public class Board {
         }
         return deck;
     }
-
     /**
      * Creates a deck of terrain cards from a JSON file.
      *
@@ -100,7 +96,6 @@ public class Board {
         }
         return deck;
     }
-
     /**
      * Deserializes a JSON string to a board object.
      *
@@ -111,7 +106,6 @@ public class Board {
         Gson gson = new Gson();
         return gson.fromJson(json, Board.class);
     }
-
     /**
      * Creates a deck of flipped cards for the board.
      *
@@ -129,28 +123,24 @@ public class Board {
         deck.removeFirst();
         return flippedDeck;
     }
-
     /**
      * Removes the first gold card from the gold deck.
      */
     public void removeFirstGold() {
         this.goldDeck.removeFirst();
     }
-
     /**
      * Removes the first objective card from the objective deck.
      */
     public void removeFirstObjective() {
         this.objectiveDeck.removeFirst();
     }
-
     /**
      * Removes the first resource card from the resource deck.
      */
     public void removeFirstResource() {
         this.resourceDeck.removeFirst();
     }
-
     /**
      * Shuffles a deck of cards.
      *
@@ -168,7 +158,6 @@ public class Board {
         }
         return shuffledDeck;
     }
-
     /**
      * Retrieves the flipped gold cards.
      *
@@ -177,7 +166,6 @@ public class Board {
     public ArrayList<GameCard> getFlippedGoldCards() {
         return this.flippedGolds;
     }
-
     /**
      * Sets the flipped gold cards.
      *
@@ -186,7 +174,6 @@ public class Board {
     public void setFlippedGoldCards(ArrayList<GameCard> flippedGoldCards) {
         this.flippedGolds = flippedGoldCards;
     }
-
     /**
      * Retrieves the flipped resource cards.
      *
@@ -195,16 +182,12 @@ public class Board {
     public ArrayList<GameCard> getFlippedResourceCards() {
         return this.flippedResources;
     }
-
     /**
      * Sets the flipped resource cards.
      *
      * @param flippedResourceCards The flipped resource cards to set.
      */
-    public void setFlippedResourceCards(ArrayList<GameCard> flippedResourceCards) {
-        this.flippedResources = flippedResourceCards;
-    }
-
+    public void setFlippedResourceCards(ArrayList<GameCard> flippedResourceCards) { this.flippedResources = flippedResourceCards; }
     /**
      * Retrieves the gold deck.
      *
@@ -213,11 +196,9 @@ public class Board {
     public ArrayList<GameCard> getGoldDeck() {
         return this.goldDeck;
     }
-
     public void setGoldDeck(ArrayList<GameCard> goldDeck) {
         this.goldDeck = goldDeck;
     }
-
     /**
      * Retrieves the objective cards.
      *
@@ -226,7 +207,6 @@ public class Board {
     public ObjectiveCard[] getObjectiveCards() {
         return objectives;
     }
-
     /**
      * Sets the objective cards.
      *
@@ -236,7 +216,6 @@ public class Board {
         objectives[0] = objectiveCards[0];
         objectives[1] = objectiveCards[1];
     }
-
     /**
      * Retrieves the objective deck.
      *
@@ -245,11 +224,9 @@ public class Board {
     public ArrayList<ObjectiveCard> getObjectiveDeck() {
         return this.objectiveDeck;
     }
-
     public void setObjectiveDeck(ArrayList<ObjectiveCard> objectiveDeck) {
         this.objectiveDeck = objectiveDeck;
     }
-
     /**
      * Retrieves the objectives array.
      *
@@ -258,7 +235,6 @@ public class Board {
     public static ObjectiveCard[] getObjectives() {
         return objectives;
     }
-
     /**
      * Retrieves the resource deck.
      *
@@ -267,11 +243,9 @@ public class Board {
     public ArrayList<GameCard> getResourceDeck() {
         return this.resourceDeck;
     }
-
     public void setResourceDeck(ArrayList<GameCard> resourceDeck) {
         this.resourceDeck = resourceDeck;
     }
-
     /**
      * Retrieves the terrain deck.
      *
@@ -280,7 +254,6 @@ public class Board {
     public ArrayList<TerrainCard> getTerrainDeck() {
         return this.terrainDeck;
     }
-
     /**
      * Sets the first objective.
      *
@@ -289,7 +262,6 @@ public class Board {
     public void setFirstObjective(ObjectiveCard objectiveCard) {
         objectives[0] = objectiveCard;
     }
-
     /**
      * Sets the second objective.
      *
@@ -298,6 +270,4 @@ public class Board {
     public void setSecondObjective(ObjectiveCard objectiveCard) {
         objectives[1] = objectiveCard;
     }
-
-
 }

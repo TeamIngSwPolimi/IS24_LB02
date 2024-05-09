@@ -6,7 +6,6 @@ import org.jetbrains.annotations.NotNull;
 import it.polimi.ingsw.server.model.utils.card.GameCard;
 
 import java.util.ArrayList;
-
 /**
  * Represents a mission where points are earned based on card positions and types.
  * This mission requires specific cards to be in specific positions relative to a middle card.
@@ -14,13 +13,11 @@ import java.util.ArrayList;
  */
 @SuppressWarnings("SpellCheckingInspection")
 public class HardPositionMission extends Mission {
-
     Character middle;
     Character firstRequirementType;
     Position firstRequirementPosition;
     Character secondRequirementType;
     Position secondRequirementPosition;
-
     /**
      * Constructor for the HardPositionMission class.
      *
@@ -41,7 +38,6 @@ public class HardPositionMission extends Mission {
         this.secondRequirementType = secondRequirementType;
         this.secondRequirementPosition = secondRequirementPosition;
     }
-
     /**
      * Deserializes a JSON string to a HardPositionMission object.
      *
@@ -52,7 +48,6 @@ public class HardPositionMission extends Mission {
         Gson gson = new Gson();
         return gson.fromJson(json, HardPositionMission.class);
     }
-
     /**
      * Calculates the points for the mission based on the current state of the CodexNaturalis.
      *
@@ -66,33 +61,13 @@ public class HardPositionMission extends Mission {
         for (GameCard card : codex.getField()) {
             missionPointsTop = getPointsHelper(codex, missionPointsTop, usedPositions, card);
         }
-        // Clear usePoition for the second iteration
-        usedPositions.clear();
+        usedPositions.clear();  // Clear usePoition for the second iteration
         for (int i = codex.getField().size() - 1; i >= 0; i--) {
             GameCard card = codex.getField().get(i);
             missionPointsBottom = getPointsHelper(codex, missionPointsBottom, usedPositions, card);
         }
         return Math.max(missionPointsBottom, missionPointsTop);
     }
-
-    /*
-        private int getPointsHelper(@NotNull CodexNaturalis codex, int missionPoints, ArrayList<String> usedPositions, @NotNull GameCard gameCard) {
-            if (Character.toUpperCase(gameCard.getId().charAt(0)) == this.middle && !usedPositions.contains(gameCard.getPosition())) {
-                GameCard firstCard = codex.searchCardWithPosition(GameCard.updatePosition(gameCard.getPosition(), this.firstRequirementPosition.x(), this.firstRequirementPosition.y()));
-                if (firstCard == null || Character.toUpperCase(firstCard.getId().charAt(0)) != this.firstRequirementType || usedPositions.contains(firstCard.getPosition()))
-                    return missionPoints;
-                GameCard secondCard = codex.searchCardWithPosition(GameCard.updatePosition(gameCard.getPosition(), this.secondRequirementPosition.x(), this.secondRequirementPosition.y()));
-                if (secondCard == null || Character.toUpperCase(secondCard.getId().charAt(0)) != Character.toUpperCase(this.secondRequirementType) || usedPositions.contains(secondCard.getPosition()))
-                    return missionPoints;
-                missionPoints += this.points;
-                usedPositions.add(gameCard.getPosition());
-                usedPositions.add(firstCard.getPosition());
-                usedPositions.add(secondCard.getPosition());
-            }
-            return missionPoints;
-        }
-
-     */ // if new gives problems check out the old one
     private int getPointsHelper(@NotNull CodexNaturalis codex, int missionPoints, ArrayList<String> usedPositions, @NotNull GameCard gameCard) {
         if (Character.toUpperCase(gameCard.getId().charAt(0)) == this.middle && !usedPositions.contains(gameCard.getPosition())) {
             String firstRequirementPosition = GameCard.updatePosition(gameCard.getPosition(), this.firstRequirementPosition.x(), this.firstRequirementPosition.y());
@@ -112,7 +87,6 @@ public class HardPositionMission extends Mission {
         }
         return missionPoints;
     }
-
     /**
      * Represents a 2D position with x and y coordinates.
      */
@@ -123,10 +97,8 @@ public class HardPositionMission extends Mission {
          * @param x The x-coordinate.
          * @param y The y-coordinate.
          */
-
         public Position {
         }
-
         /**
          * Retrieves the x-coordinate.
          *
@@ -136,7 +108,6 @@ public class HardPositionMission extends Mission {
         public int x() {
             return this.x;
         }
-
         /**
          * Retrieves the y-coordinate.
          *
@@ -147,23 +118,18 @@ public class HardPositionMission extends Mission {
             return this.y;
         }
     }
-
     public Character getFirstRequirementType() {
         return this.firstRequirementType;
     }
-
     public Character getMiddle() {
         return this.middle;
     }
-
     public Character getSecondRequirementType() {
         return this.secondRequirementType;
     }
-
     public int getXFirstRequirementPosition() {
         return this.firstRequirementPosition.x();
     }
-
     public int getXSecondRequirementPosition() {
         return this.secondRequirementPosition.x();
     }

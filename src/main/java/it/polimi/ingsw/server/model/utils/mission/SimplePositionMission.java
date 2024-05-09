@@ -20,7 +20,6 @@ public class SimplePositionMission extends Mission {
         this.points = points;
         this.requirements = requirements;
     }
-
     /**
      * Deserializes a JSON string to a SimplePositionMission object.
      *
@@ -31,8 +30,6 @@ public class SimplePositionMission extends Mission {
         Gson gson = new Gson();
         return gson.fromJson(json, SimplePositionMission.class);
     }
-
-
     public int getPoints(@NotNull CodexNaturalis codex, String position) {
         return this.points * codex.countTouchedCards(position);
     }

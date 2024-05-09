@@ -7,14 +7,12 @@ import com.google.gson.Gson;
 
 import java.util.Arrays;
 import java.util.Map;
-
 /**
  * Represents a Terrain Card in the game.
  */
 public class TerrainCard extends GameCard {
     protected int[] terrain;
     protected String[] back;
-
     /**
      * Constructor for the TerrainCard class.
      *
@@ -36,18 +34,16 @@ public class TerrainCard extends GameCard {
         this.mission = new StaticMission(this.missionId, 0, null);
         this.canBePlaced = true;
     }
-
     /**
      * Deserializes a JSON string to a TerrainCard object.
      *
      * @param json The JSON string to deserialize.
      * @return The deserialized TerrainCard object.
      */
-    public static TerrainCard deserialize(String json) {// needs GameController save/load testing
+    public static TerrainCard deserialize(String json) {
         Gson gson = new Gson();
         return gson.fromJson(json, TerrainCard.class);
     }
-
     /**
      * Retrieves the back data associated with the card.
      *
@@ -56,7 +52,6 @@ public class TerrainCard extends GameCard {
     public String[] getBack() {
         return this.back;
     }
-
     /**
      * Retrieves the terrain data associated with the card.
      *
@@ -65,34 +60,6 @@ public class TerrainCard extends GameCard {
     public int[] getTerrain() {
         return this.terrain;
     }
-
-    /*
-        public String getTerrainToString() {
-            StringBuilder result = new StringBuilder();
-            Map<Integer, Character> indexToChar = CodexNaturalis.generateIndexToCharMap();
-            if (!this.flipped) switch (getTerrainSum()) {
-                case 1:
-                case 3:
-                    for (int i = 0; i < this.terrain.length; i++)
-                        if (this.terrain[i] > 0) result.append(indexToChar.get(i));
-                    break;
-                case 2:
-                    int count = 0;
-                    for (int i = 0; i < this.terrain.length; i++)
-                        if (this.terrain[i] > 0) {
-                            result.append(indexToChar.get(i));
-                            count++;
-                            if (count == 1) result.append(" ");
-                        }
-                    break;
-                default:
-                    throw new IllegalArgumentException("Invalid terrain sum");
-            }
-            else result.append(" ");
-            return result.toString();
-        }
-
-     */ // check old code id any problem appears
     public String getTerrainToString() {
         StringBuilder result = new StringBuilder();
         Map<Integer, Character> indexToChar = CodexNaturalis.generateIndexToCharMap();
@@ -105,13 +72,11 @@ public class TerrainCard extends GameCard {
             result.append(" ");
         return result.toString();
     }
-
     private void appendNonZeroTerrainChars(StringBuilder result, Map<Integer, Character> indexToChar) {
         for (int i = 0; i < this.terrain.length; i++)
             if (this.terrain[i] > 0)
                 result.append(indexToChar.get(i));
     }
-
     private void appendNonZeroTerrainCharsWithSpace(StringBuilder result, Map<Integer, Character> indexToChar) {
         int count = 0;
         for (int i = 0; i < this.terrain.length; i++)
@@ -122,21 +87,9 @@ public class TerrainCard extends GameCard {
                     result.append(" ");
             }
     }
-
-    /*
-        private int getTerrainSum() {
-            int sum = 0;
-            for (int value : terrain) {
-                sum += value;
-            }
-            return sum;
-        }
-
-     */ // if new code gives problems check out the old one
     private int getTerrainSum() {
         return Arrays.stream(terrain).sum();
     }
-
     @Override
     public void flip() {
         for (int i = 0; i < 4; i++) {

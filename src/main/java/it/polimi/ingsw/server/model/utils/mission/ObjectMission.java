@@ -10,7 +10,6 @@ import org.jetbrains.annotations.NotNull;
 @SuppressWarnings("SpellCheckingInspection")
 public class ObjectMission extends Mission {
     int[] seed;
-
     /**
      * Constructor for the ObjectMission class.
      *
@@ -25,7 +24,6 @@ public class ObjectMission extends Mission {
         this.requirements = requirements;
         this.seed = seed;
     }
-
     /**
      * Deserializes a JSON string to an ObjectMission object.
      *
@@ -36,7 +34,6 @@ public class ObjectMission extends Mission {
         Gson gson = new Gson();
         return gson.fromJson(json, ObjectMission.class);
     }
-
     /**
      * Calculates the points based on the current state of the CodexNaturalis.
      *
@@ -46,7 +43,6 @@ public class ObjectMission extends Mission {
     public int getPoints(@NotNull CodexNaturalis codex) {
         return this.points * lcdOfArrays(codex.getResources(), this.seed);
     }
-
     /**
      * Calculates the least common denominator (LCD) of two arrays.
      *
@@ -66,7 +62,6 @@ public class ObjectMission extends Mission {
         }
         return validLCDExists ? lcd : 0;
     }
-
     /**
      * Retrieves the number of butterflies seeds required.
      *
@@ -76,7 +71,6 @@ public class ObjectMission extends Mission {
     public int getButterfliesSeed() {
         return this.seed[3];
     }
-
     /**
      * Retrieves the number of inkwells seeds required.
      *
@@ -86,7 +80,6 @@ public class ObjectMission extends Mission {
     public int getInkWellsSeed() {
         return this.seed[6];
     }
-
     /**
      * Retrieves the number of leaves seeds required.
      *
@@ -96,7 +89,6 @@ public class ObjectMission extends Mission {
     public int getLeavesSeed() {
         return this.seed[1];
     }
-
     /**
      * Retrieves the number of mushrooms seeds required.
      *
@@ -106,7 +98,6 @@ public class ObjectMission extends Mission {
     public int getMushroomsSeed() {
         return this.seed[0];
     }
-
     /**
      * Retrieves the number of parchments seeds required.
      *
@@ -116,7 +107,6 @@ public class ObjectMission extends Mission {
     public int getParchmentsSeed() {
         return this.seed[5];
     }
-
     /**
      * Retrieves the number of quills seeds required.
      *
@@ -126,7 +116,6 @@ public class ObjectMission extends Mission {
     public int getQuillsSeed() {
         return this.seed[4];
     }
-
     /**
      * Retrieves the seed array containing resource requirements.
      *
@@ -136,15 +125,13 @@ public class ObjectMission extends Mission {
     public int[] getSeed() {
         return this.seed;
     }
-
     public String getSimpleSeed() {
         int simpleSeed = 0;
-        for (int seedIndex = 4; seedIndex < 7; seedIndex++) {
+        for (int seedIndex = 4; seedIndex < 7; seedIndex++)
             if (this.seed[seedIndex] != 0) {
                 simpleSeed = seedIndex;
                 break;
             }
-        }
         return switch (simpleSeed) {
             case 4 -> "Q";
             case 5 -> "P";
@@ -152,7 +139,6 @@ public class ObjectMission extends Mission {
             default -> throw new IllegalStateException("Invalid simpleSeed value: " + simpleSeed);
         };
     }
-
     /**
      * Retrieves the number of wolves seeds required.
      *

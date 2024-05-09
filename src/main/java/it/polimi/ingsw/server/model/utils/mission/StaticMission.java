@@ -18,7 +18,6 @@ public class StaticMission extends Mission {
         this.points = points;
         this.requirements = requirements;
     }
-
     /**
      * Deserializes a JSON string to a StaticMission object.
      *

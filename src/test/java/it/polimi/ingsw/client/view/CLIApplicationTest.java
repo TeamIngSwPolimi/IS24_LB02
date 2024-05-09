@@ -315,22 +315,16 @@ class CLIApplicationTest {
     }
 
     @Test
-    void sortCardsField() {
-        // OK
-        ArrayList<GameCard> unorderedField = game.getPlayers().getFirst().getCodex().getField();
-        for (GameCard card : unorderedField)
-            System.out.println(card.getPosition());
-        System.out.println("----------");
-        ArrayList<GameCard> orderedField = cli.sortCardsField(unorderedField);
-        for (GameCard card : orderedField)
-            System.out.println(card.getPosition());
-    }
-
-    @Test
     void drawDrawDecks() {
-        // WIP
+        // OK
+        ArrayList<GameCard> resourceDeck = game.getBoard().getResourceDeck();
+        game.getBoard().setFlippedResourceCards(resourceDeck);
+        ArrayList<GameCard> flippedesourceDeck = game.getBoard().getFlippedResourceCards();
+        ArrayList<GameCard> goldDeck = game.getBoard().getGoldDeck();
+        game.getBoard().setFlippedGoldCards(goldDeck);
+        ArrayList<GameCard> flippedGoldDeck = game.getBoard().getFlippedGoldCards();
+        CLIApplication.printContent(cli.drawDrawDecks(resourceDeck, flippedesourceDeck, goldDeck, flippedGoldDeck));
     }
-
     @Test
     void drawHandAndObjectives() {
         // WIP
@@ -341,14 +335,12 @@ class CLIApplicationTest {
         // WIP
         //  CLIApplication.printContent(CLIApplication.drawStatisticsBoard(game.getHands()));
     }
-/*
+
     @Test
     void lobby() {
         // OK
         usernames.add(user1.getUsername());
         usernames.add(user1.getUsername());
-        // usernames.add(user1.getUsername());
-        // usernames.add(user1.getUsername());
         CLIApplication.printContent(CLIApplication.lobby(4, usernames));
     }
 
@@ -366,7 +358,7 @@ class CLIApplicationTest {
     }
 
     @Test
-    void end() {
+    void end() throws IOException {
         // OK
         GameController g = new GameController(game.getLobby());
         g.setOrderedPlayers(this.game.randomPlayers());
@@ -382,5 +374,5 @@ class CLIApplicationTest {
         CLIApplication.printContent(CLIApplication.end(4, usernames, scores));
     }
 
- */
+
 }
