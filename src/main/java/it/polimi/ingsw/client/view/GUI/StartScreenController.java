@@ -71,54 +71,56 @@ public class StartScreenController extends GUIController {
      * @throws IOException if an I/O exception occurs while loading the WaitingScreen.fxml file
      */
     public void switchToWaitingRoomScreen(@NotNull ActionEvent event) throws IOException {
+        if(!client.getGameAlreadyStarted()) {
+            if(lobby.getNumOfPlayers() < lobby.getLobbySize()) {
+                String username = usernameField.getText();
 
-        if(lobby.getNumOfPlayers() < lobby.getLobbySize()) {
-            String username = usernameField.getText();
+                if(!lobby.getPlayersUsernames().contains(username)) {
 
-            if(!lobby.getPlayersUsernames().contains(username)) {
+                    player = new User();
+                    player.setUsername(username);
 
-                player = new User();
-                player.setUsername(username);
+                    if(lobby.getNumOfPlayers() == 0)
+                        player.setMaster(true);
 
-                if(lobby.getNumOfPlayers() == 0)
-                    player.setMaster(true);
+                    FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/WaitingRoomScreen.fxml"));
+                    Parent root = loader.load();
 
-                FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/WaitingRoomScreen.fxml"));
-                Parent root = loader.load();
+                    WaitingRoomController waitingRoomController = loader.getController();
+                    waitingRoomController.setFullScreenButtonText(fullScreenButton.getText());
 
-                WaitingRoomController waitingRoomController = loader.getController();
-                waitingRoomController.setFullScreenButtonText(fullScreenButton.getText());
+                    client.setWaitingRoomController(waitingRoomController);
 
+                    stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
 
-                client.setWaitingRoomController(waitingRoomController);
+                    boolean isFullScreenBefore = stage.isFullScreen();
 
-                stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+                    stage.fullScreenProperty().addListener((observable, oldValue, newValue) -> waitingRoomController.setFullScreenBefore(newValue));
 
-                boolean isFullScreenBefore = stage.isFullScreen();
+                    scene = new Scene(root);
 
-                stage.fullScreenProperty().addListener((observable, oldValue, newValue) -> waitingRoomController.setFullScreenBefore(newValue));
-
-                scene = new Scene(root);
-
-                stage.setScene(scene);
-                stage.setMinHeight(700);
-                stage.setMinWidth(1200);
+                    stage.setScene(scene);
+                    stage.setMinHeight(700);
+                    stage.setMinWidth(1200);
 
 
-                stage.setFullScreen(isFullScreenBefore);
+                    stage.setFullScreen(isFullScreenBefore);
 
-                stage.show();
+                    stage.show();
 
-                client.sendMessage("JOINLOBBY");
-                client.sendMessage(username);
-                client.sendMessage(numberOfPlayers.getValue());
+                    client.sendMessage("JOINLOBBY");
+                    client.sendMessage(username);
+                    client.sendMessage(numberOfPlayers.getValue());
+
+                } else {
+                    showAlert("this username is already been taken");
+                }
 
             } else {
-                showAlert("this username is already been taken");
+                showAlert("the lobby is full");
             }
-
         } else {
-            showAlert("the lobby is full");
+            showAlert("game already started");
         }
 
     }

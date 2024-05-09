@@ -77,6 +77,9 @@ public class Client implements Runnable {
                         throw new RuntimeException(e);
                     }
                     break;
+                case "UPDATEGAMESTATUS":
+                    setGameAlreadyStarted();
+                    break;
                 case "UPDATELOBBY":
                     try {
                         updateLobby();
@@ -106,6 +109,7 @@ public class Client implements Runnable {
                     showLobbyClosedLabel();
                     break;
                 case "STARTGAME":
+                    setGameAlreadyStarted();
                     if(lobby.getPlayers().contains(player))
                         WaitingRoomController.changeScene("/fxml/GameScreen.fxml", GUIController.stage);
                     break;
@@ -210,6 +214,18 @@ public class Client implements Runnable {
                 waitingRoomController.playerThreeNameLabel.setVisible(false);
                 waitingRoomController.playerFourNameLabel.setVisible(false);
             }
+        }
+    }
+
+    public boolean getGameAlreadyStarted() {
+        return this.gameAlreadyStarted;
+    }
+
+    public void setGameAlreadyStarted() {
+        try {
+            this.gameAlreadyStarted = (boolean)in.readObject();
+        } catch (IOException | ClassNotFoundException e) {
+            throw new RuntimeException(e);
         }
     }
 }
