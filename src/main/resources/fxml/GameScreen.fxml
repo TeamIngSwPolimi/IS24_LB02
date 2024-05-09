@@ -63,7 +63,7 @@
                                     <Cursor fx:constant="CLOSED_HAND" />
                                  </cursor>
                                         </Button>
-                                        <Label fx:id="guideLabel" text="IT'S YOUR TURN !" textFill="#cc1616" visible="false">
+                                        <Label fx:id="guideLabel" text="CHOOSE THE SIDE OF THE TERRAIN CARD" textFill="#cc1616" visible="false">
                                             <font>
                                                 <Font name="Carlito Bold Italic" size="18.0" />
                                             </font>
@@ -292,7 +292,7 @@
                                         <RowConstraints maxHeight="137.0" minHeight="10.0" prefHeight="130.0" vgrow="SOMETIMES" />
                                     </rowConstraints>
                                     <children>
-                                        <GridPane GridPane.rowIndex="1">
+                                        <GridPane GridPane.rowIndex="1" fx:id="gridPlayerMaster" visible="false">
                                             <columnConstraints>
                                                 <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
                                                 <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
@@ -401,12 +401,12 @@
                                                     <HBox.margin>
                                                         <Insets left="10.0" />
                                                     </HBox.margin></Label>
-                                                <Label fx:id="playerMasterGameScore" text="Points : 999" />
+                                                <Label fx:id="playerMasterGameScore" text="Points : 0" />
                                             </children>
                                         </HBox>
                                     </children>
                                 </GridPane>
-                                <GridPane GridPane.rowIndex="1">
+                                <GridPane GridPane.rowIndex="1" fx:id="gridPlayerTwo" visible="false">
                                     <columnConstraints>
                                         <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
                                     </columnConstraints>
@@ -521,12 +521,12 @@
                                                     <padding>
                                                         <Insets left="10.0" />
                                                     </padding></Label>
-                                                <Label fx:id="playerTwoGameScore" text="Points : 888" />
+                                                <Label fx:id="playerTwoGameScore" text="Points : 0" />
                                             </children>
                                         </HBox>
                                     </children>
                                 </GridPane>
-                                <GridPane layoutX="10.0" layoutY="175.0" GridPane.rowIndex="2">
+                                <GridPane layoutX="10.0" layoutY="175.0" GridPane.rowIndex="2" fx:id="gridPlayerThree" visible="false">
                                     <columnConstraints>
                                         <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
                                     </columnConstraints>
@@ -641,12 +641,12 @@
                                                     <padding>
                                                         <Insets left="10.0" />
                                                     </padding></Label>
-                                                <Label fx:id="playerThreeGameScore" text="Points : 777" />
+                                                <Label fx:id="playerThreeGameScore" text="Points : 0" />
                                             </children>
                                         </HBox>
                                     </children>
                                 </GridPane>
-                                <GridPane layoutX="10.0" layoutY="340.0" GridPane.rowIndex="3">
+                                <GridPane layoutX="10.0" layoutY="340.0" GridPane.rowIndex="3" fx:id="gridPlayerFour" visible="false">
                                     <columnConstraints>
                                         <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
                                     </columnConstraints>
@@ -761,7 +761,7 @@
                                                     <padding>
                                                         <Insets left="10.0" />
                                                     </padding></Label>
-                                                <Label fx:id="playerFourGameScore" text="Points : 666" />
+                                                <Label fx:id="playerFourGameScore" text="Points : 0" />
                                             </children>
                                         </HBox>
                                     </children>

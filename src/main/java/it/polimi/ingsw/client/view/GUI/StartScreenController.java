@@ -89,7 +89,6 @@ public class StartScreenController extends GUIController {
                     WaitingRoomController waitingRoomController = loader.getController();
                     waitingRoomController.setFullScreenButtonText(fullScreenButton.getText());
 
-
                     client.setWaitingRoomController(waitingRoomController);
 
                     stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
