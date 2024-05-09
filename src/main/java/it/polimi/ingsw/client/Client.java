@@ -26,10 +26,12 @@ public class Client implements Runnable {
     private static WaitingRoomController waitingRoomController;
     private static StartScreenController startScreenController;
     private static ConnectionUtil conn;
+    private boolean gameAlreadyStarted;
 
     public Client(@NotNull Socket socket) {
         waitingRoomController = new WaitingRoomController();
         player = new User();
+        gameAlreadyStarted = false;
         this.socket = socket;
         try {
             out = new ObjectOutputStream(socket.getOutputStream());

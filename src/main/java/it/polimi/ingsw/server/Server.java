@@ -12,6 +12,7 @@ public class Server implements Runnable {
     private static List<ClientHandler> clientList;
     private static Lobby lobby;
     private ServerSocket serverSocket;
+    private static boolean gameAlreadyStarted;
 
     /**
      * open server on port 8001
@@ -25,7 +26,7 @@ public class Server implements Runnable {
         try {
             serverSocket = new ServerSocket(conn.port);
             System.out.println("Listening on port " + conn.port + "...");
-            while (true) {
+            while(true) {
                 Socket clientSocket = serverSocket.accept();
                 ClientHandler client = new ClientHandler(this, clientSocket, lobby);
                 clientList.add(client);
@@ -43,6 +44,7 @@ public class Server implements Runnable {
         Server server = new Server();
         clientList = new ArrayList<>();
         lobby = new Lobby();
+        gameAlreadyStarted = false;
         Thread serverThread = new Thread(server);
         serverThread.start();
     }
@@ -56,5 +58,13 @@ public class Server implements Runnable {
             if(object != null)
                 client.sendObject(object);
         }
+    }
+
+    public boolean getGameAlreadyStarted() {
+        return gameAlreadyStarted;
+    }
+
+    public void setGameAlreadyStarted(boolean gameAlreadyStartedParam) {
+        gameAlreadyStarted = gameAlreadyStartedParam;
     }
 }

@@ -1,6 +1,7 @@
 package it.polimi.ingsw.server;
 
 
+import it.polimi.ingsw.server.model.Game;
 import it.polimi.ingsw.server.model.Lobby;
 import it.polimi.ingsw.server.model.User;
 import it.polimi.ingsw.server.exceptions.EmptyLobbyException;
@@ -21,6 +22,7 @@ public class ClientHandler implements Runnable {
     private boolean pong;
     private boolean disconnection;
     private final Lobby lobby;
+    private Game game;
     private User player;
     private final Server server;
 
@@ -29,8 +31,9 @@ public class ClientHandler implements Runnable {
         this.clientSocket = socket;
         this.lobby = lobby;
         this.server = server;
-        pong = true;
+        this.pong = true;
         try {
+            this.game = new Game(lobby);
             this.in = new ObjectInputStream(socket.getInputStream());
             this.out = new ObjectOutputStream(socket.getOutputStream());
         } catch (IOException e) {
@@ -88,6 +91,7 @@ public class ClientHandler implements Runnable {
                     removePlayerFromLobby();
                     break;
                 case "READYTOPLAY":
+                    server.setGameAlreadyStarted(true);
                     server.broadcast("STARTGAME", null);
                     break;
                 case "CLOSE":
