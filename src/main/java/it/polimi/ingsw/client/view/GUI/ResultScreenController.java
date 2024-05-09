@@ -19,7 +19,7 @@ public class ResultScreenController extends GUIController{
     @FXML
     public Label fourthPlaceLabel;
     @FXML
-    public Label firstPlacePlayerName;
+    public Label firstPlacePlayerNameLabel;
     @FXML
     public Label secondPlacePlayerName;
     @FXML
