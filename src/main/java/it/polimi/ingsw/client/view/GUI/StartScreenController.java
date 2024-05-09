@@ -96,9 +96,7 @@ public class StartScreenController extends GUIController {
 
                 boolean isFullScreenBefore = stage.isFullScreen();
 
-                stage.fullScreenProperty().addListener((observable, oldValue, newValue) -> {
-                    waitingRoomController.setFullScreenBefore(newValue);
-                });
+                stage.fullScreenProperty().addListener((observable, oldValue, newValue) -> waitingRoomController.setFullScreenBefore(newValue));
 
                 scene = new Scene(root);
 
