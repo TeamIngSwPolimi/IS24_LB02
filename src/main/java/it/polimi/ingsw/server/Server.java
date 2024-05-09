@@ -62,6 +62,10 @@ public class Server implements Runnable {
         }
     }
 
+    public GameController getGameController() {
+        return gameController;
+    }
+
     public boolean getGameAlreadyStarted() {
         return gameAlreadyStarted;
     }
@@ -70,6 +74,9 @@ public class Server implements Runnable {
         gameAlreadyStarted = gameAlreadyStartedParam;
     }
 
+    /**
+     * game controller instantiation and start game
+     */
     public void startGame() {
         try {
             gameController = new GameController(lobby);

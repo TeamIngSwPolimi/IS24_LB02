@@ -5,6 +5,7 @@ import it.polimi.ingsw.client.view.CLIApplication;
 import it.polimi.ingsw.server.ConnectionUtil;
 import it.polimi.ingsw.server.model.Lobby;
 import it.polimi.ingsw.server.model.User;
+import it.polimi.ingsw.server.model.utils.Board;
 import javafx.stage.Stage;
 import org.jetbrains.annotations.NotNull;
 
@@ -23,6 +24,7 @@ public class Client implements Runnable {
     private boolean disconnection;
     private static Lobby lobby;
     private static User player;
+    private static Board board;
     private static WaitingRoomController waitingRoomController;
     private static StartScreenController startScreenController;
     private static ConnectionUtil conn;
@@ -80,6 +82,13 @@ public class Client implements Runnable {
                 case "UPDATEGAMESTATUS":
                     setGameAlreadyStarted();
                     break;
+                case "UPDATEBOARD":
+                    try {
+                        board = (Board)in.readObject();
+                    } catch (IOException | ClassNotFoundException e) {
+                        throw new RuntimeException(e);
+                    }
+                    break;
                 case "UPDATELOBBY":
                     updateLobby();
                     break;
@@ -102,6 +111,15 @@ public class Client implements Runnable {
                     break;
                 case "LOBBYCLOSED":
                     showLobbyClosedLabel();
+                    break;
+                case "READYTOSTART":
+                    sendMessage("UPDATEPLAYERREQUEST");
+                    try {
+                        player = (User)in.readObject();
+                    } catch (IOException | ClassNotFoundException e) {
+                        throw new RuntimeException(e);
+                    }
+                    sendMessage("GAMEREADY");
                     break;
                 case "STARTGAME":
                     setGameAlreadyStarted();

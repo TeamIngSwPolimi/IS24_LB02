@@ -22,7 +22,6 @@ public class ClientHandler implements Runnable {
     private boolean pong;
     private boolean disconnection;
     private final Lobby lobby;
-    private Game game;
     private User player;
     private final Server server;
 
@@ -33,7 +32,6 @@ public class ClientHandler implements Runnable {
         this.server = server;
         this.pong = true;
         try {
-            this.game = new Game(lobby);
             this.in = new ObjectInputStream(socket.getInputStream());
             this.out = new ObjectOutputStream(socket.getOutputStream());
         } catch (IOException e) {
@@ -73,6 +71,10 @@ public class ClientHandler implements Runnable {
                     boolean gameAlreadyExists = lobby.getNumOfPlayers() > 0;
                     server.broadcast("RESPONSELOBBYEMPTY", gameAlreadyExists);
                     break;
+                case "UPDATEPLAYERREQUEST":
+                    server.startGame();
+                    sendObject(player);
+                    break;
                 case "JOINLOBBY":
                     try {
                         String username = (String)in.readObject(); //player's username
@@ -96,8 +98,13 @@ public class ClientHandler implements Runnable {
                     server.setGameAlreadyStarted(true);
                     server.startGame();
                     server.broadcast("UPDATELOBBY", lobby);
-                    server.broadcast("UPDATEPLAYER", player);
-                    server.broadcast("STARTGAME", server.getGameAlreadyStarted());
+                    System.out.println(server.getGameController().getGame().getBoard());
+                    server.broadcast("UPDATEBOARD", server.getGameController().getGame().getBoard());
+                    server.broadcast("READYTOSTART", null);
+                    break;
+                case "GAMEREADY":
+                    sendObject("STARTGAME");
+                    sendObject(server.getGameAlreadyStarted());
                     break;
                 case "CLOSE":
                     disconnection = true;

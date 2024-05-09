@@ -100,19 +100,10 @@ public class MainGameController extends GUIController {
         hand.add(handCard1);
         hand.add(handCard2);
 
-        for(Card card: player.getHand())
-            System.out.println(card.getFrontUrl());
-
-        for(ImageView img: hand)
-            System.out.println(img);
-
-        /*String imageUrl = getClass().getResource("/images/cards/resource/wr5.png").toExternalForm();
-        Image card = new Image(imageUrl);*/
-
-        for(int i=0; i<hand.size(); i++) {
+        /*for(int i=0; i<hand.size(); i++) {
             Image card = new Image(player.getHand().get(i).getFrontUrl());
             hand.get(i).setImage(card);
-        }
+        }*/
     }
 
 }
