@@ -94,6 +94,9 @@ public class ClientHandler implements Runnable {
                     break;
                 case "READYTOPLAY":
                     server.setGameAlreadyStarted(true);
+                    server.startGame();
+                    server.broadcast("UPDATELOBBY", lobby);
+                    server.broadcast("UPDATEPLAYER", player);
                     server.broadcast("STARTGAME", server.getGameAlreadyStarted());
                     break;
                 case "CLOSE":
