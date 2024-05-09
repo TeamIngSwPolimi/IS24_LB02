@@ -216,17 +216,17 @@
                                                 <Font name="Comfortaa SemiBold" size="18.0" />
                                             </font>
                                         </Label>
-                                        <ImageView fx:id="randomResourceCard1" fitHeight="121.0" fitWidth="116.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER">
+                                        <ImageView fx:id="ResourceDeck" fitHeight="121.0" fitWidth="116.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER">
                                             <image>
                                                 <Image url="@../images/cards/resource/br8.png" />
                                             </image>
                                         </ImageView>
-                                        <ImageView fx:id="randomResourceCard2" fitHeight="121.0" fitWidth="116.0" layoutX="65.0" layoutY="74.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER">
+                                        <ImageView fx:id="randomResourceCard1" fitHeight="121.0" fitWidth="116.0" layoutX="65.0" layoutY="74.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER">
                                             <image>
                                                 <Image url="@../images/cards/resource/lr4.png" />
                                             </image>
                                         </ImageView>
-                                        <ImageView fx:id="randomResourceCard3" fitHeight="121.0" fitWidth="116.0" layoutX="65.0" layoutY="164.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="CENTER">
+                                        <ImageView fx:id="randomResourceCard2" fitHeight="121.0" fitWidth="116.0" layoutX="65.0" layoutY="164.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="CENTER">
                                             <image>
                                                 <Image url="@../images/cards/resource/mr7.png" />
                                             </image>
@@ -249,17 +249,17 @@
                                                 <Font name="Comfortaa SemiBold" size="18.0" />
                                             </font>
                                         </Label>
-                                        <ImageView fx:id="randomGoldCard1" fitHeight="121.0" fitWidth="116.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER">
+                                        <ImageView fx:id="GoldDeck" fitHeight="121.0" fitWidth="116.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER">
                                             <image>
                                                 <Image url="@../images/cards/gold/wg5.png" />
                                             </image>
                                         </ImageView>
-                                        <ImageView fx:id="randomGoldCard2" fitHeight="121.0" fitWidth="116.0" layoutX="65.0" layoutY="74.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER">
+                                        <ImageView fx:id="randomGoldCard1" fitHeight="121.0" fitWidth="116.0" layoutX="65.0" layoutY="74.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER">
                                             <image>
                                                 <Image url="@../images/cards/gold/bgb.png" />
                                             </image>
                                         </ImageView>
-                                        <ImageView fx:id="randomGoldCard3" fitHeight="121.0" fitWidth="116.0" layoutX="65.0" layoutY="164.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="CENTER">
+                                        <ImageView fx:id="randomGoldCard2" fitHeight="121.0" fitWidth="116.0" layoutX="65.0" layoutY="164.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="CENTER">
                                             <image>
                                                 <Image url="@../images/cards/gold/bg7.png" />
                                             </image>

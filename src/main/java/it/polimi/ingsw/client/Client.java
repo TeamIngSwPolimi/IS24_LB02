@@ -81,12 +81,7 @@ public class Client implements Runnable {
                     setGameAlreadyStarted();
                     break;
                 case "UPDATELOBBY":
-                    try {
-                        updateLobby();
-                        System.out.println(lobby.getNumOfPlayers());
-                    } catch (IOException | ClassNotFoundException e) {
-                        throw new RuntimeException(e);
-                    }
+                    updateLobby();
                     break;
                 case "UPDATEPLAYER":
                     try {
@@ -196,12 +191,16 @@ public class Client implements Runnable {
         waitingRoomController = controllerParam;
     }
 
-    public void updateLobby() throws IOException, ClassNotFoundException {
-        lobby = (Lobby) in.readObject();
-        GUIApplication.setLobby(lobby);
-        if(waitingRoomController.playerMasterNameLabel != null) {
-            waitingRoomController.setWaitingRoomLabelText();
-            waitingRoomController.startGameButton.setDisable(lobby.getNumOfPlayers() <= 1);
+    public void updateLobby() {
+        try {
+            lobby = (Lobby) in.readObject();
+            GUIApplication.setLobby(lobby);
+            if(waitingRoomController.playerMasterNameLabel != null) {
+                waitingRoomController.setWaitingRoomLabelText();
+                waitingRoomController.startGameButton.setDisable(lobby.getNumOfPlayers() <= 1);
+            }
+        } catch (IOException | ClassNotFoundException e) {
+            throw new RuntimeException(e);
         }
     }
 

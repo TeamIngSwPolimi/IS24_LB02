@@ -4,13 +4,14 @@ import com.google.gson.Gson;
 import it.polimi.ingsw.server.model.CodexNaturalis;
 import org.jetbrains.annotations.NotNull;
 
+import java.io.Serializable;
 import java.util.Arrays;
 import java.util.Map;
 
 /**
  * Represents a generic mission with associated points, ID, and requirements.
  */
-public class Mission {
+public class Mission implements Serializable {
     protected int points;
     protected String id;
     protected int[] requirements;

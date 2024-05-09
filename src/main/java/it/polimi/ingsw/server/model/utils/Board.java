@@ -4,6 +4,7 @@ package it.polimi.ingsw.server.model.utils;
 import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
+import java.io.Serializable;
 import java.util.ArrayList;
 
 import it.polimi.ingsw.server.model.utils.card.Card;
@@ -21,7 +22,7 @@ import java.lang.reflect.Type;
 /**
  * Represents the game board containing various decks of cards.
  */
-public class Board {
+public class Board implements Serializable {
     private static ObjectiveCard[] objectives;
     protected ArrayList<GameCard> resourceDeck, flippedResources, goldDeck, flippedGolds;
     protected ArrayList<ObjectiveCard> objectiveDeck;
