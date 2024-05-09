@@ -1,6 +1,6 @@
 package it.polimi.ingsw.server.model.utils.mission;
 
-import it.polimi.ingsw.server.model.utils.mission.SimplePositionMission;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import it.polimi.ingsw.server.model.User;
@@ -33,7 +33,18 @@ class SimplePositionMissionTest {
         user.getCodex().placeCard(testCard2, "#-2|0");
         mission = (SimplePositionMission) testMissionCard.getMission();
     }
+    @Test
+    void deserialize() {
 
+        String json = "{\"id\":\"mission1\",\"points\":10,\"requirements\":[1,2,3]}";
+
+        SimplePositionMission mission = new SimplePositionMission("daw",5,new int[]{1,2,3});
+        mission=SimplePositionMission.deserialize(json);
+
+        Assertions.assertEquals("mission1", mission.getId());
+        Assertions.assertEquals(10, mission.getPoints());
+        Assertions.assertArrayEquals(new int[]{1, 2, 3}, mission.getRequirements());
+    }
     @Test
     void getPoints() {
         assertEquals(6, mission.getPoints(user.getCodex(), "#-1|1"));
