@@ -142,7 +142,7 @@ public class Mission {
         Map<Integer, Character> indexToChar = CodexNaturalis.generateIndexToCharMap();
         int requirementsNumber = getRequirementsNumber();
         if (requirementsNumber == 0)
-            return " ";
+            return "";
         int count = 0;
         for (int i = 0; i < requirements.length; i++)
             while (requirements[i] > 0) {
