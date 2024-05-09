@@ -1,5 +1,6 @@
 package it.polimi.ingsw.server;
 
+import it.polimi.ingsw.server.model.Game;
 import it.polimi.ingsw.server.model.Lobby;
 
 import java.io.IOException;
@@ -13,6 +14,7 @@ public class Server implements Runnable {
     private static Lobby lobby;
     private ServerSocket serverSocket;
     private static boolean gameAlreadyStarted;
+    private GameController gameController;
 
     /**
      * open server on port 8001
@@ -67,4 +69,14 @@ public class Server implements Runnable {
     public void setGameAlreadyStarted(boolean gameAlreadyStartedParam) {
         gameAlreadyStarted = gameAlreadyStartedParam;
     }
+
+    public void startGame() {
+        try {
+            gameController = new GameController(lobby);
+            gameController.newGame();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
 }

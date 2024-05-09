@@ -3,6 +3,7 @@ package it.polimi.ingsw.server.model.utils.card;
 import it.polimi.ingsw.server.model.utils.mission.*;
 import org.jetbrains.annotations.NotNull;
 
+import java.io.Serializable;
 import java.util.Objects;
 
 import com.google.gson.Gson;
@@ -14,7 +15,7 @@ import java.io.IOException;
 /**
  * Represents a generic Card in the game.
  */
-public class Card {
+public class Card implements Serializable {
     protected boolean flipped = false, canBePlaced = false; // Card.getFlipped() == false means that you see its back
     protected String id, frontUrl, backUrl, missionId, position;
     protected Mission mission;

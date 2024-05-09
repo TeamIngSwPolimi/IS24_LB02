@@ -1,8 +1,8 @@
 [
   {
     "id": "mg0",
-    "frontUrl": "src/main/resource/images/cards/gold/mg0.png",
-    "backUrl": "src/main/resource/images/cards/gold/mgb.png",
+    "frontUrl": "/images/cards/gold/mg0.png",
+    "backUrl": "/images/cards/gold/mgb.png",
     "corners": [
       "N",
       " ",
@@ -13,8 +13,8 @@
   },
   {
     "id": "mg1",
-    "frontUrl": "src/main/resource/images/cards/gold/mg1.png",
-    "backUrl": "src/main/resource/images/cards/gold/mgb.png",
+    "frontUrl": "/images/cards/gold/mg1.png",
+    "backUrl": "/images/cards/gold/mgb.png",
     "corners": [
       " ",
       "I",
@@ -25,8 +25,8 @@
   },
   {
     "id": "mg2",
-    "frontUrl": "src/main/resource/images/cards/gold/mg2.png",
-    "backUrl": "src/main/resource/images/cards/gold/mgb.png",
+    "frontUrl": "/images/cards/gold/mg2.png",
+    "backUrl": "/images/cards/gold/mgb.png",
     "corners": [
       "P",
       " ",
@@ -37,8 +37,8 @@
   },
   {
     "id": "mg3",
-    "frontUrl": "src/main/resource/images/cards/gold/mg3.png",
-    "backUrl": "src/main/resource/images/cards/gold/mgb.png",
+    "frontUrl": "/images/cards/gold/mg3.png",
+    "backUrl": "/images/cards/gold/mgb.png",
     "corners": [
       " ",
       " ",
@@ -49,8 +49,8 @@
   },
   {
     "id": "mg4",
-    "frontUrl": "src/main/resource/images/cards/gold/mg4.png",
-    "backUrl": "src/main/resource/images/cards/gold/mgb.png",
+    "frontUrl": "/images/cards/gold/mg4.png",
+    "backUrl": "/images/cards/gold/mgb.png",
     "corners": [
       " ",
       " ",
@@ -61,8 +61,8 @@
   },
   {
     "id": "mg5",
-    "frontUrl": "src/main/resource/images/cards/gold/mg5.png",
-    "backUrl": "src/main/resource/images/cards/gold/mgb.png",
+    "frontUrl": "/images/cards/gold/mg5.png",
+    "backUrl": "/images/cards/gold/mgb.png",
     "corners": [
       " ",
       "N",
@@ -73,8 +73,8 @@
   },
   {
     "id": "mg6",
-    "frontUrl": "src/main/resource/images/cards/gold/mg6.png",
-    "backUrl": "src/main/resource/images/cards/gold/mgb.png",
+    "frontUrl": "/images/cards/gold/mg6.png",
+    "backUrl": "/images/cards/gold/mgb.png",
     "corners": [
       " ",
       "N",
@@ -85,8 +85,8 @@
   },
   {
     "id": "mg7",
-    "frontUrl": "src/main/resource/images/cards/gold/mg7.png",
-    "backUrl": "src/main/resource/images/cards/gold/mgb.png",
+    "frontUrl": "/images/cards/gold/mg7.png",
+    "backUrl": "/images/cards/gold/mgb.png",
     "corners": [
       "Q",
       " ",
@@ -97,8 +97,8 @@
   },
   {
     "id": "mg8",
-    "frontUrl": "src/main/resource/images/cards/gold/mg8.png",
-    "backUrl": "src/main/resource/images/cards/gold/mgb.png",
+    "frontUrl": "/images/cards/gold/mg8.png",
+    "backUrl": "/images/cards/gold/mgb.png",
     "corners": [
       "N",
       "P",
@@ -109,8 +109,8 @@
   },
   {
     "id": "mg9",
-    "frontUrl": "src/main/resource/images/cards/gold/mg9.png",
-    "backUrl": "src/main/resource/images/cards/gold/mgb.png",
+    "frontUrl": "/images/cards/gold/mg9.png",
+    "backUrl": "/images/cards/gold/mgb.png",
     "corners": [
       " ",
       "N",
@@ -121,8 +121,8 @@
   },
   {
     "id": "lg0",
-    "frontUrl": "src/main/resource/images/cards/gold/lg0.png",
-    "backUrl": "src/main/resource/images/cards/gold/lgb.png",
+    "frontUrl": "/images/cards/gold/lg0.png",
+    "backUrl": "/images/cards/gold/lgb.png",
     "corners": [
       "Q",
       " ",
@@ -133,8 +133,8 @@
   },
   {
     "id": "lg1",
-    "frontUrl": "src/main/resource/images/cards/gold/lg1.png",
-    "backUrl": "src/main/resource/images/cards/gold/lgb.png",
+    "frontUrl": "/images/cards/gold/lg1.png",
+    "backUrl": "/images/cards/gold/lgb.png",
     "corners": [
       " ",
       "P",
@@ -145,8 +145,8 @@
   },
   {
     "id": "lg2",
-    "frontUrl": "src/main/resource/images/cards/gold/lg2.png",
-    "backUrl": "src/main/resource/images/cards/gold/lgb.png",
+    "frontUrl": "/images/cards/gold/lg2.png",
+    "backUrl": "/images/cards/gold/lgb.png",
     "corners": [
       " ",
       "N",
@@ -157,8 +157,8 @@
   },
   {
     "id": "lg3",
-    "frontUrl": "src/main/resource/images/cards/gold/lg3.png",
-    "backUrl": "src/main/resource/images/cards/gold/lgb.png",
+    "frontUrl": "/images/cards/gold/lg3.png",
+    "backUrl": "/images/cards/gold/lgb.png",
     "corners": [
       "N",
       " ",
@@ -169,8 +169,8 @@
   },
   {
     "id": "lg4",
-    "frontUrl": "src/main/resource/images/cards/gold/lg4.png",
-    "backUrl": "src/main/resource/images/cards/gold/lgb.png",
+    "frontUrl": "/images/cards/gold/lg4.png",
+    "backUrl": "/images/cards/gold/lgb.png",
     "corners": [
       " ",
       " ",
@@ -181,8 +181,8 @@
   },
   {
     "id": "lg5",
-    "frontUrl": "src/main/resource/images/cards/gold/lg5.png",
-    "backUrl": "src/main/resource/images/cards/gold/lgb.png",
+    "frontUrl": "/images/cards/gold/lg5.png",
+    "backUrl": "/images/cards/gold/lgb.png",
     "corners": [
       " ",
       "N",
@@ -193,8 +193,8 @@
   },
   {
     "id": "lg6",
-    "frontUrl": "src/main/resource/images/cards/gold/lg6.png",
-    "backUrl": "src/main/resource/images/cards/gold/lgb.png",
+    "frontUrl": "/images/cards/gold/lg6.png",
+    "backUrl": "/images/cards/gold/lgb.png",
     "corners": [
       " ",
       "N",
@@ -205,8 +205,8 @@
   },
   {
     "id": "lg7",
-    "frontUrl": "src/main/resource/images/cards/gold/lg7.png",
-    "backUrl": "src/main/resource/images/cards/gold/lgb.png",
+    "frontUrl": "/images/cards/gold/lg7.png",
+    "backUrl": "/images/cards/gold/lgb.png",
     "corners": [
       "P",
       " ",
@@ -217,8 +217,8 @@
   },
   {
     "id": "lg8",
-    "frontUrl": "src/main/resource/images/cards/gold/lg8.png",
-    "backUrl": "src/main/resource/images/cards/gold/lgb.png",
+    "frontUrl": "/images/cards/gold/lg8.png",
+    "backUrl": "/images/cards/gold/lgb.png",
     "corners": [
       "N",
       "I",
@@ -229,8 +229,8 @@
   },
   {
     "id": "lg9",
-    "frontUrl": "src/main/resource/images/cards/gold/lg9.png",
-    "backUrl": "src/main/resource/images/cards/gold/lgb.png",
+    "frontUrl": "/images/cards/gold/lg9.png",
+    "backUrl": "/images/cards/gold/lgb.png",
     "corners": [
       " ",
       " ",
@@ -241,8 +241,8 @@
   },
   {
     "id": "wg0",
-    "frontUrl": "src/main/resource/images/cards/gold/wg0.png",
-    "backUrl": "src/main/resource/images/cards/gold/wgb.png",
+    "frontUrl": "/images/cards/gold/wg0.png",
+    "backUrl": "/images/cards/gold/wgb.png",
     "corners": [
       "I",
       " ",
@@ -253,8 +253,8 @@
   },
   {
     "id": "wg1",
-    "frontUrl": "src/main/resource/images/cards/gold/wg1.png",
-    "backUrl": "src/main/resource/images/cards/gold/wgb.png",
+    "frontUrl": "/images/cards/gold/wg1.png",
+    "backUrl": "/images/cards/gold/wgb.png",
     "corners": [
       "N",
       " ",
@@ -265,8 +265,8 @@
   },
   {
     "id": "wg2",
-    "frontUrl": "src/main/resource/images/cards/gold/wg2.png",
-    "backUrl": "src/main/resource/images/cards/gold/wgb.png",
+    "frontUrl": "/images/cards/gold/wg2.png",
+    "backUrl": "/images/cards/gold/wgb.png",
     "corners": [
       " ",
       "N",
@@ -277,8 +277,8 @@
   },
   {
     "id": "wg3",
-    "frontUrl": "src/main/resource/images/cards/gold/wg3.png",
-    "backUrl": "src/main/resource/images/cards/gold/wgb.png",
+    "frontUrl": "/images/cards/gold/wg3.png",
+    "backUrl": "/images/cards/gold/wgb.png",
     "corners": [
       " ",
       " ",
@@ -289,8 +289,8 @@
   },
   {
     "id": "wg4",
-    "frontUrl": "src/main/resource/images/cards/gold/wg4.png",
-    "backUrl": "src/main/resource/images/cards/gold/wgb.png",
+    "frontUrl": "/images/cards/gold/wg4.png",
+    "backUrl": "/images/cards/gold/wgb.png",
     "corners": [
       " ",
       "N",
@@ -301,8 +301,8 @@
   },
   {
     "id": "wg5",
-    "frontUrl": "src/main/resource/images/cards/gold/wg5.png",
-    "backUrl": "src/main/resource/images/cards/gold/wgb.png",
+    "frontUrl": "/images/cards/gold/wg5.png",
+    "backUrl": "/images/cards/gold/wgb.png",
     "corners": [
       "N",
       " ",
@@ -313,8 +313,8 @@
   },
   {
     "id": "wg6",
-    "frontUrl": "src/main/resource/images/cards/gold/wg6.png",
-    "backUrl": "src/main/resource/images/cards/gold/wgb.png",
+    "frontUrl": "/images/cards/gold/wg6.png",
+    "backUrl": "/images/cards/gold/wgb.png",
     "corners": [
       " ",
       "N",
@@ -325,8 +325,8 @@
   },
   {
     "id": "wg7",
-    "frontUrl": "src/main/resource/images/cards/gold/wg7.png",
-    "backUrl": "src/main/resource/images/cards/gold/wgb.png",
+    "frontUrl": "/images/cards/gold/wg7.png",
+    "backUrl": "/images/cards/gold/wgb.png",
     "corners": [
       " ",
       "I",
@@ -337,8 +337,8 @@
   },
   {
     "id": "wg8",
-    "frontUrl": "src/main/resource/images/cards/gold/wg8.png",
-    "backUrl": "src/main/resource/images/cards/gold/wgb.png",
+    "frontUrl": "/images/cards/gold/wg8.png",
+    "backUrl": "/images/cards/gold/wgb.png",
     "corners": [
       "N",
       " ",
@@ -349,8 +349,8 @@
   },
   {
     "id": "wg9",
-    "frontUrl": "src/main/resource/images/cards/gold/wg9.png",
-    "backUrl": "src/main/resource/images/cards/gold/wgb.png",
+    "frontUrl": "/images/cards/gold/wg9.png",
+    "backUrl": "/images/cards/gold/wgb.png",
     "corners": [
       "N",
       " ",
@@ -361,8 +361,8 @@
   },
   {
     "id": "bg0",
-    "frontUrl": "src/main/resource/images/cards/gold/bg0.png",
-    "backUrl": "src/main/resource/images/cards/gold/bgb.png",
+    "frontUrl": "/images/cards/gold/bg0.png",
+    "backUrl": "/images/cards/gold/bgb.png",
     "corners": [
       " ",
       "Q",
@@ -373,8 +373,8 @@
   },
   {
     "id": "bg1",
-    "frontUrl": "src/main/resource/images/cards/gold/bg1.png",
-    "backUrl": "src/main/resource/images/cards/gold/bgb.png",
+    "frontUrl": "/images/cards/gold/bg1.png",
+    "backUrl": "/images/cards/gold/bgb.png",
     "corners": [
       " ",
       "N",
@@ -385,8 +385,8 @@
   },
   {
     "id": "bg2",
-    "frontUrl": "src/main/resource/images/cards/gold/bg2.png",
-    "backUrl": "src/main/resource/images/cards/gold/bgb.png",
+    "frontUrl": "/images/cards/gold/bg2.png",
+    "backUrl": "/images/cards/gold/bgb.png",
     "corners": [
       "N",
       " ",
@@ -397,8 +397,8 @@
   },
   {
     "id": "bg3",
-    "frontUrl": "src/main/resource/images/cards/gold/bg3.png",
-    "backUrl": "src/main/resource/images/cards/gold/bgb.png",
+    "frontUrl": "/images/cards/gold/bg3.png",
+    "backUrl": "/images/cards/gold/bgb.png",
     "corners": [
       " ",
       " ",
@@ -409,8 +409,8 @@
   },
   {
     "id": "bg4",
-    "frontUrl": "src/main/resource/images/cards/gold/bg4.png",
-    "backUrl": "src/main/resource/images/cards/gold/bgb.png",
+    "frontUrl": "/images/cards/gold/bg4.png",
+    "backUrl": "/images/cards/gold/bgb.png",
     "corners": [
       " ",
       " ",
@@ -421,8 +421,8 @@
   },
   {
     "id": "bg5",
-    "frontUrl": "src/main/resource/images/cards/gold/bg5.png",
-    "backUrl": "src/main/resource/images/cards/gold/bgb.png",
+    "frontUrl": "/images/cards/gold/bg5.png",
+    "backUrl": "/images/cards/gold/bgb.png",
     "corners": [
       " ",
       "N",
@@ -433,8 +433,8 @@
   },
   {
     "id": "bg6",
-    "frontUrl": "src/main/resource/images/cards/gold/bg6.png",
-    "backUrl": "src/main/resource/images/cards/gold/bgb.png",
+    "frontUrl": "/images/cards/gold/bg6.png",
+    "backUrl": "/images/cards/gold/bgb.png",
     "corners": [
       "I",
       "N",
@@ -445,8 +445,8 @@
   },
   {
     "id": "bg7",
-    "frontUrl": "src/main/resource/images/cards/gold/bg7.png",
-    "backUrl": "src/main/resource/images/cards/gold/bgb.png",
+    "frontUrl": "/images/cards/gold/bg7.png",
+    "backUrl": "/images/cards/gold/bgb.png",
     "corners": [
       " ",
       "P",
@@ -457,8 +457,8 @@
   },
   {
     "id": "bg8",
-    "frontUrl": "src/main/resource/images/cards/gold/bg8.png",
-    "backUrl": "src/main/resource/images/cards/gold/bgb.png",
+    "frontUrl": "/images/cards/gold/bg8.png",
+    "backUrl": "/images/cards/gold/bgb.png",
     "corners": [
       "N",
       "N",
@@ -469,8 +469,8 @@
   },
   {
     "id": "bg9",
-    "frontUrl": "src/main/resource/images/cards/gold/bg9.png",
-    "backUrl": "src/main/resource/images/cards/gold/bgb.png",
+    "frontUrl": "/images/cards/gold/bg9.png",
+    "backUrl": "/images/cards/gold/bgb.png",
     "corners": [
       " ",
       " ",
