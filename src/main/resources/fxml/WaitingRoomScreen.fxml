@@ -7,9 +7,12 @@
 <?import javafx.scene.effect.ColorAdjust?>
 <?import javafx.scene.effect.DropShadow?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
@@ -91,7 +94,11 @@
                         </Label>
                     </children>
                 </VBox>
-                <Button fx:id="fullScreenButton" alignment="CENTER" minHeight="20.0" minWidth="100.0" mnemonicParsing="false" onAction="#toggleFullScreen" prefHeight="35.0" prefWidth="180.0" style="-fx-background-color: black;" text="Full Screen" textAlignment="CENTER" textFill="#cfc395" GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.valignment="TOP">
+            </children>
+        </GridPane>
+      <BorderPane prefHeight="697.0" prefWidth="1227.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <top>
+                <Button fx:id="fullScreenButton" alignment="CENTER" minHeight="20.0" minWidth="100.0" mnemonicParsing="false" onAction="#toggleFullScreen" prefHeight="35.0" prefWidth="180.0" style="-fx-background-color: black;" text="Full Screen" textAlignment="CENTER" textFill="#cfc395" BorderPane.alignment="TOP_RIGHT">
                     <font>
                         <Font name="Comfortaa Medium" size="16.0" />
                     </font>
