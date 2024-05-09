@@ -29,10 +29,9 @@ public class GameController {
     private int currentPlayer;
     private boolean endToken;
 
-
     public GameController(Lobby lobby) throws IOException {
         this.game = new Game(lobby);
-        //this.game.getLobby().setPlayers(this.game.randomPlayers());
+        this.game.getLobby().setPlayers(this.game.randomPlayers());
         endToken = false;
     }
 
@@ -47,18 +46,12 @@ public class GameController {
     public void newGame() {
         Board board = this.game.getBoard();
         shuffleDecks(board);
-
         drawAndFlipCards(board);
-
         giveCardsToPlayers(board);
-
         shuffleObjectiveDeck(board);
         giveObjectivesToGame(board);
-
         giveSecretObjectivesToPlayers(board);
-
         giveTerrainToPlayers(board);
-
         setFirstPlayer();
         startTurn();
     }
