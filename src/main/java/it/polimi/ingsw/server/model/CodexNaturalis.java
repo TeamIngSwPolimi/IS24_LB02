@@ -85,6 +85,20 @@ public class CodexNaturalis implements Serializable {
     }
 
     /**
+     * Updates the corner information for the placing card.
+     *
+     * @param position    The position of the card.
+     * @param placingCard The card being placed.
+     */
+    public void updateCorners(String position, GameCard placingCard) {
+        GameCard[] corners = {searchCardWithPosition(GameCard.updatePosition(position, -1, 1)), searchCardWithPosition(GameCard.updatePosition(position, 1, 1)), searchCardWithPosition(GameCard.updatePosition(position, -1, -1)), searchCardWithPosition(GameCard.updatePosition(position, 1, -1))};
+        if (corners[0] != null) corners[0].setBRCorner(placingCard.getId());
+        if (corners[1] != null) corners[1].setBLCorner(placingCard.getId());
+        if (corners[2] != null) corners[2].setTRCorner(placingCard.getId());
+        if (corners[3] != null) corners[3].setTLCorner(placingCard.getId());
+    }
+
+    /**
      * Adds a card to the field.
      *
      * @param card The card to add.
@@ -468,7 +482,11 @@ public class CodexNaturalis implements Serializable {
     public void setSecretObjective(int indexSecret) {
         this.secretObjectives.remove(indexSecret == 0 ? 1 : 0);
     }
-    public ObjectiveCard getSecretObjective(){return this.secretObjectives.getFirst();}
+
+    public ObjectiveCard getSecretObjective() {
+        return this.secretObjectives.getFirst();
+    }
+
     /**
      * Sets the secret objectives.
      *

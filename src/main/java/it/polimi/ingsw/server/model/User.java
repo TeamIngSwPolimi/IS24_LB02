@@ -154,24 +154,11 @@ public class User implements Serializable {
     public void placeCard(GameCard card, String position) { // test needed
         this.codex.placeCard(card, position);
         this.codex.resourcesUpdater();
-        updateCorners(position, card);
+        this.codex.updateCorners(position, card);
         this.score += card.getMission().getPoints();
         removeCardFromHand(card);
     }
 
-    /**
-     * Updates the corner information for the placing card.
-     *
-     * @param position    The position of the card.
-     * @param placingCard The card being placed.
-     */
-    public void updateCorners(String position, GameCard placingCard) {
-        GameCard[] corners = {codex.searchCardWithPosition(GameCard.updatePosition(position, -1, 1)), codex.searchCardWithPosition(GameCard.updatePosition(position, 1, 1)), codex.searchCardWithPosition(GameCard.updatePosition(position, -1, -1)), codex.searchCardWithPosition(GameCard.updatePosition(position, 1, -1))};
-        if (corners[0] != null) corners[0].setBRCorner(placingCard.getId());
-        if (corners[1] != null) corners[1].setBLCorner(placingCard.getId());
-        if (corners[2] != null) corners[2].setTRCorner(placingCard.getId());
-        if (corners[3] != null) corners[3].setTLCorner(placingCard.getId());
-    }
 
     /**
      * Removes a card from the user's hand.
