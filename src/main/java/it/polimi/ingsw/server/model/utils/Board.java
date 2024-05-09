@@ -228,6 +228,16 @@ public class Board {
     }
 
     /**
+     * Sets the objective cards.
+     *
+     * @param objectiveCards The objectives to set.
+     */
+    public void setObjectiveCards(ObjectiveCard @NotNull [] objectiveCards) {
+        objectives[0] = objectiveCards[0];
+        objectives[1] = objectiveCards[1];
+    }
+
+    /**
      * Retrieves the objective deck.
      *
      * @return The objective deck.
