@@ -127,4 +127,24 @@ public class LobbyTest {
         lobby.setPlayers(users);
         assertEquals(users, lobby.getPlayers());
     }
+    @Test
+    void removeAllPlayers(){
+        ArrayList<User> users = new ArrayList<>();
+        users.add(master);
+        users.add(player1);
+        lobby.setPlayers(users);
+        lobby.removeAllPlayers();
+        assertEquals(0, lobby.getNumOfPlayers());
+    }
+    @Test
+    void getPlayersUsernames(){
+        ArrayList<User> users = new ArrayList<>();
+        users.add(master);
+        users.add(player1);
+        users.add(player2);
+        lobby.setPlayers(users);
+        assertEquals(users.getFirst().getUsername(), lobby.getPlayersUsernames().getFirst());
+        assertEquals(users.get(1).getUsername(), lobby.getPlayersUsernames().get(1));
+        assertEquals(users.get(2).getUsername(), lobby.getPlayersUsernames().get(2));
+    }
 }

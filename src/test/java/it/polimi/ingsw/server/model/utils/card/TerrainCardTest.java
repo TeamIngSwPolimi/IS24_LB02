@@ -15,4 +15,24 @@ class TerrainCardTest {
         TerrainCard t = b.getTerrainDeck().get(5);
         System.out.println(t.getTerrainToString());
     }
+    @Test
+    void getBack() {
+        String[] corners = {"TL", "TR", "BL", "BR"};
+        String[] back = {"Forest", "Hills", "Mountains", "Water"};
+        TerrainCard terrainCard = new TerrainCard("T1", "front.jpg", "back.jpg", corners, back, new int[]{1, 2, 3, 4});
+        String[] retrievedBack = terrainCard.getBack();
+        assertArrayEquals(back, retrievedBack);
+    }
+
+    @Test
+    void deserialize() {
+        String json = "{\"id\":\"T1\", \"frontUrl\":\"front.jpg\", \"backUrl\":\"back.jpg\", \"corners\":[\"TL\", \"TR\", \"BL\", \"BR\"], \"back\":[\"Forest\", \"Hills\", \"Mountains\", \"Water\"], \"terrain\":[1, 2, 3, 4]}";
+        TerrainCard terrainCard = TerrainCard.deserialize(json);
+        assertNotNull(terrainCard);
+        assertEquals("T1", terrainCard.getId());
+        assertEquals("front.jpg", terrainCard.getFrontUrl());
+        assertEquals("back.jpg", terrainCard.getBackUrl());
+        assertArrayEquals(new String[]{"Forest", "Hills", "Mountains", "Water"}, terrainCard.getBack());
+        assertArrayEquals(new int[]{1, 2, 3, 4}, terrainCard.getTerrain());
+    }
 }

@@ -256,7 +256,6 @@ class CLIApplicationTest {
         CLIApplication.printContent(cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex()));
     }
 
-
     @Test
     void drawCodexNaturalis8Cards() {
         // OK
@@ -326,20 +325,11 @@ class CLIApplicationTest {
         for (GameCard card : orderedField)
             System.out.println(card.getPosition());
     }
-/*
+
     @Test
     void drawDrawDecks() {
-        ArrayList<GameCard> resourceDeck = game.getBoard().getResourceDeck();
-        game.getBoard().setFlippedResourceCards(resourceDeck);
-        ArrayList<GameCard> flippedesourceDeck = game.getBoard().getFlippedResourceCards();
-        ArrayList<GameCard> goldDeck = game.getBoard().getGoldDeck();
-        game.getBoard().setFlippedGoldCards(goldDeck);
-        ArrayList<GameCard> flippedGoldDeck = game.getBoard().getFlippedGoldCards();
-
-        CLIApplication.printContent(cli.drawDrawDecks(resourceDeck, flippedesourceDeck, goldDeck, flippedGoldDeck));
+        // WIP
     }
-
- */
 
     @Test
     void drawHandAndObjectives() {

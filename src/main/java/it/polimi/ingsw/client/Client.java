@@ -26,10 +26,12 @@ public class Client implements Runnable {
     private static WaitingRoomController waitingRoomController;
     private static StartScreenController startScreenController;
     private static ConnectionUtil conn;
+    private boolean gameAlreadyStarted;
 
     public Client(@NotNull Socket socket) {
         waitingRoomController = new WaitingRoomController();
         player = new User();
+        gameAlreadyStarted = false;
         this.socket = socket;
         try {
             out = new ObjectOutputStream(socket.getOutputStream());
@@ -75,6 +77,9 @@ public class Client implements Runnable {
                         throw new RuntimeException(e);
                     }
                     break;
+                case "UPDATEGAMESTATUS":
+                    setGameAlreadyStarted();
+                    break;
                 case "UPDATELOBBY":
                     try {
                         updateLobby();
@@ -104,8 +109,9 @@ public class Client implements Runnable {
                     showLobbyClosedLabel();
                     break;
                 case "STARTGAME":
+                    setGameAlreadyStarted();
                     if(lobby.getPlayers().contains(player))
-                        WaitingRoomController.changeScene("/fxml/GameScreen.fxml");
+                        WaitingRoomController.changeScene("/fxml/GameScreen.fxml", GUIController.stage);
                     break;
                 case "CLOSE":
                     disconnection = true;
@@ -195,6 +201,7 @@ public class Client implements Runnable {
         GUIApplication.setLobby(lobby);
         if(waitingRoomController.playerMasterNameLabel != null) {
             waitingRoomController.setWaitingRoomLabelText();
+            waitingRoomController.startGameButton.setDisable(lobby.getNumOfPlayers() <= 1);
         }
     }
 
@@ -207,6 +214,18 @@ public class Client implements Runnable {
                 waitingRoomController.playerThreeNameLabel.setVisible(false);
                 waitingRoomController.playerFourNameLabel.setVisible(false);
             }
+        }
+    }
+
+    public boolean getGameAlreadyStarted() {
+        return this.gameAlreadyStarted;
+    }
+
+    public void setGameAlreadyStarted() {
+        try {
+            this.gameAlreadyStarted = (boolean)in.readObject();
+        } catch (IOException | ClassNotFoundException e) {
+            throw new RuntimeException(e);
         }
     }
 }

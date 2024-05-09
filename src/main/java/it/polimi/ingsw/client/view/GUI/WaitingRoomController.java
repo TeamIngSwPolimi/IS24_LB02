@@ -9,6 +9,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.stage.Stage;
@@ -36,10 +37,16 @@ public class WaitingRoomController extends GUIController {
     public Label playerThreeNameLabel;
     @FXML
     public Label playerFourNameLabel;
+    @FXML
+    public Label waitingRoomLabel;
     private double originalBackButtonWidth;
     private double originalBackButtonHeight;
     private double originalStartButtonWidth;
     private double originalStartButtonHeight;
+    private double originalWaitingRoomLabelWidth;
+    private double originalWaitingRoomLabelHeight;
+    private double originalPlayerNameLabelWidth;
+    private double originalPlayerNameLabelHeight;
 
 
     /*ArrayList<Label> waitingRoomLabel;
@@ -60,6 +67,10 @@ public class WaitingRoomController extends GUIController {
         originalBackButtonHeight = backButton.getPrefHeight();
         originalStartButtonWidth = startGameButton.getPrefWidth();
         originalStartButtonHeight = startGameButton.getPrefHeight();
+        originalWaitingRoomLabelWidth = waitingRoomLabel.getPrefWidth();
+        originalWaitingRoomLabelHeight = waitingRoomLabel.getPrefHeight();
+        originalPlayerNameLabelWidth = playerMasterNameLabel.getPrefWidth();
+        originalPlayerNameLabelHeight = playerMasterNameLabel.getPrefHeight();
 
     }
 
@@ -69,17 +80,32 @@ public class WaitingRoomController extends GUIController {
         button.setFont(Font.font(button.getFont().getFamily(), FontWeight.BOLD, fontSize));
     }
 
-    public void setFullScreenBefore(boolean isFullScreenBefore) {
+    public void setLabelProperties(Label label, double width, double height, double fontSize) {
+        label.setPrefWidth(width);
+        label.setPrefHeight(height);
+        label.setFont(Font.font(label.getFont().getFamily(), FontWeight.BOLD, fontSize));
+    }
 
+    public void setFullScreenBefore(boolean isFullScreenBefore) {
         if (isFullScreenBefore) {
             setButtonProperties(backButton, 150, 80, 30);
             setButtonProperties(startGameButton, 250, 80, 30);
+            setLabelProperties(waitingRoomLabel, 500, 100, 42);
+            setLabelProperties(playerMasterNameLabel, 600, 80, 38);
+            setLabelProperties(playerTwoNameLabel, 600, 80, 38);
+            setLabelProperties(playerThreeNameLabel, 600, 80, 38);
+            setLabelProperties(playerFourNameLabel, 600, 80, 38);
         } else {
             setButtonProperties(backButton, originalBackButtonWidth, originalBackButtonHeight, 20);
             setButtonProperties(startGameButton, originalStartButtonWidth, originalStartButtonHeight, 20);
+            setLabelProperties(waitingRoomLabel, originalWaitingRoomLabelWidth, originalWaitingRoomLabelHeight, 28);
+            setLabelProperties(playerMasterNameLabel, originalPlayerNameLabelWidth, originalPlayerNameLabelHeight, 30);
+            setLabelProperties(playerTwoNameLabel, originalPlayerNameLabelWidth, originalPlayerNameLabelHeight, 30);
+            setLabelProperties(playerThreeNameLabel, originalPlayerNameLabelWidth, originalPlayerNameLabelHeight, 30);
+            setLabelProperties(playerFourNameLabel, originalPlayerNameLabelWidth, originalPlayerNameLabelHeight, 30);
         }
-
     }
+
 
 
 
@@ -118,6 +144,7 @@ public class WaitingRoomController extends GUIController {
      */
     public void setWaitingRoomLabelText() {
 
+
         for (int i=0; i< lobby.getNumOfPlayers(); i++) {
             setTextLabel(i+1, "Player " + (i+1) + ": " + lobby.getPlayers().get(i).getUsername());
         }
@@ -132,23 +159,30 @@ public class WaitingRoomController extends GUIController {
                 playerThreeNameLabel.setVisible(false);
         }
 
+
+
     }
 
     public void startGame(@NotNull ActionEvent event) throws IOException {
         client.sendMessage("READYTOPLAY");
     }
 
-    public static void changeScene(String fxmlFileName) {
+    public static void changeScene(String fxmlFileName, Stage newStage) {
         Platform.runLater(() -> {
             try {
                 FXMLLoader loader = new FXMLLoader(GUIApplication.class.getResource(fxmlFileName));
                 Parent root = loader.load();
+
+
+                boolean isFullScreenBefore = newStage.isFullScreen();
+
                 Scene scene = new Scene(root);
 
-                System.out.println(stage);
+                newStage.setScene(scene);
 
-                stage.setScene(scene);
-                stage.show();
+                newStage.setFullScreen(isFullScreenBefore);
+
+                newStage.show();
             } catch (IOException e) {
                 throw new RuntimeException();
             }

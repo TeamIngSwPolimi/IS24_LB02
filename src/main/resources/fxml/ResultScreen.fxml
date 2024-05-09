@@ -130,7 +130,7 @@
                 </VBox>
                 <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="50.0" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2">
                     <children>
-                        <Label fx:id="firstPlacePlayerName" alignment="CENTER" contentDisplay="CENTER" maxHeight="50.0" maxWidth="220.0" text="1" textFill="WHITE">
+                        <Label fx:id="firstPlacePlayerNameLabel" alignment="CENTER" contentDisplay="CENTER" maxHeight="50.0" maxWidth="220.0" text="1" textFill="WHITE">
                             <font>
                                 <Font name="Comfortaa Medium" size="23.0" />
                             </font>

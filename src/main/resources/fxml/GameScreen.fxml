@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
+<?import javafx.geometry.Rectangle2D?>
+<?import javafx.scene.Cursor?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.effect.ColorAdjust?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
@@ -10,33 +13,32 @@
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane fx:id="GamescreenPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="700.0" minWidth="1000.0" prefHeight="841.0" prefWidth="1275.0" style="-fx-background-color: beige;" xmlns="http://javafx.com/javafx/21.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.polimi.ingsw.client.view.GUI.MainGameController">
+<AnchorPane fx:id="GamescreenPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="800.0" minWidth="1000.0" prefHeight="841.0" prefWidth="1275.0" style="-fx-background-color: beige;" xmlns="http://javafx.com/javafx/21.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.polimi.ingsw.client.view.GUI.MainGameController">
     <effect>
         <ColorAdjust />
     </effect>
     <children>
         <GridPane layoutX="447.0" layoutY="255.0" prefHeight="841.0" prefWidth="1275.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
             <columnConstraints>
-                <ColumnConstraints hgrow="SOMETIMES" maxWidth="953.0" minWidth="10.0" prefWidth="862.0" />
-                <ColumnConstraints hgrow="SOMETIMES" maxWidth="394.0" minWidth="0.0" prefWidth="171.0" />
-                <ColumnConstraints hgrow="SOMETIMES" maxWidth="239.0" minWidth="10.0" prefWidth="239.0" />
+                <ColumnConstraints hgrow="ALWAYS" maxWidth="1500.0" minWidth="10.0" prefWidth="862.0" />
+                <ColumnConstraints halignment="CENTER" hgrow="ALWAYS" maxWidth="300.0" minWidth="0.0" prefWidth="171.0" />
+                <ColumnConstraints halignment="CENTER" hgrow="ALWAYS" maxWidth="300.0" minWidth="10.0" />
             </columnConstraints>
             <rowConstraints>
-                <RowConstraints maxHeight="658.0" minHeight="10.0" prefHeight="658.0" vgrow="SOMETIMES" />
-                <RowConstraints maxHeight="392.0" minHeight="10.0" prefHeight="183.0" vgrow="SOMETIMES" />
+                <RowConstraints maxHeight="800.0" minHeight="10.0" prefHeight="658.0" vgrow="ALWAYS" />
+                <RowConstraints maxHeight="200.0" minHeight="183.0" prefHeight="183.0" valignment="CENTER" vgrow="ALWAYS" />
             </rowConstraints>
             <children>
                 <AnchorPane prefHeight="680.0" prefWidth="842.0">
                     <children>
                         <AnchorPane layoutX="81.0" layoutY="181.0" prefHeight="25.0" prefWidth="842.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                             <children>
-                                <HBox prefHeight="30.0" prefWidth="933.0" spacing="10.0" AnchorPane.bottomAnchor="21.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                                <HBox prefHeight="30.0" prefWidth="933.0" spacing="5.0" AnchorPane.bottomAnchor="21.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                                     <children>
                                         <Button fx:id="aboutGameButton" mnemonicParsing="false" style="-fx-background-color: black;" text="About game" textFill="#cfc395">
                                             <font>
@@ -53,18 +55,40 @@
                                                 <Font name="Comfortaa Medium" size="15.0" />
                                             </font>
                                         </Button>
-                                        <Button fx:id="fullScreenButton" mnemonicParsing="false" style="-fx-background-color: black;" text="Full screen" textFill="#cfc395">
+                                        <Button fx:id="fullScreenButton" mnemonicParsing="false" onAction="#toggleFullScreen" style="-fx-background-color: black;" text="Full screen" textFill="#cfc395">
                                             <font>
                                                 <Font name="Comfortaa Medium" size="15.0" />
                                             </font>
+                                 <cursor>
+                                    <Cursor fx:constant="CLOSED_HAND" />
+                                 </cursor>
                                         </Button>
+                                        <Label fx:id="guideLabel" text="CHOOSE THE SIDE OF THE TERRAIN CARD" textFill="#cc1616" visible="false">
+                                            <font>
+                                                <Font name="Carlito Bold Italic" size="18.0" />
+                                            </font>
+                                            <HBox.margin>
+                                                <Insets left="120.0" top="5.0" />
+                                            </HBox.margin></Label>
                                     </children>
                                 </HBox>
                             </children>
                         </AnchorPane>
+                        <ScrollPane layoutX="343.0" layoutY="229.0" pannable="true" prefHeight="200.0" prefWidth="200.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="35.0">
+                            <content>
+                                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="2000.0" prefWidth="2000.0" style="-fx-background-color: oldlace;">
+                           <children>
+                              <ImageView fx:id="terrainCard" fitHeight="155.0" fitWidth="135.0" layoutX="381.0" layoutY="271.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../images/cards/terrain/t4.png" />
+                                 </image>
+                              </ImageView>
+                           </children></AnchorPane>
+                            </content>
+                        </ScrollPane>
                     </children>
                 </AnchorPane>
-                <AnchorPane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: burlywood;" GridPane.rowIndex="1">
+                <AnchorPane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: khaki;" GridPane.rowIndex="1">
                     <children>
                         <GridPane prefHeight="175.0" prefWidth="842.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                             <columnConstraints>
@@ -106,43 +130,61 @@
                                         <Image url="@../images/cards/resource/wr5.png" />
                                     </image>
                                 </ImageView>
-                                <ImageView fx:id="secretObjectiveCard" fitHeight="115.0" fitWidth="135.0" layoutX="597.0" layoutY="55.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="7" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+                                <ImageView fx:id="secretObjectiveCard" fitHeight="115.0" fitWidth="135.0" layoutX="597.0" layoutY="55.0" pickOnBounds="true" preserveRatio="true" visible="false" GridPane.columnIndex="7" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
                                     <image>
                                         <Image url="@../images/cards/objective/ob15.png" />
                                     </image>
                                 </ImageView>
                                 <Label text="OBJECTIVE 1" GridPane.halignment="CENTER" GridPane.valignment="TOP">
                                     <font>
-                                        <Font name="Comfortaa SemiBold" size="10.0" />
+                                        <Font name="Comfortaa SemiBold" size="12.0" />
                                     </font>
+                                    <GridPane.margin>
+                                        <Insets top="10.0" />
+                                    </GridPane.margin>
                                 </Label>
                                 <Label layoutX="24.0" layoutY="10.0" text="OBJECTIVE 2" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="TOP">
                                     <font>
-                                        <Font name="Comfortaa SemiBold" size="10.0" />
+                                        <Font name="Comfortaa SemiBold" size="12.0" />
                                     </font>
+                                    <GridPane.margin>
+                                        <Insets top="10.0" />
+                                    </GridPane.margin>
                                 </Label>
                                 <Label layoutX="24.0" layoutY="10.0" text="HAND 0" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.valignment="TOP">
                                     <font>
-                                        <Font name="Comfortaa SemiBold" size="10.0" />
+                                        <Font name="Comfortaa SemiBold" size="12.0" />
                                     </font>
+                                    <GridPane.margin>
+                                        <Insets top="10.0" />
+                                    </GridPane.margin>
                                 </Label>
                                 <Label layoutX="348.0" layoutY="10.0" text="HAND 1" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.valignment="TOP">
                                     <font>
-                                        <Font name="Comfortaa SemiBold" size="10.0" />
+                                        <Font name="Comfortaa SemiBold" size="12.0" />
                                     </font>
+                                    <GridPane.margin>
+                                        <Insets top="10.0" />
+                                    </GridPane.margin>
                                 </Label>
                                 <Label layoutX="492.0" layoutY="10.0" text="HAND 2" GridPane.columnIndex="5" GridPane.halignment="CENTER" GridPane.valignment="TOP">
                                     <font>
-                                        <Font name="Comfortaa SemiBold" size="10.0" />
+                                        <Font name="Comfortaa SemiBold" size="12.0" />
                                     </font>
+                                    <GridPane.margin>
+                                        <Insets top="10.0" />
+                                    </GridPane.margin>
                                 </Label>
                                 <Label layoutX="637.0" layoutY="10.0" text="SECRET OBJECTIVE" GridPane.columnIndex="7" GridPane.halignment="CENTER" GridPane.valignment="TOP">
                                     <font>
-                                        <Font name="Comfortaa SemiBold" size="10.0" />
+                                        <Font name="Comfortaa SemiBold" size="12.0" />
                                     </font>
+                                    <GridPane.margin>
+                                        <Insets top="10.0" />
+                                    </GridPane.margin>
                                 </Label>
-                                <Line endX="100.0" rotate="90.0" startX="-85.0" startY="-0.2928924560546875" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.valignment="CENTER" />
-                                <Line endX="100.0" layoutX="294.0" layoutY="102.0" rotate="90.0" startX="-85.0" startY="-0.2928924560546875" GridPane.columnIndex="6" />
+                                <Line endX="100.0" rotate="90.0" startX="-85.0" startY="-0.2928924560546875" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.valignment="CENTER" GridPane.vgrow="ALWAYS" />
+                                <Line endX="100.0" layoutX="294.0" layoutY="102.0" rotate="90.0" startX="-85.0" startY="-0.2928924560546875" GridPane.columnIndex="6" GridPane.vgrow="ALWAYS" />
                             </children>
                         </GridPane>
                     </children>
@@ -250,7 +292,7 @@
                                         <RowConstraints maxHeight="137.0" minHeight="10.0" prefHeight="130.0" vgrow="SOMETIMES" />
                                     </rowConstraints>
                                     <children>
-                                        <GridPane GridPane.rowIndex="1">
+                                        <GridPane GridPane.rowIndex="1" fx:id="gridPlayerMaster" visible="false">
                                             <columnConstraints>
                                                 <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
                                                 <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
@@ -337,6 +379,9 @@
                                                     <image>
                                                         <Image url="@../images/cards/resource/lrb.png" />
                                                     </image>
+                                                    <viewport>
+                                                        <Rectangle2D height="50.0" width="70.0" />
+                                                    </viewport>
                                                 </ImageView>
                                                 <ImageView fx:id="handCard2BackPlayerMaster" fitHeight="50.0" fitWidth="56.0" layoutX="12.0" layoutY="94.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER">
                                                     <image>
@@ -352,13 +397,16 @@
                                         </GridPane>
                                         <HBox prefHeight="100.0" prefWidth="200.0" spacing="15.0" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
                                             <children>
-                                                <Label fx:id="namePlayerMaster" text="Player1" />
-                                                <Label fx:id="playerMasterGameScore" text="Points : 999" />
+                                                <Label fx:id="namePlayerMaster" text="Player1">
+                                                    <HBox.margin>
+                                                        <Insets left="10.0" />
+                                                    </HBox.margin></Label>
+                                                <Label fx:id="playerMasterGameScore" text="Points : 0" />
                                             </children>
                                         </HBox>
                                     </children>
                                 </GridPane>
-                                <GridPane GridPane.rowIndex="1">
+                                <GridPane GridPane.rowIndex="1" fx:id="gridPlayerTwo" visible="false">
                                     <columnConstraints>
                                         <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
                                     </columnConstraints>
@@ -469,13 +517,16 @@
                                         </GridPane>
                                         <HBox prefHeight="100.0" prefWidth="200.0" spacing="15.0" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
                                             <children>
-                                                <Label fx:id="namePlayerTwo" text="Player2" />
-                                                <Label fx:id="playerTwoGameScore" text="Points : 888" />
+                                                <Label fx:id="namePlayerTwo" text="Player2">
+                                                    <padding>
+                                                        <Insets left="10.0" />
+                                                    </padding></Label>
+                                                <Label fx:id="playerTwoGameScore" text="Points : 0" />
                                             </children>
                                         </HBox>
                                     </children>
                                 </GridPane>
-                                <GridPane layoutX="10.0" layoutY="175.0" GridPane.rowIndex="2">
+                                <GridPane layoutX="10.0" layoutY="175.0" GridPane.rowIndex="2" fx:id="gridPlayerThree" visible="false">
                                     <columnConstraints>
                                         <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
                                     </columnConstraints>
@@ -586,13 +637,16 @@
                                         </GridPane>
                                         <HBox prefHeight="100.0" prefWidth="200.0" spacing="15.0" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
                                             <children>
-                                                <Label fx:id="namePlayerThree" text="Player3" />
-                                                <Label fx:id="playerThreeGameScore" text="Points : 777" />
+                                                <Label fx:id="namePlayerThree" text="Player3">
+                                                    <padding>
+                                                        <Insets left="10.0" />
+                                                    </padding></Label>
+                                                <Label fx:id="playerThreeGameScore" text="Points : 0" />
                                             </children>
                                         </HBox>
                                     </children>
                                 </GridPane>
-                                <GridPane layoutX="10.0" layoutY="340.0" GridPane.rowIndex="3">
+                                <GridPane layoutX="10.0" layoutY="340.0" GridPane.rowIndex="3" fx:id="gridPlayerFour" visible="false">
                                     <columnConstraints>
                                         <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
                                     </columnConstraints>
@@ -703,33 +757,40 @@
                                         </GridPane>
                                         <HBox prefHeight="100.0" prefWidth="200.0" spacing="15.0" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
                                             <children>
-                                                <Label fx:id="namePlayerFour" text="Player4" />
-                                                <Label fx:id="playerFourGameScore" text="Points : 666" />
+                                                <Label fx:id="namePlayerFour" text="Player4">
+                                                    <padding>
+                                                        <Insets left="10.0" />
+                                                    </padding></Label>
+                                                <Label fx:id="playerFourGameScore" text="Points : 0" />
                                             </children>
                                         </HBox>
                                     </children>
                                 </GridPane>
                             </children>
+                            <padding>
+                                <Insets left="20.0" />
+                            </padding>
                         </GridPane>
                     </children>
                 </AnchorPane>
-                <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: oldlace;" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                 <AnchorPane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: oldlace;" GridPane.columnIndex="2" GridPane.rowIndex="1">
                     <children>
-                        <VBox alignment="CENTER" prefHeight="200.0" prefWidth="239.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
-                            <children>
-                                <Button fx:id="scorePlateauButton" mnemonicParsing="false" style="-fx-background-color: green;" text="Score Plateau" textFill="WHITE">
-                                    <VBox.margin>
-                                        <Insets />
-                                    </VBox.margin>
-                                    <font>
-                                        <Font name="Comfortaa Light" size="15.0" />
-                                    </font>
-                                </Button>
-                            </children>
-                        </VBox>
+                        <VBox alignment="CENTER" prefHeight="200.0" prefWidth="239.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
                     </children>
                 </AnchorPane>
+                <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="10.0" style="-fx-background-color: darkhaki;" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                    <children>
+                        <ImageView fx:id="randomSecretObjectiveCard1" fitHeight="70.0" fitWidth="101.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@../images/cards/objective/ob14.png" />
+                            </image></ImageView>
+                        <ImageView fx:id="randomSecretObjectiveCard2" fitHeight="70.0" fitWidth="101.0" layoutX="10.0" layoutY="10.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@../images/cards/objective/ob2.png" />
+                            </image>
+                        </ImageView>
+                    </children>
+                </VBox>
             </children>
         </GridPane>
     </children>

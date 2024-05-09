@@ -59,4 +59,30 @@ class GameCardTest {
         int y = GameCard.getY(position);
         assertEquals(4, y);
     }
+    @Test
+    void setFlip() {
+        GameCard gameCard = new GameCard();
+        gameCard.setFlip(true);
+        assertTrue(gameCard.isFlipped());
+    }
+
+    @Test
+    void setCorners() {
+        GameCard gameCard = new GameCard();
+        String[] corners = {"TL", "TR", "BL", "BR"};
+        gameCard.setCorners(corners);
+        assertArrayEquals(corners, gameCard.getCorners());
+    }
+
+    @Test
+    void deserialize() {
+        String json = "{\"id\":\"G1\", \"frontUrl\":\"front.jpg\", \"backUrl\":\"back.jpg\", \"corners\":[\"TL\", \"TR\", \"BL\", \"BR\"], \"missionId\":\"mission1\"}";
+        GameCard gameCard = GameCard.deserialize(json);
+        assertNotNull(gameCard);
+        assertEquals("G1", gameCard.getId());
+        assertEquals("front.jpg", gameCard.getFrontUrl());
+        assertEquals("back.jpg", gameCard.getBackUrl());
+        assertArrayEquals(new String[]{"TL", "TR", "BL", "BR"}, gameCard.getCorners());
+        assertEquals("mission1", gameCard.getMissionId());
+    }
 }

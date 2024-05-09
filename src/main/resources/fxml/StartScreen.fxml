@@ -41,7 +41,7 @@
                         <Insets top="20.0" />
                     </GridPane.margin>
                 </ImageView>
-                <TextField fx:id="usernameField" alignment="CENTER" maxHeight="40.0" maxWidth="180.0" minHeight="60.0" minWidth="130.0" prefHeight="60.0" prefWidth="150.0" promptText="Username" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="BOTTOM">
+                <TextField fx:id="usernameField" alignment="CENTER" maxHeight="40.0" maxWidth="190.0" minHeight="60.0" minWidth="130.0" prefHeight="60.0" prefWidth="170.0" promptText="Username" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="BOTTOM">
                     <font>
                         <Font name="FreeMono" size="21.0" />
                     </font>
@@ -70,7 +70,7 @@
                         <Font name="Comfortaa Medium" size="20.0" />
                     </font>
                     <GridPane.margin>
-                        <Insets bottom="5.0" />
+                        <Insets bottom="2.0" />
                     </GridPane.margin>
                     <cursor>
                         <Cursor fx:constant="CLOSED_HAND" />
