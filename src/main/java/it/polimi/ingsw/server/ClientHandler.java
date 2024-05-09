@@ -61,6 +61,8 @@ public class ClientHandler implements Runnable {
             switch (request) {
                 case "CONNECTION":
                     new Thread(this::ping).start();
+                    sendObject("UPDATEGAMESTATUS");
+                    sendObject(server.getGameAlreadyStarted());
                     sendObject("UPDATELOBBY");
                     sendObject(lobby);
                     break;
@@ -92,7 +94,7 @@ public class ClientHandler implements Runnable {
                     break;
                 case "READYTOPLAY":
                     server.setGameAlreadyStarted(true);
-                    server.broadcast("STARTGAME", null);
+                    server.broadcast("STARTGAME", server.getGameAlreadyStarted());
                     break;
                 case "CLOSE":
                     disconnection = true;
