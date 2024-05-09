@@ -18,7 +18,7 @@
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane fx:id="GamescreenPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="700.0" minWidth="1000.0" prefHeight="841.0" prefWidth="1275.0" style="-fx-background-color: beige;" xmlns="http://javafx.com/javafx/21.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.polimi.ingsw.client.view.GUI.MainGameController">
+<AnchorPane fx:id="GamescreenPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="800.0" minWidth="1000.0" prefHeight="841.0" prefWidth="1275.0" style="-fx-background-color: beige;" xmlns="http://javafx.com/javafx/21.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.polimi.ingsw.client.view.GUI.MainGameController">
     <effect>
         <ColorAdjust />
     </effect>
@@ -26,19 +26,19 @@
         <GridPane layoutX="447.0" layoutY="255.0" prefHeight="841.0" prefWidth="1275.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
             <columnConstraints>
                 <ColumnConstraints hgrow="ALWAYS" maxWidth="1500.0" minWidth="10.0" prefWidth="862.0" />
-                <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" maxWidth="350.0" minWidth="0.0" prefWidth="171.0" />
-                <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" minWidth="10.0" />
+                <ColumnConstraints halignment="CENTER" hgrow="ALWAYS" maxWidth="300.0" minWidth="0.0" prefWidth="171.0" />
+                <ColumnConstraints halignment="CENTER" hgrow="ALWAYS" maxWidth="300.0" minWidth="10.0" />
             </columnConstraints>
             <rowConstraints>
                 <RowConstraints maxHeight="800.0" minHeight="10.0" prefHeight="658.0" vgrow="ALWAYS" />
-                <RowConstraints maxHeight="280.0" minHeight="183.0" prefHeight="183.0" valignment="CENTER" vgrow="ALWAYS" />
+                <RowConstraints maxHeight="200.0" minHeight="183.0" prefHeight="183.0" valignment="CENTER" vgrow="ALWAYS" />
             </rowConstraints>
             <children>
                 <AnchorPane prefHeight="680.0" prefWidth="842.0">
                     <children>
                         <AnchorPane layoutX="81.0" layoutY="181.0" prefHeight="25.0" prefWidth="842.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                             <children>
-                                <HBox prefHeight="30.0" prefWidth="933.0" spacing="10.0" AnchorPane.bottomAnchor="21.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                                <HBox prefHeight="30.0" prefWidth="933.0" spacing="5.0" AnchorPane.bottomAnchor="21.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                                     <children>
                                         <Button fx:id="aboutGameButton" mnemonicParsing="false" style="-fx-background-color: black;" text="About game" textFill="#cfc395">
                                             <font>
@@ -68,20 +68,27 @@
                                                 <Font name="Carlito Bold Italic" size="18.0" />
                                             </font>
                                             <HBox.margin>
-                                                <Insets left="120.0" top="10.0" />
+                                                <Insets left="120.0" top="5.0" />
                                             </HBox.margin></Label>
                                     </children>
                                 </HBox>
                             </children>
                         </AnchorPane>
-                        <ScrollPane layoutX="343.0" layoutY="229.0" prefHeight="200.0" prefWidth="200.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="40.0">
+                        <ScrollPane layoutX="343.0" layoutY="229.0" pannable="true" prefHeight="200.0" prefWidth="200.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="35.0">
                             <content>
-                                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="801.0" prefWidth="1309.0" />
+                                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="2000.0" prefWidth="2000.0" style="-fx-background-color: oldlace;">
+                           <children>
+                              <ImageView fx:id="terrainCard" fitHeight="155.0" fitWidth="135.0" layoutX="381.0" layoutY="271.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../images/cards/terrain/t4.png" />
+                                 </image>
+                              </ImageView>
+                           </children></AnchorPane>
                             </content>
                         </ScrollPane>
                     </children>
                 </AnchorPane>
-                <AnchorPane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: burlywood;" GridPane.rowIndex="1">
+                <AnchorPane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: khaki;" GridPane.rowIndex="1">
                     <children>
                         <GridPane prefHeight="175.0" prefWidth="842.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                             <columnConstraints>
@@ -771,7 +778,7 @@
                         <VBox alignment="CENTER" prefHeight="200.0" prefWidth="239.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
                     </children>
                 </AnchorPane>
-                <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="10.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="10.0" style="-fx-background-color: darkhaki;" GridPane.columnIndex="1" GridPane.rowIndex="1">
                     <children>
                         <ImageView fx:id="randomSecretObjectiveCard1" fitHeight="70.0" fitWidth="101.0" pickOnBounds="true" preserveRatio="true">
                             <image>
