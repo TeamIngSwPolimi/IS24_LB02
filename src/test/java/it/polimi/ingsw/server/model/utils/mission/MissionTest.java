@@ -1,6 +1,7 @@
 package it.polimi.ingsw.server.model.utils.mission;
 
 
+import it.polimi.ingsw.server.model.CodexNaturalis;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import it.polimi.ingsw.server.model.utils.Board;
@@ -99,5 +100,12 @@ class MissionTest {
         Mission mission = new Mission();
         mission.requirements = new int[]{2, 3, 1, 0}; // Sample requirements
         assertEquals(6, mission.getRequirementsNumber());
+    }
+    @Test
+    void getPoints() {
+        Mission mission = new Mission();
+        mission.points = 5;
+        int points = mission.getPoints(new CodexNaturalis());
+        assertEquals(5, points);
     }
 }

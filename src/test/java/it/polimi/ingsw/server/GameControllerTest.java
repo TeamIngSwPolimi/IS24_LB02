@@ -18,6 +18,7 @@ public class GameControllerTest {
 
     private GameController gameController;
     private GameCard card;
+    private GameCard card1;
     private ArrayList<User> players;
     private User player1;
     private User player2;
@@ -32,6 +33,7 @@ public class GameControllerTest {
         players.add(player2);
         board = new Board();
         card = board.getGoldDeck().getFirst();
+        card1=board.getResourceDeck().getFirst();
         Lobby lobby = new Lobby(players, player1, 2);
         gameController = new GameController(lobby);
 
@@ -44,14 +46,26 @@ public class GameControllerTest {
     }
 
     @Test
-    void drawCard() {
+    void drawCardFromDeck() {
         gameController.newGame();
         gameController.getCurrentPlayer().getCodex().setTerrain(gameController.getGame().getBoard().getTerrainDeck().getFirst());
         gameController.placeCard(gameController.getCurrentPlayer().getHand().getFirst(), "#1|1");
-        gameController.drawCard(card, board.getResourceDeck());
-        assertEquals(3, gameController.getCurrentPlayer().getHand().size());
+        User user = gameController.getCurrentPlayer();
+        gameController.drawCard(card, board.getGoldDeck());
+        assertEquals(3, user.getHand().size());
+        assertTrue(user.getHand().contains(card));
     }
-
+    @Test
+    void drawCardFromTerrain() {
+        gameController.newGame();
+        gameController.getCurrentPlayer().getCodex().setTerrain(gameController.getGame().getBoard().getTerrainDeck().getFirst());
+        gameController.placeCard(gameController.getCurrentPlayer().getHand().getFirst(), "#1|1");
+        card1.setFlip(true);
+        User user = gameController.getCurrentPlayer();
+        gameController.drawCard(card1, board.getResourceDeck());
+        assertEquals(3, user.getHand().size());
+        assertTrue(user.getHand().contains(card1));
+    }
 
     @Test
     void loadGame() {
@@ -119,5 +133,7 @@ public class GameControllerTest {
         gameController.newGame();
         gameController.handleFlippedCardDraw(card,board.getGoldDeck(),gameController.getCurrentPlayer(),board);
         assertTrue(gameController.getCurrentPlayer().getHand().contains(card));
+        gameController.handleFlippedCardDraw(card1,board.getResourceDeck(),gameController.getCurrentPlayer(),board);
+        assertTrue(gameController.getCurrentPlayer().getHand().contains(card1));
     }
 }
