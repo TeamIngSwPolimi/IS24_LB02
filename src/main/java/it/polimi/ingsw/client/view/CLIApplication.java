@@ -13,6 +13,8 @@ import it.polimi.ingsw.server.model.utils.mission.ObjectMission;
 import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.NoSuchElementException;
+import java.util.stream.IntStream;
 
 @SuppressWarnings("ALL")
 public class CLIApplication implements View {
@@ -123,8 +125,52 @@ public class CLIApplication implements View {
         return content.toArray(new String[0]);
     }
 
-    // Order Cards by position (From Top to Bottom and from Left to Right)
-    public @NotNull ArrayList<GameCard> sortCardsField(ArrayList<GameCard> unorderedField) {
+    public @NotNull ArrayList<StringBuilder> drawCodexNaturalis(@NotNull CodexNaturalis codex) { // Draw CodexNaturalis
+        ArrayList<GameCard> orderedField = sortCardsField(codex.getField());
+        ArrayList<StringBuilder> printingField = new ArrayList<>(7);
+        ArrayList<Integer> indexEvenY = new ArrayList<>();
+        int currentY;
+        boolean maxYFound = false;
+        int maxX = 0;
+        int maxY = orderedField.getLast().getY();
+        int minX = 0;
+        StringBuilder printingRow = new StringBuilder();
+        Boolean lastBottomNeeded = orderedField.getLast().getY() % 2 != 0;
+        Boolean firstTopNeeded = false;
+        int previousEvenY = orderedField.getFirst().getY();
+        if (previousEvenY % 2 != 0) firstTopNeeded = true;
+        else indexEvenY.add(0);
+        for (int i = 0; i < orderedField.size(); i++) {
+            GameCard card = orderedField.get(i);
+            currentY = card.getY();
+            if (card.getX() > maxX) maxX = card.getX();
+            if (card.getX() < minX) minX = card.getX();
+            if (currentY % 2 == 0 && currentY != previousEvenY) {
+                indexEvenY.add(i);
+                previousEvenY = currentY;
+            }
+            if (!maxYFound && card.getY() == maxY) {
+                maxY = i;
+                maxYFound = true;
+            }
+        }
+        if (firstTopNeeded) // FIRST TOP
+            firstTopDraw(codex, orderedField, printingField, printingRow, minX, maxX, orderedField.getFirst().getY());
+        for (int fieldIndex = 0; fieldIndex < indexEvenY.size(); fieldIndex++) {
+            int indexCurrentEvenY = indexEvenY.get(fieldIndex);
+            currentY = orderedField.get(indexCurrentEvenY).getY();
+            drawCodexCardsTopEvenAndBottomOdd(codex, orderedField, printingField, printingRow, minX, maxX, currentY, indexCurrentEvenY); // TOP EVEN + BOTTOM ODD
+            drawCodexCardsMiddle(codex, orderedField, printingField, printingRow, minX, maxX, currentY, indexCurrentEvenY); // MIDDLE EVEN
+            drawCodexCardsBottomEvenAndTopOdd(codex, orderedField, printingField, printingRow, minX, maxX, currentY, indexCurrentEvenY);  // BOTTOM EVEN + TOP ODD
+            if (fieldIndex == indexEvenY.size() - 1) break;
+            drawCodexCardsMiddle(codex, orderedField, printingField, printingRow, minX, maxX, currentY - 1, indexCurrentOddY(orderedField, indexCurrentEvenY));  // MIDDLE ODD
+        }
+        if (lastBottomNeeded) // LAST BOTTOM
+            lastBottomDraw(codex, orderedField, printingField, printingRow, minX, maxX, orderedField.getLast().getY(), maxY);
+        return printingField;
+    }
+
+    public @NotNull ArrayList<GameCard> sortCardsField(ArrayList<GameCard> unorderedField) {  // Order Cards by position (From Top to Bottom and from Left to Right)
         ArrayList<GameCard> orderedField = new ArrayList<>(unorderedField);
         orderedField.sort((card1, card2) -> {
             int compareY = Integer.compare(card2.getY(), card1.getY());
@@ -135,50 +181,11 @@ public class CLIApplication implements View {
         return orderedField;
     }
 
-    // Draw CodexNaturalis
-    public @NotNull ArrayList<StringBuilder> drawCodexNaturalis(@NotNull CodexNaturalis codex) {
-        ArrayList<GameCard> orderedField = sortCardsField(codex.getField());
-        ArrayList<StringBuilder> printingField = new ArrayList<>(7);
-        ArrayList<Integer> indexY = new ArrayList<>();
-        int currentY;
-        boolean maxYFound = false;
-        int maxX = 0;
-        int maxY = orderedField.getLast().getY();
-        int minX = 0;
-        StringBuilder printingRow = new StringBuilder();
-        Boolean lastBottomNeeded = orderedField.getLast().getY() % 2 != 0;
-        Boolean firstTopNeeded = false;
-        int previousY = orderedField.getFirst().getY();
-        if (previousY % 2 != 0) firstTopNeeded = true;
-        else indexY.add(0);
-        for (int i = 0; i < orderedField.size(); i++) {
-            GameCard card = orderedField.get(i);
-            currentY = card.getY();
-            if (card.getX() > maxX) maxX = card.getX();
-            if (card.getX() < minX) minX = card.getX();
-            if (currentY % 2 == 0 && currentY != previousY) {
-                indexY.add(i);
-                previousY = currentY;
-            }
-            if (!maxYFound && card.getY() == maxY) {
-                maxY = i;
-                maxYFound = true;
-            }
-        }
-        if (firstTopNeeded) // FIRST TOP
-            firstTopDraw(codex, orderedField, printingField, printingRow, minX, maxX, orderedField.getFirst().getY());
-        for (int fieldIndex = 0; fieldIndex < indexY.size(); fieldIndex++) {
-            int indexCurrentY = indexY.get(fieldIndex);
-            currentY = orderedField.get(indexCurrentY).getY();
-            drawCodexCardsTopAndBR(codex, orderedField, printingField, printingRow, minX, maxX, currentY, indexCurrentY); // TOP + BR
-            drawCodexCardsMiddle(codex, orderedField, printingField, printingRow, minX, maxX, currentY, indexCurrentY); // MIDDLE LEFT
-            drawCodexCardsBottomAndTR(codex, orderedField, printingField, printingRow, minX, maxX, currentY, indexCurrentY);  // BOTTOM + TR
-            if (fieldIndex == indexY.size() - 1) break;
-            drawCodexCardsMiddle(codex, orderedField, printingField, printingRow, minX, maxX, currentY - 1, indexCurrentY + 1);  // MIDDLE RIGHT
-        }
-        if (lastBottomNeeded) // LAST BOTTOM
-            lastBottomDraw(codex, orderedField, printingField, printingRow, minX, maxX, orderedField.getLast().getY(), maxY);
-        return printingField;
+    private int indexCurrentOddY(@NotNull ArrayList<GameCard> orderedField, int indexCurrentEvenY) {
+        return IntStream.range(indexCurrentEvenY + 1, orderedField.size())
+                .filter(i -> orderedField.get(i).getY() % 2 != 0)
+                .findFirst()
+                .orElseThrow(() -> new NoSuchElementException("No odd Y value found after index " + indexCurrentEvenY));
     }
 
 
@@ -191,13 +198,50 @@ public class CLIApplication implements View {
         }
     }
 
-    private void drawCodexCardsTopAndBR(@NotNull CodexNaturalis codex, ArrayList<GameCard> orderedField, ArrayList<StringBuilder> printingField, StringBuilder printingRow, int minX, int maxX, int currentY, int indexCurrentY) {
+    private boolean checkPattern(@NotNull StringBuilder printingRow) {
+        int endIndex = printingRow.length() - 1; // Check if the string has at least 22 trailing space characters
+        int trailingSpaces = 0;
+        for (int i = endIndex; i >= 0; i--)
+            if (printingRow.charAt(i) == ' ')
+                trailingSpaces++;
+            else
+                break; // Stop counting if a non-space character is encountered
+        if (trailingSpaces < 22)
+            return false; // If less than 22 trailing spaces, pattern cannot be found
+        for (int i = endIndex; i >= 0; i--) { // Iterate through each character until the specified characters are found
+            char currentChar = printingRow.charAt(i);
+            if (currentChar == '║' || currentChar == '╗' || currentChar == '╢' || currentChar == '╝')
+                return true;
+        }
+        return false; // If specified characters are not found, return false
+    }
+
+    public void processPrintingRow(@NotNull StringBuilder printingRow, boolean[] isTrimmed) {
+        if (printingRow.length() >= 17 && printingRow.substring(printingRow.length() - 17).trim().isEmpty()) {
+            if (!isTrimmed[0]) {
+                printingRow.append("     ");
+                isTrimmed[0] = true;
+            }
+            if (checkPattern(printingRow)) {
+                printingRow.setLength(printingRow.length() - 5);
+                isTrimmed[0] = false;
+            }
+            printingRow.setLength(printingRow.length() - 5);
+        }
+        printingRow.append(nullNoCard);
+    }
+
+    private void drawCodexCardsTopEvenAndBottomOdd(@NotNull CodexNaturalis codex, ArrayList<GameCard> orderedField, ArrayList<StringBuilder> printingField, StringBuilder printingRow, int minX, int maxX, int currentY, int indexCurrentY) {
         for (int printIndex = 0; printIndex < 3; printIndex++) {
-            Boolean isTrimmed = false;
+            GameCard card = null;
+            Boolean isCardIndexSmallEnough = true;
+            boolean[] isTrimmed = {false};
             printingRow = new StringBuilder();
             for (int currentX = minX, cardIndex = indexCurrentY; currentX <= maxX; currentX++) {
-                if (cardIndex < orderedField.size() && orderedField.get(cardIndex).getX() == currentX && orderedField.get(cardIndex).getY() == currentY) {
-                    toString(orderedField, orderedField.get(cardIndex).getTLCorner(), orderedField.get(cardIndex).getTRCorner(), printingRow, printIndex, currentX, minX, maxX, cardIndex, cornerNullTL, cornerNotNullTL, cornerNullTR, cornerNotNullTR);
+                if (cardIndex >= orderedField.size()) isCardIndexSmallEnough = false;
+                else card = orderedField.get(cardIndex);
+                if (isCardIndexSmallEnough && card.getX() == currentX && card.getY() == currentY) {
+                    codexHelperEvenCard(orderedField, card.getTLCorner(), card.getTRCorner(), printingRow, printIndex, currentX, minX, maxX, cardIndex, cornerNullTL, cornerNotNullTL, cornerNullTR, cornerNotNullTR);
                     cardIndex++;
                 } else {
                     GameCard cardAbove = codex.searchCardWithPosition("#" + currentX + "|" + (currentY + 1));
@@ -212,34 +256,30 @@ public class CLIApplication implements View {
 
     private void drawCodexCardsMiddle(CodexNaturalis codex, ArrayList<GameCard> orderedField, ArrayList<StringBuilder> printingField, StringBuilder printingRow, int minX, int maxX, int currentY, int indexCurrentY) {
         printingRow = new StringBuilder();
-        Boolean isTrimmed = false;
+        boolean[] isTrimmed = {false};
         for (int currentX = minX, cardIndex = indexCurrentY; currentX <= maxX; currentX++) {
             if (cardIndex < orderedField.size() && orderedField.get(cardIndex).getX() == currentX && orderedField.get(cardIndex).getY() == currentY) {
                 adjustPrintingRow(printingRow, currentX, minX, 8, "        ");
                 String sb = middleHelper(orderedField, cardIndex);
                 printingRow.append(sb);
                 cardIndex++;
-            } else {
-                if (printingRow.length() >= 17 && printingRow.substring(printingRow.length() - 17).trim().isEmpty()) {
-                    if (!isTrimmed) {
-                        printingRow.append("     ");
-                        isTrimmed = true;
-                    }
-                    printingRow.setLength(printingRow.length() - 5);
-                }
-                printingRow.append(nullNoCard);
-            }
+            } else
+                processPrintingRow(printingRow, isTrimmed);
         }
         printingField.add(printingRow);
     }
 
-    private void drawCodexCardsBottomAndTR(CodexNaturalis codex, ArrayList<GameCard> orderedField, ArrayList<StringBuilder> printingField, StringBuilder printingRow, int minX, int maxX, int currentY, int indexCurrentY) {
+    private void drawCodexCardsBottomEvenAndTopOdd(CodexNaturalis codex, ArrayList<GameCard> orderedField, ArrayList<StringBuilder> printingField, StringBuilder printingRow, int minX, int maxX, int currentY, int indexCurrentY) {
         for (int printIndex = 0; printIndex < 3; printIndex++) {
-            Boolean isTrimmed = false;
+            GameCard card = null;
+            Boolean isCardIndexSmallEnough = true;
+            boolean[] isTrimmed = {false};
             printingRow = new StringBuilder();
             for (int currentX = minX, cardIndex = indexCurrentY; currentX <= maxX; currentX++) {
-                if (cardIndex < orderedField.size() && orderedField.get(cardIndex).getX() == currentX && orderedField.get(cardIndex).getY() == currentY) {
-                    toString(orderedField, orderedField.get(cardIndex).getBLCorner(), orderedField.get(cardIndex).getBRCorner(), printingRow, printIndex, currentX, minX, maxX, cardIndex, cornerNullBL, cornerNotNullBL, cornerNullBR, cornerNotNullBR);
+                if (cardIndex >= orderedField.size()) isCardIndexSmallEnough = false;
+                else card = orderedField.get(cardIndex);
+                if (isCardIndexSmallEnough && card.getX() == currentX && card.getY() == currentY) {
+                    codexHelperEvenCard(orderedField, orderedField.get(cardIndex).getBLCorner(), orderedField.get(cardIndex).getBRCorner(), printingRow, printIndex, currentX, minX, maxX, cardIndex, cornerNullBL, cornerNotNullBL, cornerNullBR, cornerNotNullBR);
                     cardIndex++;
                 } else {
                     GameCard cardUnder = codex.searchCardWithPosition("#" + currentX + "|" + (currentY - 1));
@@ -295,54 +335,27 @@ public class CLIApplication implements View {
 
 
     private void firstTopDraw(@NotNull CodexNaturalis codex, ArrayList<GameCard> orderedField, ArrayList<StringBuilder> printingField, StringBuilder printingRow, int minX, int maxX, int y) {
-        drawCodexCardsTopAndBR(codex, orderedField, printingField, printingRow, minX, maxX, y, 0);
+        drawCodexCardsTopEvenAndBottomOdd(codex, orderedField, printingField, printingRow, minX, maxX, y, 0);
         drawCodexCardsMiddle(codex, orderedField, printingField, printingRow, minX, maxX, y, 0);
     }
 
     private void lastBottomDraw(@NotNull CodexNaturalis codex, ArrayList<GameCard> orderedField, ArrayList<StringBuilder> printingField, StringBuilder printingRow, int minX, int maxX, int y, int indexY) {
         drawCodexCardsMiddle(codex, orderedField, printingField, printingRow, minX, maxX, y, indexY);
-        drawCodexCardsBottomAndTR(codex, orderedField, printingField, printingRow, minX, maxX, y, indexY);
-    }
-
-    private void cornerNullTopRightAndInterectionBottomRightHelper(@NotNull ArrayList<GameCard> orderedField, StringBuilder printingRow, int printIndex, int cardIndex, String[] appendString) {
-        if (printIndex == 1)
-            switch (orderedField.get(cardIndex).getMissionId().charAt(0)) {
-                case 's':
-                    if (orderedField.get(cardIndex).getId().charAt(0) == 't')
-                        terrainHelper(orderedField, printingRow, printIndex, cardIndex, appendString);
-                    else
-                        printingRow.append(appendString[printIndex]
-                                .replace("S", orderedField.get(cardIndex).getMission().getPoints() == 0 ? " " : String.valueOf(orderedField.get(cardIndex).getMission().getPoints())));
-                    break;
-                case 'o':
-                    printingRow.setLength(printingRow.length() - 1);
-                    printingRow.append(appendString[printIndex]
-                            .replace("S ", orderedField.get(cardIndex).getMission().getPoints() + "x" + ((ObjectMission) orderedField.get(cardIndex).getMission()).getSimpleSeed()));
-                    break;
-                case 'p':
-                    printingRow.setLength(printingRow.length() - 1);
-                    printingRow.append(appendString[printIndex]
-                            .replace("S ", orderedField.get(cardIndex).getMission().getPoints() + "x©"));
-                    break;
-                default:
-                    System.err.println("Invalid mission Id!");
-                    break;
-            }
-        else printingRow.append(appendString[printIndex]);
+        drawCodexCardsBottomEvenAndTopOdd(codex, orderedField, printingField, printingRow, minX, maxX, y, indexY);
     }
 
     @NotNull
-    private static String middleHelper(@NotNull ArrayList<GameCard> orderedField, int cardIndex) {
+    private String middleHelper(@NotNull ArrayList<GameCard> orderedField, int cardIndex) {
         String middleString;
         if (orderedField.get(cardIndex).getId().length() == 2)
             middleString = "║ " + (orderedField.get(cardIndex).getX() < 0 ? "x:" : "x: ") + orderedField.get(cardIndex).getX() + " ⌠" + orderedField.get(cardIndex).getId().charAt(0) + "⌡ y:" + (orderedField.get(cardIndex).getY() < 0 ? "" : " ") + orderedField.get(cardIndex).getY() + " ║";
         else
             middleString = "║ " + (orderedField.get(cardIndex).getX() < 0 ? "x:" : "x: ") + orderedField.get(cardIndex).getX() + " " + orderedField.get(cardIndex).getId().charAt(0) + "¦" + orderedField.get(cardIndex).getId().charAt(1) + (orderedField.get(cardIndex).getY() < 0 ? " y:" : " y: ") + orderedField.get(cardIndex).getY() + " ║";
         return middleString;
-    } 
+    }
+
 
     public void codexHelperEvenCard(@NotNull ArrayList<? extends Card> orderedField, @NotNull String cornerLeft, String cornerRight, @NotNull StringBuilder printingRow, int printIndex, int currentX, int minX, int maxX, int cardIndex, String[] cornerNullLeft, String[] cornerNotNullLeft, String[] cornerNullRight, String[] cornerNotNullRight) {
-
         adjustPrintingRow(printingRow, currentX, minX, 17, "                 ");
         if (cornerLeft.equals("N"))// LEFT CORNER
             printingRow.append(cornerNullLeft[printIndex]);
@@ -366,16 +379,6 @@ public class CLIApplication implements View {
         rightHelper(cardRight, cornerNullRight, cornerNotNullRight, intersectionLeft2, intersectionRight2, orderedField, printingRow, cornerRight, printIndex, cardAboveIndex);
     }
 
-    private void terrainHelper(@NotNull ArrayList<? extends Card> orderedField, @NotNull StringBuilder printingRow, int printIndex, int cardIndex, String[] corner) {
-        String terrainString = ((TerrainCard) orderedField.get(cardIndex)).getTerrainToString();
-        if (terrainString.length() == 1)
-            printingRow.append(String.valueOf(corner[printIndex]).replace("S", terrainString));
-        else if (terrainString.length() == 2 || terrainString.length() == 3) {
-            printingRow.setLength(printingRow.length() - 1);
-            printingRow.append(String.valueOf(corner[printIndex]).replace("S ", terrainString));
-        }
-    }
-
     public void replacerHelper(@NotNull ArrayList<? extends Card> orderedField, String replacingString, StringBuilder printingRow, int printIndex, int cardIndex, String @NotNull [] cornerRight) {
         if (printIndex == 1)
             if (cornerRight[printIndex].charAt(0) == 'S')
@@ -395,182 +398,42 @@ public class CLIApplication implements View {
             case 'p':
                 resourceReplacer(1, printingRow, cornerRightSelected, "S ", missionPoints + "x©", replacingString);
                 break;
-            default:
-                if (((GameCard) orderedField.get(cardIndex)).getTLCorner().length() == 1) {
-                    if (printIndex == 1) {
-                        printingRow.append(cornerNotNullLeft[printIndex].replace("R", cornerLeft));
-                        break;
-                    }
-                    printingRow.append(cornerNotNullLeft[printIndex]);
-                }
-                break;
-        }
-        // RIGHT CORNER
-        switch (cornerRight) {
-            case "N":
-                if (printIndex == 1) {
-                    if (cornerNullRightTopRight[printIndex].charAt(0) == 'S') {
-                        switch (orderedField.get(cardIndex).getMissionId().charAt(0)) {
-                            case 's':
-                                if (orderedField.get(cardIndex).getId().charAt(0) == 't')
-                                    terrainHelper(orderedField, printingRow, printIndex, cardIndex, cornerNullRightTopRight);
-                                else
-                                    printingRow.append(cornerNullRightTopRight[printIndex]
-                                            .replace("S", orderedField.get(cardIndex).getMission().getPoints() == 0 ? " " : String.valueOf(orderedField.get(cardIndex).getMission().getPoints())));
-                                break;
-                            case 'o':
-                                printingRow.setLength(printingRow.length() - 1);
-                                printingRow.append(cornerNullRightTopRight[printIndex]
-                                        .replace("S ", orderedField.get(cardIndex).getMission().getPoints() + "x" + ((ObjectMission) orderedField.get(cardIndex).getMission()).getSimpleSeed()));
-                                break;
-                            case 'p':
-                                printingRow.setLength(printingRow.length() - 1);
-                                printingRow.append(cornerNullRightTopRight[printIndex]
-                                        .replace("S ", orderedField.get(cardIndex).getMission().getPoints() + "x©"));
-                                break;
-                            default:
-                                System.err.println("Invalid mission Id!");
-                                break;
-                        }
-                    } else {
-                        cornerNullRightAndTopRightAndCornerBottomRightHelper(orderedField, printingRow, printIndex, cardIndex, cornerNullRightTopRight);
-                    }
-                    break;
-                }
-                printingRow.append(cornerNullRightTopRight[printIndex]);
-                break;
-            default:
-                replacerMissionPoints(orderedField, cornerRight, printingRow, printIndex, cardIndex, cornerNotNullRight);
+            default: // 's'
+                if (orderedField.get(cardIndex).getId().charAt(0) == 't') {
+                    String terrainString = ((TerrainCard) orderedField.get(cardIndex)).getTerrainToString();
+                    if (terrainString.length() == 1)
+                        resourceReplacer(printingRow, cornerRightSelected, "S", terrainString, replacingString);
+                    else
+                        resourceReplacer(1, printingRow, cornerRightSelected, "S ", terrainString, replacingString);
+                } else
+                    resourceReplacer(printingRow, cornerRightSelected, "S", missionPoints == 0 ? " " : String.valueOf(missionPoints), replacingString);
                 break;
         }
     }
 
-    private void cornerNullRightAndTopRightAndCornerBottomRightHelper(@NotNull ArrayList<? extends Card> orderedField, @NotNull StringBuilder printingRow, int printIndex, int cardIndex, String[] cornerNullROrTROrBR) {
-        if (printIndex == 1)
-            switch (orderedField.get(cardIndex).getMission().getRequirementsNumber()) {
-                case 0:
-                    printingRow.append(cornerNullROrTROrBR[printIndex]
-                            .replace("G", " "));
-                    break;
-                case 3:
-                    printingRow.setLength(printingRow.length() - 1);
-                    printingRow.append(cornerNullROrTROrBR[printIndex]
-                            .replace("G ", orderedField.get(cardIndex).getMission().getRequirementsToString()));
-                    break;
-                default: // 4 and 5
-                    printingRow.setLength(printingRow.length() - 2);
-                    printingRow.append(cornerNullROrTROrBR[printIndex]
-                            .replace("G  ", orderedField.get(cardIndex).getMission().getRequirementsToString()));
-                    break;
-            }
-        else printingRow.append(cornerNullROrTROrBR[printIndex]);
-    }
-
-    private void terrainHelper(@NotNull ArrayList<? extends Card> orderedField, @NotNull StringBuilder printingRow, int printIndex, int cardIndex, String[] cornerNullROrTROrBR) {
-        String terrainString = ((TerrainCard) orderedField.get(cardIndex)).getTerrainToString();
-        if (terrainString.length() == 1)
-            printingRow.append(String.valueOf(cornerNullROrTROrBR[printIndex]).replace("S", terrainString));
-        else if (terrainString.length() == 2 || terrainString.length() == 3) {
-            printingRow.setLength(printingRow.length() - 1);
-            printingRow.append(String.valueOf(cornerNullROrTROrBR[printIndex]).replace("S ", terrainString));
-        }
-    }
-
-    public void toStringObjective(@NotNull ArrayList<Card> cards, @NotNull StringBuilder printingRow, int printIndex, int cardIndex) {
-        switch (printIndex) {
+    private void missionHelper(@NotNull ArrayList<? extends Card> orderedField, @NotNull StringBuilder printingRow, int printIndex, int cardIndex, String @NotNull [] cornerRight, String replacingString) {
+        String cornerRightSelected = cornerRight[printIndex];
+        String missionString = orderedField.get(cardIndex).getMission().getRequirementsToString();
+        switch (missionString.length()) {
             case 1:
-                printingRow.append(objectiveCard[printIndex].replace("P", String.valueOf(cards.get(cardIndex).getMission().getPoints())));
+                resourceReplacer(printingRow, cornerRightSelected, "G", missionString, replacingString);
                 break;
             case 3:
-                //             "║      T      ║",
-                if (cards.get(cardIndex).getMissionId().charAt(0) == 'h') {
-                    if (((HardPositionMission) cards.get(cardIndex).getMission()).getXFirstRequirementPosition() == -1) {
-                        printingRow.setLength(printingRow.length() - 1);
-                        printingRow.append(objectiveCard[printIndex].replace("T", ((HardPositionMission) cards.get(cardIndex).getMission()).getFirstRequirementType() + "  "));
-                    } else // 1 and 0
-                        printingRow.append(objectiveCard[printIndex].replace('T', ((HardPositionMission) cards.get(cardIndex).getMission()).getFirstRequirementType()));
-                } else
-                    printingRow.append(objectiveCard[printIndex].replace("T", " "));
+                resourceReplacer(1, printingRow, cornerRightSelected, "G ", missionString, replacingString);
                 break;
-            case 4:
-                //             "║      M      ║",
-                if (cards.get(cardIndex).getMissionId().charAt(0) == 'h')
-                    printingRow.append(objectiveCard[printIndex].replace('M', ((HardPositionMission) cards.get(cardIndex).getMission()).getMiddle()));
-                else {
-                    printingRow.setLength(printingRow.length() - 1);
-                    printingRow.append(objectiveCard[printIndex].replace("M", cards.get(cardIndex).getMission().toString()));
-
-                }
-                break;
-            case 5:
-                //             "║      B      ║",
-                if (cards.get(cardIndex).getMissionId().charAt(0) == 'h') {
-                    if (((HardPositionMission) cards.get(cardIndex).getMission()).getXSecondRequirementPosition() == -1) {
-                        printingRow.setLength(printingRow.length() - 1);
-                        printingRow.append(objectiveCard[printIndex].replace("B", ((HardPositionMission) cards.get(cardIndex).getMission()).getSecondRequirementType() + "  "));
-                    } else // 1 and 0
-                        printingRow.append(objectiveCard[printIndex].replace('B', ((HardPositionMission) cards.get(cardIndex).getMission()).getSecondRequirementType()));
-                } else
-                    printingRow.append(objectiveCard[printIndex].replace("B", " "));
-                break;
-            default: // 0 and 2
-                printingRow.append(objectiveCard[printIndex]);
+            default: // 4 and 5
+                resourceReplacer(2, printingRow, cornerRightSelected, "G  ", missionString, replacingString);
                 break;
         }
     }
 
-    public void replacerMissionPoints(@NotNull ArrayList<? extends Card> orderedField, String replacingString, StringBuilder printingRow, int printIndex, int cardIndex, String[] cornerNotNullRight) {
-        if (printIndex == 1) {
-            replacerHelper(orderedField, replacingString, printingRow, printIndex, cardIndex, cornerNotNullRight);
-            return;
-        }
-        printingRow.append(cornerNotNullRight[printIndex]);
-    }
-
-    public void replacerHelper(@NotNull ArrayList<? extends Card> orderedField, String replacingString, StringBuilder printingRow, int printIndex, int cardIndex, String @NotNull [] cornerRight) {
-        if (cornerRight[printIndex].charAt(0) == 'S')
-            switch (orderedField.get(cardIndex).getMissionId().charAt(0)) {
-                case 's':
-                    if (orderedField.get(cardIndex).getId().charAt(0) == 't') {
-                        String terrainString = ((TerrainCard) orderedField.get(cardIndex)).getTerrainToString();
-                        if (terrainString.length() == 1)
-                            replacer(printingRow, cornerRight[printIndex], "S", terrainString, replacingString);
-                        else
-                            replacerLength(1, printingRow, cornerRight[printIndex], "S ", terrainString, replacingString);
-                    } else
-                        replacer(printingRow, cornerRight[printIndex], "S", orderedField.get(cardIndex).getMission().getPoints() == 0 ? " " : String.valueOf(orderedField.get(cardIndex).getMission().getPoints()), replacingString);
-                    break;
-                case 'o':
-                    replacerLength(1, printingRow, cornerRight[printIndex], "S ", orderedField.get(cardIndex).getMission().getPoints() + "x" + ((ObjectMission) orderedField.get(cardIndex).getMission()).getSimpleSeed(), replacingString);
-                    break;
-                case 'p':
-                    replacerLength(1, printingRow, cornerRight[printIndex], "S ", orderedField.get(cardIndex).getMission().getPoints() + "x©", replacingString);
-                    break;
-                default: // CHECK
-                    System.err.println("Invalid mission Id!");
-                    break;
-            }
-        else
-            switch (orderedField.get(cardIndex).getMission().getRequirementsNumber()) {
-                case 0:
-                    replacer(printingRow, cornerRight[printIndex], "G", " ", replacingString);
-                    break;
-                case 3:
-                    replacerLength(1, printingRow, cornerRight[printIndex], "G ", orderedField.get(cardIndex).getMission().getRequirementsToString(), replacingString);
-                    break;
-                default: // 4 and 5
-                    replacerLength(2, printingRow, cornerRight[printIndex], "G  ", orderedField.get(cardIndex).getMission().getRequirementsToString(), replacingString);
-                    break;
-            }
-    }
-
-    public void replacer(@NotNull StringBuilder printingRow, @NotNull String appendingString, String replacingString1, String replacementString1, String replacementString2) {
+    public void resourceReplacer(@NotNull StringBuilder printingRow, @NotNull String appendingString, String replacingString1, String replacementString1, String replacementString2) {
         printingRow.append(appendingString
                 .replace(replacingString1, replacementString1)
                 .replace("R", replacementString2));
     }
 
-    public void replacerLength(int length, @NotNull StringBuilder printingRow, @NotNull String appendingString, String replacingString1, String replacementString1, String replacementString2) {
+    public void resourceReplacer(int length, @NotNull StringBuilder printingRow, @NotNull String appendingString, String replacingString1, String replacementString1, String replacementString2) {
         printingRow.setLength(printingRow.length() - length);
         printingRow.append(appendingString
                 .replace(replacingString1, replacementString1)
@@ -578,6 +441,8 @@ public class CLIApplication implements View {
     }
 
 
+
+/*
     public @NotNull ArrayList<StringBuilder> drawDrawDecks(@NotNull ArrayList<GameCard> resourcesDeck, @NotNull ArrayList<GameCard> flippedResources, @NotNull ArrayList<GameCard> goldDeck, @NotNull ArrayList<GameCard> flippedGolds) {
         ArrayList<StringBuilder> drawDecks = new ArrayList<>(7);
         StringBuilder printingRow;
@@ -589,11 +454,17 @@ public class CLIApplication implements View {
             add(flippedGolds.getFirst());
             add(flippedGolds.getLast());
         }};
-        //Top
-        for (int printIndex = 0; printIndex < 3; printIndex++) {
-
+        for (int printIndex = 0; printIndex < 3; printIndex++) { //Top
             printingRow = new StringBuilder();
-            for (int cardIndex = 0; cardIndex < 3; cardIndex++) {
+            if (printIndex == 1) // LEFT CORNER
+                printingRow.append(cornerNotNullTL[printIndex].replace("R", " "));
+            else
+                printingRow.append(cornerNotNullTL[printIndex]);
+            if (printIndex == 1) // RIGHT CORNER
+                printingRow.append(cornerNotNullTR[printIndex].replace("R", " ").replace("S", " "));
+            else
+                printingRow.append(cornerNotNullTR[printIndex]);
+            for (int cardIndex = 1; cardIndex < 3; cardIndex++) {
                 // LEFT CORNER
                 switch (drawCardDecks.get(cardIndex).getTLCorner()) {
                     case "N":
@@ -632,7 +503,7 @@ public class CLIApplication implements View {
                                         break;
                                 }
                             } else {
-                                cornerNullRightAndTopRightAndCornerBottomRightHelper(drawCardDecks, printingRow, printIndex, cardIndex, cornerNullTR);
+                                missionHelper(drawCardDecks, printingRow, printIndex, cardIndex, cornerNullTR);
                             }
                             break;
                         }
@@ -643,8 +514,16 @@ public class CLIApplication implements View {
                         break;
                 }
             }
-            printingRow.append(nullNoCard);
-            for (int cardIndex = 3; cardIndex < 7; cardIndex++) {
+            printingRow.append("          ");
+            if (printIndex == 1) // LEFT CORNER
+                printingRow.append(cornerNotNullTL[printIndex].replace("R", " "));
+            else
+                printingRow.append(cornerNotNullTL[printIndex]);
+            if (printIndex == 1) // RIGHT CORNER
+                printingRow.append(cornerNotNullTR[printIndex].replace("R", " ").replace("S", " "));
+            else
+                printingRow.append(cornerNotNullTR[printIndex]);
+            for (int cardIndex = 4; cardIndex < 6; cardIndex++) {
                 // LEFT CORNER
                 switch (drawCardDecks.get(cardIndex).getTLCorner()) {
                     case "N":
@@ -683,7 +562,7 @@ public class CLIApplication implements View {
                                         break;
                                 }
                             } else {
-                                cornerNullRightAndTopRightAndCornerBottomRightHelper(drawCardDecks, printingRow, printIndex, cardIndex, cornerNullTR);
+                                missionHelper(drawCardDecks, printingRow, printIndex, cardIndex, cornerNullTR);
                             }
                             break;
                         }
@@ -696,21 +575,26 @@ public class CLIApplication implements View {
             }
             drawDecks.add(printingRow);
         }
-
-
-        // Middle
-        printingRow = new StringBuilder();
+        printingRow = new StringBuilder(); // Middle
         for (int cardIndex = 0; cardIndex < 3; cardIndex++)
-            drawDecks.add(new StringBuilder("║ x: ⌠" + drawCardDecks.get(cardIndex).getId().charAt(0) + "¦" + drawCardDecks.get(cardIndex).getId().charAt(1) + "⌡y:  ║"));
-        printingRow.append(nullNoCard);
-        for (int cardIndex = 3; cardIndex < 7; cardIndex++)
-            drawDecks.add(new StringBuilder("║ x:  " + drawCardDecks.get(cardIndex).getId().charAt(0) + "¦" + drawCardDecks.get(cardIndex).getId().charAt(1) + " y:  ║"));
+            printingRow.append("║  x:- " + drawCardDecks.get(cardIndex).getId().charAt(0) + "¦" + drawCardDecks.get(cardIndex).getId().charAt(1) + " y:-  ║");
+        printingRow.append("          ");
+        for (int cardIndex = 3; cardIndex < 6; cardIndex++)
+            printingRow.append("║  x:- " + drawCardDecks.get(cardIndex).getId().charAt(0) + "¦" + drawCardDecks.get(cardIndex).getId().charAt(1) + " y:-  ║");
         drawDecks.add(printingRow);
 
         // Bottom
         for (int printIndex = 0; printIndex < 3; printIndex++) {
             printingRow = new StringBuilder();
-            for (int cardIndex = 0; cardIndex < 3; cardIndex++) {
+            if (printIndex == 1) // LEFT CORNER
+                printingRow.append(cornerNotNullBL[printIndex].replace("R", " "));
+            else
+                printingRow.append(cornerNotNullBL[printIndex]);
+            if (printIndex == 1) // RIGHT CORNER
+                printingRow.append(cornerNotNullBR[printIndex].replace("R", " ").replace("G", " "));
+            else
+                printingRow.append(cornerNotNullBR[printIndex]);
+            for (int cardIndex = 1; cardIndex < 3; cardIndex++) {
                 // LEFT CORNER
                 switch (drawCardDecks.get(cardIndex).getTLCorner()) {
                     case "N":
@@ -749,7 +633,7 @@ public class CLIApplication implements View {
                                         break;
                                 }
                             } else {
-                                cornerNullRightAndTopRightAndCornerBottomRightHelper(drawCardDecks, printingRow, printIndex, cardIndex, cornerNullBR);
+                                missionHelper(drawCardDecks, printingRow, printIndex, cardIndex, cornerNullBR);
                             }
                             break;
                         }
@@ -759,40 +643,48 @@ public class CLIApplication implements View {
                         replacerMissionPoints(drawCardDecks, drawCardDecks.get(cardIndex).getTRCorner(), printingRow, printIndex, cardIndex, cornerNotNullBR);
                         break;
                 }
-                printingRow.append(nullNoCard);
             }
-            for (int cardIndex = 3; cardIndex < 7; cardIndex++) {
+            printingRow.append("          ");
+            if (printIndex == 1) // LEFT CORNER
+                printingRow.append(cornerNotNullBL[printIndex].replace("R", " "));
+            else
+                printingRow.append(cornerNotNullBL[printIndex]);
+            if (printIndex == 1) // RIGHT CORNER
+                printingRow.append(cornerNotNullBR[printIndex].replace("R", " ").replace("G", " "));
+            else
+                printingRow.append(cornerNotNullBR[printIndex]);
+            for (int cardIndex = 4; cardIndex < 6; cardIndex++) {
                 // LEFT CORNER
-                switch (drawCardDecks.get(cardIndex).getTLCorner()) {
+                switch (drawCardDecks.get(cardIndex).getBLCorner()) {
                     case "N":
-                        printingRow.append(cornerNullTL[printIndex]);
+                        printingRow.append(cornerNullBL[printIndex]);
                         break;
                     default:
                         if (printIndex == 1) {
-                            printingRow.append(cornerNotNullTL[printIndex].replace("R", drawCardDecks.get(cardIndex).getTLCorner()));
+                            printingRow.append(cornerNotNullBL[printIndex].replace("R", drawCardDecks.get(cardIndex).getBLCorner()));
                             break;
                         }
-                        printingRow.append(cornerNotNullTL[printIndex]);
+                        printingRow.append(cornerNotNullBL[printIndex]);
                         break;
                 }
                 // RIGHT CORNER
-                switch (drawCardDecks.get(cardIndex).getTRCorner()) {
+                switch (drawCardDecks.get(cardIndex).getBRCorner()) {
                     case "N":
                         if (printIndex == 1) {
-                            if (cornerNullTR[printIndex].charAt(0) == 'S') {
+                            if (cornerNullBR[printIndex].charAt(0) == 'S') {
                                 switch (drawCardDecks.get(cardIndex).getMissionId().charAt(0)) {
                                     case 's':
-                                        printingRow.append(cornerNullTR[printIndex]
+                                        printingRow.append(cornerNullBR[printIndex]
                                                 .replace("S", drawCardDecks.get(cardIndex).getMission().getPoints() == 0 ? " " : String.valueOf(drawCardDecks.get(cardIndex).getMission().getPoints())));
                                         break;
                                     case 'o':
                                         printingRow.setLength(printingRow.length() - 1);
-                                        printingRow.append(cornerNullTR[printIndex]
+                                        printingRow.append(cornerNullBR[printIndex]
                                                 .replace("S ", drawCardDecks.get(cardIndex).getMission().getPoints() + "x" + ((ObjectMission) drawCardDecks.get(cardIndex).getMission()).getSimpleSeed()));
                                         break;
                                     case 'p':
                                         printingRow.setLength(printingRow.length() - 1);
-                                        printingRow.append(cornerNullTR[printIndex]
+                                        printingRow.append(cornerNullBR[printIndex]
                                                 .replace("S ", drawCardDecks.get(cardIndex).getMission().getPoints() + "x©"));
                                         break;
                                     default:
@@ -800,23 +692,25 @@ public class CLIApplication implements View {
                                         break;
                                 }
                             } else {
-                                cornerNullRightAndTopRightAndCornerBottomRightHelper(drawCardDecks, printingRow, printIndex, cardIndex, cornerNullTR);
+                                missionHelper(drawCardDecks, printingRow, printIndex, cardIndex, cornerNullBR);
                             }
                             break;
                         }
-                        printingRow.append(cornerNullTR[printIndex]);
+                        printingRow.append(cornerNullBR[printIndex]);
                         break;
                     default:
-                        replacerMissionPoints(drawCardDecks, drawCardDecks.get(cardIndex).getTRCorner(), printingRow, printIndex, cardIndex, cornerNotNullTR);
+                        replacerMissionPoints(drawCardDecks, drawCardDecks.get(cardIndex).getBRCorner(), printingRow, printIndex, cardIndex, cornerNotNullBR);
                         break;
                 }
-                drawDecks.add(printingRow);
             }
+            drawDecks.add(printingRow);
         }
 
         return drawDecks;
     }
 
+ */
+/*
     public @NotNull ArrayList<StringBuilder> drawHandAndObjectives(GameCard @NotNull [] objectives, @NotNull ArrayList<GameCard> hand, GameCard secretObjective) {
         ArrayList<StringBuilder> handAndObjectives = new ArrayList<>(7);
         StringBuilder printingRow;
@@ -872,7 +766,7 @@ public class CLIApplication implements View {
                                         break;
                                 }
                             } else {
-                                cornerNullRightAndTopRightAndCornerBottomRightHelper(drawCardDecks, printingRow, printIndex, cardIndex, cornerNullTR);
+                                missionHelper(drawCardDecks, printingRow, printIndex, cardIndex, cornerNullTR);
                             }
                             break;
                         }
@@ -941,7 +835,7 @@ public class CLIApplication implements View {
                                         break;
                                 }
                             } else {
-                                cornerNullRightAndTopRightAndCornerBottomRightHelper(drawCardDecks, printingRow, printIndex, cardIndex, cornerNullBR);
+                                missionHelper(drawCardDecks, printingRow, printIndex, cardIndex, cornerNullBR);
                             }
                             break;
                         }
@@ -958,6 +852,51 @@ public class CLIApplication implements View {
 
         return handAndObjectives;
     }
+
+
+ */
+public void objectiveHelper(@NotNull ArrayList<Card> cards, @NotNull StringBuilder printingRow, int printIndex, int cardIndex) {
+    switch (printIndex) {
+        case 1:
+            printingRow.append(objectiveCard[printIndex].replace("P", String.valueOf(cards.get(cardIndex).getMission().getPoints())));
+            break;
+        case 3:
+            //             "║      T      ║",
+            if (cards.get(cardIndex).getMissionId().charAt(0) == 'h') {
+                if (((HardPositionMission) cards.get(cardIndex).getMission()).getXFirstRequirementPosition() == -1) {
+                    printingRow.setLength(printingRow.length() - 1);
+                    printingRow.append(objectiveCard[printIndex].replace("T", ((HardPositionMission) cards.get(cardIndex).getMission()).getFirstRequirementType() + "  "));
+                } else // 1 and 0
+                    printingRow.append(objectiveCard[printIndex].replace('T', ((HardPositionMission) cards.get(cardIndex).getMission()).getFirstRequirementType()));
+            } else
+                printingRow.append(objectiveCard[printIndex].replace("T", " "));
+            break;
+        case 4:
+            //             "║      M      ║",
+            if (cards.get(cardIndex).getMissionId().charAt(0) == 'h')
+                printingRow.append(objectiveCard[printIndex].replace('M', ((HardPositionMission) cards.get(cardIndex).getMission()).getMiddle()));
+            else {
+                printingRow.setLength(printingRow.length() - 1);
+                printingRow.append(objectiveCard[printIndex].replace("M", cards.get(cardIndex).getMission().toString()));
+
+            }
+            break;
+        case 5:
+            //             "║      B      ║",
+            if (cards.get(cardIndex).getMissionId().charAt(0) == 'h') {
+                if (((HardPositionMission) cards.get(cardIndex).getMission()).getXSecondRequirementPosition() == -1) {
+                    printingRow.setLength(printingRow.length() - 1);
+                    printingRow.append(objectiveCard[printIndex].replace("B", ((HardPositionMission) cards.get(cardIndex).getMission()).getSecondRequirementType() + "  "));
+                } else // 1 and 0
+                    printingRow.append(objectiveCard[printIndex].replace('B', ((HardPositionMission) cards.get(cardIndex).getMission()).getSecondRequirementType()));
+            } else
+                printingRow.append(objectiveCard[printIndex].replace("B", " "));
+            break;
+        default: // 0 and 2
+            printingRow.append(objectiveCard[printIndex]);
+            break;
+    }
+}
 
     /**
      * Draws the statistics board.
