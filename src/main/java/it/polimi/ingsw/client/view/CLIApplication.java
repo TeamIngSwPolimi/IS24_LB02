@@ -115,7 +115,7 @@ public class CLIApplication implements View {
 
     public static String @NotNull [] getStartingFile() {
         List<String> content = new ArrayList<>();
-        try (BufferedReader br = new BufferedReader(new FileReader(CLIApplication.STARTING_FILE))) {
+        try (BufferedReader br = new BufferedReader(new FileReader(STARTING_FILE))) {
             String line;
             while ((line = br.readLine()) != null)
                 content.add(line);
@@ -246,43 +246,58 @@ public class CLIApplication implements View {
                     codexHelperEvenCard(orderedField, card.getTLCorner(), card.getTRCorner(), printingRow, printIndex, currentX, minX, maxX, cardIndex, cornerNullTL, cornerNotNullTL, cornerNullTR, cornerNotNullTR);
                     cardIndex++;
                 } else {
-                    codexHelperOddCard();
-                    int topY = currentY + 1;
-                    GameCard cardAbove = codex.searchCardWithPosition("#" + currentX + "|" + topY);
+                    // codexHelperOddCard();
+                    GameCard cardAbove = codex.searchCardWithPosition("#" + currentX + "|" + (currentY + 1));
                     if (cardAbove != null) {
-                        adjustPrintingRow(printingRow, currentX, minX, 8, "        ");
                         int cardAboveIndex = orderedField.indexOf(cardAbove);
-                        if (codex.searchCardWithPosition("#" + (currentX - 1) + "|" + (orderedField.get(cardAboveIndex).getY() - 1)) == null) // Check if cardAbove has a card on the left
+                        GameCard cardRight = codex.searchCardWithPosition("#" + (currentX + 1) + "|" + currentY);
+                        GameCard cardLeft = codex.searchCardWithPosition("#" + (currentX - 1) + "|" + currentY);
+                        adjustPrintingRow(printingRow, currentX, minX, 8, "        ");
+
+
+                        if (cardLeft == null) // Check if cardAbove has a card on the left
                             if (cardAbove.getBLCorner().equals("N"))
                                 printingRow.append(cornerNullBL[printIndex]);
-                            else if (orderedField.get(cardAboveIndex).getBLCorner().length() == 1) {
-                                if (printIndex == 1)
-                                    printingRow.append(cornerNotNullBL[printIndex].replace("R", cardAbove.getTLCorner()));
+                            else if (printIndex == 1)
+                                printingRow.append(cornerNotNullBL[printIndex].replace("R", cardAbove.getBLCorner()));
+                            else
+                                printingRow.append(cornerNotNullBL[printIndex]);
+                        else {
+
+                            int cardLeftIndex = orderedField.indexOf(cardLeft);
+                            if (cardAbove.getBLCorner().length() == 1) {
+                                replacerHelper(orderedField, "", printingRow, printIndex, cardLeftIndex, intersectionBR);
+                                if (cardAbove.getBLCorner().equals("N")) // CHECK
+                                    printingRow.append(cornerNullBL[printIndex]);
+                                else if (printIndex == 1)
+                                    printingRow.append(cornerNotNullBL[printIndex].replace("R", cardAbove.getBLCorner()));
                                 else
                                     printingRow.append(cornerNotNullBL[printIndex]);
-                            } else {
-                                if (card.getTLCorner().equals("N")) // CHECK
-                                    replacerHelper(orderedField, "", printingRow, printIndex, cardIndex, cornerNullTL);
-                                else
-                                    replacerHelper(orderedField, card.getTRCorner(), printingRow, printIndex, cardIndex, cornerNotNullTL);
-                            }
-                        else
-                            printingRow.append(intersectionTL[printIndex]);
-                        if (codex.searchCardWithPosition("#" + (currentX + 1) + "|" + (cardAbove.getY() - 1)) == null) // Check if cardAbove has a card on the right
+                            } else
+                                printingRow.append(intersectionTL[printIndex]);
+                        }
+
+
+                        if (cardRight == null) // Check if cardAbove has a card on the right
                             if (cardAbove.getBRCorner().equals("N"))
                                 replacerHelper(orderedField, "", printingRow, printIndex, cardAboveIndex, cornerNullBR);
-                            else if (cardAbove.getBRCorner().length() == 1)
+                            else
                                 replacerHelper(orderedField, cardAbove.getBRCorner(), printingRow, printIndex, cardAboveIndex, cornerNotNullBR);
-                            else {
-                                GameCard cardRight = codex.searchCardWithPosition("#" + (currentX + 2) + "|" + currentY);
-                                int cardRightIndex = orderedField.indexOf(cardRight);
-                                if (cardRight.getTRCorner().equals("N")) // CHECK
-                                    replacerHelper(orderedField, "", printingRow, printIndex, cardRightIndex, cornerNullTR);
+                        else {
+
+
+                            if (cardAbove.getBRCorner().length() == 1) {
+                                if (cardAbove.getBRCorner().equals("N")) // CHECK
+                                    replacerHelper(orderedField, "", printingRow, printIndex, cardAboveIndex, cornerNullBR);
                                 else
-                                    replacerHelper(orderedField, cardRight.getTRCorner(), printingRow, printIndex, cardRightIndex, cornerNotNullTR);
-                            }
-                        else
-                            replacerHelper(orderedField, "", printingRow, printIndex, cardAboveIndex, intersectionTR);
+                                    replacerHelper(orderedField, cardAbove.getBRCorner(), printingRow, printIndex, cardAboveIndex, cornerNotNullBR);
+                                printingRow.append(intersectionBL[printIndex]);
+                            } else
+                                replacerHelper(orderedField, "", printingRow, printIndex, cardAboveIndex, intersectionTR);
+
+                        }
+
+
                     } else processPrintingRow(printingRow, isTrimmed);
                 }
             }
@@ -318,45 +333,57 @@ public class CLIApplication implements View {
                     codexHelperEvenCard(orderedField, orderedField.get(cardIndex).getBLCorner(), orderedField.get(cardIndex).getBRCorner(), printingRow, printIndex, currentX, minX, maxX, cardIndex, cornerNullBL, cornerNotNullBL, cornerNullBR, cornerNotNullBR);
                     cardIndex++;
                 } else {
-                    codexHelperOddCard();
-                    int bottomY = currentY - 1;
-                    GameCard cardUnder = new GameCard();
-                    cardUnder = codex.searchCardWithPosition("#" + currentX + "|" + bottomY);
+                    // codexHelperOddCard();
+                    GameCard cardUnder = codex.searchCardWithPosition("#" + currentX + "|" + (currentY - 1));
                     if (cardUnder != null) {
                         int cardUnderIndex = orderedField.indexOf(cardUnder);
+                        GameCard cardRight = codex.searchCardWithPosition("#" + (currentX + 1) + "|" + currentY);
+                        GameCard cardLeft = codex.searchCardWithPosition("#" + (currentX - 1) + "|" + currentY);
                         adjustPrintingRow(printingRow, currentX, minX, 8, "        ");
-                        if (codex.searchCardWithPosition("#" + (currentX - 1) + "|" + (orderedField.get(cardUnderIndex).getY() + 1)) == null) { // Check if cardUnder has a card on the left
+
+                        if (cardLeft == null) // Check if cardUnder has a card on the left
                             if (cardUnder.getTLCorner().equals("N"))
                                 printingRow.append(cornerNullTL[printIndex]);
-                            else if (orderedField.get(cardUnderIndex).getTLCorner().length() == 1) {
-                                if (printIndex == 1)
+                            else if (printIndex == 1)
+                                printingRow.append(cornerNotNullTL[printIndex].replace("R", cardUnder.getTLCorner()));
+                            else
+                                printingRow.append(cornerNotNullTL[printIndex]);
+                        else {
+
+                            int cardLeftIndex = orderedField.indexOf(cardLeft);
+                            if (cardUnder.getTLCorner().length() == 1) {
+                                replacerHelper(orderedField, "", printingRow, printIndex, cardLeftIndex, intersectionTR);
+                                if (cardUnder.getTLCorner().equals("N")) // CHECK
+                                    printingRow.append(cornerNullTL[printIndex]);
+                                else if (printIndex == 1)
                                     printingRow.append(cornerNotNullTL[printIndex].replace("R", cardUnder.getTLCorner()));
                                 else
                                     printingRow.append(cornerNotNullTL[printIndex]);
-                            } else {
-                                if (card.getTLCorner().equals("N")) // CHECK
-                                    replacerHelper(orderedField, "", printingRow, printIndex, cardIndex, cornerNullBL);
-                                else
-                                    replacerHelper(orderedField, card.getTRCorner(), printingRow, printIndex, cardIndex, cornerNotNullBL);
-                            }
-                        } else
-                            printingRow.append(intersectionBL[printIndex]);
+                            } else
+                                printingRow.append(intersectionBL[printIndex]);
+                        }
 
-                        if (codex.searchCardWithPosition("#" + (currentX + 1) + "|" + (cardUnder.getY() + 1)) == null) // if card on the right is not null
+
+                        if (cardRight == null) // Check if cardUnder has a card on the right
                             if (cardUnder.getTRCorner().equals("N"))
                                 replacerHelper(orderedField, "", printingRow, printIndex, cardUnderIndex, cornerNullTR);
-                            else if (cardUnder.getTRCorner().length() == 1)
+                            else
                                 replacerHelper(orderedField, cardUnder.getTRCorner(), printingRow, printIndex, cardUnderIndex, cornerNotNullTR);
-                            else {
-                                GameCard cardRight = codex.searchCardWithPosition("#" + (currentX + 2) + "|" + currentY);
-                                int cardRightIndex = orderedField.indexOf(cardRight);
-                                if (cardRight.getTRCorner().equals("N")) // CHECK
-                                    replacerHelper(orderedField, "", printingRow, printIndex, cardRightIndex, cornerNullBR);
+                        else {
+
+
+                            if (cardUnder.getTRCorner().length() == 1) {
+                                if (cardUnder.getTRCorner().equals("N")) // CHECK
+                                    replacerHelper(orderedField, "", printingRow, printIndex, cardUnderIndex, cornerNullTR);
                                 else
-                                    replacerHelper(orderedField, cardRight.getBRCorner(), printingRow, printIndex, cardRightIndex, cornerNotNullBR);
-                            }
-                        else
-                            replacerHelper(orderedField, "", printingRow, printIndex, cardUnderIndex, intersectionBR);
+                                    replacerHelper(orderedField, cardUnder.getTRCorner(), printingRow, printIndex, cardUnderIndex, cornerNotNullTR);
+                                printingRow.append(intersectionTL[printIndex]);
+                            } else
+                                replacerHelper(orderedField, "", printingRow, printIndex, cardUnderIndex, intersectionBR);
+
+                        }
+
+
                     } else processPrintingRow(printingRow, isTrimmed);
                 }
             }
@@ -392,14 +419,14 @@ public class CLIApplication implements View {
         adjustPrintingRow(printingRow, currentX, minX, 17, "                 ");
         if (cornerLeft.equals("N"))// LEFT CORNER
             printingRow.append(cornerNullLeft[printIndex]);
-        else if (((GameCard) orderedField.get(cardIndex)).getTLCorner().length() == 1) {
+        else if (cornerLeft.length() == 1) {
             if (printIndex == 1)
                 printingRow.append(cornerNotNullLeft[printIndex].replace("R", cornerLeft));
             else printingRow.append(cornerNotNullLeft[printIndex]);
         }
         if (cornerRight.equals("N")) // RIGHT CORNER
             replacerHelper(orderedField, "", printingRow, printIndex, cardIndex, cornerNullRight);
-        else
+        else if (cornerRight.length() == 1)
             replacerHelper(orderedField, cornerRight, printingRow, printIndex, cardIndex, cornerNotNullRight);
     }
 
