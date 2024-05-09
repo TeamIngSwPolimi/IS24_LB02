@@ -156,7 +156,7 @@ public class GameCard extends Card {
      * @return The type.
      */
     public char getType() {
-        return this.id.charAt(0);
+        return this.id.charAt(1);
     }
 
     /**
