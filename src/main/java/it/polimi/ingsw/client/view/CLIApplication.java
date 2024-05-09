@@ -441,275 +441,274 @@ public class CLIApplication implements View {
     }
 
 
-
-/*
-    public @NotNull ArrayList<StringBuilder> drawDrawDecks(@NotNull ArrayList<GameCard> resourcesDeck, @NotNull ArrayList<GameCard> flippedResources, @NotNull ArrayList<GameCard> goldDeck, @NotNull ArrayList<GameCard> flippedGolds) {
-        ArrayList<StringBuilder> drawDecks = new ArrayList<>(7);
-        StringBuilder printingRow;
-        ArrayList<GameCard> drawCardDecks = new ArrayList<>() {{
-            add(resourcesDeck.getFirst());
-            add(flippedResources.getFirst());
-            add(flippedResources.getLast());
-            add(goldDeck.getFirst());
-            add(flippedGolds.getFirst());
-            add(flippedGolds.getLast());
-        }};
-        for (int printIndex = 0; printIndex < 3; printIndex++) { //Top
-            printingRow = new StringBuilder();
-            if (printIndex == 1) // LEFT CORNER
-                printingRow.append(cornerNotNullTL[printIndex].replace("R", " "));
-            else
-                printingRow.append(cornerNotNullTL[printIndex]);
-            if (printIndex == 1) // RIGHT CORNER
-                printingRow.append(cornerNotNullTR[printIndex].replace("R", " ").replace("S", " "));
-            else
-                printingRow.append(cornerNotNullTR[printIndex]);
-            for (int cardIndex = 1; cardIndex < 3; cardIndex++) {
-                // LEFT CORNER
-                switch (drawCardDecks.get(cardIndex).getTLCorner()) {
-                    case "N":
-                        printingRow.append(cornerNullTL[printIndex]);
-                        break;
-                    default:
-                        if (printIndex == 1) {
-                            printingRow.append(cornerNotNullTL[printIndex].replace("R", drawCardDecks.get(cardIndex).getTLCorner()));
+    /*
+        public @NotNull ArrayList<StringBuilder> drawDrawDecks(@NotNull ArrayList<GameCard> resourcesDeck, @NotNull ArrayList<GameCard> flippedResources, @NotNull ArrayList<GameCard> goldDeck, @NotNull ArrayList<GameCard> flippedGolds) {
+            ArrayList<StringBuilder> drawDecks = new ArrayList<>(7);
+            StringBuilder printingRow;
+            ArrayList<GameCard> drawCardDecks = new ArrayList<>() {{
+                add(resourcesDeck.getFirst());
+                add(flippedResources.getFirst());
+                add(flippedResources.getLast());
+                add(goldDeck.getFirst());
+                add(flippedGolds.getFirst());
+                add(flippedGolds.getLast());
+            }};
+            for (int printIndex = 0; printIndex < 3; printIndex++) { //Top
+                printingRow = new StringBuilder();
+                if (printIndex == 1) // LEFT CORNER
+                    printingRow.append(cornerNotNullTL[printIndex].replace("R", " "));
+                else
+                    printingRow.append(cornerNotNullTL[printIndex]);
+                if (printIndex == 1) // RIGHT CORNER
+                    printingRow.append(cornerNotNullTR[printIndex].replace("R", " ").replace("S", " "));
+                else
+                    printingRow.append(cornerNotNullTR[printIndex]);
+                for (int cardIndex = 1; cardIndex < 3; cardIndex++) {
+                    // LEFT CORNER
+                    switch (drawCardDecks.get(cardIndex).getTLCorner()) {
+                        case "N":
+                            printingRow.append(cornerNullTL[printIndex]);
                             break;
-                        }
-                        printingRow.append(cornerNotNullTL[printIndex]);
-                        break;
-                }
-                // RIGHT CORNER
-                switch (drawCardDecks.get(cardIndex).getTRCorner()) {
-                    case "N":
-                        if (printIndex == 1) {
-                            if (cornerNullTR[printIndex].charAt(0) == 'S') {
-                                switch (drawCardDecks.get(cardIndex).getMissionId().charAt(0)) {
-                                    case 's':
-                                        printingRow.append(cornerNullTR[printIndex]
-                                                .replace("S", drawCardDecks.get(cardIndex).getMission().getPoints() == 0 ? " " : String.valueOf(drawCardDecks.get(cardIndex).getMission().getPoints())));
-                                        break;
-                                    case 'o':
-                                        printingRow.setLength(printingRow.length() - 1);
-                                        printingRow.append(cornerNullTR[printIndex]
-                                                .replace("S ", drawCardDecks.get(cardIndex).getMission().getPoints() + "x" + ((ObjectMission) drawCardDecks.get(cardIndex).getMission()).getSimpleSeed()));
-                                        break;
-                                    case 'p':
-                                        printingRow.setLength(printingRow.length() - 1);
-                                        printingRow.append(cornerNullTR[printIndex]
-                                                .replace("S ", drawCardDecks.get(cardIndex).getMission().getPoints() + "x©"));
-                                        break;
-                                    default:
-                                        System.err.println("Invalid mission Id!");
-                                        break;
-                                }
-                            } else {
-                                missionHelper(drawCardDecks, printingRow, printIndex, cardIndex, cornerNullTR);
+                        default:
+                            if (printIndex == 1) {
+                                printingRow.append(cornerNotNullTL[printIndex].replace("R", drawCardDecks.get(cardIndex).getTLCorner()));
+                                break;
                             }
+                            printingRow.append(cornerNotNullTL[printIndex]);
                             break;
-                        }
-                        printingRow.append(cornerNullTR[printIndex]);
-                        break;
-                    default:
-                        replacerMissionPoints(drawCardDecks, drawCardDecks.get(cardIndex).getTRCorner(), printingRow, printIndex, cardIndex, cornerNotNullTR);
-                        break;
+                    }
+                    // RIGHT CORNER
+                    switch (drawCardDecks.get(cardIndex).getTRCorner()) {
+                        case "N":
+                            if (printIndex == 1) {
+                                if (cornerNullTR[printIndex].charAt(0) == 'S') {
+                                    switch (drawCardDecks.get(cardIndex).getMissionId().charAt(0)) {
+                                        case 's':
+                                            printingRow.append(cornerNullTR[printIndex]
+                                                    .replace("S", drawCardDecks.get(cardIndex).getMission().getPoints() == 0 ? " " : String.valueOf(drawCardDecks.get(cardIndex).getMission().getPoints())));
+                                            break;
+                                        case 'o':
+                                            printingRow.setLength(printingRow.length() - 1);
+                                            printingRow.append(cornerNullTR[printIndex]
+                                                    .replace("S ", drawCardDecks.get(cardIndex).getMission().getPoints() + "x" + ((ObjectMission) drawCardDecks.get(cardIndex).getMission()).getSimpleSeed()));
+                                            break;
+                                        case 'p':
+                                            printingRow.setLength(printingRow.length() - 1);
+                                            printingRow.append(cornerNullTR[printIndex]
+                                                    .replace("S ", drawCardDecks.get(cardIndex).getMission().getPoints() + "x©"));
+                                            break;
+                                        default:
+                                            System.err.println("Invalid mission Id!");
+                                            break;
+                                    }
+                                } else {
+                                    missionHelper(drawCardDecks, printingRow, printIndex, cardIndex, cornerNullTR);
+                                }
+                                break;
+                            }
+                            printingRow.append(cornerNullTR[printIndex]);
+                            break;
+                        default:
+                            replacerMissionPoints(drawCardDecks, drawCardDecks.get(cardIndex).getTRCorner(), printingRow, printIndex, cardIndex, cornerNotNullTR);
+                            break;
+                    }
                 }
+                printingRow.append("          ");
+                if (printIndex == 1) // LEFT CORNER
+                    printingRow.append(cornerNotNullTL[printIndex].replace("R", " "));
+                else
+                    printingRow.append(cornerNotNullTL[printIndex]);
+                if (printIndex == 1) // RIGHT CORNER
+                    printingRow.append(cornerNotNullTR[printIndex].replace("R", " ").replace("S", " "));
+                else
+                    printingRow.append(cornerNotNullTR[printIndex]);
+                for (int cardIndex = 4; cardIndex < 6; cardIndex++) {
+                    // LEFT CORNER
+                    switch (drawCardDecks.get(cardIndex).getTLCorner()) {
+                        case "N":
+                            printingRow.append(cornerNullTL[printIndex]);
+                            break;
+                        default:
+                            if (printIndex == 1) {
+                                printingRow.append(cornerNotNullTL[printIndex].replace("R", drawCardDecks.get(cardIndex).getTLCorner()));
+                                break;
+                            }
+                            printingRow.append(cornerNotNullTL[printIndex]);
+                            break;
+                    }
+                    // RIGHT CORNER
+                    switch (drawCardDecks.get(cardIndex).getTRCorner()) {
+                        case "N":
+                            if (printIndex == 1) {
+                                if (cornerNullTR[printIndex].charAt(0) == 'S') {
+                                    switch (drawCardDecks.get(cardIndex).getMissionId().charAt(0)) {
+                                        case 's':
+                                            printingRow.append(cornerNullTR[printIndex]
+                                                    .replace("S", drawCardDecks.get(cardIndex).getMission().getPoints() == 0 ? " " : String.valueOf(drawCardDecks.get(cardIndex).getMission().getPoints())));
+                                            break;
+                                        case 'o':
+                                            printingRow.setLength(printingRow.length() - 1);
+                                            printingRow.append(cornerNullTR[printIndex]
+                                                    .replace("S ", drawCardDecks.get(cardIndex).getMission().getPoints() + "x" + ((ObjectMission) drawCardDecks.get(cardIndex).getMission()).getSimpleSeed()));
+                                            break;
+                                        case 'p':
+                                            printingRow.setLength(printingRow.length() - 1);
+                                            printingRow.append(cornerNullTR[printIndex]
+                                                    .replace("S ", drawCardDecks.get(cardIndex).getMission().getPoints() + "x©"));
+                                            break;
+                                        default:
+                                            System.err.println("Invalid mission Id!");
+                                            break;
+                                    }
+                                } else {
+                                    missionHelper(drawCardDecks, printingRow, printIndex, cardIndex, cornerNullTR);
+                                }
+                                break;
+                            }
+                            printingRow.append(cornerNullTR[printIndex]);
+                            break;
+                        default:
+                            replacerMissionPoints(drawCardDecks, drawCardDecks.get(cardIndex).getTRCorner(), printingRow, printIndex, cardIndex, cornerNotNullTR);
+                            break;
+                    }
+                }
+                drawDecks.add(printingRow);
             }
+            printingRow = new StringBuilder(); // Middle
+            for (int cardIndex = 0; cardIndex < 3; cardIndex++)
+                printingRow.append("║  x:- " + drawCardDecks.get(cardIndex).getId().charAt(0) + "¦" + drawCardDecks.get(cardIndex).getId().charAt(1) + " y:-  ║");
             printingRow.append("          ");
-            if (printIndex == 1) // LEFT CORNER
-                printingRow.append(cornerNotNullTL[printIndex].replace("R", " "));
-            else
-                printingRow.append(cornerNotNullTL[printIndex]);
-            if (printIndex == 1) // RIGHT CORNER
-                printingRow.append(cornerNotNullTR[printIndex].replace("R", " ").replace("S", " "));
-            else
-                printingRow.append(cornerNotNullTR[printIndex]);
-            for (int cardIndex = 4; cardIndex < 6; cardIndex++) {
-                // LEFT CORNER
-                switch (drawCardDecks.get(cardIndex).getTLCorner()) {
-                    case "N":
-                        printingRow.append(cornerNullTL[printIndex]);
-                        break;
-                    default:
-                        if (printIndex == 1) {
-                            printingRow.append(cornerNotNullTL[printIndex].replace("R", drawCardDecks.get(cardIndex).getTLCorner()));
-                            break;
-                        }
-                        printingRow.append(cornerNotNullTL[printIndex]);
-                        break;
-                }
-                // RIGHT CORNER
-                switch (drawCardDecks.get(cardIndex).getTRCorner()) {
-                    case "N":
-                        if (printIndex == 1) {
-                            if (cornerNullTR[printIndex].charAt(0) == 'S') {
-                                switch (drawCardDecks.get(cardIndex).getMissionId().charAt(0)) {
-                                    case 's':
-                                        printingRow.append(cornerNullTR[printIndex]
-                                                .replace("S", drawCardDecks.get(cardIndex).getMission().getPoints() == 0 ? " " : String.valueOf(drawCardDecks.get(cardIndex).getMission().getPoints())));
-                                        break;
-                                    case 'o':
-                                        printingRow.setLength(printingRow.length() - 1);
-                                        printingRow.append(cornerNullTR[printIndex]
-                                                .replace("S ", drawCardDecks.get(cardIndex).getMission().getPoints() + "x" + ((ObjectMission) drawCardDecks.get(cardIndex).getMission()).getSimpleSeed()));
-                                        break;
-                                    case 'p':
-                                        printingRow.setLength(printingRow.length() - 1);
-                                        printingRow.append(cornerNullTR[printIndex]
-                                                .replace("S ", drawCardDecks.get(cardIndex).getMission().getPoints() + "x©"));
-                                        break;
-                                    default:
-                                        System.err.println("Invalid mission Id!");
-                                        break;
-                                }
-                            } else {
-                                missionHelper(drawCardDecks, printingRow, printIndex, cardIndex, cornerNullTR);
-                            }
-                            break;
-                        }
-                        printingRow.append(cornerNullTR[printIndex]);
-                        break;
-                    default:
-                        replacerMissionPoints(drawCardDecks, drawCardDecks.get(cardIndex).getTRCorner(), printingRow, printIndex, cardIndex, cornerNotNullTR);
-                        break;
-                }
-            }
+            for (int cardIndex = 3; cardIndex < 6; cardIndex++)
+                printingRow.append("║  x:- " + drawCardDecks.get(cardIndex).getId().charAt(0) + "¦" + drawCardDecks.get(cardIndex).getId().charAt(1) + " y:-  ║");
             drawDecks.add(printingRow);
-        }
-        printingRow = new StringBuilder(); // Middle
-        for (int cardIndex = 0; cardIndex < 3; cardIndex++)
-            printingRow.append("║  x:- " + drawCardDecks.get(cardIndex).getId().charAt(0) + "¦" + drawCardDecks.get(cardIndex).getId().charAt(1) + " y:-  ║");
-        printingRow.append("          ");
-        for (int cardIndex = 3; cardIndex < 6; cardIndex++)
-            printingRow.append("║  x:- " + drawCardDecks.get(cardIndex).getId().charAt(0) + "¦" + drawCardDecks.get(cardIndex).getId().charAt(1) + " y:-  ║");
-        drawDecks.add(printingRow);
 
-        // Bottom
-        for (int printIndex = 0; printIndex < 3; printIndex++) {
-            printingRow = new StringBuilder();
-            if (printIndex == 1) // LEFT CORNER
-                printingRow.append(cornerNotNullBL[printIndex].replace("R", " "));
-            else
-                printingRow.append(cornerNotNullBL[printIndex]);
-            if (printIndex == 1) // RIGHT CORNER
-                printingRow.append(cornerNotNullBR[printIndex].replace("R", " ").replace("G", " "));
-            else
-                printingRow.append(cornerNotNullBR[printIndex]);
-            for (int cardIndex = 1; cardIndex < 3; cardIndex++) {
-                // LEFT CORNER
-                switch (drawCardDecks.get(cardIndex).getTLCorner()) {
-                    case "N":
-                        printingRow.append(cornerNullBL[printIndex]);
-                        break;
-                    default:
-                        if (printIndex == 1) {
-                            printingRow.append(cornerNotNullBL[printIndex].replace("R", drawCardDecks.get(cardIndex).getTLCorner()));
+            // Bottom
+            for (int printIndex = 0; printIndex < 3; printIndex++) {
+                printingRow = new StringBuilder();
+                if (printIndex == 1) // LEFT CORNER
+                    printingRow.append(cornerNotNullBL[printIndex].replace("R", " "));
+                else
+                    printingRow.append(cornerNotNullBL[printIndex]);
+                if (printIndex == 1) // RIGHT CORNER
+                    printingRow.append(cornerNotNullBR[printIndex].replace("R", " ").replace("G", " "));
+                else
+                    printingRow.append(cornerNotNullBR[printIndex]);
+                for (int cardIndex = 1; cardIndex < 3; cardIndex++) {
+                    // LEFT CORNER
+                    switch (drawCardDecks.get(cardIndex).getTLCorner()) {
+                        case "N":
+                            printingRow.append(cornerNullBL[printIndex]);
                             break;
-                        }
-                        printingRow.append(cornerNotNullBL[printIndex]);
-                        break;
-                }
-                // RIGHT CORNER
-                switch (drawCardDecks.get(cardIndex).getTRCorner()) {
-                    case "N":
-                        if (printIndex == 1) {
-                            if (cornerNullBR[printIndex].charAt(0) == 'S') {
-                                switch (drawCardDecks.get(cardIndex).getMissionId().charAt(0)) {
-                                    case 's':
-                                        printingRow.append(cornerNullBR[printIndex]
-                                                .replace("S", drawCardDecks.get(cardIndex).getMission().getPoints() == 0 ? " " : String.valueOf(drawCardDecks.get(cardIndex).getMission().getPoints())));
-                                        break;
-                                    case 'o':
-                                        printingRow.setLength(printingRow.length() - 1);
-                                        printingRow.append(cornerNullBR[printIndex]
-                                                .replace("S ", drawCardDecks.get(cardIndex).getMission().getPoints() + "x" + ((ObjectMission) drawCardDecks.get(cardIndex).getMission()).getSimpleSeed()));
-                                        break;
-                                    case 'p':
-                                        printingRow.setLength(printingRow.length() - 1);
-                                        printingRow.append(cornerNullBR[printIndex]
-                                                .replace("S ", drawCardDecks.get(cardIndex).getMission().getPoints() + "x©"));
-                                        break;
-                                    default:
-                                        System.err.println("Invalid mission Id!");
-                                        break;
-                                }
-                            } else {
-                                missionHelper(drawCardDecks, printingRow, printIndex, cardIndex, cornerNullBR);
+                        default:
+                            if (printIndex == 1) {
+                                printingRow.append(cornerNotNullBL[printIndex].replace("R", drawCardDecks.get(cardIndex).getTLCorner()));
+                                break;
                             }
+                            printingRow.append(cornerNotNullBL[printIndex]);
                             break;
-                        }
-                        printingRow.append(cornerNullBR[printIndex]);
-                        break;
-                    default:
-                        replacerMissionPoints(drawCardDecks, drawCardDecks.get(cardIndex).getTRCorner(), printingRow, printIndex, cardIndex, cornerNotNullBR);
-                        break;
-                }
-            }
-            printingRow.append("          ");
-            if (printIndex == 1) // LEFT CORNER
-                printingRow.append(cornerNotNullBL[printIndex].replace("R", " "));
-            else
-                printingRow.append(cornerNotNullBL[printIndex]);
-            if (printIndex == 1) // RIGHT CORNER
-                printingRow.append(cornerNotNullBR[printIndex].replace("R", " ").replace("G", " "));
-            else
-                printingRow.append(cornerNotNullBR[printIndex]);
-            for (int cardIndex = 4; cardIndex < 6; cardIndex++) {
-                // LEFT CORNER
-                switch (drawCardDecks.get(cardIndex).getBLCorner()) {
-                    case "N":
-                        printingRow.append(cornerNullBL[printIndex]);
-                        break;
-                    default:
-                        if (printIndex == 1) {
-                            printingRow.append(cornerNotNullBL[printIndex].replace("R", drawCardDecks.get(cardIndex).getBLCorner()));
-                            break;
-                        }
-                        printingRow.append(cornerNotNullBL[printIndex]);
-                        break;
-                }
-                // RIGHT CORNER
-                switch (drawCardDecks.get(cardIndex).getBRCorner()) {
-                    case "N":
-                        if (printIndex == 1) {
-                            if (cornerNullBR[printIndex].charAt(0) == 'S') {
-                                switch (drawCardDecks.get(cardIndex).getMissionId().charAt(0)) {
-                                    case 's':
-                                        printingRow.append(cornerNullBR[printIndex]
-                                                .replace("S", drawCardDecks.get(cardIndex).getMission().getPoints() == 0 ? " " : String.valueOf(drawCardDecks.get(cardIndex).getMission().getPoints())));
-                                        break;
-                                    case 'o':
-                                        printingRow.setLength(printingRow.length() - 1);
-                                        printingRow.append(cornerNullBR[printIndex]
-                                                .replace("S ", drawCardDecks.get(cardIndex).getMission().getPoints() + "x" + ((ObjectMission) drawCardDecks.get(cardIndex).getMission()).getSimpleSeed()));
-                                        break;
-                                    case 'p':
-                                        printingRow.setLength(printingRow.length() - 1);
-                                        printingRow.append(cornerNullBR[printIndex]
-                                                .replace("S ", drawCardDecks.get(cardIndex).getMission().getPoints() + "x©"));
-                                        break;
-                                    default:
-                                        System.err.println("Invalid mission Id!");
-                                        break;
+                    }
+                    // RIGHT CORNER
+                    switch (drawCardDecks.get(cardIndex).getTRCorner()) {
+                        case "N":
+                            if (printIndex == 1) {
+                                if (cornerNullBR[printIndex].charAt(0) == 'S') {
+                                    switch (drawCardDecks.get(cardIndex).getMissionId().charAt(0)) {
+                                        case 's':
+                                            printingRow.append(cornerNullBR[printIndex]
+                                                    .replace("S", drawCardDecks.get(cardIndex).getMission().getPoints() == 0 ? " " : String.valueOf(drawCardDecks.get(cardIndex).getMission().getPoints())));
+                                            break;
+                                        case 'o':
+                                            printingRow.setLength(printingRow.length() - 1);
+                                            printingRow.append(cornerNullBR[printIndex]
+                                                    .replace("S ", drawCardDecks.get(cardIndex).getMission().getPoints() + "x" + ((ObjectMission) drawCardDecks.get(cardIndex).getMission()).getSimpleSeed()));
+                                            break;
+                                        case 'p':
+                                            printingRow.setLength(printingRow.length() - 1);
+                                            printingRow.append(cornerNullBR[printIndex]
+                                                    .replace("S ", drawCardDecks.get(cardIndex).getMission().getPoints() + "x©"));
+                                            break;
+                                        default:
+                                            System.err.println("Invalid mission Id!");
+                                            break;
+                                    }
+                                } else {
+                                    missionHelper(drawCardDecks, printingRow, printIndex, cardIndex, cornerNullBR);
                                 }
-                            } else {
-                                missionHelper(drawCardDecks, printingRow, printIndex, cardIndex, cornerNullBR);
+                                break;
                             }
+                            printingRow.append(cornerNullBR[printIndex]);
                             break;
-                        }
-                        printingRow.append(cornerNullBR[printIndex]);
-                        break;
-                    default:
-                        replacerMissionPoints(drawCardDecks, drawCardDecks.get(cardIndex).getBRCorner(), printingRow, printIndex, cardIndex, cornerNotNullBR);
-                        break;
+                        default:
+                            replacerMissionPoints(drawCardDecks, drawCardDecks.get(cardIndex).getTRCorner(), printingRow, printIndex, cardIndex, cornerNotNullBR);
+                            break;
+                    }
                 }
+                printingRow.append("          ");
+                if (printIndex == 1) // LEFT CORNER
+                    printingRow.append(cornerNotNullBL[printIndex].replace("R", " "));
+                else
+                    printingRow.append(cornerNotNullBL[printIndex]);
+                if (printIndex == 1) // RIGHT CORNER
+                    printingRow.append(cornerNotNullBR[printIndex].replace("R", " ").replace("G", " "));
+                else
+                    printingRow.append(cornerNotNullBR[printIndex]);
+                for (int cardIndex = 4; cardIndex < 6; cardIndex++) {
+                    // LEFT CORNER
+                    switch (drawCardDecks.get(cardIndex).getBLCorner()) {
+                        case "N":
+                            printingRow.append(cornerNullBL[printIndex]);
+                            break;
+                        default:
+                            if (printIndex == 1) {
+                                printingRow.append(cornerNotNullBL[printIndex].replace("R", drawCardDecks.get(cardIndex).getBLCorner()));
+                                break;
+                            }
+                            printingRow.append(cornerNotNullBL[printIndex]);
+                            break;
+                    }
+                    // RIGHT CORNER
+                    switch (drawCardDecks.get(cardIndex).getBRCorner()) {
+                        case "N":
+                            if (printIndex == 1) {
+                                if (cornerNullBR[printIndex].charAt(0) == 'S') {
+                                    switch (drawCardDecks.get(cardIndex).getMissionId().charAt(0)) {
+                                        case 's':
+                                            printingRow.append(cornerNullBR[printIndex]
+                                                    .replace("S", drawCardDecks.get(cardIndex).getMission().getPoints() == 0 ? " " : String.valueOf(drawCardDecks.get(cardIndex).getMission().getPoints())));
+                                            break;
+                                        case 'o':
+                                            printingRow.setLength(printingRow.length() - 1);
+                                            printingRow.append(cornerNullBR[printIndex]
+                                                    .replace("S ", drawCardDecks.get(cardIndex).getMission().getPoints() + "x" + ((ObjectMission) drawCardDecks.get(cardIndex).getMission()).getSimpleSeed()));
+                                            break;
+                                        case 'p':
+                                            printingRow.setLength(printingRow.length() - 1);
+                                            printingRow.append(cornerNullBR[printIndex]
+                                                    .replace("S ", drawCardDecks.get(cardIndex).getMission().getPoints() + "x©"));
+                                            break;
+                                        default:
+                                            System.err.println("Invalid mission Id!");
+                                            break;
+                                    }
+                                } else {
+                                    missionHelper(drawCardDecks, printingRow, printIndex, cardIndex, cornerNullBR);
+                                }
+                                break;
+                            }
+                            printingRow.append(cornerNullBR[printIndex]);
+                            break;
+                        default:
+                            replacerMissionPoints(drawCardDecks, drawCardDecks.get(cardIndex).getBRCorner(), printingRow, printIndex, cardIndex, cornerNotNullBR);
+                            break;
+                    }
+                }
+                drawDecks.add(printingRow);
             }
-            drawDecks.add(printingRow);
+
+            return drawDecks;
         }
 
-        return drawDecks;
-    }
-
- */
+     */
 /*
     public @NotNull ArrayList<StringBuilder> drawHandAndObjectives(GameCard @NotNull [] objectives, @NotNull ArrayList<GameCard> hand, GameCard secretObjective) {
         ArrayList<StringBuilder> handAndObjectives = new ArrayList<>(7);
@@ -855,48 +854,48 @@ public class CLIApplication implements View {
 
 
  */
-public void objectiveHelper(@NotNull ArrayList<Card> cards, @NotNull StringBuilder printingRow, int printIndex, int cardIndex) {
-    switch (printIndex) {
-        case 1:
-            printingRow.append(objectiveCard[printIndex].replace("P", String.valueOf(cards.get(cardIndex).getMission().getPoints())));
-            break;
-        case 3:
-            //             "║      T      ║",
-            if (cards.get(cardIndex).getMissionId().charAt(0) == 'h') {
-                if (((HardPositionMission) cards.get(cardIndex).getMission()).getXFirstRequirementPosition() == -1) {
+    public void objectiveHelper(@NotNull ArrayList<Card> cards, @NotNull StringBuilder printingRow, int printIndex, int cardIndex) {
+        switch (printIndex) {
+            case 1:
+                printingRow.append(objectiveCard[printIndex].replace("P", String.valueOf(cards.get(cardIndex).getMission().getPoints())));
+                break;
+            case 3:
+                //             "║      T      ║",
+                if (cards.get(cardIndex).getMissionId().charAt(0) == 'h') {
+                    if (((HardPositionMission) cards.get(cardIndex).getMission()).getXFirstRequirementPosition() == -1) {
+                        printingRow.setLength(printingRow.length() - 1);
+                        printingRow.append(objectiveCard[printIndex].replace("T", ((HardPositionMission) cards.get(cardIndex).getMission()).getFirstRequirementType() + "  "));
+                    } else // 1 and 0
+                        printingRow.append(objectiveCard[printIndex].replace('T', ((HardPositionMission) cards.get(cardIndex).getMission()).getFirstRequirementType()));
+                } else
+                    printingRow.append(objectiveCard[printIndex].replace("T", " "));
+                break;
+            case 4:
+                //             "║      M      ║",
+                if (cards.get(cardIndex).getMissionId().charAt(0) == 'h')
+                    printingRow.append(objectiveCard[printIndex].replace('M', ((HardPositionMission) cards.get(cardIndex).getMission()).getMiddle()));
+                else {
                     printingRow.setLength(printingRow.length() - 1);
-                    printingRow.append(objectiveCard[printIndex].replace("T", ((HardPositionMission) cards.get(cardIndex).getMission()).getFirstRequirementType() + "  "));
-                } else // 1 and 0
-                    printingRow.append(objectiveCard[printIndex].replace('T', ((HardPositionMission) cards.get(cardIndex).getMission()).getFirstRequirementType()));
-            } else
-                printingRow.append(objectiveCard[printIndex].replace("T", " "));
-            break;
-        case 4:
-            //             "║      M      ║",
-            if (cards.get(cardIndex).getMissionId().charAt(0) == 'h')
-                printingRow.append(objectiveCard[printIndex].replace('M', ((HardPositionMission) cards.get(cardIndex).getMission()).getMiddle()));
-            else {
-                printingRow.setLength(printingRow.length() - 1);
-                printingRow.append(objectiveCard[printIndex].replace("M", cards.get(cardIndex).getMission().toString()));
+                    printingRow.append(objectiveCard[printIndex].replace("M", cards.get(cardIndex).getMission().toString()));
 
-            }
-            break;
-        case 5:
-            //             "║      B      ║",
-            if (cards.get(cardIndex).getMissionId().charAt(0) == 'h') {
-                if (((HardPositionMission) cards.get(cardIndex).getMission()).getXSecondRequirementPosition() == -1) {
-                    printingRow.setLength(printingRow.length() - 1);
-                    printingRow.append(objectiveCard[printIndex].replace("B", ((HardPositionMission) cards.get(cardIndex).getMission()).getSecondRequirementType() + "  "));
-                } else // 1 and 0
-                    printingRow.append(objectiveCard[printIndex].replace('B', ((HardPositionMission) cards.get(cardIndex).getMission()).getSecondRequirementType()));
-            } else
-                printingRow.append(objectiveCard[printIndex].replace("B", " "));
-            break;
-        default: // 0 and 2
-            printingRow.append(objectiveCard[printIndex]);
-            break;
+                }
+                break;
+            case 5:
+                //             "║      B      ║",
+                if (cards.get(cardIndex).getMissionId().charAt(0) == 'h') {
+                    if (((HardPositionMission) cards.get(cardIndex).getMission()).getXSecondRequirementPosition() == -1) {
+                        printingRow.setLength(printingRow.length() - 1);
+                        printingRow.append(objectiveCard[printIndex].replace("B", ((HardPositionMission) cards.get(cardIndex).getMission()).getSecondRequirementType() + "  "));
+                    } else // 1 and 0
+                        printingRow.append(objectiveCard[printIndex].replace('B', ((HardPositionMission) cards.get(cardIndex).getMission()).getSecondRequirementType()));
+                } else
+                    printingRow.append(objectiveCard[printIndex].replace("B", " "));
+                break;
+            default: // 0 and 2
+                printingRow.append(objectiveCard[printIndex]);
+                break;
+        }
     }
-}
 
     /**
      * Draws the statistics board.
