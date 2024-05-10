@@ -1,4 +1,5 @@
 package it.polimi.ingsw.client.view;
+import it.polimi.ingsw.server.model.utils.card.ObjectiveCard;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import it.polimi.ingsw.server.model.CodexNaturalis;
@@ -90,7 +91,7 @@ public class CLIApplication implements View {
 
         //// IF GUI anytime => will open the GUI and load the game as it is now
 
-        ////// IF this is the first User => send lobby creator message
+        ////// IF this is the first User => send lobbyDraw creator message
 
         ////// ELSE => LOBBY
 
@@ -459,7 +460,7 @@ public class CLIApplication implements View {
         else
             printingRow.append(cornerRightNotNull[printIndex]);
     }
-    public @NotNull ArrayList<StringBuilder> drawHandAndObjectives(GameCard @NotNull [] objectives, @NotNull ArrayList<GameCard> hand, GameCard secretObjective) {
+    public @NotNull ArrayList<StringBuilder> drawHandAndObjectives(ObjectiveCard @NotNull [] objectives, @NotNull ArrayList<GameCard> hand, ObjectiveCard secretObjective) {
         ArrayList<StringBuilder> handAndObjectives = new ArrayList<>(7);
         StringBuilder printingRow;
         ArrayList<Card> drawCardDecks = new ArrayList<>() {{
@@ -479,7 +480,7 @@ public class CLIApplication implements View {
                 cardDrawerLeft(card.getTLCorner(),printingRow,printIndex,cornerNullTL,cornerNotNullTL);
                 cardDrawerRight(drawCardDecks,card.getTRCorner(),printingRow,printIndex,cardIndex,cornerNullTR,cornerNotNullTR);
             }
-            objectiveHelper(drawCardDecks, printingRow, printIndex, 6);
+            objectiveHelper(drawCardDecks, printingRow, printIndex, 5);
             handAndObjectives.add(printingRow);
         }
         printingRow = new StringBuilder();   // Middle
@@ -487,7 +488,7 @@ public class CLIApplication implements View {
             objectiveHelper(drawCardDecks, printingRow, 3, cardIndex);
         for (int cardIndex = 2; cardIndex < 5; cardIndex++)
             handAndObjectives.add(new StringBuilder("║ x:  " + drawCardDecks.get(cardIndex).getType() + "¦" + drawCardDecks.get(cardIndex).getId().charAt(1) + " y:  ║"));
-        objectiveHelper(drawCardDecks, printingRow, 3, 6);
+        objectiveHelper(drawCardDecks, printingRow, 3, 5);
         handAndObjectives.add(printingRow);
         for (int printIndex = 0; printIndex < 3; printIndex++) {    // Bottom
             printingRow = new StringBuilder();
@@ -498,7 +499,7 @@ public class CLIApplication implements View {
                 cardDrawerLeft(card.getBLCorner(),printingRow,printIndex,cornerNullBL,cornerNotNullBL);
                 cardDrawerRight(drawCardDecks,card.getBRCorner(),printingRow,printIndex,cardIndex,cornerNullBR,cornerNotNullBR);
             }
-            objectiveHelper(drawCardDecks, printingRow, printIndex, 6);
+            objectiveHelper(drawCardDecks, printingRow, printIndex, 5);
             handAndObjectives.add(printingRow);
         }
         return handAndObjectives;
@@ -597,10 +598,10 @@ public class CLIApplication implements View {
             default -> throw new IllegalStateException("Invalid resource Index!");
         };
     }
-    public static ArrayList<StringBuilder> lobby(int numPlayers, ArrayList<String> usernames) {
+    public static ArrayList<StringBuilder> lobbyDraw(int numPlayers, ArrayList<String> usernames) {
         ArrayList<StringBuilder> lobbyContent = new ArrayList<>();
         String lobbyFile;
-        switch (numPlayers) {  // Choose lobby file based on number of players
+        switch (numPlayers) {  // Choose lobbyDraw file based on number of players
             case 2:
                 lobbyFile = LOBBY_2_FILE;
                 break;
@@ -614,14 +615,14 @@ public class CLIApplication implements View {
                 System.err.println("Invalid number of players!");
                 return lobbyContent;
         }
-        try (BufferedReader br = new BufferedReader(new FileReader(lobbyFile))) { // Read content from lobby file
+        try (BufferedReader br = new BufferedReader(new FileReader(lobbyFile))) { // Read content from lobbyDraw file
             String line;
             while ((line = br.readLine()) != null) {
                 StringBuilder sb = new StringBuilder(line);
                 lobbyContent.add(sb);
             }
         } catch (IOException e) {
-            System.err.println("Error reading lobby file: " + e.getMessage());
+            System.err.println("Error reading lobbyDraw file: " + e.getMessage());
         }
         updateLobbyFile(lobbyContent, numPlayers, usernames);
         return lobbyContent;
@@ -636,7 +637,7 @@ public class CLIApplication implements View {
             sb.replace(index, index + oldNameLength, padding + newName + padding);
         }
     }
-    public static void updateLobbyFile(@NotNull ArrayList<StringBuilder> printedLobby, int numPlayers, ArrayList<String> usernames) {     // Method to update lobby file with current usernames
+    public static void updateLobbyFile(@NotNull ArrayList<StringBuilder> printedLobby, int numPlayers, ArrayList<String> usernames) {     // Method to update lobbyDraw file with current usernames
         if (getUsername(usernames, 0) != null)
             centerText(printedLobby.get(21), "Player 1", getUsername(usernames, 0));
         if (getUsername(usernames, 1) != null)
@@ -649,9 +650,9 @@ public class CLIApplication implements View {
     private static @Nullable String getUsername(@NotNull ArrayList<String> usernames, int index) {
         return index < usernames.size() ? usernames.get(index) : null;
     }
-    public static @NotNull ArrayList<StringBuilder> end(int numPlayers, ArrayList<String> usernames, ArrayList<Integer> points) {
+    public static @NotNull ArrayList<StringBuilder> endDraw(int numPlayers, ArrayList<String> usernames, ArrayList<Integer> points) {
         ArrayList<StringBuilder> endContent = new ArrayList<>();
-        readAndPrintFileContent(END_1_FILE, endContent);    // Read and print content of first end file
+        readAndPrintFileContent(END_1_FILE, endContent);    // Read and print content of first endDraw file
         endContent.add(new StringBuilder());
         int maxWidth = 115; // Max width as per your requirement
         int maxUsernameWidth = 12; // Max width for usernames
@@ -674,7 +675,7 @@ public class CLIApplication implements View {
             playerInfo.append(score);
             endContent.add(playerInfo); // Add the formatted player info to the list
         }
-        readAndPrintFileContent(END_2_FILE, endContent); // Read and print content of second end file
+        readAndPrintFileContent(END_2_FILE, endContent); // Read and print content of second endDraw file
         return endContent;
     }
     private static void readAndPrintFileContent(String fileName, ArrayList<StringBuilder> content) {
