@@ -22,7 +22,7 @@ class MissionTest {
         Board board = new Board();
         GameCard testCard1 = board.getGoldDeck().getFirst();
         GameCard testCard2 = new GameCard("mr7", "src/main/resource/images/cards/resource/mr7.png", "src/main/resource/images/cards/resource/mrb", new String[]{" ", "M", " ", "N"}, "sm0");
-        GameCard testCard3 = new GameCard("mg5", "src/main/resource/images/cards/resource/mg5.png", "src/main/resource/images/cards/resource/mgb", new String[]{" ", "N", " ", " "}, "pm11");
+        GameCard testCard3 = new GameCard("mg5", "src/main/resource/images/cards/resource/mg5.png", "src/main/resource/images/cards/resource/gmb", new String[]{" ", "N", " ", " "}, "pm11");
         mission1 = testCard1.getMission();
         mission2 = testCard2.getMission();
         mission3 = testCard3.getMission();
