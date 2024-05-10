@@ -77,7 +77,7 @@
     "backUrl": "/images/cards/resource/rmb.png",
     "corners": [
       "M",
-      "b.png",
+      "B",
       "P",
       " "
     ],
@@ -173,7 +173,7 @@
     "backUrl": "/images/cards/resource/rlb.png",
     "corners": [
       "N",
-      "b.png",
+      "B",
       "Q",
       "L"
     ],
@@ -293,7 +293,7 @@
     "backUrl": "/images/cards/resource/rwb.png",
     "corners": [
       "N",
-      "b.png",
+      "B",
       "I",
       "W"
     ],
@@ -364,8 +364,8 @@
     "frontUrl": "/images/cards/resource/rb0.png",
     "backUrl": "/images/cards/resource/rbb.png",
     "corners": [
-      "b.png",
-      "b.png",
+      "B",
+      "B",
       " ",
       "N"
     ],
@@ -378,8 +378,8 @@
     "corners": [
       "N",
       " ",
-      "b.png",
-      "b.png"
+      "B",
+      "B"
     ],
     "missionId": "sm0"
   },
@@ -388,9 +388,9 @@
     "frontUrl": "/images/cards/resource/rb2.png",
     "backUrl": "/images/cards/resource/rbb.png",
     "corners": [
-      "b.png",
+      "B",
       "N",
-      "b.png",
+      "B",
       " "
     ],
     "missionId": "sm0"
@@ -401,9 +401,9 @@
     "backUrl": "/images/cards/resource/rbb.png",
     "corners": [
       " ",
-      "b.png",
+      "B",
       "N",
-      "b.png"
+      "B"
     ],
     "missionId": "sm0"
   },
@@ -415,7 +415,7 @@
       "N",
       "Q",
       "W",
-      "b.png"
+      "B"
     ],
     "missionId": "sm0"
   },
@@ -425,7 +425,7 @@
     "backUrl": "/images/cards/resource/rbb.png",
     "corners": [
       "P",
-      "b.png",
+      "B",
       "N",
       "M"
     ],
@@ -436,7 +436,7 @@
     "frontUrl": "/images/cards/resource/rb6.png",
     "backUrl": "/images/cards/resource/rbb.png",
     "corners": [
-      "b.png",
+      "B",
       "L",
       "I",
       "N"
@@ -448,7 +448,7 @@
     "frontUrl": "/images/cards/resource/rb7.png",
     "backUrl": "/images/cards/resource/rbb.png",
     "corners": [
-      "b.png",
+      "B",
       "N",
       " ",
       " "
@@ -463,7 +463,7 @@
       " ",
       " ",
       "N",
-      "b.png"
+      "B"
     ],
     "missionId": "sm1"
   },
@@ -473,7 +473,7 @@
     "backUrl": "/images/cards/resource/rbb.png",
     "corners": [
       "N",
-      "b.png",
+      "B",
       " ",
       " "
     ],

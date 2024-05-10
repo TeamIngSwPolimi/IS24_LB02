@@ -9,6 +9,7 @@ import it.polimi.ingsw.server.model.utils.card.TerrainCard;
 
 import java.io.Serializable;
 import java.util.*;
+
 /**
  * Represents the CodexNaturalis, which is the gaming field for each user.
  */
@@ -20,6 +21,7 @@ public class CodexNaturalis implements Serializable {
     private Set<String> availablePositions;
     private int[] resources;
     private TerrainCard terrainCard;
+
     /**
      * Default constructor for CodexNaturalis.
      */
@@ -29,6 +31,7 @@ public class CodexNaturalis implements Serializable {
         this.availablePositions = new LinkedHashSet<>();
         this.resources = new int[]{0, 0, 0, 0, 0, 0, 0};
     }
+
     /**
      * Deserializes a JSON string to a CodexNaturalis object.
      *
@@ -39,14 +42,19 @@ public class CodexNaturalis implements Serializable {
         Gson gson = new Gson();
         return gson.fromJson(json, CodexNaturalis.class);
     }
+
     public static @NotNull Map<Integer, Character> generateIndexToCharMap() {
         Map<Integer, Character> indexToChar = new HashMap<>();
         indexToChar.put(0, 'M');
         indexToChar.put(1, 'L');
         indexToChar.put(2, 'W');
         indexToChar.put(3, 'B');
+        indexToChar.put(4, 'Q');
+        indexToChar.put(5, 'P');
+        indexToChar.put(6, 'I');
         return indexToChar;
     }
+
     public int countTouchedCards(String position) {
         int countTouched = 0;
         GameCard[] cards = {getCardAtRelativePosition(position, -1, 1),   // TopLeft
@@ -58,12 +66,14 @@ public class CodexNaturalis implements Serializable {
             if (cards[cardIndex] != null) countTouched++;
         return countTouched;
     }
+
     private GameCard getCardAtRelativePosition(@NotNull String position, int offsetX, int offsetY) {
         String[] parts = position.split("\\|");
         int newX = Integer.parseInt(parts[0].substring(1)) + offsetX;
         int newY = Integer.parseInt(parts[1]) + offsetY;
         return searchCardWithPosition("#" + newX + "|" + newY);
     }
+
     /**
      * Places a card on the gaming field.
      *
@@ -72,10 +82,11 @@ public class CodexNaturalis implements Serializable {
      */
     public void placeCard(@NotNull GameCard card, String position) {
         card.setPosition(position);
-        if (card.isFlipped()) 
+        if (card.isFlipped())
             card.setCorners(new String[]{" ", " ", " ", " "});
         addCardTable(card);
     }
+
     /**
      * Updates the corner information for the placing card.
      *
@@ -89,6 +100,7 @@ public class CodexNaturalis implements Serializable {
         if (corners[2] != null) corners[2].setTRCorner(placingCard.getId());
         if (corners[3] != null) corners[3].setTLCorner(placingCard.getId());
     }
+
     /**
      * Adds a card to the field.
      *
@@ -97,6 +109,7 @@ public class CodexNaturalis implements Serializable {
     public void addCardTable(GameCard card) {
         this.field.add(card);
     }
+
     /**
      * Updates the public objective points based on the board.
      */
@@ -104,6 +117,7 @@ public class CodexNaturalis implements Serializable {
         this.objectivePoints = Board.getObjectives()[0].getMission().getPoints(this)
                 + Board.getObjectives()[1].getMission().getPoints(this);
     }
+
     /**
      * Updates the resources based on the cards in the field.
      */
@@ -116,12 +130,13 @@ public class CodexNaturalis implements Serializable {
             for (int resourceIndex = 0; resourceIndex < 4; resourceIndex++)
                 this.resources[resourceIndex] += this.terrainCard.getTerrain()[resourceIndex];
     }
+
     /**
      * Updates the count of a specific resource.
      *
      * @param resourceValue The value of the resource to update.
      */
-    private void updateResourceCount(@NotNull String resourceValue) { // -------------- test needed
+    private void updateResourceCount(@NotNull String resourceValue) {
         switch (resourceValue) {
             case "M":
                 this.resources[0]++;
@@ -148,12 +163,14 @@ public class CodexNaturalis implements Serializable {
                 break;
         }
     }
+
     /**
      * Updates the secret objective points based on the secret objectives.
      */
     public void secretObjectivePointsUpdater() {
         this.secretObjectivePoints = this.secretObjectives.getFirst().getMission().getPoints(this);
     }
+
     /**
      * Updates the available positions on the board.
      */
@@ -165,7 +182,7 @@ public class CodexNaturalis implements Serializable {
      * Searches and retrieves available positions on the board.
      *
      * @return Set<String> of available positions.
-     */  
+     */
     public Set<String> searchAvailablePositions() {
         Set<String> availablePositions = new LinkedHashSet<>();
         for (GameCard card : field)
@@ -180,13 +197,14 @@ public class CodexNaturalis implements Serializable {
             }
         return availablePositions;
     }
+
     /**
      * Checks if a position is valid for a given card and corner.
      *
      * @param card         The card to check.
      * @param cornerNumber The corner number to check.
      * @return True if the position is valid, false otherwise.
-     */ 
+     */
     public boolean isValidPosition(@NotNull GameCard card, int cornerNumber) {
         GameCard cardTop = getCardAtRelativePosition(card, 0, 2);
         GameCard cardBottom = getCardAtRelativePosition(card, 0, -2);
@@ -201,6 +219,7 @@ public class CodexNaturalis implements Serializable {
             default -> false;
         };
     }
+
     private boolean isValidCorner(GameCard card, GameCard adjacentCard1, GameCard adjacentCard2, String thisAngle, int offsetX, int offsetY) {
         if (getCardAtRelativePosition(card, offsetX, offsetY) != null) return false;
         if (adjacentCard1 != null && adjacentCard1.getCorners().length > (3 - offsetX)) return false;
@@ -209,6 +228,7 @@ public class CodexNaturalis implements Serializable {
         String adjacentCorner2 = (adjacentCard2 != null) ? adjacentCard2.getCorners()[2 + offsetY] : " ";
         return !adjacentCorner1.equals("N") && !adjacentCorner2.equals("N") && !thisAngle.equals("N") && adjacentCorner1.length() == 1 && adjacentCorner2.length() == 1 && thisAngle.length() == 1;
     }
+
     /**
      * Retrieves the card at a relative position to a base card.
      *
@@ -220,6 +240,7 @@ public class CodexNaturalis implements Serializable {
     private GameCard getCardAtRelativePosition(@NotNull GameCard baseCard, int offsetX, int offsetY) {
         return searchCardWithPosition("#" + (baseCard.getX() + offsetX) + "|" + (baseCard.getY() + offsetY));
     }
+
     /**
      * Searches for a card with a specific position.
      *
@@ -232,6 +253,7 @@ public class CodexNaturalis implements Serializable {
                 .findFirst()
                 .orElse(null);
     }
+
     /**
      * Retrieves the available positions.
      *
@@ -240,15 +262,17 @@ public class CodexNaturalis implements Serializable {
     public Set<String> getAvailablePositions() {
         return this.availablePositions;
     }
+
     /**
      * Retrieves the number of butterflies.
      *
      * @return The number of butterflies.
      */
-    
+
     public int getButterflies() {
         return this.resources[3];
     }
+
     /**
      * Retrieves the game field.
      *
@@ -257,33 +281,37 @@ public class CodexNaturalis implements Serializable {
     public ArrayList<GameCard> getField() {
         return this.field;
     }
+
     /**
      * Retrieves the number of inkwells.
      *
      * @return The number of inkwells.
      */
-    
+
     public int getInkwells() {
         return this.resources[6];
     }
+
     /**
      * Retrieves the number of leaves.
      *
      * @return The number of leaves.
      */
-    
+
     public int getLeaves() {
         return this.resources[1];
     }
+
     /**
      * Retrieves the number of mushrooms.
      *
      * @return The number of mushrooms.
      */
-    
+
     public int getMushrooms() {
         return this.resources[0];
     }
+
     /**
      * Retrieves the objective points.
      *
@@ -292,24 +320,27 @@ public class CodexNaturalis implements Serializable {
     public int getObjectivePoints() {
         return this.objectivePoints;
     }
+
     /**
      * Retrieves the number of parchments.
      *
      * @return The number of parchments.
      */
-    
+
     public int getParchments() {
         return this.resources[5];
     }
+
     /**
      * Retrieves the number of quills.
      *
      * @return The number of quills.
      */
-    
+
     public int getQuills() {
         return this.resources[4];
     }
+
     /**
      * Retrieves the resource requirements.
      *
@@ -318,6 +349,7 @@ public class CodexNaturalis implements Serializable {
     public int[] getRequirementResources() {
         return Arrays.copyOfRange(this.resources, 0, 4);
     }
+
     /**
      * Retrieves the resources array.
      *
@@ -326,9 +358,11 @@ public class CodexNaturalis implements Serializable {
     public int[] getResources() {
         return this.resources;
     }
+
     public void setResources(int[] resources) {
         this.resources = resources;
     }
+
     /**
      * Retrieves the secret objective cards.
      *
@@ -337,6 +371,7 @@ public class CodexNaturalis implements Serializable {
     public ArrayList<ObjectiveCard> getSecretObjectiveCards() {
         return this.secretObjectives;
     }
+
     /**
      * Retrieves the secret objective points.
      *
@@ -345,6 +380,7 @@ public class CodexNaturalis implements Serializable {
     public int getSecretObjectivePoints() {
         return this.secretObjectivePoints;
     }
+
     /**
      * Retrieves the number of wolves.
      *
@@ -353,12 +389,15 @@ public class CodexNaturalis implements Serializable {
     public int getWolves() {
         return this.resources[2];
     }
+
     public void setSecretObjective(int indexSecret) {
         this.secretObjectives.remove(indexSecret == 0 ? 1 : 0);
     }
+
     public ObjectiveCard getSecretObjective() {
         return this.secretObjectives.getFirst();
     }
+
     /**
      * Sets the secret objectives.
      *
@@ -367,6 +406,7 @@ public class CodexNaturalis implements Serializable {
     public void setSecretObjectives(ArrayList<ObjectiveCard> secretObjectives) {
         this.secretObjectives = secretObjectives;
     }
+
     /**
      * Sets the terrain card.
      *
@@ -377,6 +417,7 @@ public class CodexNaturalis implements Serializable {
         this.field.add(terrain);
         this.terrainCard = terrain;
     }
+
     public TerrainCard getTerrain() {
         return this.terrainCard;
     }

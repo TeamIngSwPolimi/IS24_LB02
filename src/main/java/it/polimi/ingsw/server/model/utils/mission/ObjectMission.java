@@ -4,12 +4,15 @@ import com.google.gson.Gson;
 import it.polimi.ingsw.server.model.CodexNaturalis;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.Map;
+
 /**
  * Represents an object-based mission that calculates points based on the least common denominator (LCD) of the planted resources and seeds.
  */
 @SuppressWarnings("SpellCheckingInspection")
 public class ObjectMission extends Mission {
     int[] seed;
+
     /**
      * Constructor for the ObjectMission class.
      *
@@ -24,6 +27,24 @@ public class ObjectMission extends Mission {
         this.requirements = requirements;
         this.seed = seed;
     }
+
+    public String getRequirementsToString() {
+        int[] seed = this.seed;
+        StringBuilder result = new StringBuilder();
+        Map<Integer, Character> indexToChar = CodexNaturalis.generateIndexToCharMap();
+        int count = 1;
+        for (int i = 0; i < seed.length; i++) {
+            int seedAmount = seed[i];
+            if (seedAmount != 0)
+                result.append(indexToChar.get(i));
+            if (seedAmount == 3)
+                count = 3;
+        }
+        if (count == 3)
+            return count + "x" + result;
+        return result.toString();
+    }
+
     /**
      * Deserializes a JSON string to an ObjectMission object.
      *
@@ -34,6 +55,7 @@ public class ObjectMission extends Mission {
         Gson gson = new Gson();
         return gson.fromJson(json, ObjectMission.class);
     }
+
     /**
      * Calculates the points based on the current state of the CodexNaturalis.
      *
@@ -43,6 +65,7 @@ public class ObjectMission extends Mission {
     public int getPoints(@NotNull CodexNaturalis codex) {
         return this.points * lcdOfArrays(codex.getResources(), this.seed);
     }
+
     /**
      * Calculates the least common denominator (LCD) of two arrays.
      *
@@ -62,6 +85,7 @@ public class ObjectMission extends Mission {
         }
         return validLCDExists ? lcd : 0;
     }
+
     /**
      * Retrieves the number of butterflies seeds required.
      *
@@ -70,6 +94,7 @@ public class ObjectMission extends Mission {
     public int getButterfliesSeed() {
         return this.seed[3];
     }
+
     /**
      * Retrieves the number of inkwells seeds required.
      *
@@ -78,6 +103,7 @@ public class ObjectMission extends Mission {
     public int getInkWellsSeed() {
         return this.seed[6];
     }
+
     /**
      * Retrieves the number of leaves seeds required.
      *
@@ -86,6 +112,7 @@ public class ObjectMission extends Mission {
     public int getLeavesSeed() {
         return this.seed[1];
     }
+
     /**
      * Retrieves the number of mushrooms seeds required.
      *
@@ -94,6 +121,7 @@ public class ObjectMission extends Mission {
     public int getMushroomsSeed() {
         return this.seed[0];
     }
+
     /**
      * Retrieves the number of parchments seeds required.
      *
@@ -102,6 +130,7 @@ public class ObjectMission extends Mission {
     public int getParchmentsSeed() {
         return this.seed[5];
     }
+
     /**
      * Retrieves the number of quills seeds required.
      *
@@ -110,6 +139,7 @@ public class ObjectMission extends Mission {
     public int getQuillsSeed() {
         return this.seed[4];
     }
+
     /**
      * Retrieves the seed array containing resource requirements.
      *
@@ -119,6 +149,7 @@ public class ObjectMission extends Mission {
     public int[] getSeed() {
         return this.seed;
     }
+
     public String getSimpleSeed() {
         int simpleSeed = 0;
         for (int seedIndex = 4; seedIndex < 7; seedIndex++)
@@ -133,6 +164,7 @@ public class ObjectMission extends Mission {
             default -> throw new IllegalStateException("Invalid simpleSeed value: " + simpleSeed);
         };
     }
+
     /**
      * Retrieves the number of wolves seeds required.
      *

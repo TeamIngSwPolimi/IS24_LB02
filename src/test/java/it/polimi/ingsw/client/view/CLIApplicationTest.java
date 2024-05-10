@@ -23,7 +23,7 @@ class CLIApplicationTest {
     ArrayList<User> players;
     Game game;
     CLIApplication cli;
-    Board board ;
+    Board board;
     ArrayList<String> usernames;
     ArrayList<Integer> scores;
     TerrainCard t1;
@@ -61,7 +61,7 @@ class CLIApplicationTest {
         scores = new ArrayList<>();
         Lobby lobby = new Lobby(players, user1, 4);
         game = new Game(lobby);
-          board = game.getBoard();
+        board = game.getBoard();
         t1 = board.getTerrainDeck().get(1);
         t2 = board.getTerrainDeck().get(3);
         card1 = board.getGoldDeck().get(1);
@@ -329,10 +329,11 @@ class CLIApplicationTest {
         ArrayList<GameCard> flippedGoldDeck = board.getFlippedGoldCards();
         CLIApplication.printContent(cli.drawDrawDecks(resourceDeck, flippedesourceDeck, goldDeck, flippedGoldDeck));
     }
+
     @Test
     void drawHandAndObjectives() {
         // NO
-        board.setFirstObjective(board.getObjectiveDeck().getFirst());
+        board.setFirstObjective(board.getObjectiveDeck().get(12));
         board.removeFirstObjective();
         board.setSecondObjective(board.getObjectiveDeck().getFirst());
         board.removeFirstObjective();
@@ -347,34 +348,35 @@ class CLIApplicationTest {
         game.getPlayers().getFirst().getCodex().setSecretObjectives(secretObjectives);
         game.getPlayers().getFirst().getCodex().setSecretObjective(0);
         ObjectiveCard secretObjective = game.getPlayers().getFirst().getCodex().getSecretObjective();
-        CLIApplication.printContent(cli.drawHandAndObjectives(objectiveCards,playerHand,secretObjective));
+        CLIApplication.printContent(cli.drawHandAndObjectives(objectiveCards, playerHand, secretObjective));
     }
 
     @Test
     void drawStatisticsBoard() {
-        ArrayList <ArrayList<GameCard>> playersHands =new ArrayList<>();
-        ArrayList <int[]> resources = new ArrayList<>();
-        for(int playerIndex = 0; playerIndex< game.getLobby().getLobbySize();playerIndex++){
-        playersHands.add(game.getPlayers().get (playerIndex).getHand());
-        resources.add(game.getPlayers().get(playerIndex).getCodex().getResources());
+        // NO
+        ArrayList<ArrayList<GameCard>> playersHands = new ArrayList<>();
+        ArrayList<int[]> resources = new ArrayList<>();
+        for (int playerIndex = 0; playerIndex < game.getLobby().getLobbySize(); playerIndex++) {
+            playersHands.add(game.getPlayers().get(playerIndex).getHand());
+            resources.add(game.getPlayers().get(playerIndex).getCodex().getResources());
         }
-        CLIApplication.printContent(CLIApplication.drawStatisticsBoard(playersHands,resources,game.getLobby().getPlayersUsernames()));
+        CLIApplication.printContent(CLIApplication.drawStatisticsBoard(playersHands, resources, game.getLobby().getPlayersUsernames()));
     }
 
     @Test
-    void lobbyDrawDraw() {
+    void drawLobby() {
         // OK
         usernames.add(user1.getUsername());
         usernames.add(user1.getUsername());
-        CLIApplication.printContent(CLIApplication.lobbyDraw(4, usernames));
+        CLIApplication.printContent(CLIApplication.drawLobby(4, usernames));
     }
 
     @Test
-    void updateLobbyDraw() {
+    void updateDrawLobby() {
         // OK
         usernames.add(user1.getUsername());
         usernames.add(user3.getUsername());
-        ArrayList<StringBuilder> printedLobby = CLIApplication.lobbyDraw(3, usernames);
+        ArrayList<StringBuilder> printedLobby = CLIApplication.drawLobby(3, usernames);
         CLIApplication.printContent(printedLobby);
         usernames.add(user2.getUsername());
         CLIApplication.updateLobbyFile(printedLobby, 3, usernames);
@@ -383,7 +385,7 @@ class CLIApplicationTest {
     }
 
     @Test
-    void endDrawDraw() throws IOException {
+    void drawEnd() throws IOException {
         // OK
         GameController g = new GameController(game.getLobby());
         g.setOrderedPlayers(this.game.randomPlayers());
@@ -396,7 +398,7 @@ class CLIApplicationTest {
         usernames.add(g.getOrderedPlayers().get(1).getUsername());
         usernames.add(g.getOrderedPlayers().get(2).getUsername());
         usernames.add(g.getOrderedPlayers().get(3).getUsername());
-        CLIApplication.printContent(CLIApplication.endDraw(4, usernames, scores));
+        CLIApplication.printContent(CLIApplication.drawEnd(4, usernames, scores));
     }
 
 
