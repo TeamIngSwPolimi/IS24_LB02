@@ -14,6 +14,8 @@ import it.polimi.ingsw.server.model.utils.card.TerrainCard;
 import java.io.IOException;
 import java.util.ArrayList;
 
+import org.junit.jupiter.api.*;
+
 @SuppressWarnings("SpellCheckingInspection")
 class CLIApplicationTest {
     User user1;
@@ -76,6 +78,12 @@ class CLIApplicationTest {
         card10 = board.getGoldDeck().get(10);
         card11 = board.getGoldDeck().get(11);
         card12 = board.getGoldDeck().get(12);
+    }
+
+    @Test
+    public void launch() {
+        // OK
+        CLIApplication.launch();
     }
 
     @Test
@@ -332,8 +340,8 @@ class CLIApplicationTest {
 
     @Test
     void drawHandAndObjectives() {
-        // NO
-        board.setFirstObjective(board.getObjectiveDeck().get(12));
+        // OK
+        board.setFirstObjective(board.getObjectiveDeck().get(10));
         board.removeFirstObjective();
         board.setSecondObjective(board.getObjectiveDeck().getFirst());
         board.removeFirstObjective();
@@ -352,15 +360,25 @@ class CLIApplicationTest {
     }
 
     @Test
-    void drawStatisticsBoard() {
-        // NO
+    void drawStatisticsBoard() throws IOException {
+        // OK
         ArrayList<ArrayList<GameCard>> playersHands = new ArrayList<>();
+        ArrayList<ObjectiveCard> secrets = new ArrayList<>();
         ArrayList<int[]> resources = new ArrayList<>();
-        for (int playerIndex = 0; playerIndex < game.getLobby().getLobbySize(); playerIndex++) {
-            playersHands.add(game.getPlayers().get(playerIndex).getHand());
-            resources.add(game.getPlayers().get(playerIndex).getCodex().getResources());
+        players = new ArrayList<>();
+        players.add(user1);
+        players.add(user2);
+        players.add(user3);
+        players.add(user4);
+        Lobby lobby = new Lobby(players, user1, 4);
+        GameController controller = new GameController(lobby);
+        controller.newGame();
+        for (int playerIndex = 0; playerIndex < controller.getGame().getLobby().getLobbySize(); playerIndex++) {
+            playersHands.add(controller.getGame().getPlayers().get(playerIndex).getHand());
+            resources.add(controller.getGame().getPlayers().get(playerIndex).getCodex().getResources());
+            secrets.add(controller.getGame().getPlayers().get(playerIndex).getCodex().getSecretObjectiveCards().getFirst());
         }
-        CLIApplication.printContent(CLIApplication.drawStatisticsBoard(playersHands, resources, game.getLobby().getPlayersUsernames()));
+        CLIApplication.printContent(CLIApplication.drawStatisticsBoard(playersHands, resources, controller.getGame().getLobby().getPlayersUsernames(), secrets));
     }
 
     @Test

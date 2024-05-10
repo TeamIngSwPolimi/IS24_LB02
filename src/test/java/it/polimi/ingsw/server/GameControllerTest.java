@@ -33,7 +33,7 @@ public class GameControllerTest {
         players.add(player2);
         board = new Board();
         card = board.getGoldDeck().getFirst();
-        card1=board.getResourceDeck().getFirst();
+        card1 = board.getResourceDeck().getFirst();
         Lobby lobby = new Lobby(players, player1, 2);
         gameController = new GameController(lobby);
 
@@ -55,6 +55,7 @@ public class GameControllerTest {
         assertEquals(3, user.getHand().size());
         assertTrue(user.getHand().contains(card));
     }
+
     @Test
     void drawCardFromTerrain() {
         gameController.newGame();
@@ -85,6 +86,8 @@ public class GameControllerTest {
         assertNotNull(gameController.getGame());
         gameController.newGame();
         assertNotNull(gameController.getOrderedPlayers());
+        assertNotNull(gameController.getGame().getBoard().getFlippedGoldCards());
+        assertNotNull(gameController.getGame().getBoard().getFlippedResourceCards());
         assertNotNull(gameController.getCurrentPlayer());
     }
 
@@ -92,7 +95,7 @@ public class GameControllerTest {
     @Test
     void getGame() {
         assertFalse(gameController.getGame().isEnding());
-        assertEquals(2,gameController.getGame().getLobby().getLobbySize());
+        assertEquals(2, gameController.getGame().getLobby().getLobbySize());
     }
 
     @Test
@@ -100,40 +103,45 @@ public class GameControllerTest {
         assertTrue(gameController.getOrderedPlayers().contains(player1));
         assertTrue(gameController.getOrderedPlayers().contains(player2));
     }
+
     @Test
-    void setOrderedPlayers(){
+    void setOrderedPlayers() {
         gameController.setOrderedPlayers(players);
-        assertEquals(players,gameController.getOrderedPlayers());
+        assertEquals(players, gameController.getOrderedPlayers());
     }
+
     @Test
-    void endGame(){
+    void endGame() {
         gameController.newGame();
         gameController.getGame().getLobby().getMaster().setScore(19);
         gameController.endGame();
-        assertEquals(player1,gameController.getOrderedPlayers().getFirst());
+        assertEquals(player1, gameController.getOrderedPlayers().getFirst());
     }
+
     @Test
-    void flipTerrain(){
+    void flipTerrain() {
         gameController.newGame();
-        TerrainCard test=gameController.getCurrentPlayer().getCodex().getTerrain();
+        TerrainCard test = gameController.getCurrentPlayer().getCodex().getTerrain();
         test.flip();
         assertTrue(test.isFlipped());
         gameController.flipTerrain();
-        assertEquals(test,gameController.getCurrentPlayer().getCodex().getTerrain());
+        assertEquals(test, gameController.getCurrentPlayer().getCodex().getTerrain());
     }
+
     @Test
-    void secretObjectiveSelection(){
+    void secretObjectiveSelection() {
         gameController.newGame();
-        ObjectiveCard test=gameController.getCurrentPlayer().getCodex().getSecretObjectiveCards().get(1);
-        gameController.secretObjectiveSelection(gameController.getCurrentPlayer(),1);
+        ObjectiveCard test = gameController.getCurrentPlayer().getCodex().getSecretObjectiveCards().get(1);
+        gameController.secretObjectiveSelection(gameController.getCurrentPlayer(), 1);
         assertEquals(test, gameController.getCurrentPlayer().getCodex().getSecretObjective());
     }
+
     @Test
-    void handleFlippedCardDraw(){
+    void handleFlippedCardDraw() {
         gameController.newGame();
-        gameController.handleFlippedCardDraw(card,board.getGoldDeck(),gameController.getCurrentPlayer(),board);
+        gameController.handleFlippedCardDraw(card, board.getGoldDeck(), gameController.getCurrentPlayer(), board);
         assertTrue(gameController.getCurrentPlayer().getHand().contains(card));
-        gameController.handleFlippedCardDraw(card1,board.getResourceDeck(),gameController.getCurrentPlayer(),board);
+        gameController.handleFlippedCardDraw(card1, board.getResourceDeck(), gameController.getCurrentPlayer(), board);
         assertTrue(gameController.getCurrentPlayer().getHand().contains(card1));
     }
 }

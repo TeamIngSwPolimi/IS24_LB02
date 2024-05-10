@@ -6,7 +6,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import it.polimi.ingsw.server.model.utils.card.GameCard;
 
-import java.awt.event.HierarchyBoundsAdapter;
 import java.io.IOException;
 import java.util.ArrayList;
 
@@ -18,7 +17,7 @@ class GameTest {
     private Game game;
     private ObjectiveCard objectiveCard1;
     private ObjectiveCard objectiveCard2;
-    private ArrayList<User> player;
+    private ArrayList<User> players;
     private Board board;
 
     @BeforeEach
@@ -29,17 +28,17 @@ class GameTest {
         board = new Board();
         objectiveCard1 = board.getObjectiveDeck().get(0);
         objectiveCard2 = board.getObjectiveDeck().get(1);
-        player = new ArrayList<>();
-        player.add(user);
-        player.add(user1);
-        player.add(user2);
-        Lobby lobby = new Lobby(player, user, 3);
+        players = new ArrayList<>();
+        players.add(user);
+        players.add(user1);
+        players.add(user2);
+        Lobby lobby = new Lobby(players, user, 3);
         game = new Game(lobby);
     }
 
     @Test
     void randomPlayers() {
-        for (User u : player)
+        for (User u : players)
             System.out.println(u.getUsername());
         System.out.println("----------");
         ArrayList<User> randomPlayers = game.randomPlayers();
@@ -73,8 +72,8 @@ class GameTest {
 
     @Test
     void setLobby() {
-        player.remove(2);
-        Lobby lobby1 = new Lobby(player, user, 2);
+        players.remove(2);
+        Lobby lobby1 = new Lobby(players, user, 2);
         game.setLobby(lobby1);
         assertEquals(lobby1, game.getLobby());
     }
@@ -87,7 +86,7 @@ class GameTest {
 
     @Test
     void getPlayers() {
-        assertEquals(player, game.getPlayers());
+        assertEquals(players, game.getPlayers());
     }
 
     @Test

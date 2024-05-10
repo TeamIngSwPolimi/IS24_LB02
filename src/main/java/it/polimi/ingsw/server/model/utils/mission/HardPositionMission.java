@@ -6,6 +6,7 @@ import org.jetbrains.annotations.NotNull;
 import it.polimi.ingsw.server.model.utils.card.GameCard;
 
 import java.util.ArrayList;
+
 /**
  * Represents a mission where points are earned based on card positions and types.
  * This mission requires specific cards to be in specific positions relative to a middle card.
@@ -18,6 +19,7 @@ public class HardPositionMission extends Mission {
     Position firstRequirementPosition;
     Character secondRequirementType;
     Position secondRequirementPosition;
+
     /**
      * Constructor for the HardPositionMission class.
      *
@@ -38,6 +40,7 @@ public class HardPositionMission extends Mission {
         this.secondRequirementType = secondRequirementType;
         this.secondRequirementPosition = secondRequirementPosition;
     }
+
     /**
      * Deserializes a JSON string to a HardPositionMission object.
      *
@@ -48,6 +51,7 @@ public class HardPositionMission extends Mission {
         Gson gson = new Gson();
         return gson.fromJson(json, HardPositionMission.class);
     }
+
     /**
      * Calculates the points for the mission based on the current state of the CodexNaturalis.
      *
@@ -68,6 +72,7 @@ public class HardPositionMission extends Mission {
         }
         return Math.max(missionPointsBottom, missionPointsTop);
     }
+
     private int getPointsHelper(@NotNull CodexNaturalis codex, int missionPoints, ArrayList<String> usedPositions, @NotNull GameCard gameCard) {
         String cardPosition = gameCard.getPosition();
         if (Character.toUpperCase(gameCard.getSeed()) == this.middle && !usedPositions.contains(cardPosition)) {
@@ -88,6 +93,7 @@ public class HardPositionMission extends Mission {
         }
         return missionPoints;
     }
+
     /**
      * Represents a 2D position with x and y coordinates.
      */
@@ -100,6 +106,7 @@ public class HardPositionMission extends Mission {
          */
         public Position {
         }
+
         /**
          * Retrieves the x-coordinate.
          *
@@ -109,6 +116,7 @@ public class HardPositionMission extends Mission {
         public int x() {
             return this.x;
         }
+
         /**
          * Retrieves the y-coordinate.
          *
@@ -119,18 +127,23 @@ public class HardPositionMission extends Mission {
             return this.y;
         }
     }
+
     public Character getFirstRequirementType() {
         return this.firstRequirementType;
     }
+
     public Character getMiddle() {
         return this.middle;
     }
+
     public Character getSecondRequirementType() {
         return this.secondRequirementType;
     }
+
     public int getXFirstRequirementPosition() {
         return this.firstRequirementPosition.x();
     }
+
     public int getXSecondRequirementPosition() {
         return this.secondRequirementPosition.x();
     }
