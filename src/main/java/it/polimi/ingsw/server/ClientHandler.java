@@ -1,6 +1,7 @@
 package it.polimi.ingsw.server;
 
 
+import it.polimi.ingsw.client.Client;
 import it.polimi.ingsw.server.model.Game;
 import it.polimi.ingsw.server.model.Lobby;
 import it.polimi.ingsw.server.model.User;
@@ -100,7 +101,11 @@ public class ClientHandler implements Runnable {
                     server.broadcast("UPDATELOBBY", lobby);
                     System.out.println(server.getGameController().getGame().getBoard());
                     server.broadcast("UPDATEBOARD", server.getGameController().getGame().getBoard());
-                    server.broadcast("READYTOSTART", null);
+                    for(int i=0; i<server.getClientList().size(); i++) {
+                        server.getClientList().get(i).sendObject("UPDATEPLAYER");
+                        server.getClientList().get(i).sendObject(server.getGameController().getGame().getPlayers().get(i));
+                    }
+                    server.broadcast("STARTGAME", server.getGameAlreadyStarted());
                     break;
                 case "GAMEREADY":
                     sendObject("STARTGAME");

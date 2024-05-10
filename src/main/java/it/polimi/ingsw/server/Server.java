@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Server implements Runnable {
-    private static List<ClientHandler> clientList;
+    private static ArrayList<ClientHandler> clientList;
     private static Lobby lobby;
     private ServerSocket serverSocket;
     private static boolean gameAlreadyStarted;
@@ -72,6 +72,10 @@ public class Server implements Runnable {
 
     public void setGameAlreadyStarted(boolean gameAlreadyStartedParam) {
         gameAlreadyStarted = gameAlreadyStartedParam;
+    }
+
+    public ArrayList<ClientHandler> getClientList() {
+        return clientList;
     }
 
     /**
