@@ -96,16 +96,7 @@ public class ClientHandler implements Runnable {
                     removePlayerFromLobby();
                     break;
                 case "READYTOPLAY":
-                    server.setGameAlreadyStarted(true);
-                    server.startGame();
-                    server.broadcast("UPDATELOBBY", lobby);
-                    System.out.println(server.getGameController().getGame().getBoard());
-                    server.broadcast("UPDATEBOARD", server.getGameController().getGame().getBoard());
-                    for(int i=0; i<server.getClientList().size(); i++) {
-                        server.getClientList().get(i).sendObject("UPDATEPLAYER");
-                        server.getClientList().get(i).sendObject(server.getGameController().getGame().getPlayers().get(i));
-                    }
-                    server.broadcast("STARTGAME", server.getGameAlreadyStarted());
+                    readyToPlay();
                     break;
                 case "GAMEREADY":
                     sendObject("STARTGAME");
@@ -180,7 +171,7 @@ public class ClientHandler implements Runnable {
             server.broadcast("RESPONSELOBBYEMPTY", true);
             sendObject("UPDATEPLAYER");
             sendObject(player);
-            server.broadcast("SHOWALERT", "a lobby has just been created");
+            //server.broadcast("SHOWALERT", "a lobby has just been created");
         } else {
             player.setMaster(false);
         }
@@ -200,6 +191,18 @@ public class ClientHandler implements Runnable {
         } catch(IOException e) {
             throw new RuntimeException();
         }
+    }
+
+    public void readyToPlay() {
+        server.setGameAlreadyStarted(true);
+        server.startGame();
+        server.broadcast("UPDATELOBBY", lobby);
+        server.broadcast("UPDATEBOARD", server.getGameController().getGame().getBoard());
+        for(int i=0; i<server.getClientList().size(); i++) {
+            server.getClientList().get(i).sendObject("UPDATEPLAYER");
+            server.getClientList().get(i).sendObject(server.getGameController().getGame().getPlayers().get(i));
+        }
+        server.broadcast("STARTGAME", server.getGameAlreadyStarted());
     }
 
     public Socket getSocket() {

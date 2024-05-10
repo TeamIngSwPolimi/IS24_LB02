@@ -209,6 +209,10 @@ public class Client implements Runnable {
         waitingRoomController = controllerParam;
     }
 
+    public Board getBoard() {
+        return board;
+    }
+
     public void updateLobby() {
         try {
             lobby = (Lobby) in.readObject();
