@@ -1,8 +1,8 @@
 [
   {
     "id": "rm0",
-    "frontUrl": "/images/cards/resource/mr0.png",
-    "backUrl": "/images/cards/resource/mrb",
+    "frontUrl": "/images/cards/resource/rm0.png",
+    "backUrl": "/images/cards/resource/rmb",
     "corners": [
       "M",
       " ",
@@ -13,8 +13,8 @@
   },
   {
     "id": "rm1",
-    "frontUrl": "/images/cards/resource/mr1.png",
-    "backUrl": "/images/cards/resource/mrb",
+    "frontUrl": "/images/cards/resource/rm1.png",
+    "backUrl": "/images/cards/resource/rmb",
     "corners": [
       "M",
       "M",
@@ -25,8 +25,8 @@
   },
   {
     "id": "rm2",
-    "frontUrl": "/images/cards/resource/mr2.png",
-    "backUrl": "/images/cards/resource/mrb",
+    "frontUrl": "/images/cards/resource/rm2.png",
+    "backUrl": "/images/cards/resource/rmb",
     "corners": [
       " ",
       "N",
@@ -37,8 +37,8 @@
   },
   {
     "id": "rm3",
-    "frontUrl": "/images/cards/resource/mr3.png",
-    "backUrl": "/images/cards/resource/mrb",
+    "frontUrl": "/images/cards/resource/rm3.png",
+    "backUrl": "/images/cards/resource/rmb",
     "corners": [
       "N",
       "M",
@@ -49,8 +49,8 @@
   },
   {
     "id": "rm4",
-    "frontUrl": "/images/cards/resource/mr4.png",
-    "backUrl": "/images/cards/resource/mrb",
+    "frontUrl": "/images/cards/resource/rm4.png",
+    "backUrl": "/images/cards/resource/rmb",
     "corners": [
       "N",
       "Q",
@@ -61,8 +61,8 @@
   },
   {
     "id": "rm5",
-    "frontUrl": "/images/cards/resource/mr5.png",
-    "backUrl": "/images/cards/resource/mrb",
+    "frontUrl": "/images/cards/resource/rm5.png",
+    "backUrl": "/images/cards/resource/rmb",
     "corners": [
       "I",
       "M",
@@ -73,8 +73,8 @@
   },
   {
     "id": "rm6",
-    "frontUrl": "/images/cards/resource/mr6.png",
-    "backUrl": "/images/cards/resource/mrb",
+    "frontUrl": "/images/cards/resource/rm6.png",
+    "backUrl": "/images/cards/resource/rmb",
     "corners": [
       "M",
       "B",
@@ -85,8 +85,8 @@
   },
   {
     "id": "rm7",
-    "frontUrl": "/images/cards/resource/mr7.png",
-    "backUrl": "/images/cards/resource/mrb",
+    "frontUrl": "/images/cards/resource/rm7.png",
+    "backUrl": "/images/cards/resource/rmb",
     "corners": [
       " ",
       "M",
@@ -97,8 +97,8 @@
   },
   {
     "id": "rm8",
-    "frontUrl": "/images/cards/resource/mr8.png",
-    "backUrl": "/images/cards/resource/mrb",
+    "frontUrl": "/images/cards/resource/rm8.png",
+    "backUrl": "/images/cards/resource/rmb",
     "corners": [
       "M",
       "N",
@@ -109,8 +109,8 @@
   },
   {
     "id": "rm9",
-    "frontUrl": "/images/cards/resource/mr9.png",
-    "backUrl": "/images/cards/resource/mrb",
+    "frontUrl": "/images/cards/resource/rm9.png",
+    "backUrl": "/images/cards/resource/rmb",
     "corners": [
       "N",
       " ",
@@ -121,8 +121,8 @@
   },
   {
     "id": "rl0",
-    "frontUrl": "/images/cards/resource/lr0.png",
-    "backUrl": "/images/cards/resource/lrb",
+    "frontUrl": "/images/cards/resource/rl0.png",
+    "backUrl": "/images/cards/resource/rlb",
     "corners": [
       "L",
       " ",
@@ -133,8 +133,8 @@
   },
   {
     "id": "rl1",
-    "frontUrl": "/images/cards/resource/lr1.png",
-    "backUrl": "/images/cards/resource/lrb",
+    "frontUrl": "/images/cards/resource/rl1.png",
+    "backUrl": "/images/cards/resource/rlb",
     "corners": [
       "L",
       "L",
@@ -145,8 +145,8 @@
   },
   {
     "id": "rl2",
-    "frontUrl": "/images/cards/resource/lr2.png",
-    "backUrl": "/images/cards/resource/lrb",
+    "frontUrl": "/images/cards/resource/rl2.png",
+    "backUrl": "/images/cards/resource/rlb",
     "corners": [
       " ",
       "N",
@@ -157,8 +157,8 @@
   },
   {
     "id": "rl3",
-    "frontUrl": "/images/cards/resource/lr3.png",
-    "backUrl": "/images/cards/resource/lrb",
+    "frontUrl": "/images/cards/resource/rl3.png",
+    "backUrl": "/images/cards/resource/rlb",
     "corners": [
       "N",
       "L",
@@ -169,8 +169,8 @@
   },
   {
     "id": "rl4",
-    "frontUrl": "/images/cards/resource/lr4.png",
-    "backUrl": "/images/cards/resource/lrb",
+    "frontUrl": "/images/cards/resource/rl4.png",
+    "backUrl": "/images/cards/resource/rlb",
     "corners": [
       "N",
       "B",
@@ -181,8 +181,8 @@
   },
   {
     "id": "rl5",
-    "frontUrl": "/images/cards/resource/lr5.png",
-    "backUrl": "/images/cards/resource/lrb",
+    "frontUrl": "/images/cards/resource/rl5.png",
+    "backUrl": "/images/cards/resource/rlb",
     "corners": [
       "M",
       "L",
@@ -193,8 +193,8 @@
   },
   {
     "id": "rl6",
-    "frontUrl": "/images/cards/resource/lr6.png",
-    "backUrl": "/images/cards/resource/lrb",
+    "frontUrl": "/images/cards/resource/rl6.png",
+    "backUrl": "/images/cards/resource/rlb",
     "corners": [
       "P",
       "N",
@@ -205,8 +205,8 @@
   },
   {
     "id": "rl7",
-    "frontUrl": "/images/cards/resource/lr7.png",
-    "backUrl": "/images/cards/resource/lrb",
+    "frontUrl": "/images/cards/resource/rl7.png",
+    "backUrl": "/images/cards/resource/rlb",
     "corners": [
       " ",
       " ",
@@ -217,8 +217,8 @@
   },
   {
     "id": "rl8",
-    "frontUrl": "/images/cards/resource/lr8.png",
-    "backUrl": "/images/cards/resource/lrb",
+    "frontUrl": "/images/cards/resource/rl8.png",
+    "backUrl": "/images/cards/resource/rlb",
     "corners": [
       " ",
       " ",
@@ -229,8 +229,8 @@
   },
   {
     "id": "rl9",
-    "frontUrl": "/images/cards/resource/lr9.png",
-    "backUrl": "/images/cards/resource/lrb",
+    "frontUrl": "/images/cards/resource/rl9.png",
+    "backUrl": "/images/cards/resource/rlb",
     "corners": [
       "N",
       "L",
@@ -241,8 +241,8 @@
   },
   {
     "id": "rw0",
-    "frontUrl": "/images/cards/resource/wr0.png",
-    "backUrl": "/images/cards/resource/wrb",
+    "frontUrl": "/images/cards/resource/rw0.png",
+    "backUrl": "/images/cards/resource/rwb",
     "corners": [
       "W",
       "W",
@@ -253,8 +253,8 @@
   },
   {
     "id": "rw1",
-    "frontUrl": "/images/cards/resource/wr1.png",
-    "backUrl": "/images/cards/resource/wrb",
+    "frontUrl": "/images/cards/resource/rw1.png",
+    "backUrl": "/images/cards/resource/rwb",
     "corners": [
       "N",
       " ",
@@ -265,8 +265,8 @@
   },
   {
     "id": "rw2",
-    "frontUrl": "/images/cards/resource/wr2.png",
-    "backUrl": "/images/cards/resource/wrb",
+    "frontUrl": "/images/cards/resource/rw2.png",
+    "backUrl": "/images/cards/resource/rwb",
     "corners": [
       "W",
       "N",
@@ -277,8 +277,8 @@
   },
   {
     "id": "rw3",
-    "frontUrl": "/images/cards/resource/wr3.png",
-    "backUrl": "/images/cards/resource/wrb",
+    "frontUrl": "/images/cards/resource/rw3.png",
+    "backUrl": "/images/cards/resource/rwb",
     "corners": [
       " ",
       "W",
@@ -289,8 +289,8 @@
   },
   {
     "id": "rw4",
-    "frontUrl": "/images/cards/resource/wr4.png",
-    "backUrl": "/images/cards/resource/wrb",
+    "frontUrl": "/images/cards/resource/rw4.png",
+    "backUrl": "/images/cards/resource/rwb",
     "corners": [
       "N",
       "B",
@@ -301,8 +301,8 @@
   },
   {
     "id": "rw5",
-    "frontUrl": "/images/cards/resource/wr5.png",
-    "backUrl": "/images/cards/resource/wrb",
+    "frontUrl": "/images/cards/resource/rw5.png",
+    "backUrl": "/images/cards/resource/rwb",
     "corners": [
       "L",
       "W",
@@ -313,8 +313,8 @@
   },
   {
     "id": "rw6",
-    "frontUrl": "/images/cards/resource/wr6.png",
-    "backUrl": "/images/cards/resource/wrb",
+    "frontUrl": "/images/cards/resource/rw6.png",
+    "backUrl": "/images/cards/resource/rwb",
     "corners": [
       "Q",
       "N",
@@ -325,8 +325,8 @@
   },
   {
     "id": "rw7",
-    "frontUrl": "/images/cards/resource/wr7.png",
-    "backUrl": "/images/cards/resource/wrb",
+    "frontUrl": "/images/cards/resource/rw7.png",
+    "backUrl": "/images/cards/resource/rwb",
     "corners": [
       "N",
       " ",
@@ -337,8 +337,8 @@
   },
   {
     "id": "rw8",
-    "frontUrl": "/images/cards/resource/wr8.png",
-    "backUrl": "/images/cards/resource/wrb",
+    "frontUrl": "/images/cards/resource/rw8.png",
+    "backUrl": "/images/cards/resource/rwb",
     "corners": [
       "N",
       " ",
@@ -349,8 +349,8 @@
   },
   {
     "id": "rw9",
-    "frontUrl": "/images/cards/resource/wr9.png",
-    "backUrl": "/images/cards/resource/wrb",
+    "frontUrl": "/images/cards/resource/rw9.png",
+    "backUrl": "/images/cards/resource/rwb",
     "corners": [
       " ",
       "W",
@@ -361,8 +361,8 @@
   },
   {
     "id": "rb0",
-    "frontUrl": "/images/cards/resource/br0.png",
-    "backUrl": "/images/cards/resource/brb",
+    "frontUrl": "/images/cards/resource/rb0.png",
+    "backUrl": "/images/cards/resource/rbb",
     "corners": [
       "B",
       "B",
@@ -373,8 +373,8 @@
   },
   {
     "id": "rb1",
-    "frontUrl": "/images/cards/resource/br1.png",
-    "backUrl": "/images/cards/resource/brb",
+    "frontUrl": "/images/cards/resource/rb1.png",
+    "backUrl": "/images/cards/resource/rbb",
     "corners": [
       "N",
       " ",
@@ -385,8 +385,8 @@
   },
   {
     "id": "rb2",
-    "frontUrl": "/images/cards/resource/br2.png",
-    "backUrl": "/images/cards/resource/brb",
+    "frontUrl": "/images/cards/resource/rb2.png",
+    "backUrl": "/images/cards/resource/rbb",
     "corners": [
       "B",
       "N",
@@ -397,8 +397,8 @@
   },
   {
     "id": "rb3",
-    "frontUrl": "/images/cards/resource/br3.png",
-    "backUrl": "/images/cards/resource/brb",
+    "frontUrl": "/images/cards/resource/rb3.png",
+    "backUrl": "/images/cards/resource/rbb",
     "corners": [
       " ",
       "B",
@@ -409,8 +409,8 @@
   },
   {
     "id": "rb4",
-    "frontUrl": "/images/cards/resource/br4.png",
-    "backUrl": "/images/cards/resource/brb",
+    "frontUrl": "/images/cards/resource/rb4.png",
+    "backUrl": "/images/cards/resource/rbb",
     "corners": [
       "N",
       "Q",
@@ -421,8 +421,8 @@
   },
   {
     "id": "rb5",
-    "frontUrl": "/images/cards/resource/br5.png",
-    "backUrl": "/images/cards/resource/brb",
+    "frontUrl": "/images/cards/resource/rb5.png",
+    "backUrl": "/images/cards/resource/rbb",
     "corners": [
       "P",
       "B",
@@ -433,8 +433,8 @@
   },
   {
     "id": "rb6",
-    "frontUrl": "/images/cards/resource/br6.png",
-    "backUrl": "/images/cards/resource/brb",
+    "frontUrl": "/images/cards/resource/rb6.png",
+    "backUrl": "/images/cards/resource/rbb",
     "corners": [
       "B",
       "L",
@@ -445,8 +445,8 @@
   },
   {
     "id": "rb7",
-    "frontUrl": "/images/cards/resource/br7.png",
-    "backUrl": "/images/cards/resource/brb",
+    "frontUrl": "/images/cards/resource/rb7.png",
+    "backUrl": "/images/cards/resource/rbb",
     "corners": [
       "B",
       "N",
@@ -457,8 +457,8 @@
   },
   {
     "id": "rb8",
-    "frontUrl": "/images/cards/resource/br8.png",
-    "backUrl": "/images/cards/resource/brb",
+    "frontUrl": "/images/cards/resource/rb8.png",
+    "backUrl": "/images/cards/resource/rbb",
     "corners": [
       " ",
       " ",
@@ -469,8 +469,8 @@
   },
   {
     "id": "rb9",
-    "frontUrl": "/images/cards/resource/br9.png",
-    "backUrl": "/images/cards/resource/brb",
+    "frontUrl": "/images/cards/resource/rb9.png",
+    "backUrl": "/images/cards/resource/rbb",
     "corners": [
       "N",
       "B",
