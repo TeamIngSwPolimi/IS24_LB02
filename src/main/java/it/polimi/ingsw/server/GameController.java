@@ -172,6 +172,7 @@ public class GameController {
         player.selectSecretObjectiveCard(position);
     }
 
+    //// FLIP A CARD
     // IF FLIP THE TERRAIN
     public void flipTerrain() {
         CodexNaturalis codex = this.game.getLobby().getPlayers().get(currentPlayer).getCodex();
@@ -181,9 +182,6 @@ public class GameController {
         playerTerrain.flip();
         codex.setTerrain(playerTerrain);
     }
-
-    // FLIP A CARD
-
     /**
      * Flips a card.
      *
@@ -192,7 +190,7 @@ public class GameController {
     //// IF you flip a card in your hand card.isPlaceable = true
     public void flipCard(@NotNull GameCard card) {
         card.flip();
-        if (card.getId().charAt(0) != 't') {
+        if (card.getType() != 't') {
             if (card.isFlipped()) card.setCanBePlaced(true);
             else this.game.getLobby().getPlayers().get(currentPlayer).checkCardRequirements(card);
         }
@@ -267,7 +265,7 @@ public class GameController {
     // PLACE CARD
     /*
     public void placeCard(@NotNull GameCard card, String position) {
-        char missionId = card.getMission().getId().charAt(0);
+        char missionId = card.getMission().getType();
         User player = this.game.getLobby().getPlayers().get(currentPlayer);
         if (player.getCodex().getAvailablePositions().contains(position))
             player.placeCard(card, position);
@@ -303,7 +301,7 @@ public class GameController {
             throw new RuntimeException("Position is not available: " + position);
         player.placeCard(card, position);
         player.getCodex().resourcesUpdater();
-        char missionId = card.getMission().getId().charAt(0);
+        char missionId = card.getMission().getType();
         int pointsToAdd = switch (missionId) {
             case 's' -> card.getMission().getPoints();
             case 'p' -> ((SimplePositionMission) card.getMission()).getPoints(player.getCodex(), position);

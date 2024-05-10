@@ -1,6 +1,6 @@
 [
   {
-    "id": "mg0",
+    "id": "gm0",
     "frontUrl": "/images/cards/gold/mg0.png",
     "backUrl": "/images/cards/gold/mgb.png",
     "corners": [
@@ -12,7 +12,7 @@
     "missionId": "om0"
   },
   {
-    "id": "mg1",
+    "id": "gm1",
     "frontUrl": "/images/cards/gold/mg1.png",
     "backUrl": "/images/cards/gold/mgb.png",
     "corners": [
@@ -24,7 +24,7 @@
     "missionId": "om1"
   },
   {
-    "id": "mg2",
+    "id": "gm2",
     "frontUrl": "/images/cards/gold/mg2.png",
     "backUrl": "/images/cards/gold/mgb.png",
     "corners": [
@@ -36,7 +36,7 @@
     "missionId": "om2"
   },
   {
-    "id": "mg3",
+    "id": "gm3",
     "frontUrl": "/images/cards/gold/mg3.png",
     "backUrl": "/images/cards/gold/mgb.png",
     "corners": [
@@ -48,7 +48,7 @@
     "missionId": "pm9"
   },
   {
-    "id": "mg4",
+    "id": "gm4",
     "frontUrl": "/images/cards/gold/mg4.png",
     "backUrl": "/images/cards/gold/mgb.png",
     "corners": [
@@ -60,7 +60,7 @@
     "missionId": "pm10"
   },
   {
-    "id": "mg5",
+    "id": "gm5",
     "frontUrl": "/images/cards/gold/mg5.png",
     "backUrl": "/images/cards/gold/mgb.png",
     "corners": [
@@ -72,7 +72,7 @@
     "missionId": "pm11"
   },
   {
-    "id": "mg6",
+    "id": "gm6",
     "frontUrl": "/images/cards/gold/mg6.png",
     "backUrl": "/images/cards/gold/mgb.png",
     "corners": [
@@ -84,7 +84,7 @@
     "missionId": "sm2"
   },
   {
-    "id": "mg7",
+    "id": "gm7",
     "frontUrl": "/images/cards/gold/mg7.png",
     "backUrl": "/images/cards/gold/mgb.png",
     "corners": [
@@ -96,7 +96,7 @@
     "missionId": "sm2"
   },
   {
-    "id": "mg8",
+    "id": "gm8",
     "frontUrl": "/images/cards/gold/mg8.png",
     "backUrl": "/images/cards/gold/mgb.png",
     "corners": [
@@ -108,7 +108,7 @@
     "missionId": "sm2"
   },
   {
-    "id": "mg9",
+    "id": "gm9",
     "frontUrl": "/images/cards/gold/mg9.png",
     "backUrl": "/images/cards/gold/mgb.png",
     "corners": [
@@ -120,7 +120,7 @@
     "missionId": "sm3"
   },
   {
-    "id": "lg0",
+    "id": "gl0",
     "frontUrl": "/images/cards/gold/lg0.png",
     "backUrl": "/images/cards/gold/lgb.png",
     "corners": [
@@ -132,7 +132,7 @@
     "missionId": "om3"
   },
   {
-    "id": "lg1",
+    "id": "gl1",
     "frontUrl": "/images/cards/gold/lg1.png",
     "backUrl": "/images/cards/gold/lgb.png",
     "corners": [
@@ -144,7 +144,7 @@
     "missionId": "om4"
   },
   {
-    "id": "lg2",
+    "id": "gl2",
     "frontUrl": "/images/cards/gold/lg2.png",
     "backUrl": "/images/cards/gold/lgb.png",
     "corners": [
@@ -156,7 +156,7 @@
     "missionId": "om5"
   },
   {
-    "id": "lg3",
+    "id": "gl3",
     "frontUrl": "/images/cards/gold/lg3.png",
     "backUrl": "/images/cards/gold/lgb.png",
     "corners": [
@@ -168,7 +168,7 @@
     "missionId": "pm6"
   },
   {
-    "id": "lg4",
+    "id": "gl4",
     "frontUrl": "/images/cards/gold/lg4.png",
     "backUrl": "/images/cards/gold/lgb.png",
     "corners": [
@@ -180,7 +180,7 @@
     "missionId": "pm7"
   },
   {
-    "id": "lg5",
+    "id": "gl5",
     "frontUrl": "/images/cards/gold/lg5.png",
     "backUrl": "/images/cards/gold/lgb.png",
     "corners": [
@@ -192,7 +192,7 @@
     "missionId": "pm8"
   },
   {
-    "id": "lg6",
+    "id": "gl6",
     "frontUrl": "/images/cards/gold/lg6.png",
     "backUrl": "/images/cards/gold/lgb.png",
     "corners": [
@@ -204,7 +204,7 @@
     "missionId": "sm2"
   },
   {
-    "id": "lg7",
+    "id": "gl7",
     "frontUrl": "/images/cards/gold/lg7.png",
     "backUrl": "/images/cards/gold/lgb.png",
     "corners": [
@@ -216,7 +216,7 @@
     "missionId": "sm2"
   },
   {
-    "id": "lg8",
+    "id": "gl8",
     "frontUrl": "/images/cards/gold/lg8.png",
     "backUrl": "/images/cards/gold/lgb.png",
     "corners": [
@@ -228,7 +228,7 @@
     "missionId": "sm2"
   },
   {
-    "id": "lg9",
+    "id": "gl9",
     "frontUrl": "/images/cards/gold/lg9.png",
     "backUrl": "/images/cards/gold/lgb.png",
     "corners": [
@@ -240,7 +240,7 @@
     "missionId": "sm3"
   },
   {
-    "id": "wg0",
+    "id": "gw0",
     "frontUrl": "/images/cards/gold/wg0.png",
     "backUrl": "/images/cards/gold/wgb.png",
     "corners": [
@@ -252,7 +252,7 @@
     "missionId": "om6"
   },
   {
-    "id": "wg1",
+    "id": "gw1",
     "frontUrl": "/images/cards/gold/wg1.png",
     "backUrl": "/images/cards/gold/wgb.png",
     "corners": [
@@ -264,7 +264,7 @@
     "missionId": "om7"
   },
   {
-    "id": "wg2",
+    "id": "gw2",
     "frontUrl": "/images/cards/gold/wg2.png",
     "backUrl": "/images/cards/gold/wgb.png",
     "corners": [
@@ -276,7 +276,7 @@
     "missionId": "om8"
   },
   {
-    "id": "wg3",
+    "id": "gw3",
     "frontUrl": "/images/cards/gold/wg3.png",
     "backUrl": "/images/cards/gold/wgb.png",
     "corners": [
@@ -288,7 +288,7 @@
     "missionId": "pm3"
   },
   {
-    "id": "wg4",
+    "id": "gw4",
     "frontUrl": "/images/cards/gold/wg4.png",
     "backUrl": "/images/cards/gold/wgb.png",
     "corners": [
@@ -300,7 +300,7 @@
     "missionId": "pm4"
   },
   {
-    "id": "wg5",
+    "id": "gw5",
     "frontUrl": "/images/cards/gold/wg5.png",
     "backUrl": "/images/cards/gold/wgb.png",
     "corners": [
@@ -312,7 +312,7 @@
     "missionId": "pm5"
   },
   {
-    "id": "wg6",
+    "id": "gw6",
     "frontUrl": "/images/cards/gold/wg6.png",
     "backUrl": "/images/cards/gold/wgb.png",
     "corners": [
@@ -324,7 +324,7 @@
     "missionId": "sm6"
   },
   {
-    "id": "wg7",
+    "id": "gw7",
     "frontUrl": "/images/cards/gold/wg7.png",
     "backUrl": "/images/cards/gold/wgb.png",
     "corners": [
@@ -336,7 +336,7 @@
     "missionId": "sm6"
   },
   {
-    "id": "wg8",
+    "id": "gw8",
     "frontUrl": "/images/cards/gold/wg8.png",
     "backUrl": "/images/cards/gold/wgb.png",
     "corners": [
@@ -348,7 +348,7 @@
     "missionId": "sm6"
   },
   {
-    "id": "wg9",
+    "id": "gw9",
     "frontUrl": "/images/cards/gold/wg9.png",
     "backUrl": "/images/cards/gold/wgb.png",
     "corners": [
@@ -360,7 +360,7 @@
     "missionId": "sm7"
   },
   {
-    "id": "bg0",
+    "id": "gb0",
     "frontUrl": "/images/cards/gold/bg0.png",
     "backUrl": "/images/cards/gold/bgb.png",
     "corners": [
@@ -372,7 +372,7 @@
     "missionId": "om9"
   },
   {
-    "id": "bg1",
+    "id": "gb1",
     "frontUrl": "/images/cards/gold/bg1.png",
     "backUrl": "/images/cards/gold/bgb.png",
     "corners": [
@@ -384,7 +384,7 @@
     "missionId": "om10"
   },
   {
-    "id": "bg2",
+    "id": "gb2",
     "frontUrl": "/images/cards/gold/bg2.png",
     "backUrl": "/images/cards/gold/bgb.png",
     "corners": [
@@ -396,7 +396,7 @@
     "missionId": "om11"
   },
   {
-    "id": "bg3",
+    "id": "gb3",
     "frontUrl": "/images/cards/gold/bg3.png",
     "backUrl": "/images/cards/gold/bgb.png",
     "corners": [
@@ -408,7 +408,7 @@
     "missionId": "pm0"
   },
   {
-    "id": "bg4",
+    "id": "gb4",
     "frontUrl": "/images/cards/gold/bg4.png",
     "backUrl": "/images/cards/gold/bgb.png",
     "corners": [
@@ -420,7 +420,7 @@
     "missionId": "pm1"
   },
   {
-    "id": "bg5",
+    "id": "gb5",
     "frontUrl": "/images/cards/gold/bg5.png",
     "backUrl": "/images/cards/gold/bgb.png",
     "corners": [
@@ -432,7 +432,7 @@
     "missionId": "pm2"
   },
   {
-    "id": "bg6",
+    "id": "gb6",
     "frontUrl": "/images/cards/gold/bg6.png",
     "backUrl": "/images/cards/gold/bgb.png",
     "corners": [
@@ -444,7 +444,7 @@
     "missionId": "sm8"
   },
   {
-    "id": "bg7",
+    "id": "gb7",
     "frontUrl": "/images/cards/gold/bg7.png",
     "backUrl": "/images/cards/gold/bgb.png",
     "corners": [
@@ -456,7 +456,7 @@
     "missionId": "sm8"
   },
   {
-    "id": "bg8",
+    "id": "gb8",
     "frontUrl": "/images/cards/gold/bg8.png",
     "backUrl": "/images/cards/gold/bgb.png",
     "corners": [
@@ -468,7 +468,7 @@
     "missionId": "sm8"
   },
   {
-    "id": "bg9",
+    "id": "gb9",
     "frontUrl": "/images/cards/gold/bg9.png",
     "backUrl": "/images/cards/gold/bgb.png",
     "corners": [

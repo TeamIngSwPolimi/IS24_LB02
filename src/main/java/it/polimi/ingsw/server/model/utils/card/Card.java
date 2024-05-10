@@ -62,6 +62,14 @@ public class Card implements Serializable {
         return Objects.equals(this.id, card.id);
     }
     /**
+     * Retrieves the type of the card.
+     *
+     * @return The type.
+     */
+    public char getType() {
+        return this.id.charAt(0);
+    }
+    /**
      * Retrieves the URL of the back image of the card.
      *
      * @return The back image URL.

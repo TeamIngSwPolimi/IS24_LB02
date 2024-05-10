@@ -41,7 +41,7 @@ class CodexNaturalisTest {
     }
 
     @Test
-    void publicObjectivePointsUpdater() {
+    void publicObjectivePointsUpdater() { // CHECK
         user.getCodex().setTerrain(terrainCard);
         user.addCardToHand(testCard1);
         user.addCardToHand(testCard2);
@@ -51,6 +51,7 @@ class CodexNaturalisTest {
         user.placeCard(testCard1, "#1|1");
         user.placeCard(testCard2, "#2|2");
         user.placeCard(testCard3, "#3|3");
+        user.getCodex().resourcesUpdater();
         user.getCodex().publicObjectivePointsUpdater();
         assertEquals(4, user.getCodex().getObjectivePoints());
     }

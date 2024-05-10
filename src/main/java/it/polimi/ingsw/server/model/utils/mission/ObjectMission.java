@@ -67,7 +67,6 @@ public class ObjectMission extends Mission {
      *
      * @return The number of butterflies seeds required.
      */
-    @SuppressWarnings("unused")
     public int getButterfliesSeed() {
         return this.seed[3];
     }
@@ -76,7 +75,6 @@ public class ObjectMission extends Mission {
      *
      * @return The number of inkwells seeds required.
      */
-    @SuppressWarnings("unused")
     public int getInkWellsSeed() {
         return this.seed[6];
     }
@@ -85,7 +83,6 @@ public class ObjectMission extends Mission {
      *
      * @return The number of leaves seeds required.
      */
-    @SuppressWarnings("unused")
     public int getLeavesSeed() {
         return this.seed[1];
     }
@@ -94,7 +91,6 @@ public class ObjectMission extends Mission {
      *
      * @return The number of mushrooms seeds required.
      */
-    @SuppressWarnings("unused")
     public int getMushroomsSeed() {
         return this.seed[0];
     }
@@ -103,7 +99,6 @@ public class ObjectMission extends Mission {
      *
      * @return The number of parchments seeds required.
      */
-    @SuppressWarnings("unused")
     public int getParchmentsSeed() {
         return this.seed[5];
     }
@@ -112,7 +107,6 @@ public class ObjectMission extends Mission {
      *
      * @return The number of quills seeds required.
      */
-    @SuppressWarnings("unused")
     public int getQuillsSeed() {
         return this.seed[4];
     }
@@ -144,7 +138,6 @@ public class ObjectMission extends Mission {
      *
      * @return The number of wolves seeds required.
      */
-    @SuppressWarnings("unused")
     public int getWolvesSeed() {
         return this.seed[2];
     }

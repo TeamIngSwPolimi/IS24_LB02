@@ -34,7 +34,7 @@ public class Board implements Serializable {
         this.resourceDeck = createGameCardDeck("src/main/resources/json/cards/resource_cards.json");
         this.goldDeck = createGameCardDeck("src/main/resources/json/cards/gold_cards.json");
         this.objectiveDeck = createObjectiveCardDeck();
-        this.terrainDeck = createTerrainCardDeck();
+        this.terrainDeck =  createTerrainCardDeck();
         objectives = new ObjectiveCard[2];
     }
     /**
@@ -43,7 +43,7 @@ public class Board implements Serializable {
      * @param fileName The path to the JSON file containing the cards.
      * @return The created deck.
      */
-    public @NotNull ArrayList<GameCard> createGameCardDeck(String fileName) throws IOException {
+    private @NotNull ArrayList<GameCard> createGameCardDeck(String fileName) throws IOException {
         Gson gson = new Gson();
         try (FileReader reader = new FileReader(fileName)) {
             Type cardListType = new TypeToken<ArrayList<GameCard>>() {
@@ -61,7 +61,7 @@ public class Board implements Serializable {
      * @return The created deck.
      */
     @NotNull
-    ArrayList<ObjectiveCard> createObjectiveCardDeck() throws IOException {
+    private ArrayList<ObjectiveCard> createObjectiveCardDeck() throws IOException {
         ArrayList<ObjectiveCard> deck = new ArrayList<>();
         Gson gson = new Gson();
         try (FileReader reader = new FileReader("src/main/resources/json/cards/objective_cards.json")) {
@@ -81,7 +81,7 @@ public class Board implements Serializable {
      * @return The created deck.
      */
     @NotNull
-    ArrayList<TerrainCard> createTerrainCardDeck() throws IOException {
+    private ArrayList<TerrainCard> createTerrainCardDeck() throws IOException {
         ArrayList<TerrainCard> deck = new ArrayList<>();
         Gson gson = new Gson();
         try (FileReader reader = new FileReader("src/main/resources/json/cards/terrain_cards.json")) {

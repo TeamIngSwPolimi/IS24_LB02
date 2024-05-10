@@ -131,13 +131,9 @@ public class GameCard extends Card {
     public void setTRCorner(String cardId) {
         this.corners[1] = cardId;
     }
-    /**
-     * Retrieves the type of the card.
-     *
-     * @return The type.
-     */
-    public char getType() {
-        return this.id.charAt(0);
+
+    public char getSeed() {
+        return this.id.charAt(1);
     }
     /**
      * Retrieves the x-coordinate of the card's position.

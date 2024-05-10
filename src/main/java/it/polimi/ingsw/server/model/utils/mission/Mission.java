@@ -34,7 +34,6 @@ public class Mission implements Serializable {
      *
      * @return The number of butterflies required.
      */
-    @SuppressWarnings("unused")
     public int getButterfliesRequired() {
         return this.requirements[3];
     }
@@ -51,7 +50,6 @@ public class Mission implements Serializable {
      *
      * @return The number of leaves required.
      */
-    @SuppressWarnings("unused")
     public int getLeavesRequired() {
         return this.requirements[1];
     }
@@ -60,7 +58,6 @@ public class Mission implements Serializable {
      *
      * @return The number of mushrooms required.
      */
-    @SuppressWarnings("unused")
     public int getMushroomsRequired() {
         return this.requirements[0];
     }
@@ -104,12 +101,14 @@ public class Mission implements Serializable {
     public int getRequirementsNumber() {
         return this.requirements == null ? 0 : Arrays.stream(this.requirements).sum();
     }
+    public char getType() {
+        return this.id.charAt(0);
+    }
     /**
      * Retrieves the number of wolves required.
      *
      * @return The number of wolves required.
      */
-    @SuppressWarnings("unused")
     public int getWolvesRequired() {
         return this.requirements[2];
     }

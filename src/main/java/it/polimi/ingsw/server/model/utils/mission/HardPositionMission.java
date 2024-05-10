@@ -69,18 +69,19 @@ public class HardPositionMission extends Mission {
         return Math.max(missionPointsBottom, missionPointsTop);
     }
     private int getPointsHelper(@NotNull CodexNaturalis codex, int missionPoints, ArrayList<String> usedPositions, @NotNull GameCard gameCard) {
-        if (Character.toUpperCase(gameCard.getId().charAt(0)) == this.middle && !usedPositions.contains(gameCard.getPosition())) {
-            String firstRequirementPosition = GameCard.updatePosition(gameCard.getPosition(), this.firstRequirementPosition.x(), this.firstRequirementPosition.y());
-            String secondRequirementPosition = GameCard.updatePosition(gameCard.getPosition(), this.secondRequirementPosition.x(), this.secondRequirementPosition.y());
+        String cardPosition = gameCard.getPosition();
+        if (Character.toUpperCase(gameCard.getSeed()) == this.middle && !usedPositions.contains(cardPosition)) {
+            String firstRequirementPosition = GameCard.updatePosition(cardPosition, this.firstRequirementPosition.x(), this.firstRequirementPosition.y());
+            String secondRequirementPosition = GameCard.updatePosition(cardPosition, this.secondRequirementPosition.x(), this.secondRequirementPosition.y());
             GameCard firstCard = codex.searchCardWithPosition(firstRequirementPosition);
             GameCard secondCard = codex.searchCardWithPosition(secondRequirementPosition);
             if (firstCard != null && secondCard != null &&
-                    Character.toUpperCase(firstCard.getId().charAt(0)) == this.firstRequirementType &&
-                    Character.toUpperCase(secondCard.getId().charAt(0)) == Character.toUpperCase(this.secondRequirementType) &&
+                    Character.toUpperCase(firstCard.getSeed()) == this.firstRequirementType &&
+                    Character.toUpperCase(secondCard.getSeed()) == Character.toUpperCase(this.secondRequirementType) &&
                     !usedPositions.contains(firstCard.getPosition()) &&
                     !usedPositions.contains(secondCard.getPosition())) {
                 missionPoints += this.points;
-                usedPositions.add(gameCard.getPosition());
+                usedPositions.add(cardPosition);
                 usedPositions.add(firstCard.getPosition());
                 usedPositions.add(secondCard.getPosition());
             }

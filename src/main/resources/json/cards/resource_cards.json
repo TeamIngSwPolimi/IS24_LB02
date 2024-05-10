@@ -1,6 +1,6 @@
 [
   {
-    "id": "mr0",
+    "id": "rm0",
     "frontUrl": "/images/cards/resource/mr0.png",
     "backUrl": "/images/cards/resource/mrb",
     "corners": [
@@ -12,7 +12,7 @@
     "missionId": "sm0"
   },
   {
-    "id": "mr1",
+    "id": "rm1",
     "frontUrl": "/images/cards/resource/mr1.png",
     "backUrl": "/images/cards/resource/mrb",
     "corners": [
@@ -24,7 +24,7 @@
     "missionId": "sm0"
   },
   {
-    "id": "mr2",
+    "id": "rm2",
     "frontUrl": "/images/cards/resource/mr2.png",
     "backUrl": "/images/cards/resource/mrb",
     "corners": [
@@ -36,7 +36,7 @@
     "missionId": "sm0"
   },
   {
-    "id": "mr3",
+    "id": "rm3",
     "frontUrl": "/images/cards/resource/mr3.png",
     "backUrl": "/images/cards/resource/mrb",
     "corners": [
@@ -48,7 +48,7 @@
     "missionId": "sm0"
   },
   {
-    "id": "mr4",
+    "id": "rm4",
     "frontUrl": "/images/cards/resource/mr4.png",
     "backUrl": "/images/cards/resource/mrb",
     "corners": [
@@ -60,7 +60,7 @@
     "missionId": "sm0"
   },
   {
-    "id": "mr5",
+    "id": "rm5",
     "frontUrl": "/images/cards/resource/mr5.png",
     "backUrl": "/images/cards/resource/mrb",
     "corners": [
@@ -72,7 +72,7 @@
     "missionId": "sm0"
   },
   {
-    "id": "mr6",
+    "id": "rm6",
     "frontUrl": "/images/cards/resource/mr6.png",
     "backUrl": "/images/cards/resource/mrb",
     "corners": [
@@ -84,7 +84,7 @@
     "missionId": "sm0"
   },
   {
-    "id": "mr7",
+    "id": "rm7",
     "frontUrl": "/images/cards/resource/mr7.png",
     "backUrl": "/images/cards/resource/mrb",
     "corners": [
@@ -96,7 +96,7 @@
     "missionId": "sm1"
   },
   {
-    "id": "mr8",
+    "id": "rm8",
     "frontUrl": "/images/cards/resource/mr8.png",
     "backUrl": "/images/cards/resource/mrb",
     "corners": [
@@ -108,7 +108,7 @@
     "missionId": "sm1"
   },
   {
-    "id": "mr9",
+    "id": "rm9",
     "frontUrl": "/images/cards/resource/mr9.png",
     "backUrl": "/images/cards/resource/mrb",
     "corners": [
@@ -120,7 +120,7 @@
     "missionId": "sm1"
   },
   {
-    "id": "lr0",
+    "id": "rl0",
     "frontUrl": "/images/cards/resource/lr0.png",
     "backUrl": "/images/cards/resource/lrb",
     "corners": [
@@ -132,7 +132,7 @@
     "missionId": "sm0"
   },
   {
-    "id": "lr1",
+    "id": "rl1",
     "frontUrl": "/images/cards/resource/lr1.png",
     "backUrl": "/images/cards/resource/lrb",
     "corners": [
@@ -144,7 +144,7 @@
     "missionId": "sm0"
   },
   {
-    "id": "lr2",
+    "id": "rl2",
     "frontUrl": "/images/cards/resource/lr2.png",
     "backUrl": "/images/cards/resource/lrb",
     "corners": [
@@ -156,7 +156,7 @@
     "missionId": "sm0"
   },
   {
-    "id": "lr3",
+    "id": "rl3",
     "frontUrl": "/images/cards/resource/lr3.png",
     "backUrl": "/images/cards/resource/lrb",
     "corners": [
@@ -168,7 +168,7 @@
     "missionId": "sm0"
   },
   {
-    "id": "lr4",
+    "id": "rl4",
     "frontUrl": "/images/cards/resource/lr4.png",
     "backUrl": "/images/cards/resource/lrb",
     "corners": [
@@ -180,7 +180,7 @@
     "missionId": "sm0"
   },
   {
-    "id": "lr5",
+    "id": "rl5",
     "frontUrl": "/images/cards/resource/lr5.png",
     "backUrl": "/images/cards/resource/lrb",
     "corners": [
@@ -192,7 +192,7 @@
     "missionId": "sm0"
   },
   {
-    "id": "lr6",
+    "id": "rl6",
     "frontUrl": "/images/cards/resource/lr6.png",
     "backUrl": "/images/cards/resource/lrb",
     "corners": [
@@ -204,7 +204,7 @@
     "missionId": "sm0"
   },
   {
-    "id": "lr7",
+    "id": "rl7",
     "frontUrl": "/images/cards/resource/lr7.png",
     "backUrl": "/images/cards/resource/lrb",
     "corners": [
@@ -216,7 +216,7 @@
     "missionId": "sm1"
   },
   {
-    "id": "lr8",
+    "id": "rl8",
     "frontUrl": "/images/cards/resource/lr8.png",
     "backUrl": "/images/cards/resource/lrb",
     "corners": [
@@ -228,7 +228,7 @@
     "missionId": "sm1"
   },
   {
-    "id": "lr9",
+    "id": "rl9",
     "frontUrl": "/images/cards/resource/lr9.png",
     "backUrl": "/images/cards/resource/lrb",
     "corners": [
@@ -240,7 +240,7 @@
     "missionId": "sm1"
   },
   {
-    "id": "wr0",
+    "id": "rw0",
     "frontUrl": "/images/cards/resource/wr0.png",
     "backUrl": "/images/cards/resource/wrb",
     "corners": [
@@ -252,7 +252,7 @@
     "missionId": "sm0"
   },
   {
-    "id": "wr1",
+    "id": "rw1",
     "frontUrl": "/images/cards/resource/wr1.png",
     "backUrl": "/images/cards/resource/wrb",
     "corners": [
@@ -264,7 +264,7 @@
     "missionId": "sm0"
   },
   {
-    "id": "wr2",
+    "id": "rw2",
     "frontUrl": "/images/cards/resource/wr2.png",
     "backUrl": "/images/cards/resource/wrb",
     "corners": [
@@ -276,7 +276,7 @@
     "missionId": "sm0"
   },
   {
-    "id": "wr3",
+    "id": "rw3",
     "frontUrl": "/images/cards/resource/wr3.png",
     "backUrl": "/images/cards/resource/wrb",
     "corners": [
@@ -288,7 +288,7 @@
     "missionId": "sm0"
   },
   {
-    "id": "wr4",
+    "id": "rw4",
     "frontUrl": "/images/cards/resource/wr4.png",
     "backUrl": "/images/cards/resource/wrb",
     "corners": [
@@ -300,7 +300,7 @@
     "missionId": "sm0"
   },
   {
-    "id": "wr5",
+    "id": "rw5",
     "frontUrl": "/images/cards/resource/wr5.png",
     "backUrl": "/images/cards/resource/wrb",
     "corners": [
@@ -312,7 +312,7 @@
     "missionId": "sm0"
   },
   {
-    "id": "wr6",
+    "id": "rw6",
     "frontUrl": "/images/cards/resource/wr6.png",
     "backUrl": "/images/cards/resource/wrb",
     "corners": [
@@ -324,7 +324,7 @@
     "missionId": "sm0"
   },
   {
-    "id": "wr7",
+    "id": "rw7",
     "frontUrl": "/images/cards/resource/wr7.png",
     "backUrl": "/images/cards/resource/wrb",
     "corners": [
@@ -336,7 +336,7 @@
     "missionId": "sm1"
   },
   {
-    "id": "wr8",
+    "id": "rw8",
     "frontUrl": "/images/cards/resource/wr8.png",
     "backUrl": "/images/cards/resource/wrb",
     "corners": [
@@ -348,7 +348,7 @@
     "missionId": "sm1"
   },
   {
-    "id": "wr9",
+    "id": "rw9",
     "frontUrl": "/images/cards/resource/wr9.png",
     "backUrl": "/images/cards/resource/wrb",
     "corners": [
@@ -360,7 +360,7 @@
     "missionId": "sm1"
   },
   {
-    "id": "br0",
+    "id": "rb0",
     "frontUrl": "/images/cards/resource/br0.png",
     "backUrl": "/images/cards/resource/brb",
     "corners": [
@@ -372,7 +372,7 @@
     "missionId": "sm0"
   },
   {
-    "id": "br1",
+    "id": "rb1",
     "frontUrl": "/images/cards/resource/br1.png",
     "backUrl": "/images/cards/resource/brb",
     "corners": [
@@ -384,7 +384,7 @@
     "missionId": "sm0"
   },
   {
-    "id": "br2",
+    "id": "rb2",
     "frontUrl": "/images/cards/resource/br2.png",
     "backUrl": "/images/cards/resource/brb",
     "corners": [
@@ -396,7 +396,7 @@
     "missionId": "sm0"
   },
   {
-    "id": "br3",
+    "id": "rb3",
     "frontUrl": "/images/cards/resource/br3.png",
     "backUrl": "/images/cards/resource/brb",
     "corners": [
@@ -408,7 +408,7 @@
     "missionId": "sm0"
   },
   {
-    "id": "br4",
+    "id": "rb4",
     "frontUrl": "/images/cards/resource/br4.png",
     "backUrl": "/images/cards/resource/brb",
     "corners": [
@@ -420,7 +420,7 @@
     "missionId": "sm0"
   },
   {
-    "id": "br5",
+    "id": "rb5",
     "frontUrl": "/images/cards/resource/br5.png",
     "backUrl": "/images/cards/resource/brb",
     "corners": [
@@ -432,7 +432,7 @@
     "missionId": "sm0"
   },
   {
-    "id": "br6",
+    "id": "rb6",
     "frontUrl": "/images/cards/resource/br6.png",
     "backUrl": "/images/cards/resource/brb",
     "corners": [
@@ -444,7 +444,7 @@
     "missionId": "sm0"
   },
   {
-    "id": "br7",
+    "id": "rb7",
     "frontUrl": "/images/cards/resource/br7.png",
     "backUrl": "/images/cards/resource/brb",
     "corners": [
@@ -456,7 +456,7 @@
     "missionId": "sm1"
   },
   {
-    "id": "br8",
+    "id": "rb8",
     "frontUrl": "/images/cards/resource/br8.png",
     "backUrl": "/images/cards/resource/brb",
     "corners": [
@@ -468,7 +468,7 @@
     "missionId": "sm1"
   },
   {
-    "id": "br9",
+    "id": "rb9",
     "frontUrl": "/images/cards/resource/br9.png",
     "backUrl": "/images/cards/resource/brb",
     "corners": [

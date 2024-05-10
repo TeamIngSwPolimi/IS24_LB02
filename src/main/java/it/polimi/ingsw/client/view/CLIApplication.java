@@ -304,10 +304,10 @@ public class CLIApplication implements View {
     @NotNull
     private String middleHelper(@NotNull ArrayList<GameCard> orderedField, int cardIndex) {
         String middleString;
-        if (orderedField.get(cardIndex).getId().length() == 2)
-            middleString = "║ " + (orderedField.get(cardIndex).getX() < 0 ? "x:" : "x: ") + orderedField.get(cardIndex).getX() + " ⌠" + orderedField.get(cardIndex).getId().charAt(0) + "⌡ y:" + (orderedField.get(cardIndex).getY() < 0 ? "" : " ") + orderedField.get(cardIndex).getY() + " ║";
+        if (orderedField.get(cardIndex).getType() == 't')
+            middleString = "║ " + (orderedField.get(cardIndex).getX() < 0 ? "x:" : "x: ") + orderedField.get(cardIndex).getX() + " ⌠" + orderedField.get(cardIndex).getType() + "⌡ y:" + (orderedField.get(cardIndex).getY() < 0 ? "" : " ") + orderedField.get(cardIndex).getY() + " ║";
         else
-            middleString = "║ " + (orderedField.get(cardIndex).getX() < 0 ? "x:" : "x: ") + orderedField.get(cardIndex).getX() + " " + orderedField.get(cardIndex).getId().charAt(0) + "¦" + orderedField.get(cardIndex).getId().charAt(1) + (orderedField.get(cardIndex).getY() < 0 ? " y:" : " y: ") + orderedField.get(cardIndex).getY() + " ║";
+            middleString = "║ " + (orderedField.get(cardIndex).getX() < 0 ? "x:" : "x: ") + orderedField.get(cardIndex).getX() + " " + orderedField.get(cardIndex).getType() + "¦" + orderedField.get(cardIndex).getSeed() + (orderedField.get(cardIndex).getY() < 0 ? " y:" : " y: ") + orderedField.get(cardIndex).getY() + " ║";
         return middleString;
     }
     private void cardDrawerLeft(@NotNull String cornerLeft, @NotNull StringBuilder printingRow, int printIndex, String[] cornerNullLeft, String[] cornerNotNullLeft) {
@@ -350,7 +350,7 @@ public class CLIApplication implements View {
     private void scoreHelper(@NotNull ArrayList<? extends Card> orderedField, StringBuilder printingRow, int printIndex, int cardIndex, String @NotNull [] cornerRight, String replacingString) {
         String cornerRightSelected = cornerRight[printIndex];
         int missionPoints = orderedField.get(cardIndex).getMission().getPoints();
-        switch (orderedField.get(cardIndex).getMissionId().charAt(0)) {
+        switch (orderedField.get(cardIndex).getMission().getType()) {
             case 'o':
                 resourceReplacer(1, printingRow, cornerRightSelected, "S ", missionPoints + "x" + ((ObjectMission) orderedField.get(cardIndex).getMission()).getSimpleSeed(), replacingString);
                 break;
@@ -358,7 +358,7 @@ public class CLIApplication implements View {
                 resourceReplacer(1, printingRow, cornerRightSelected, "S ", missionPoints + "x©", replacingString);
                 break;
             default: // 's'
-                if (orderedField.get(cardIndex).getId().charAt(0) == 't') {
+                if (orderedField.get(cardIndex).getType() == 't') {
                     String terrainString = ((TerrainCard) orderedField.get(cardIndex)).getTerrainToString();
                     if (terrainString.length() == 1)
                         resourceReplacer(printingRow, cornerRightSelected, "S", terrainString, replacingString);
@@ -425,10 +425,10 @@ public class CLIApplication implements View {
             }
             printingRow = new StringBuilder(); // Middle
             for (int cardIndex = 0; cardIndex < 3; cardIndex++)
-                printingRow.append("║  x:- ").append(drawCardDecks.get(cardIndex).getId().charAt(0)).append("¦").append(drawCardDecks.get(cardIndex).getId().charAt(1)).append(" y:-  ║");
+                printingRow.append("║  x:- ").append(drawCardDecks.get(cardIndex).getType()).append("¦").append(drawCardDecks.get(cardIndex).getSeed()).append(" y:-  ║");
             printingRow.append(nullNoCard);
             for (int cardIndex = 3; cardIndex < 6; cardIndex++)
-                printingRow.append("║  x:- ").append(drawCardDecks.get(cardIndex).getId().charAt(0)).append("¦").append(drawCardDecks.get(cardIndex).getId().charAt(1)).append(" y:-  ║");
+                printingRow.append("║  x:- ").append(drawCardDecks.get(cardIndex).getType()).append("¦").append(drawCardDecks.get(cardIndex).getSeed()).append(" y:-  ║");
             drawDecks.add(printingRow);
             for (int printIndex = 0; printIndex < 3; printIndex++) { // Bottom
                 printingRow = new StringBuilder();
@@ -486,7 +486,7 @@ public class CLIApplication implements View {
         for (int cardIndex = 0; cardIndex < 2; cardIndex++)
             objectiveHelper(drawCardDecks, printingRow, 3, cardIndex);
         for (int cardIndex = 2; cardIndex < 5; cardIndex++)
-            handAndObjectives.add(new StringBuilder("║ x:  " + drawCardDecks.get(cardIndex).getId().charAt(0) + "¦" + drawCardDecks.get(cardIndex).getId().charAt(1) + " y:  ║"));
+            handAndObjectives.add(new StringBuilder("║ x:  " + drawCardDecks.get(cardIndex).getType() + "¦" + drawCardDecks.get(cardIndex).getId().charAt(1) + " y:  ║"));
         objectiveHelper(drawCardDecks, printingRow, 3, 6);
         handAndObjectives.add(printingRow);
         for (int printIndex = 0; printIndex < 3; printIndex++) {    // Bottom
@@ -510,7 +510,7 @@ public class CLIApplication implements View {
                 break;
             case 3:
                 //             "║      T      ║",
-                if (cards.get(cardIndex).getMissionId().charAt(0) == 'h') {
+                if (cards.get(cardIndex).getType() == 'h') {
                     if (((HardPositionMission) cards.get(cardIndex).getMission()).getXFirstRequirementPosition() == -1) {
                         printingRow.setLength(printingRow.length() - 1);
                         printingRow.append(objectiveCard[printIndex].replace("T", ((HardPositionMission) cards.get(cardIndex).getMission()).getFirstRequirementType() + "  "));
@@ -521,7 +521,7 @@ public class CLIApplication implements View {
                 break;
             case 4:
                 //             "║      M      ║",
-                if (cards.get(cardIndex).getMissionId().charAt(0) == 'h')
+                if (cards.get(cardIndex).getType()== 'h')
                     printingRow.append(objectiveCard[printIndex].replace('M', ((HardPositionMission) cards.get(cardIndex).getMission()).getMiddle()));
                 else {
                     printingRow.setLength(printingRow.length() - 1);
@@ -531,7 +531,7 @@ public class CLIApplication implements View {
                 break;
             case 5:
                 //             "║      B      ║",
-                if (cards.get(cardIndex).getMissionId().charAt(0) == 'h') {
+                if (cards.get(cardIndex).getType() == 'h') {
                     if (((HardPositionMission) cards.get(cardIndex).getMission()).getXSecondRequirementPosition() == -1) {
                         printingRow.setLength(printingRow.length() - 1);
                         printingRow.append(objectiveCard[printIndex].replace("B", ((HardPositionMission) cards.get(cardIndex).getMission()).getSecondRequirementType() + "  "));
