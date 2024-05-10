@@ -1,5 +1,7 @@
 package it.polimi.ingsw.client.view;
 
+import it.polimi.ingsw.server.model.utils.Board;
+import it.polimi.ingsw.server.model.utils.card.ObjectiveCard;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import it.polimi.ingsw.server.GameController;
@@ -21,6 +23,7 @@ class CLIApplicationTest {
     ArrayList<User> players;
     Game game;
     CLIApplication cli;
+    Board board ;
     ArrayList<String> usernames;
     ArrayList<Integer> scores;
     TerrainCard t1;
@@ -58,20 +61,21 @@ class CLIApplicationTest {
         scores = new ArrayList<>();
         Lobby lobby = new Lobby(players, user1, 4);
         game = new Game(lobby);
-        t1 = game.getBoard().getTerrainDeck().get(1);
-        t2 = game.getBoard().getTerrainDeck().get(3);
-        card1 = game.getBoard().getGoldDeck().get(1);
-        card2 = game.getBoard().getResourceDeck().get(2);
-        card3 = game.getBoard().getGoldDeck().get(3);
-        card4 = game.getBoard().getGoldDeck().get(4);
-        card5 = game.getBoard().getGoldDeck().get(5);
-        card6 = game.getBoard().getGoldDeck().get(6);
-        card7 = game.getBoard().getGoldDeck().get(7);
-        card8 = game.getBoard().getResourceDeck().get(8);
-        card9 = game.getBoard().getGoldDeck().get(9);
-        card10 = game.getBoard().getGoldDeck().get(10);
-        card11 = game.getBoard().getGoldDeck().get(11);
-        card12 = game.getBoard().getGoldDeck().get(12);
+          board = game.getBoard();
+        t1 = board.getTerrainDeck().get(1);
+        t2 = board.getTerrainDeck().get(3);
+        card1 = board.getGoldDeck().get(1);
+        card2 = board.getResourceDeck().get(2);
+        card3 = board.getGoldDeck().get(3);
+        card4 = board.getGoldDeck().get(4);
+        card5 = board.getGoldDeck().get(5);
+        card6 = board.getGoldDeck().get(6);
+        card7 = board.getGoldDeck().get(7);
+        card8 = board.getResourceDeck().get(8);
+        card9 = board.getGoldDeck().get(9);
+        card10 = board.getGoldDeck().get(10);
+        card11 = board.getGoldDeck().get(11);
+        card12 = board.getGoldDeck().get(12);
     }
 
     @Test
@@ -174,7 +178,7 @@ class CLIApplicationTest {
 
     @Test
     void drawCodexNaturalis4CardsTop2() {
-        //  NO
+        //  OK
         System.out.println("4 Cards Top B:\n");
         user1.getCodex().setTerrain(t2);
         user1.getCodex().placeCard(t1, "#1|1");
@@ -317,39 +321,60 @@ class CLIApplicationTest {
     @Test
     void drawDrawDecks() {
         // OK
-        ArrayList<GameCard> resourceDeck = game.getBoard().getResourceDeck();
-        game.getBoard().setFlippedResourceCards(resourceDeck);
-        ArrayList<GameCard> flippedesourceDeck = game.getBoard().getFlippedResourceCards();
-        ArrayList<GameCard> goldDeck = game.getBoard().getGoldDeck();
-        game.getBoard().setFlippedGoldCards(goldDeck);
-        ArrayList<GameCard> flippedGoldDeck = game.getBoard().getFlippedGoldCards();
+        ArrayList<GameCard> resourceDeck = board.getResourceDeck();
+        board.setFlippedResourceCards(resourceDeck);
+        ArrayList<GameCard> flippedesourceDeck = board.getFlippedResourceCards();
+        ArrayList<GameCard> goldDeck = board.getGoldDeck();
+        board.setFlippedGoldCards(goldDeck);
+        ArrayList<GameCard> flippedGoldDeck = board.getFlippedGoldCards();
         CLIApplication.printContent(cli.drawDrawDecks(resourceDeck, flippedesourceDeck, goldDeck, flippedGoldDeck));
     }
     @Test
     void drawHandAndObjectives() {
-        // WIP
+        // NO
+        board.setFirstObjective(board.getObjectiveDeck().getFirst());
+        board.removeFirstObjective();
+        board.setSecondObjective(board.getObjectiveDeck().getFirst());
+        board.removeFirstObjective();
+        ObjectiveCard[] objectiveCards = board.getObjectiveCards();
+        game.getPlayers().getFirst().firstDraw(board.getResourceDeck(), board.getGoldDeck());
+        ArrayList<GameCard> playerHand = game.getPlayers().getFirst().getHand();
+        ArrayList<ObjectiveCard> secretObjectives = new ArrayList<>(2);
+        secretObjectives.add(board.getObjectiveDeck().getFirst());
+        board.removeFirstObjective();
+        secretObjectives.add(board.getObjectiveDeck().getFirst());
+        board.removeFirstObjective();
+        game.getPlayers().getFirst().getCodex().setSecretObjectives(secretObjectives);
+        game.getPlayers().getFirst().getCodex().setSecretObjective(0);
+        ObjectiveCard secretObjective = game.getPlayers().getFirst().getCodex().getSecretObjective();
+        CLIApplication.printContent(cli.drawHandAndObjectives(objectiveCards,playerHand,secretObjective));
     }
 
     @Test
     void drawStatisticsBoard() {
-        // WIP
-        //  CLIApplication.printContent(CLIApplication.drawStatisticsBoard(game.getHands()));
+        ArrayList <ArrayList<GameCard>> playersHands =new ArrayList<>();
+        ArrayList <int[]> resources = new ArrayList<>();
+        for(int playerIndex = 0; playerIndex< game.getLobby().getLobbySize();playerIndex++){
+        playersHands.add(game.getPlayers().get (playerIndex).getHand());
+        resources.add(game.getPlayers().get(playerIndex).getCodex().getResources());
+        }
+        CLIApplication.printContent(CLIApplication.drawStatisticsBoard(playersHands,resources,game.getLobby().getPlayersUsernames()));
     }
 
     @Test
-    void lobby() {
+    void lobbyDrawDraw() {
         // OK
         usernames.add(user1.getUsername());
         usernames.add(user1.getUsername());
-        CLIApplication.printContent(CLIApplication.lobby(4, usernames));
+        CLIApplication.printContent(CLIApplication.lobbyDraw(4, usernames));
     }
 
     @Test
-    void updateLobbyFile() {
+    void updateLobbyDraw() {
         // OK
         usernames.add(user1.getUsername());
         usernames.add(user3.getUsername());
-        ArrayList<StringBuilder> printedLobby = CLIApplication.lobby(3, usernames);
+        ArrayList<StringBuilder> printedLobby = CLIApplication.lobbyDraw(3, usernames);
         CLIApplication.printContent(printedLobby);
         usernames.add(user2.getUsername());
         CLIApplication.updateLobbyFile(printedLobby, 3, usernames);
@@ -358,7 +383,7 @@ class CLIApplicationTest {
     }
 
     @Test
-    void end() throws IOException {
+    void endDrawDraw() throws IOException {
         // OK
         GameController g = new GameController(game.getLobby());
         g.setOrderedPlayers(this.game.randomPlayers());
@@ -371,7 +396,7 @@ class CLIApplicationTest {
         usernames.add(g.getOrderedPlayers().get(1).getUsername());
         usernames.add(g.getOrderedPlayers().get(2).getUsername());
         usernames.add(g.getOrderedPlayers().get(3).getUsername());
-        CLIApplication.printContent(CLIApplication.end(4, usernames, scores));
+        CLIApplication.printContent(CLIApplication.endDraw(4, usernames, scores));
     }
 
 
