@@ -67,7 +67,7 @@ public class GameController {
         board.setFlippedGoldCards(board.createFlippedCardsBoard(board.getGoldDeck()));
     }
 
-    private void giveCardsToPlayers(Board board) {
+    public void giveCardsToPlayers(Board board) {
         for (User player : game.getPlayers())
             player.firstDraw(board.getResourceDeck(), board.getGoldDeck());
     }

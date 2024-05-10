@@ -100,10 +100,11 @@ public class MainGameController extends GUIController {
         hand.add(handCard1);
         hand.add(handCard2);
 
-        /*for(int i=0; i<hand.size(); i++) {
+
+        for(int i=0; i<hand.size(); i++) {
             Image card = new Image(player.getHand().get(i).getFrontUrl());
             hand.get(i).setImage(card);
-        }*/
+        }
     }
 
 }
