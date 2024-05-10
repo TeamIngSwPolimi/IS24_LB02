@@ -117,17 +117,17 @@
                                 </ImageView>
                                 <ImageView fx:id="handCard0" fitHeight="115.0" fitWidth="135.0" layoutX="162.0" layoutY="55.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
                                     <image>
-                                        <Image url="@../images/cards/resource/lr3.png" />
+                                        <Image url="@../images/cards/resource/rl3.png" />
                                     </image>
                                 </ImageView>
                                 <ImageView fx:id="handCard1" fitHeight="115.0" fitWidth="135.0" layoutX="307.0" layoutY="55.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="4" GridPane.halignment="CENTER">
                                     <image>
-                                        <Image url="@../images/cards/gold/mg0.png" />
+                                        <Image url="@../images/cards/gold/gm0.png" />
                                     </image>
                                 </ImageView>
                                 <ImageView fx:id="handCard2" fitHeight="115.0" fitWidth="135.0" layoutX="452.0" layoutY="55.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="5" GridPane.halignment="CENTER">
                                     <image>
-                                        <Image url="@../images/cards/resource/wr5.png" />
+                                        <Image url="@../images/cards/resource/rw5.png" />
                                     </image>
                                 </ImageView>
                                 <ImageView fx:id="secretObjectiveCard" fitHeight="115.0" fitWidth="135.0" layoutX="597.0" layoutY="55.0" pickOnBounds="true" preserveRatio="true" visible="false" GridPane.columnIndex="7" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
@@ -216,19 +216,19 @@
                                                 <Font name="Comfortaa SemiBold" size="18.0" />
                                             </font>
                                         </Label>
-                                        <ImageView fx:id="ResourceDeck" fitHeight="121.0" fitWidth="116.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER">
+                                        <ImageView fx:id="resourceDeck" fitHeight="121.0" fitWidth="116.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER">
                                             <image>
-                                                <Image url="@../images/cards/resource/br8.png" />
+                                                <Image url="@../images/cards/resource/rb8.png" />
                                             </image>
                                         </ImageView>
                                         <ImageView fx:id="randomResourceCard1" fitHeight="121.0" fitWidth="116.0" layoutX="65.0" layoutY="74.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER">
                                             <image>
-                                                <Image url="@../images/cards/resource/lr4.png" />
+                                                <Image url="@../images/cards/resource/rl4.png" />
                                             </image>
                                         </ImageView>
                                         <ImageView fx:id="randomResourceCard2" fitHeight="121.0" fitWidth="116.0" layoutX="65.0" layoutY="164.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="CENTER">
                                             <image>
-                                                <Image url="@../images/cards/resource/mr7.png" />
+                                                <Image url="@../images/cards/resource/rm7.png" />
                                             </image>
                                         </ImageView>
                                     </children>
@@ -249,19 +249,19 @@
                                                 <Font name="Comfortaa SemiBold" size="18.0" />
                                             </font>
                                         </Label>
-                                        <ImageView fx:id="GoldDeck" fitHeight="121.0" fitWidth="116.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER">
+                                        <ImageView fx:id="goldDeck" fitHeight="121.0" fitWidth="116.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER">
                                             <image>
-                                                <Image url="@../images/cards/gold/wg5.png" />
+                                                <Image url="@../images/cards/gold/gw5.png" />
                                             </image>
                                         </ImageView>
                                         <ImageView fx:id="randomGoldCard1" fitHeight="121.0" fitWidth="116.0" layoutX="65.0" layoutY="74.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER">
                                             <image>
-                                                <Image url="@../images/cards/gold/bgb.png" />
+                                                <Image url="@../images/cards/gold/gbb.png" />
                                             </image>
                                         </ImageView>
                                         <ImageView fx:id="randomGoldCard2" fitHeight="121.0" fitWidth="116.0" layoutX="65.0" layoutY="164.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="CENTER">
                                             <image>
-                                                <Image url="@../images/cards/gold/bg7.png" />
+                                                <Image url="@../images/cards/gold/gb7.png" />
                                             </image>
                                         </ImageView>
                                     </children>
@@ -377,7 +377,7 @@
                                                 </HBox>
                                                 <ImageView fx:id="handCard0BackPlayerMaster" fitHeight="36.0" fitWidth="55.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER">
                                                     <image>
-                                                        <Image url="@../images/cards/resource/lrb.png" />
+                                                        <Image url="@../images/cards/resource/rlb.png" />
                                                     </image>
                                                     <viewport>
                                                         <Rectangle2D height="50.0" width="70.0" />
@@ -385,12 +385,12 @@
                                                 </ImageView>
                                                 <ImageView fx:id="handCard2BackPlayerMaster" fitHeight="50.0" fitWidth="56.0" layoutX="12.0" layoutY="94.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER">
                                                     <image>
-                                                        <Image url="@../images/cards/resource/wrb.png" />
+                                                        <Image url="@../images/cards/resource/rwb.png" />
                                                     </image>
                                                 </ImageView>
                                                 <ImageView fx:id="handCard1BackPlayerMaster" fitHeight="54.0" fitWidth="55.0" layoutX="12.0" layoutY="94.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER">
                                                     <image>
-                                                        <Image url="@../images/cards/resource/mrb.png" />
+                                                        <Image url="@../images/cards/resource/rwb.png" />
                                                     </image>
                                                 </ImageView>
                                             </children>
@@ -500,17 +500,17 @@
                                                 </HBox>
                                                 <ImageView fx:id="handCard2BackPlayerTwo" fitHeight="50.0" fitWidth="56.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER">
                                                     <image>
-                                                        <Image url="@../images/cards/resource/wrb.png" />
+                                                        <Image url="@../images/cards/resource/rwb.png" />
                                                     </image>
                                                 </ImageView>
                                                 <ImageView fx:id="handCard1BackPlayerTwo" fitHeight="54.0" fitWidth="55.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2">
                                                     <image>
-                                                        <Image url="@../images/cards/resource/mrb.png" />
+                                                        <Image url="@../images/cards/resource/rmb.png" />
                                                     </image>
                                                 </ImageView>
                                                 <ImageView fx:id="handCard0BackPlayerTwo" fitHeight="36.0" fitWidth="55.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER">
                                                     <image>
-                                                        <Image url="@../images/cards/resource/lrb.png" />
+                                                        <Image url="@../images/cards/resource/rlb.png" />
                                                     </image>
                                                 </ImageView>
                                             </children>
@@ -620,17 +620,17 @@
                                                 </HBox>
                                                 <ImageView fx:id="handCard0BackPlayerThree" fitHeight="36.0" fitWidth="55.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER">
                                                     <image>
-                                                        <Image url="@../images/cards/resource/lrb.png" />
+                                                        <Image url="@../images/cards/resource/rlb.png" />
                                                     </image>
                                                 </ImageView>
                                                 <ImageView fx:id="handCard1BackPlayerThree" fitHeight="54.0" fitWidth="55.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2">
                                                     <image>
-                                                        <Image url="@../images/cards/resource/mrb.png" />
+                                                        <Image url="@../images/cards/resource/rmb.png" />
                                                     </image>
                                                 </ImageView>
                                                 <ImageView fx:id="handCard2BackPlayerThree" fitHeight="50.0" fitWidth="56.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="2">
                                                     <image>
-                                                        <Image url="@../images/cards/resource/wrb.png" />
+                                                        <Image url="@../images/cards/resource/rwb.png" />
                                                     </image>
                                                 </ImageView>
                                             </children>
@@ -740,17 +740,17 @@
                                                 </HBox>
                                                 <ImageView fx:id="handCard0BackPlayerFour" fitHeight="36.0" fitWidth="55.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.rowIndex="2">
                                                     <image>
-                                                        <Image url="@../images/cards/resource/lrb.png" />
+                                                        <Image url="@../images/cards/resource/rlb.png" />
                                                     </image>
                                                 </ImageView>
                                                 <ImageView fx:id="handCard1BackPlayerFour" fitHeight="54.0" fitWidth="55.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2">
                                                     <image>
-                                                        <Image url="@../images/cards/resource/mrb.png" />
+                                                        <Image url="@../images/cards/resource/rmb.png" />
                                                     </image>
                                                 </ImageView>
                                                 <ImageView fx:id="handCard2BackPlayerFour" fitHeight="50.0" fitWidth="56.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="2">
                                                     <image>
-                                                        <Image url="@../images/cards/resource/wrb.png" />
+                                                        <Image url="@../images/cards/resource/rwb.png" />
                                                     </image>
                                                 </ImageView>
                                             </children>

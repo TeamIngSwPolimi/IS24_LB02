@@ -3,6 +3,7 @@ package it.polimi.ingsw.client.view.GUI;
 import it.polimi.ingsw.client.Client;
 import it.polimi.ingsw.server.exceptions.NegativeOrNullSizeLobbyException;
 import it.polimi.ingsw.server.exceptions.TooSpaciousLobbyException;
+import it.polimi.ingsw.server.model.utils.Board;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
@@ -21,6 +22,7 @@ public class GUIApplication extends Application {
     protected static Client client;
     protected static Lobby lobby;
     protected static User player;
+    protected static Board board;
 
     @Override
     public void start(@NotNull Stage stage) {
