@@ -1,6 +1,7 @@
 package it.polimi.ingsw.client.view;
 
 import it.polimi.ingsw.server.model.utils.card.ObjectiveCard;
+import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import it.polimi.ingsw.server.model.CodexNaturalis;
@@ -74,7 +75,7 @@ public class CLIApplication implements View {
             "    ",
             "G   ",
             "════"};
-    String nullNoCard = "                 ";
+    static String nullNoCard = "                 ";
     private static final String STARTING_FILE = "src/main/resources/cli/starting_page.txt";
     private static final String LOBBY_2_FILE = "src/main/resources/cli/lobby2_page.txt";
     private static final String LOBBY_3_FILE = "src/main/resources/cli/lobby3_page.txt";
@@ -430,8 +431,16 @@ public class CLIApplication implements View {
 
     public @NotNull ArrayList<StringBuilder> drawDrawDecks(@NotNull ArrayList<GameCard> resourcesDeck, @NotNull ArrayList<GameCard> flippedResources, @NotNull ArrayList<GameCard> goldDeck, @NotNull ArrayList<GameCard> flippedGolds) {
         ArrayList<StringBuilder> drawDecks = new ArrayList<>(7);
-        StringBuilder printingRow;
-        ArrayList<GameCard> drawCardDecks = new ArrayList<>() {{
+        ArrayList<GameCard> drawCardDecks = createDrawCardDecks(resourcesDeck, flippedResources, goldDeck, flippedGolds);
+        drawTop(drawDecks, drawCardDecks);
+        drawMiddle(drawDecks, drawCardDecks);
+        drawBottom(drawDecks, drawCardDecks);
+        return drawDecks;
+    }
+
+    @Contract("_, _, _, _ -> new")
+    private @NotNull ArrayList<GameCard> createDrawCardDecks(@NotNull ArrayList<GameCard> resourcesDeck, @NotNull ArrayList<GameCard> flippedResources, @NotNull ArrayList<GameCard> goldDeck, @NotNull ArrayList<GameCard> flippedGolds) {
+        return new ArrayList<>() {{
             add(resourcesDeck.getFirst());
             add(flippedResources.getFirst());
             add(flippedResources.getLast());
@@ -439,56 +448,67 @@ public class CLIApplication implements View {
             add(flippedGolds.getFirst());
             add(flippedGolds.getLast());
         }};
-        for (int printIndex = 0; printIndex < 3; printIndex++) { //Top
-            printingRow = new StringBuilder();
+    }
+
+    private void drawTop(ArrayList<StringBuilder> drawDecks, ArrayList<GameCard> drawCardDecks) {
+        for (int printIndex = 0; printIndex < 3; printIndex++) {
+            StringBuilder printingRow = new StringBuilder();
             deckCardDraw(cornerNotNullTL, cornerNotNullTR, printingRow, printIndex, "S");
-            for (int cardIndex = 1; cardIndex < 3; cardIndex++) {
-                GameCard card = drawCardDecks.get(cardIndex);
-                cardDrawerLeft(card.getTLCorner(), printingRow, printIndex, cornerNullTL, cornerNotNullTL);
-                cardDrawerRight(drawCardDecks, card.getTRCorner(), printingRow, printIndex, cardIndex, cornerNullTR, cornerNotNullTR);
-            }
+            drawTopCards(printingRow, drawCardDecks, printIndex, 1, 3);
             printingRow.append(nullNoCard).append(nullNoCard);
             deckCardDraw(cornerNotNullTL, cornerNotNullTR, printingRow, printIndex, "S");
-            for (int cardIndex = 4; cardIndex < 6; cardIndex++) {
-                GameCard card = drawCardDecks.get(cardIndex);
-                cardDrawerLeft(card.getTLCorner(), printingRow, printIndex, cornerNullTL, cornerNotNullTL);
-                cardDrawerRight(drawCardDecks, card.getTRCorner(), printingRow, printIndex, cardIndex, cornerNullTR, cornerNotNullTR);
-            }
+            drawTopCards(printingRow, drawCardDecks, printIndex, 4, 6);
             drawDecks.add(printingRow);
         }
-        printingRow = new StringBuilder(); // Middle
-        for (int cardIndex = 0; cardIndex < 3; cardIndex++)
-            printingRow.append("║  x:- ").append(drawCardDecks.get(cardIndex).getType()).append("¦").append(drawCardDecks.get(cardIndex).getSeed()).append(" y:-  ║");
+    }
+
+    private void drawTopCards(StringBuilder printingRow, ArrayList<GameCard> drawCardDecks, int printIndex, int start, int end) {
+        for (int cardIndex = start; cardIndex < end; cardIndex++) {
+            GameCard card = drawCardDecks.get(cardIndex);
+            cardDrawerLeft(card.getTLCorner(), printingRow, printIndex, cornerNullTL, cornerNotNullTL);
+            cardDrawerRight(drawCardDecks, card.getTRCorner(), printingRow, printIndex, cardIndex, cornerNullTR, cornerNotNullTR);
+        }
+    }
+
+    private void drawMiddle(@NotNull ArrayList<StringBuilder> drawDecks, ArrayList<GameCard> drawCardDecks) {
+        StringBuilder printingRow = new StringBuilder();
+        drawMiddleCards(printingRow, drawCardDecks, 0, 3);
         printingRow.append(nullNoCard).append(nullNoCard);
-        for (int cardIndex = 3; cardIndex < 6; cardIndex++)
-            printingRow.append("║  x:- ").append(drawCardDecks.get(cardIndex).getType()).append("¦").append(drawCardDecks.get(cardIndex).getSeed()).append(" y:-  ║");
+        drawMiddleCards(printingRow, drawCardDecks, 3, 6);
         drawDecks.add(printingRow);
-        for (int printIndex = 0; printIndex < 3; printIndex++) { // Bottom
-            printingRow = new StringBuilder();
+    }
+
+    private void drawMiddleCards(StringBuilder printingRow, ArrayList<GameCard> drawCardDecks, int start, int end) {
+        for (int cardIndex = start; cardIndex < end; cardIndex++)
+            printingRow.append("║  x:- ").append(drawCardDecks.get(cardIndex).getType()).append("¦").append(drawCardDecks.get(cardIndex).getSeed()).append(" y:-  ║");
+    }
+
+    private void drawBottom(ArrayList<StringBuilder> drawDecks, ArrayList<GameCard> drawCardDecks) {
+        for (int printIndex = 0; printIndex < 3; printIndex++) {
+            StringBuilder printingRow = new StringBuilder();
             deckCardDraw(cornerNotNullBL, cornerNotNullBR, printingRow, printIndex, "G");
-            for (int cardIndex = 1; cardIndex < 3; cardIndex++) {
-                GameCard card = drawCardDecks.get(cardIndex);
-                cardDrawerLeft(card.getBLCorner(), printingRow, printIndex, cornerNullBL, cornerNotNullBL);
-                cardDrawerRight(drawCardDecks, card.getBRCorner(), printingRow, printIndex, cardIndex, cornerNullBR, cornerNotNullBR);
-            }
+            drawBottomCards(printingRow, drawCardDecks, printIndex, 1, 3);
             printingRow.append(nullNoCard).append(nullNoCard);
             deckCardDraw(cornerNotNullBL, cornerNotNullBR, printingRow, printIndex, "G");
-            for (int cardIndex = 4; cardIndex < 6; cardIndex++) {
-                GameCard card = drawCardDecks.get(cardIndex);
-                cardDrawerLeft(card.getBLCorner(), printingRow, printIndex, cornerNullBL, cornerNotNullBL);
-                cardDrawerRight(drawCardDecks, card.getBRCorner(), printingRow, printIndex, cardIndex, cornerNullBR, cornerNotNullBR);
-            }
+            drawBottomCards(printingRow, drawCardDecks, printIndex, 4, 6);
             drawDecks.add(printingRow);
         }
-        return drawDecks;
+    }
+
+    private void drawBottomCards(StringBuilder printingRow, ArrayList<GameCard> drawCardDecks, int printIndex, int start, int end) {
+        for (int cardIndex = start; cardIndex < end; cardIndex++) {
+            GameCard card = drawCardDecks.get(cardIndex);
+            cardDrawerLeft(card.getBLCorner(), printingRow, printIndex, cornerNullBL, cornerNotNullBL);
+            cardDrawerRight(drawCardDecks, card.getBRCorner(), printingRow, printIndex, cardIndex, cornerNullBR, cornerNotNullBR);
+        }
     }
 
     private void deckCardDraw(String[] cornerLeftNotNull, String[] cornerRightNotNull, StringBuilder printingRow, int printIndex, String target) {
-        if (printIndex == 1) // LEFT CORNER
+        if (printIndex == 1)
             printingRow.append(cornerLeftNotNull[printIndex].replace("R", " "));
         else
             printingRow.append(cornerLeftNotNull[printIndex]);
-        if (printIndex == 1) // RIGHT CORNER
+        if (printIndex == 1)
             printingRow.append(cornerRightNotNull[printIndex].replace("R", " ").replace(target, " "));
         else
             printingRow.append(cornerRightNotNull[printIndex]);
@@ -548,134 +568,145 @@ public class CLIApplication implements View {
     public void objectiveHelper(@NotNull StringBuilder printingRow, int printIndex, @NotNull Card card) {
         switch (printIndex) {
             case 1:
-                printingRow.append(objectiveCard[printIndex].replace("S", String.valueOf(card.getMission().getPoints())));
+                printingRow.append(objectiveCard[1].replace("S", String.valueOf(card.getMission().getPoints())));
                 break;
             case 3:
-                //             "║      T      ║",
-                if (card.getMission().getType() == 'h') {
-                    if (((HardPositionMission) card.getMission()).getXFirstRequirementPosition() == -1) {
-                        printingRow.append(objectiveCard[printIndex].replace("  T", ((HardPositionMission) card.getMission()).getFirstRequirementType() + "  "));
-                    } else if (((HardPositionMission) card.getMission()).getXFirstRequirementPosition() == 1) // 1
-                        printingRow.append(objectiveCard[printIndex].replace("T  ", "  " + ((HardPositionMission) card.getMission()).getFirstRequirementType()));
-                    else // 0
-                        printingRow.append(objectiveCard[printIndex].replace('T', ((HardPositionMission) card.getMission()).getFirstRequirementType()));
-                } else
-                    printingRow.append(objectiveCard[printIndex].replace("T", " "));
+                printFirstRequirement(printingRow, card);
                 break;
             case 4:
-                //             "║      M      ║",
-                if (card.getMission().getType() == 'h')
-                    printingRow.append(objectiveCard[printIndex].replace('G', ((HardPositionMission) card.getMission()).getMiddle()));
-                else {
-                    printingRow.append(objectiveCard[printIndex].replace(" G ", card.getMission().getRequirementsToString()));
-
-                }
+                printMiddle(printingRow, card);
                 break;
             case 5:
-                //             "║      B      ║",
-                if (card.getMission().getType() == 'h') {
-                    if (((HardPositionMission) card.getMission()).getXSecondRequirementPosition() == -1) {
-                        printingRow.append(objectiveCard[printIndex].replace("  U", ((HardPositionMission) card.getMission()).getSecondRequirementType() + "  "));
-                    } else if (((HardPositionMission) card.getMission()).getXSecondRequirementPosition() == 1)
-                        printingRow.append(objectiveCard[printIndex].replace("U  ", "  " + ((HardPositionMission) card.getMission()).getSecondRequirementType()));
-                    else // 0
-                        printingRow.append(objectiveCard[printIndex].replace('U', ((HardPositionMission) card.getMission()).getSecondRequirementType()));
-                } else
-                    printingRow.append(objectiveCard[printIndex].replace("U", " "));
+                printSecondRequirement(printingRow, card);
                 break;
-            default: // 0 and 2 and 6
+            default:
                 printingRow.append(objectiveCard[printIndex]);
                 break;
         }
     }
 
+    private void printFirstRequirement(@NotNull StringBuilder printingRow, @NotNull Card card) {
+        if (card.getMission().getType() == 'h') {
+            HardPositionMission mission = (HardPositionMission) card.getMission();
+            if (mission.getXFirstRequirementPosition() == -1)
+                printingRow.append(objectiveCard[3].replace("  T", mission.getFirstRequirementType() + "  "));
+            else
+                printingRow.append(objectiveCard[3].replace("T  ", "  " + mission.getFirstRequirementType()));
+        } else
+            printingRow.append(objectiveCard[3].replace("T", " "));
+
+    }
+
+    private void printMiddle(@NotNull StringBuilder printingRow, @NotNull Card card) {
+        if (card.getMission().getType() == 'h') {
+            HardPositionMission mission = (HardPositionMission) card.getMission();
+            printingRow.append(objectiveCard[4].replace('G', mission.getMiddle()));
+        } else
+            printingRow.append(objectiveCard[4].replace(" G ", card.getMission().getRequirementsToString()));
+    }
+
+    private void printSecondRequirement(@NotNull StringBuilder printingRow, @NotNull Card card) {
+        if (card.getMission().getType() == 'h') {
+            HardPositionMission mission = (HardPositionMission) card.getMission();
+            if (mission.getXSecondRequirementPosition() == -1)
+                printingRow.append(objectiveCard[5].replace("  U", mission.getSecondRequirementType() + "  "));
+            else
+                printingRow.append(objectiveCard[5].replace("U  ", "  " + mission.getSecondRequirementType()));
+        } else
+            printingRow.append(objectiveCard[5].replace("U", " "));
+    }
+
+
     public static @NotNull ArrayList<StringBuilder> drawStatisticsBoard(ArrayList<ArrayList<GameCard>> hands, ArrayList<int[]> resourcesList, @NotNull ArrayList<String> usernames, ArrayList<ObjectiveCard> secrets) {
         ArrayList<StringBuilder> statistics = new ArrayList<>();
-        int maxUsernameLength = 0; // Find the maximum length among usernames for alignment
-        for (String username : usernames)
-            maxUsernameLength = Math.max(maxUsernameLength, username.length());
+        int maxUsernameLength = findMaxUsernameLength(usernames);
+        int columnPadding = calculateColumnPadding(maxUsernameLength);
+        addAlignedUsernames(statistics, maxUsernameLength, columnPadding, usernames);
+        addEmptyLine(statistics);
+        addResourcesLabels(statistics, maxUsernameLength, columnPadding, usernames.size());
+        addResourceStatistics(statistics, maxUsernameLength, columnPadding, resourcesList);
+        addEmptyLine(statistics);
+        addHandLabels(statistics, maxUsernameLength, columnPadding, usernames.size());
+        addPlayerHands(statistics, hands, maxUsernameLength, columnPadding);
+        addEmptyLine(statistics);
+        addSecretLabels(statistics, maxUsernameLength, columnPadding, usernames.size());
+        addSecretBacks(statistics, secrets, maxUsernameLength, columnPadding);
+        return statistics;
+    }
 
-        // Calculate the maximum length of a hand for alignment
+    private static int findMaxUsernameLength(@NotNull ArrayList<String> usernames) {
+        int maxUsernameLength = 0;
+        for (String username : usernames) maxUsernameLength = Math.max(maxUsernameLength, username.length());
+        return maxUsernameLength;
+    }
 
-        // Calculate padding for each column
-        String nullNoCard = "                 ";
-        int columnPadding = Math.max(1, nullNoCard.length() - maxUsernameLength - 2);
+    private static int calculateColumnPadding(int maxUsernameLength) {
+        return Math.max(1, nullNoCard.length() - maxUsernameLength - 2);
+    }
 
-        // Add aligned usernames
+    private static void addAlignedUsernames(ArrayList<StringBuilder> statistics, int maxUsernameLength, int columnPadding, @NotNull ArrayList<String> usernames) {
         StringBuilder headerRow = new StringBuilder();
         for (String username : usernames)
-            headerRow.append(String.format("%-" + (maxUsernameLength + columnPadding + 2) + "s", username)); // Adjust padding
+            headerRow.append(String.format("%-" + (maxUsernameLength + columnPadding + 2) + "s", username));
         statistics.add(headerRow);
+    }
 
-        // Add an empty line between usernames and "Resources:"
+    private static void addEmptyLine(@NotNull ArrayList<StringBuilder> statistics) {
         statistics.add(new StringBuilder());
+    }
 
-        // Add "Resources:" below each username
+    private static void addResourcesLabels(@NotNull ArrayList<StringBuilder> statistics, int maxUsernameLength, int columnPadding, int usernamesSize) {
         StringBuilder resourcesLabelRow = new StringBuilder();
-        resourcesLabelRow.append(String.format("%-" + (maxUsernameLength + columnPadding + 2) + "s", "Resources:").repeat(usernames.size())); // Adjust padding
+        resourcesLabelRow.append(String.format("%-" + (maxUsernameLength + columnPadding + 2) + "s", "Resources:").repeat(usernamesSize));
         statistics.add(resourcesLabelRow);
+    }
 
-        String[] resourceNames = {"M", "L", "W", "B", "Q", "P", "I"};    // Add aligned resource statistics
+    private static void addResourceStatistics(ArrayList<StringBuilder> statistics, int maxUsernameLength, int columnPadding, ArrayList<int[]> resourcesList) {
+        String[] resourceNames = {"M", "L", "W", "B", "Q", "P", "I"};
         for (String resourceName : resourceNames) {
             StringBuilder row = new StringBuilder();
-            for (int playerIndex = 0; playerIndex < hands.size(); playerIndex++)
-                row.append(String.format("%-" + (maxUsernameLength + columnPadding + 2) + "s", resourceName + ": " + resourcesList.get(playerIndex)[getIndexFromResourceName(resourceName)])); // Adjust padding
+            for (int[] ints : resourcesList)
+                row.append(String.format("%-" + (maxUsernameLength + columnPadding + 2) + "s", resourceName + ": " + ints[getIndexFromResourceName(resourceName)]));
             statistics.add(row);
         }
+    }
 
-        // Add an empty line between hand and resources
-        statistics.add(new StringBuilder());
-
-        // Add "Hand:" below each username
+    private static void addHandLabels(@NotNull ArrayList<StringBuilder> statistics, int maxUsernameLength, int columnPadding, int usernamesSize) {
         StringBuilder handLabelRow = new StringBuilder();
-        handLabelRow.append(String.format("%-" + (maxUsernameLength + columnPadding + 2) + "s", "Hand:").repeat(usernames.size())); // Adjust padding
+        handLabelRow.append(String.format("%-" + (maxUsernameLength + columnPadding + 2) + "s", "Hand:").repeat(usernamesSize));
         statistics.add(handLabelRow);
-        int maxHandSize = hands.stream().mapToInt(ArrayList::size).max().orElse(0);
+    }
 
-        // Add aligned player hands
+    private static void addPlayerHands(ArrayList<StringBuilder> statistics, @NotNull ArrayList<ArrayList<GameCard>> hands, int maxUsernameLength, int columnPadding) {
+        int maxHandSize = hands.stream().mapToInt(ArrayList::size).max().orElse(0);
         for (int i = 0; i < maxHandSize; i++) {
             StringBuilder handRow = new StringBuilder();
             for (ArrayList<GameCard> hand : hands) {
                 if (i < hand.size()) {
                     String backUrl = hand.get(i).getBackUrl();
-                    handRow.append(String.format("%-" + (maxUsernameLength + columnPadding + 2) + "s", backUrl.substring(backUrl.length() - 7, backUrl.length() - 5))); // Extract specific part from backUrl and adjust padding
-                } else {
-                    handRow.append(nullNoCard);
-                }
+                    handRow.append(String.format("%-" + (maxUsernameLength + columnPadding + 2) + "s", backUrl.substring(backUrl.length() - 7, backUrl.length() - 5)));
+                } else handRow.append(nullNoCard);
             }
             statistics.add(handRow);
         }
-
-        // Add a single empty line after the player hands
-        statistics.add(new StringBuilder());
-
-
-        // Add "Secret Back:" below each username
-        StringBuilder secretLabelRow = new StringBuilder();
-        secretLabelRow.append(String.format("%-" + (maxUsernameLength + columnPadding + 2) + "s", "Secret Back:").repeat(usernames.size())); // Adjust padding
-        statistics.add(secretLabelRow);
-
-        // Add aligned player secret backs
-        StringBuilder secretRow = statisticHelper(secrets, maxUsernameLength, columnPadding);
-        statistics.add(secretRow);
-
-
-        return statistics;
     }
 
-    private static @NotNull StringBuilder statisticHelper(@NotNull ArrayList<ObjectiveCard> secrets, int maxUsernameLength, int columnPadding) {
+    private static void addSecretLabels(@NotNull ArrayList<StringBuilder> statistics, int maxUsernameLength, int columnPadding, int usernamesSize) {
+        StringBuilder secretLabelRow = new StringBuilder();
+        secretLabelRow.append(String.format("%-" + (maxUsernameLength + columnPadding + 2) + "s", "Secret Back:").repeat(usernamesSize));
+        statistics.add(secretLabelRow);
+    }
+
+    private static void addSecretBacks(ArrayList<StringBuilder> statistics, @NotNull ArrayList<ObjectiveCard> secrets, int maxUsernameLength, int columnPadding) {
         StringBuilder secretRow = new StringBuilder();
         for (ObjectiveCard secret : secrets) {
             String backUrl = secret.getBackUrl();
-            if (backUrl.charAt(backUrl.length() - 7) != 'o') { // Check if the character to the left of the two we're taking is not 'o'
-                secretRow.append(String.format("%-" + (maxUsernameLength + columnPadding + 2) + "s", backUrl.substring(backUrl.lastIndexOf('/') + 1, backUrl.indexOf('.')))); // Extract characters between '/' and '.' and adjust padding
-            } else {
-                secretRow.append(String.format("%-" + (maxUsernameLength + columnPadding + 2) + "s", "ob")); // Append "ob" with padding adjustment
-            }
+            if (backUrl.charAt(backUrl.length() - 7) != 'o')
+                secretRow.append(String.format("%-" + (maxUsernameLength + columnPadding + 2) + "s", backUrl.substring(backUrl.lastIndexOf('/') + 1, backUrl.indexOf('.'))));
+            else secretRow.append(String.format("%-" + (maxUsernameLength + columnPadding + 2) + "s", "ob"));
         }
-        return secretRow;
+        statistics.add(secretRow);
     }
-
 
     private static int getIndexFromResourceName(@NotNull String resourceName) {
         return switch (resourceName) {
