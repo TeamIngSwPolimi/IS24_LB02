@@ -2,11 +2,11 @@ package it.polimi.ingsw.server.model.utils.mission;
 
 import com.google.gson.Gson;
 import it.polimi.ingsw.server.model.CodexNaturalis;
-import org.jetbrains.annotations.NotNull;
 
 import java.io.Serializable;
 import java.util.Arrays;
 import java.util.Map;
+
 /**
  * Represents a generic mission with associated points, ID, and requirements.
  */
@@ -14,11 +14,13 @@ public class Mission implements Serializable {
     protected int points;
     protected String id;
     protected int[] requirements;
+
     /**
      * Default constructor for the Mission class.
      */
     public Mission() {
     }
+
     /**
      * Deserializes a JSON string to a Mission object.
      *
@@ -29,6 +31,7 @@ public class Mission implements Serializable {
         Gson gson = new Gson();
         return gson.fromJson(json, Mission.class);
     }
+
     /**
      * Retrieves the number of butterflies required.
      *
@@ -37,6 +40,7 @@ public class Mission implements Serializable {
     public int getButterfliesRequired() {
         return this.requirements[3];
     }
+
     /**
      * Retrieves the ID of the mission.
      *
@@ -45,6 +49,7 @@ public class Mission implements Serializable {
     public String getId() {
         return this.id;
     }
+
     /**
      * Retrieves the number of leaves required.
      *
@@ -53,6 +58,7 @@ public class Mission implements Serializable {
     public int getLeavesRequired() {
         return this.requirements[1];
     }
+
     /**
      * Retrieves the number of mushrooms required.
      *
@@ -61,6 +67,7 @@ public class Mission implements Serializable {
     public int getMushroomsRequired() {
         return this.requirements[0];
     }
+
     /**
      * Retrieves the points associated with the mission.
      *
@@ -69,9 +76,11 @@ public class Mission implements Serializable {
     public int getPoints() {
         return this.points;
     }
+
     public int getPoints(CodexNaturalis codex) {
         return this.points;
     }
+
     /**
      * Retrieves the requirements of the mission.
      *
@@ -80,6 +89,7 @@ public class Mission implements Serializable {
     public int[] getRequirements() {
         return this.requirements;
     }
+
     public String getRequirementsToString() {
         int[] requirements = this.requirements;
         StringBuilder result = new StringBuilder();
@@ -98,12 +108,15 @@ public class Mission implements Serializable {
             }
         return result.toString();
     }
+
     public int getRequirementsNumber() {
         return this.requirements == null ? 0 : Arrays.stream(this.requirements).sum();
     }
+
     public char getType() {
         return this.id.charAt(0);
     }
+
     /**
      * Retrieves the number of wolves required.
      *

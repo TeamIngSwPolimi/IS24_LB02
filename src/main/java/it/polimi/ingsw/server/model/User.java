@@ -21,12 +21,14 @@ public class User implements Serializable {
     private int score;
     private Game game;
     private boolean turnToken, turnStartToken, isInGame, isMaster;
+
     public User() {
         this.score = 0;
         this.isInGame = false;
         this.hand = new ArrayList<>();
         this.codex = new CodexNaturalis();
     }
+
     /**
      * Constructor for the User class.
      *
@@ -39,6 +41,7 @@ public class User implements Serializable {
         this.hand = new ArrayList<>();
         this.codex = new CodexNaturalis();
     }
+
     /**
      * Deserializes a JSON string to create a User object.
      *
@@ -49,6 +52,7 @@ public class User implements Serializable {
         Gson gson = new Gson();
         return gson.fromJson(json, User.class);
     }
+
     /**
      * Adds a card to the user's hand.
      *
@@ -57,6 +61,7 @@ public class User implements Serializable {
     public void addCardToHand(GameCard card) {
         this.hand.add(card);
     }
+
     /**
      * Checks the requirements for all cards in the user's hand.
      */
@@ -64,6 +69,7 @@ public class User implements Serializable {
         for (GameCard card : this.hand)
             checkCardRequirements(card);
     }
+
     /**
      * Checks the requirements of a specific card.
      *
@@ -72,6 +78,7 @@ public class User implements Serializable {
     public void checkCardRequirements(@NotNull GameCard card) {
         card.setCanBePlaced(card.checkRequirements(this.codex.getRequirementResources()));
     }
+
     /**
      * Draws a specific card and adds it to the user's hand.
      *
@@ -80,6 +87,7 @@ public class User implements Serializable {
     public void drawCard(GameCard card) {
         this.hand.add(card);
     }
+
     /**
      * Draws a card from the given deck and adds it to the user's hand.
      *
@@ -88,6 +96,7 @@ public class User implements Serializable {
     public void drawCard(@NotNull List<GameCard> deck) {
         this.hand.add(deck.getFirst());
     }
+
     /**
      * Checks if the user is equal to another object.
      *
@@ -101,6 +110,7 @@ public class User implements Serializable {
         User user = (User) obj;
         return Objects.equals(this.username, user.getUsername());
     }
+
     /**
      * Retrieves the username of the user.
      *
@@ -109,6 +119,7 @@ public class User implements Serializable {
     public String getUsername() {
         return this.username;
     }
+
     /**
      * Sets the username for the user.
      *
@@ -117,6 +128,7 @@ public class User implements Serializable {
     public void setUsername(String username) {
         this.username = username;
     }
+
     /**
      * Draws the initial set of cards from the resource and gold decks.
      *
@@ -131,6 +143,7 @@ public class User implements Serializable {
         this.hand.add(goldDeck.getFirst());
         goldDeck.removeFirst();
     }
+
     /**
      * Places a card on the board.
      *
@@ -144,6 +157,7 @@ public class User implements Serializable {
         this.score += card.getMission().getPoints();
         removeCardFromHand(card);
     }
+
     /**
      * Removes a card from the user's hand.
      *
@@ -156,6 +170,7 @@ public class User implements Serializable {
                 .orElseThrow(() -> new RuntimeException("Card not found with the specified ID: " + card.getId()));
         this.hand.remove(index);
     }
+
     /**
      * Selects a secret objective card.
      *
@@ -164,6 +179,7 @@ public class User implements Serializable {
     public void selectSecretObjectiveCard(int position) {
         this.codex.setSecretObjective(position);
     }
+
     /**
      * Retrieves the codex (board) associated with the user.
      *
@@ -172,6 +188,7 @@ public class User implements Serializable {
     public CodexNaturalis getCodex() {
         return this.codex;
     }
+
     /**
      * Retrieves the game associated with the user.
      *
@@ -180,6 +197,7 @@ public class User implements Serializable {
     public Game getGame() {
         return this.game;
     }
+
     /**
      * Sets the game for the user.
      *
@@ -189,6 +207,7 @@ public class User implements Serializable {
         this.game = game;
         this.isInGame = true;
     }
+
     /**
      * Retrieves the user's hand.
      *
@@ -197,6 +216,7 @@ public class User implements Serializable {
     public ArrayList<GameCard> getHand() {
         return this.hand;
     }
+
     /**
      * Checks if the user is in a game.
      *
@@ -205,6 +225,7 @@ public class User implements Serializable {
     public boolean getInGame() {
         return this.isInGame;
     }
+
     /**
      * Sets the user's game status.
      *
@@ -213,12 +234,15 @@ public class User implements Serializable {
     public void setInGame(boolean state) {
         this.isInGame = state;
     }
+
     public Boolean getMaster() {
         return this.isMaster;
     }
+
     public void setMaster(Boolean master) {
         this.isMaster = master;
     }
+
     /**
      * Retrieves the user's score.
      *
@@ -227,6 +251,7 @@ public class User implements Serializable {
     public int getScore() {
         return this.score;
     }
+
     /**
      * Sets the user's score.
      *
@@ -235,6 +260,7 @@ public class User implements Serializable {
     public void setScore(int newScore) {
         this.score = newScore;
     }
+
     /**
      * Retrieves the turn start token for the user.
      *
@@ -243,6 +269,7 @@ public class User implements Serializable {
     public boolean getTurnStartToken() {
         return turnStartToken;
     }
+
     /**
      * Retrieves the turn token for the user.
      *
@@ -251,6 +278,7 @@ public class User implements Serializable {
     public boolean getTurnToken() {
         return turnToken;
     }
+
     /**
      * Sets the turn token for the user.
      *
@@ -259,6 +287,7 @@ public class User implements Serializable {
     public void setTurnToken(boolean tokenValue) {
         this.turnToken = tokenValue;
     }
+
     /**
      * Sets the start turn token for the user.
      *

@@ -48,8 +48,7 @@ class GameTest {
 
     @Test
     void getBoard() {
-        board.setFirstObjective(objectiveCard1);
-        board.setSecondObjective(objectiveCard2);
+        game.getBoard().setObjectives(new ObjectiveCard[]{objectiveCard1, objectiveCard2});
         assertEquals(objectiveCard1, game.getBoard().getObjectiveCards()[0]);
         assertEquals(objectiveCard2, game.getBoard().getObjectiveCards()[1]);
 
@@ -58,8 +57,7 @@ class GameTest {
     @Test
     void setBoard() throws IOException {
         Board board1 = new Board();
-        board1.setFirstObjective(objectiveCard2);
-        board1.setSecondObjective(objectiveCard1);
+        board1.setObjectives(new ObjectiveCard[]{objectiveCard2, objectiveCard1});
         game.setBoard(board1);
         assertEquals(objectiveCard2, game.getBoard().getObjectiveCards()[0]);
         assertEquals(objectiveCard1, game.getBoard().getObjectiveCards()[1]);

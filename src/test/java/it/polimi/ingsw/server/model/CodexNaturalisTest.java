@@ -46,13 +46,12 @@ class CodexNaturalisTest {
         user.addCardToHand(testCard1);
         user.addCardToHand(testCard2);
         user.addCardToHand(testCard3);
-        board.setFirstObjective(objectiveCard1);
-        board.setSecondObjective(objectiveCard2);
+        board.setObjectives(new ObjectiveCard[]{board.getObjectiveDeck().getFirst(), board.getObjectiveDeck().get(8)});
         user.placeCard(testCard1, "#1|1");
         user.placeCard(testCard2, "#2|2");
         user.placeCard(testCard3, "#3|3");
         user.getCodex().resourcesUpdater();
-        user.getCodex().publicObjectivePointsUpdater();
+        board.publicObjectivePointsUpdater(user.getCodex());
         assertEquals(4, user.getCodex().getObjectivePoints());
     }
 

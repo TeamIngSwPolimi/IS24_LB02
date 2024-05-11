@@ -1,7 +1,6 @@
 package it.polimi.ingsw.server.model;
 
 import com.google.gson.Gson;
-import it.polimi.ingsw.server.model.utils.Board;
 import org.jetbrains.annotations.NotNull;
 import it.polimi.ingsw.server.model.utils.card.GameCard;
 import it.polimi.ingsw.server.model.utils.card.ObjectiveCard;
@@ -110,13 +109,6 @@ public class CodexNaturalis implements Serializable {
         this.field.add(card);
     }
 
-    /**
-     * Updates the public objective points based on the board.
-     */
-    public void publicObjectivePointsUpdater() {
-        this.objectivePoints = Board.getObjectives()[0].getMission().getPoints(this)
-                + Board.getObjectives()[1].getMission().getPoints(this);
-    }
 
     /**
      * Updates the resources based on the cards in the field.
@@ -420,5 +412,9 @@ public class CodexNaturalis implements Serializable {
 
     public TerrainCard getTerrain() {
         return this.terrainCard;
+    }
+
+    public void setObjectivePoints(int objectivePoint) {
+        this.objectivePoints = objectivePoint;
     }
 }
