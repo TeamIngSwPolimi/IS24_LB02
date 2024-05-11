@@ -90,4 +90,12 @@ public class Server implements Runnable {
         }
     }
 
+    public Lobby getLobby() {
+        return lobby;
+    }
+
+    public void setLobby(Lobby lobbyParam) {
+        lobby = lobbyParam;
+    }
+
 }
