@@ -49,8 +49,8 @@ public class ClientHandler implements Runnable {
             try {
                 request = (String)in.readObject();
             } catch (IOException | ClassNotFoundException e) {
-                System.out.println("it.polimi.ingsw.client disconnected");
                 disconnection = true;
+                request = "CLOSE";
             }
 
             if (request == null) {
@@ -63,13 +63,13 @@ public class ClientHandler implements Runnable {
                     sendObject("UPDATEGAMESTATUS");
                     sendObject(server.getGameAlreadyStarted());
                     sendObject("UPDATELOBBY");
-                    sendObject(lobby);
+                    sendObject(server.getLobby());
                     break;
                 case "PONG":
                     pong = true;
                     break;
                 case "ASKIFEMPTYLOBBY":
-                    boolean gameAlreadyExists = lobby.getNumOfPlayers() > 0;
+                    boolean gameAlreadyExists = server.getLobby().getNumOfPlayers() > 0;
                     server.broadcast("RESPONSELOBBYEMPTY", gameAlreadyExists);
                     break;
                 case "UPDATEPLAYERREQUEST":
@@ -89,8 +89,8 @@ public class ClientHandler implements Runnable {
                         System.out.println(this.player.getUsername() + " can't join lobby: the lobby is full");
                         break;
                     }
-                    System.out.println(this.player.getUsername() + " join lobby");
-                    System.out.println(lobby.getNumOfPlayers());
+                    System.out.println(this.player.getUsername() + " join server.getLobby()");
+                    System.out.println(server.getLobby().getNumOfPlayers());
                     break;
                 case "REMOVEPLAYERFROMLOBBY":
                     removePlayerFromLobby();
@@ -104,6 +104,7 @@ public class ClientHandler implements Runnable {
                     break;
                 case "CLOSE":
                     disconnection = true;
+                    server.getClientList().remove(this);
                     removePlayerFromLobby();
                     System.out.println("it.polimi.ingsw.client disconnected");
                     break;
@@ -126,7 +127,7 @@ public class ClientHandler implements Runnable {
                     pong = false;
                     sendObject("PING");
                 } else {
-                    System.out.println("it.polimi.ingsw.client disconnected");
+                    System.out.println("terzo: it.polimi.ingsw.client disconnected");
                     disconnection = true;
                 }
             }
@@ -135,25 +136,28 @@ public class ClientHandler implements Runnable {
 
     public void removePlayerFromLobby(){
         if(this.player.getMaster()) {
-            lobby.removeAllPlayers();
+            server.getLobby().removeAllPlayers();
             server.broadcast("LOBBYCLOSED", null);
         }
         else {
             try {
-                lobby.removePlayerFromLobby(this.player);
+                server.getLobby().removePlayerFromLobby(this.player);
             } catch (EmptyLobbyException e) {
                 throw new RuntimeException(e);
             }
         }
-        server.broadcast("UPDATELOBBY", lobby);
+
+        server.broadcast("UPDATELOBBY", server.getLobby());
         player.setMaster(false);
-        sendObject("UPDATEPLAYER");
-        sendObject(player);
+        if(server.getClientList().contains(this)) {
+            sendObject("UPDATEPLAYER");
+            sendObject(player);
+        }
     }
 
     public boolean checkUsername(String username) {
         boolean invalid = false;
-        for (User player : this.lobby.getPlayers()) {
+        for (User player : this.server.getLobby().getPlayers()) {
             if (username.equalsIgnoreCase(player.getUsername())) {
                 invalid = true;
                 break;
@@ -164,10 +168,10 @@ public class ClientHandler implements Runnable {
 
     public void addPlayerToLobbyAndNotifyAllClients() throws Exception {
         int lobbySize = Integer.parseInt((String)in.readObject());
-        if (lobby.getNumOfPlayers() == 0) {
+        if (server.getLobby().getNumOfPlayers() == 0) {
             player.setMaster(true);
-            lobby.setMaster(player);
-            this.lobby.setLobbySize(lobbySize);
+            server.getLobby().setMaster(player);
+            server.getLobby().setLobbySize(lobbySize);
             server.broadcast("RESPONSELOBBYEMPTY", true);
             sendObject("UPDATEPLAYER");
             sendObject(player);
@@ -175,12 +179,12 @@ public class ClientHandler implements Runnable {
         } else {
             player.setMaster(false);
         }
-        if(lobby.getNumOfPlayers() > 0) {
+        if(server.getLobby().getNumOfPlayers() > 0) {
             sendObject("UPDATEPLAYER");
             sendObject(player);
         }
-        lobby.addPlayerToLobby(this.player);
-        server.broadcast("UPDATELOBBY", lobby);
+        server.getLobby().addPlayerToLobby(this.player);
+        server.broadcast("UPDATELOBBY", server.getLobby());
     }
 
     public void sendObject(Object object) {
@@ -196,9 +200,9 @@ public class ClientHandler implements Runnable {
     public void readyToPlay() {
         server.setGameAlreadyStarted(true);
         server.startGame();
-        server.broadcast("UPDATELOBBY", lobby);
+        server.broadcast("UPDATELOBBY", server.getLobby());
         server.broadcast("UPDATEBOARD", server.getGameController().getGame().getBoard());
-        for(int i=0; i<server.getClientList().size(); i++) {
+        for(int i=0; i<server.getGameController().getGame().getPlayers().size(); i++) {
             server.getClientList().get(i).sendObject("UPDATEPLAYER");
             server.getClientList().get(i).sendObject(server.getGameController().getGame().getPlayers().get(i));
         }
