@@ -1,8 +1,10 @@
 package it.polimi.ingsw.client.view.GUI;
 
 import it.polimi.ingsw.server.model.User;
+import it.polimi.ingsw.server.model.utils.Board;
 import it.polimi.ingsw.server.model.utils.card.Card;
 import it.polimi.ingsw.server.model.utils.card.GameCard;
+import it.polimi.ingsw.server.model.utils.card.ObjectiveCard;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -76,11 +78,57 @@ public class MainGameController extends GUIController {
     private ArrayList<ImageView> hand;
     private ArrayList<ImageView> flippedResourceCards;
     private ArrayList<ImageView> flippedGoldCards;
+    private ArrayList<ImageView> commonObjectives;
 
     @FXML
     public void initialize() {
         guideLabel.setVisible(true);
 
+        gridPlayersPreparation();
+
+        handPlayerPreparation();;
+
+        deckPreparation();
+
+        flippedCardsPreparation();
+
+        commonObjectivesPreparation();
+    }
+
+    public void flippedCardsPreparation() {
+        flippedResourceCards = new ArrayList<>();
+        flippedResourceCards.add(randomResourceCard1);
+        flippedResourceCards.add(randomResourceCard2);
+        ArrayList<GameCard> flippedGameResourceCards = client.getBoard().getFlippedResourceCards();
+        addImagesToImageViewArraylist(flippedResourceCards, flippedGameResourceCards);
+
+        flippedGoldCards = new ArrayList<>();
+        flippedGoldCards.add(randomGoldCard1);
+        flippedGoldCards.add(randomGoldCard2);
+        ArrayList<GameCard> flippedGameGoldCards = client.getBoard().getFlippedGoldCards();
+        addImagesToImageViewArraylist(flippedGoldCards, flippedGameGoldCards);
+    }
+
+    public void deckPreparation() {
+        Image backResourceDeck = new Image(client.getBoard().getResourceDeck().getFirst().getBackUrl());
+        resourceDeck.setImage(backResourceDeck);
+        Image backGoldDeck = new Image(client.getBoard().getGoldDeck().getFirst().getBackUrl());
+        goldDeck.setImage(backGoldDeck);
+    }
+
+    public void handPlayerPreparation() {
+        hand = new ArrayList<>();
+        hand.add(handCard0);
+        hand.add(handCard1);
+        hand.add(handCard2);
+
+        for(int i=0; i<hand.size(); i++) {
+            Image card = new Image(player.getHand().get(i).getFrontUrl());
+            hand.get(i).setImage(card);
+        }
+    }
+
+    public void gridPlayersPreparation() {
         gridPlayers = new ArrayList<>();
         gridPlayers.add(gridPlayerMaster);
         gridPlayers.add(gridPlayerTwo);
@@ -97,33 +145,26 @@ public class MainGameController extends GUIController {
             namePlayers.get(i).setText(lobby.getPlayers().get(i).getUsername());
             gridPlayers.get(i).setVisible(true);
         }
+    }
 
-        hand = new ArrayList<>();
-        hand.add(handCard0);
-        hand.add(handCard1);
-        hand.add(handCard2);
-
-        for(int i=0; i<hand.size(); i++) {
-            Image card = new Image(player.getHand().get(i).getFrontUrl());
-            hand.get(i).setImage(card);
+    public void commonObjectivesPreparation() {
+        commonObjectives = new ArrayList<>();
+        commonObjectives.add(commonObjectiveOne);
+        commonObjectives.add(commonObjectiveTwo);
+        ObjectiveCard[] flippedGameObjectiveCards = Board.getObjectives();
+        for(int i=0; i<flippedGameObjectiveCards.length; i++) {
+            System.out.println(flippedGameObjectiveCards[i].getFrontUrl());
+            Image goldCard = new Image(flippedGameObjectiveCards[i].getFrontUrl());
+            commonObjectives.get(i).setImage(goldCard);
         }
+    }
 
-        Image backResourceDeck = new Image(client.getBoard().getResourceDeck().getFirst().getBackUrl());
-        resourceDeck.setImage(backResourceDeck);
-        Image backGoldDeck = new Image(client.getBoard().getGoldDeck().getFirst().getBackUrl());
-        goldDeck.setImage(backGoldDeck);
-
-        /*ArrayList<GameCard> flippedResources = client.getBoard().getFlippedResourceCards();
-        for(int i=0; i<flippedResources.size(); i++) {
-            Image resourceCard = new Image(flippedResources.get(i).getFrontUrl());
-            flippedResourceCards.get(i).setImage(resourceCard);
+    public void addImagesToImageViewArraylist(ArrayList<ImageView> arrayListImageView, ArrayList<GameCard> arrayListCards) {
+        ArrayList<GameCard> flippedCards = client.getBoard().getFlippedResourceCards();
+        for(int i=0; i<arrayListCards.size(); i++) {
+            Image goldCard = new Image(arrayListCards.get(i).getFrontUrl());
+            arrayListImageView.get(i).setImage(goldCard);
         }
-
-        ArrayList<GameCard> flippedGold = client.getBoard().getFlippedResourceCards();
-        for(int i=0; i<flippedGold.size(); i++) {
-            Image goldCard = new Image(flippedGold.get(i).getFrontUrl());
-            flippedGoldCards.get(i).setImage(goldCard);
-        }*/
     }
 
 }

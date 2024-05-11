@@ -30,7 +30,7 @@ public class Server implements Runnable {
             System.out.println("Listening on port " + conn.port + "...");
             while(true) {
                 Socket clientSocket = serverSocket.accept();
-                ClientHandler client = new ClientHandler(this, clientSocket, lobby);
+                ClientHandler client = new ClientHandler(this, clientSocket);
                 clientList.add(client);
                 new Thread(client).start();
             }
