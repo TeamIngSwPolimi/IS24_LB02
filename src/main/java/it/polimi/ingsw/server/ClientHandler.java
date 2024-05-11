@@ -22,14 +22,12 @@ public class ClientHandler implements Runnable {
     private GameController controller;
     private boolean pong;
     private boolean disconnection;
-    private final Lobby lobby;
     private User player;
     private final Server server;
 
-    public ClientHandler(Server server, @NotNull Socket socket, Lobby lobby) {
+    public ClientHandler(Server server, @NotNull Socket socket) {
         this.disconnection = false;
         this.clientSocket = socket;
-        this.lobby = lobby;
         this.server = server;
         this.pong = true;
         try {
@@ -105,7 +103,8 @@ public class ClientHandler implements Runnable {
                 case "CLOSE":
                     disconnection = true;
                     server.getClientList().remove(this);
-                    removePlayerFromLobby();
+                    if(server.getLobby().getPlayers().contains(player))
+                        removePlayerFromLobby();
                     System.out.println("it.polimi.ingsw.client disconnected");
                     break;
                 default:
@@ -188,12 +187,14 @@ public class ClientHandler implements Runnable {
     }
 
     public void sendObject(Object object) {
-        try {
-            out.writeObject(object);
-            out.reset();
-            out.flush();
-        } catch(IOException e) {
-            throw new RuntimeException();
+        if(server.getClientList().contains(this)) {
+            try {
+                out.writeObject(object);
+                out.reset();
+                out.flush();
+            } catch(IOException e) {
+                throw new RuntimeException();
+            }
         }
     }
 
