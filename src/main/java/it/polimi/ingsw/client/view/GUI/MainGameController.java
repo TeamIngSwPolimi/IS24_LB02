@@ -86,7 +86,8 @@ public class MainGameController extends GUIController {
 
         gridPlayersPreparation();
 
-        handPlayerPreparation();;
+        handPlayerPreparation();
+        ;
 
         deckPreparation();
 
@@ -122,7 +123,7 @@ public class MainGameController extends GUIController {
         hand.add(handCard1);
         hand.add(handCard2);
 
-        for(int i=0; i<hand.size(); i++) {
+        for (int i = 0; i < hand.size(); i++) {
             Image card = new Image(player.getHand().get(i).getFrontUrl());
             hand.get(i).setImage(card);
         }
@@ -141,7 +142,7 @@ public class MainGameController extends GUIController {
         namePlayers.add(namePlayerThree);
         namePlayers.add(namePlayerFour);
 
-        for(int i=0; i<lobby.getNumOfPlayers(); i++) {
+        for (int i = 0; i < lobby.getNumOfPlayers(); i++) {
             namePlayers.get(i).setText(lobby.getPlayers().get(i).getUsername());
             gridPlayers.get(i).setVisible(true);
         }
@@ -151,8 +152,8 @@ public class MainGameController extends GUIController {
         commonObjectives = new ArrayList<>();
         commonObjectives.add(commonObjectiveOne);
         commonObjectives.add(commonObjectiveTwo);
-        ObjectiveCard[] flippedGameObjectiveCards = Board.getObjectives();
-        for(int i=0; i<flippedGameObjectiveCards.length; i++) {
+        ObjectiveCard[] flippedGameObjectiveCards = client.getBoard().getObjectives();
+        for (int i = 0; i < flippedGameObjectiveCards.length; i++) {
             System.out.println(flippedGameObjectiveCards[i].getFrontUrl());
             Image goldCard = new Image(flippedGameObjectiveCards[i].getFrontUrl());
             commonObjectives.get(i).setImage(goldCard);
@@ -161,7 +162,7 @@ public class MainGameController extends GUIController {
 
     public void addImagesToImageViewArraylist(ArrayList<ImageView> arrayListImageView, ArrayList<GameCard> arrayListCards) {
         ArrayList<GameCard> flippedCards = client.getBoard().getFlippedResourceCards();
-        for(int i=0; i<arrayListCards.size(); i++) {
+        for (int i = 0; i < arrayListCards.size(); i++) {
             Image goldCard = new Image(arrayListCards.get(i).getFrontUrl());
             arrayListImageView.get(i).setImage(goldCard);
         }
