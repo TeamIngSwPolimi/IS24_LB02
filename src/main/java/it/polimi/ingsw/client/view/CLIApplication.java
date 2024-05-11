@@ -75,13 +75,7 @@ public class CLIApplication implements View {
             "    ",
             "G   ",
             "════"};
-    static String nullNoCard = "                 ";
-    private static final String STARTING_FILE = "src/main/resources/cli/starting_page.txt";
-    private static final String LOBBY_2_FILE = "src/main/resources/cli/lobby2_page.txt";
-    private static final String LOBBY_3_FILE = "src/main/resources/cli/lobby3_page.txt";
-    private static final String LOBBY_4_FILE = "src/main/resources/cli/lobby4_page.txt";
-    private static final String END_1_FILE = "src/main/resources/cli/end1_page.txt";
-    private static final String END_2_FILE = "src/main/resources/cli/end2_page.txt";
+    String nullNoCard = "                 ";
 
     public CLIApplication() {
     }
@@ -109,14 +103,14 @@ public class CLIApplication implements View {
             System.out.println(line);
     }
 
-    public static void printContent(@NotNull ArrayList<StringBuilder> content) {
+    public void printContent(@NotNull ArrayList<StringBuilder> content) {
         for (StringBuilder line : content)
             System.out.println(line.toString());
     }
 
     private static String @NotNull [] getStartingFile() {
         List<String> content = new ArrayList<>();
-        try (BufferedReader br = new BufferedReader(new FileReader(STARTING_FILE))) {
+        try (BufferedReader br = new BufferedReader(new FileReader("src/main/resources/cli/starting_page.txt"))) {
             String line;
             while ((line = br.readLine()) != null)
                 content.add(line);
@@ -124,6 +118,28 @@ public class CLIApplication implements View {
             System.err.println("Error reading the file: " + e.getMessage());
         }
         return content.toArray(new String[0]);
+    }
+
+    public @NotNull ArrayList<StringBuilder> drawStartingSecretObjectives(ArrayList<ObjectiveCard> secretObjectives) {
+        ArrayList<StringBuilder> secretObjectivesString = new ArrayList<>(7);
+        StringBuilder printingRow;
+        for (int printIndex = 0; printIndex < 3; printIndex++) {  // Top
+            printingRow = new StringBuilder();
+            for (int cardIndex = 0; cardIndex < 2; cardIndex++)
+                objectiveHelper(printingRow, printIndex, secretObjectives.get(cardIndex));
+            secretObjectivesString.add(printingRow);
+        }
+        printingRow = new StringBuilder();   // Middle
+        for (int cardIndex = 0; cardIndex < 2; cardIndex++)
+            objectiveHelper(printingRow, 3, secretObjectives.get(cardIndex));
+        secretObjectivesString.add(printingRow);
+        for (int printIndex = 4; printIndex < 7; printIndex++) {    // Bottom
+            printingRow = new StringBuilder();
+            for (int cardIndex = 0; cardIndex < 2; cardIndex++)
+                objectiveHelper(printingRow, printIndex, secretObjectives.get(cardIndex));
+            secretObjectivesString.add(printingRow);
+        }
+        return secretObjectivesString;
     }
 
     public @NotNull ArrayList<StringBuilder> drawCodexNaturalis(@NotNull CodexNaturalis codex) { // Draw CodexNaturalis
@@ -617,7 +633,7 @@ public class CLIApplication implements View {
     }
 
 
-    public static @NotNull ArrayList<StringBuilder> drawStatisticsBoard(ArrayList<ArrayList<GameCard>> hands, ArrayList<int[]> resourcesList, @NotNull ArrayList<String> usernames, ArrayList<ObjectiveCard> secrets) {
+    public @NotNull ArrayList<StringBuilder> drawStatisticsBoard(ArrayList<ArrayList<GameCard>> hands, ArrayList<int[]> resourcesList, @NotNull ArrayList<String> usernames, ArrayList<ObjectiveCard> secrets) {
         ArrayList<StringBuilder> statistics = new ArrayList<>();
         int maxUsernameLength = findMaxUsernameLength(usernames);
         int columnPadding = calculateColumnPadding(maxUsernameLength);
@@ -634,34 +650,34 @@ public class CLIApplication implements View {
         return statistics;
     }
 
-    private static int findMaxUsernameLength(@NotNull ArrayList<String> usernames) {
+    private int findMaxUsernameLength(@NotNull ArrayList<String> usernames) {
         int maxUsernameLength = 0;
         for (String username : usernames) maxUsernameLength = Math.max(maxUsernameLength, username.length());
         return maxUsernameLength;
     }
 
-    private static int calculateColumnPadding(int maxUsernameLength) {
+    private int calculateColumnPadding(int maxUsernameLength) {
         return Math.max(1, nullNoCard.length() - maxUsernameLength - 2);
     }
 
-    private static void addAlignedUsernames(ArrayList<StringBuilder> statistics, int maxUsernameLength, int columnPadding, @NotNull ArrayList<String> usernames) {
+    private void addAlignedUsernames(ArrayList<StringBuilder> statistics, int maxUsernameLength, int columnPadding, @NotNull ArrayList<String> usernames) {
         StringBuilder headerRow = new StringBuilder();
         for (String username : usernames)
             headerRow.append(String.format("%-" + (maxUsernameLength + columnPadding + 2) + "s", username));
         statistics.add(headerRow);
     }
 
-    private static void addEmptyLine(@NotNull ArrayList<StringBuilder> statistics) {
+    private void addEmptyLine(@NotNull ArrayList<StringBuilder> statistics) {
         statistics.add(new StringBuilder());
     }
 
-    private static void addResourcesLabels(@NotNull ArrayList<StringBuilder> statistics, int maxUsernameLength, int columnPadding, int usernamesSize) {
+    private void addResourcesLabels(@NotNull ArrayList<StringBuilder> statistics, int maxUsernameLength, int columnPadding, int usernamesSize) {
         StringBuilder resourcesLabelRow = new StringBuilder();
         resourcesLabelRow.append(String.format("%-" + (maxUsernameLength + columnPadding + 2) + "s", "Resources:").repeat(usernamesSize));
         statistics.add(resourcesLabelRow);
     }
 
-    private static void addResourceStatistics(ArrayList<StringBuilder> statistics, int maxUsernameLength, int columnPadding, ArrayList<int[]> resourcesList) {
+    private void addResourceStatistics(ArrayList<StringBuilder> statistics, int maxUsernameLength, int columnPadding, ArrayList<int[]> resourcesList) {
         String[] resourceNames = {"M", "L", "W", "B", "Q", "P", "I"};
         for (String resourceName : resourceNames) {
             StringBuilder row = new StringBuilder();
@@ -671,13 +687,13 @@ public class CLIApplication implements View {
         }
     }
 
-    private static void addHandLabels(@NotNull ArrayList<StringBuilder> statistics, int maxUsernameLength, int columnPadding, int usernamesSize) {
+    private void addHandLabels(@NotNull ArrayList<StringBuilder> statistics, int maxUsernameLength, int columnPadding, int usernamesSize) {
         StringBuilder handLabelRow = new StringBuilder();
         handLabelRow.append(String.format("%-" + (maxUsernameLength + columnPadding + 2) + "s", "Hand:").repeat(usernamesSize));
         statistics.add(handLabelRow);
     }
 
-    private static void addPlayerHands(ArrayList<StringBuilder> statistics, @NotNull ArrayList<ArrayList<GameCard>> hands, int maxUsernameLength, int columnPadding) {
+    private void addPlayerHands(ArrayList<StringBuilder> statistics, @NotNull ArrayList<ArrayList<GameCard>> hands, int maxUsernameLength, int columnPadding) {
         int maxHandSize = hands.stream().mapToInt(ArrayList::size).max().orElse(0);
         for (int i = 0; i < maxHandSize; i++) {
             StringBuilder handRow = new StringBuilder();
@@ -691,13 +707,13 @@ public class CLIApplication implements View {
         }
     }
 
-    private static void addSecretLabels(@NotNull ArrayList<StringBuilder> statistics, int maxUsernameLength, int columnPadding, int usernamesSize) {
+    private void addSecretLabels(@NotNull ArrayList<StringBuilder> statistics, int maxUsernameLength, int columnPadding, int usernamesSize) {
         StringBuilder secretLabelRow = new StringBuilder();
         secretLabelRow.append(String.format("%-" + (maxUsernameLength + columnPadding + 2) + "s", "Secret Back:").repeat(usernamesSize));
         statistics.add(secretLabelRow);
     }
 
-    private static void addSecretBacks(ArrayList<StringBuilder> statistics, @NotNull ArrayList<ObjectiveCard> secrets, int maxUsernameLength, int columnPadding) {
+    private void addSecretBacks(ArrayList<StringBuilder> statistics, @NotNull ArrayList<ObjectiveCard> secrets, int maxUsernameLength, int columnPadding) {
         StringBuilder secretRow = new StringBuilder();
         for (ObjectiveCard secret : secrets) {
             String backUrl = secret.getBackUrl();
@@ -708,7 +724,7 @@ public class CLIApplication implements View {
         statistics.add(secretRow);
     }
 
-    private static int getIndexFromResourceName(@NotNull String resourceName) {
+    private int getIndexFromResourceName(@NotNull String resourceName) {
         return switch (resourceName) {
             case "M" -> 0;
             case "L" -> 1;
@@ -721,9 +737,12 @@ public class CLIApplication implements View {
         };
     }
 
-    public static ArrayList<StringBuilder> drawLobby(int numPlayers, ArrayList<String> usernames) {
+    public ArrayList<StringBuilder> drawLobby(int numPlayers, ArrayList<String> usernames) {
         ArrayList<StringBuilder> lobbyContent = new ArrayList<>();
         String lobbyFile;
+        String LOBBY_2_FILE = "src/main/resources/cli/lobby2_page.txt";
+        String LOBBY_3_FILE = "src/main/resources/cli/lobby3_page.txt";
+        String LOBBY_4_FILE = "src/main/resources/cli/lobby4_page.txt";
         switch (numPlayers) {  // Choose lobbyDraw file based on number of players
             case 2:
                 lobbyFile = LOBBY_2_FILE;
@@ -751,7 +770,7 @@ public class CLIApplication implements View {
         return lobbyContent;
     }
 
-    private static void centerText(@NotNull StringBuilder sb, String oldName, String newName) {  // Method to center text within a StringBuilder
+    private void centerText(@NotNull StringBuilder sb, String oldName, String newName) {  // Method to center text within a StringBuilder
         int index = sb.indexOf(oldName);
         if (index != -1) {
             int oldNameLength = oldName.length();
@@ -762,7 +781,7 @@ public class CLIApplication implements View {
         }
     }
 
-    public static void updateLobbyFile(@NotNull ArrayList<StringBuilder> printedLobby, int numPlayers, ArrayList<String> usernames) {     // Method to update lobbyDraw file with current usernames
+    public void updateLobbyFile(@NotNull ArrayList<StringBuilder> printedLobby, int numPlayers, ArrayList<String> usernames) {     // Method to update lobbyDraw file with current usernames
         if (getUsername(usernames, 0) != null)
             centerText(printedLobby.get(21), "Player 1", getUsername(usernames, 0));
         if (getUsername(usernames, 1) != null)
@@ -773,12 +792,13 @@ public class CLIApplication implements View {
             centerText(printedLobby.get(42), "Player 4", getUsername(usernames, 3));
     }
 
-    private static @Nullable String getUsername(@NotNull ArrayList<String> usernames, int index) {
+    private @Nullable String getUsername(@NotNull ArrayList<String> usernames, int index) {
         return index < usernames.size() ? usernames.get(index) : null;
     }
 
-    public static @NotNull ArrayList<StringBuilder> drawEnd(int numPlayers, ArrayList<String> usernames, ArrayList<Integer> points) {
+    public @NotNull ArrayList<StringBuilder> drawEnd(int numPlayers, ArrayList<String> usernames, ArrayList<Integer> points) {
         ArrayList<StringBuilder> endContent = new ArrayList<>();
+        String END_1_FILE = "src/main/resources/cli/end1_page.txt";
         readAndPrintFileContent(END_1_FILE, endContent);    // Read and print content of first endDraw file
         endContent.add(new StringBuilder());
         int maxWidth = 115; // Max width as per your requirement
@@ -802,11 +822,12 @@ public class CLIApplication implements View {
             playerInfo.append(score);
             endContent.add(playerInfo); // Add the formatted player info to the list
         }
+        String END_2_FILE = "src/main/resources/cli/end2_page.txt";
         readAndPrintFileContent(END_2_FILE, endContent); // Read and print content of second endDraw file
         return endContent;
     }
 
-    private static void readAndPrintFileContent(String fileName, ArrayList<StringBuilder> content) {
+    private void readAndPrintFileContent(String fileName, ArrayList<StringBuilder> content) {
         try (BufferedReader br = new BufferedReader(new FileReader(fileName))) {
             String line;
             while ((line = br.readLine()) != null) {
