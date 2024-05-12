@@ -21,7 +21,6 @@ import java.util.Objects;
 public class GUIApplication extends Application {
     protected static Client client;
     protected static Lobby lobby;
-    protected static User player;
     protected static Board board;
 
     @Override
@@ -60,8 +59,8 @@ public class GUIApplication extends Application {
     /**
      * Set the it.polimi.ingsw.client
      */
-    public static void setClient(Client player) {
-        client = player;
+    public static void setClient(Client clientParam) {
+        client = clientParam;
     }
 
     public static Lobby getLobby() {
@@ -70,14 +69,6 @@ public class GUIApplication extends Application {
 
     public static void setLobby(Lobby lobbyParam) {
         lobby = lobbyParam;
-    }
-
-    public User getPlayer() {
-        return player;
-    }
-
-    public static void setPlayer(User playerParam) {
-        player = playerParam;
     }
 
     public static void showAlert(String textAlert) {

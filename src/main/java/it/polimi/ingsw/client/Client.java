@@ -95,7 +95,6 @@ public class Client implements Runnable {
                 case "UPDATEPLAYER":
                     try {
                         player = (User) in.readObject();
-                        GUIApplication.setPlayer(player);
                     } catch (IOException | ClassNotFoundException e) {
                         throw new RuntimeException(e);
                     }
@@ -114,6 +113,7 @@ public class Client implements Runnable {
                     break;
                 case "READYTOSTART":
                     sendMessage("UPDATEPLAYERREQUEST");
+                    sendMessage(board);
                     try {
                         player = (User)in.readObject();
                     } catch (IOException | ClassNotFoundException e) {
@@ -124,6 +124,8 @@ public class Client implements Runnable {
                 case "STARTGAME":
                     setGameAlreadyStarted();
                     if(lobby.getPlayers().contains(player))
+                        sendMessage("UPDATEPLAYERONCLIENTHANDLER");
+                        sendMessage(player);
                         WaitingRoomController.changeScene("/fxml/GameScreen.fxml", GUIController.stage);
                     break;
                 case "CLOSE":
@@ -248,5 +250,13 @@ public class Client implements Runnable {
         } catch (IOException | ClassNotFoundException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    public User getPlayer() {
+        return player;
+    }
+
+    public void setPlayer(User playerParam) {
+        player = playerParam;
     }
 }
