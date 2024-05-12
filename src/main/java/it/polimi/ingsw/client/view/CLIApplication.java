@@ -604,10 +604,16 @@ public class CLIApplication implements View {
     private void printFirstRequirement(@NotNull StringBuilder printingRow, @NotNull Card card) {
         if (card.getMission().getType() == 'h') {
             HardPositionMission mission = (HardPositionMission) card.getMission();
-            if (mission.getXFirstRequirementPosition() == -1)
-                printingRow.append(objectiveCard[3].replace("  T", mission.getFirstRequirementType() + "  "));
-            else
-                printingRow.append(objectiveCard[3].replace("T  ", "  " + mission.getFirstRequirementType()));
+            switch (mission.getXFirstRequirementPosition()) {
+                case -1:
+                    printingRow.append(objectiveCard[3].replace("  T", mission.getFirstRequirementType() + "  "));
+                    break;
+                case 1:
+                    printingRow.append(objectiveCard[3].replace("T  ", "  " + mission.getFirstRequirementType()));
+                    break;
+                default:
+                    printingRow.append(objectiveCard[3].replace('T', mission.getFirstRequirementType()));
+            }
         } else
             printingRow.append(objectiveCard[3].replace("T", " "));
 
@@ -624,10 +630,17 @@ public class CLIApplication implements View {
     private void printSecondRequirement(@NotNull StringBuilder printingRow, @NotNull Card card) {
         if (card.getMission().getType() == 'h') {
             HardPositionMission mission = (HardPositionMission) card.getMission();
-            if (mission.getXSecondRequirementPosition() == -1)
-                printingRow.append(objectiveCard[5].replace("  U", mission.getSecondRequirementType() + "  "));
-            else
-                printingRow.append(objectiveCard[5].replace("U  ", "  " + mission.getSecondRequirementType()));
+            switch (mission.getXSecondRequirementPosition()) {
+                case -1:
+                    printingRow.append(objectiveCard[5].replace("  U", mission.getSecondRequirementType() + "  "));
+                    break;
+                case 1:
+                    printingRow.append(objectiveCard[5].replace("U  ", "  " + mission.getSecondRequirementType()));
+                    break;
+                default:
+                    printingRow.append(objectiveCard[5].replace('U', mission.getSecondRequirementType()));
+            }
+
         } else
             printingRow.append(objectiveCard[5].replace("U", " "));
     }
