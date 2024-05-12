@@ -9,11 +9,12 @@ import it.polimi.ingsw.server.model.Game;
 import it.polimi.ingsw.server.model.Lobby;
 import it.polimi.ingsw.server.model.User;
 import it.polimi.ingsw.server.model.utils.Board;
-import org.jetbrains.annotations.NotNull;
 import it.polimi.ingsw.server.model.utils.card.GameCard;
 import it.polimi.ingsw.server.model.utils.card.ObjectiveCard;
 import it.polimi.ingsw.server.model.utils.card.TerrainCard;
 import it.polimi.ingsw.server.model.utils.mission.SimplePositionMission;
+
+import org.jetbrains.annotations.NotNull;
 
 import java.io.*;
 import java.lang.reflect.Type;
@@ -124,7 +125,9 @@ public class GameController {
         }.getType();
         Type booleanType = new TypeToken<Boolean>() {
         }.getType();
-        try (BufferedReader reader = new BufferedReader(new FileReader("saves/" + fileName))) {
+        try (InputStream inputStream = getClass().getClassLoader().getResourceAsStream("saves/" + fileName);
+             InputStreamReader streamReader = new InputStreamReader(inputStream);
+             BufferedReader reader = new BufferedReader(streamReader)) {
             JsonObject jsonData = gson.fromJson(reader, JsonObject.class);
             this.game = gson.fromJson(jsonData.get("game"), gameType); // Deserialize game
             Integer currentPlayerValue = gson.fromJson(jsonData.get("currentPlayer"), intType); // Deserialize currentPlayer

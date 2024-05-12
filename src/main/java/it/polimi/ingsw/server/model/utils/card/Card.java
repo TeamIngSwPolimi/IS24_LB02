@@ -1,6 +1,7 @@
 package it.polimi.ingsw.server.model.utils.card;
 
 import it.polimi.ingsw.server.model.utils.mission.*;
+
 import org.jetbrains.annotations.NotNull;
 
 import java.io.Serializable;
@@ -9,8 +10,8 @@ import java.util.Objects;
 import com.google.gson.Gson;
 import com.google.gson.stream.JsonReader;
 
-import java.io.FileReader;
 import java.io.IOException;
+import java.io.InputStreamReader;
 
 /**
  * Represents a generic Card in the game.
@@ -127,38 +128,34 @@ public class Card implements Serializable {
      */
     protected Mission missionSearch(@NotNull String missionId) {
         Gson gson = new Gson();
-        try {
-            String filePath;
-            Class<?> missionClass;
-            switch (missionId.charAt(0)) {
-                case 's':
-                    filePath = "src/main/resources/json/missions/static_missions.json";
-                    missionClass = StaticMission[].class;
-                    break;
-                case 'o':
-                    filePath = "src/main/resources/json/missions/object_missions.json";
-                    missionClass = ObjectMission[].class;
-                    break;
-                case 'p':
-                    filePath = "src/main/resources/json/missions/simple_position_missions.json";
-                    missionClass = SimplePositionMission[].class;
-                    break;
-                case 'h':
-                    filePath = "src/main/resources/json/missions/hard_position_missions.json";
-                    missionClass = HardPositionMission[].class;
-                    break;
-                default:
-                    System.err.println("Invalid mission Id!");
-                    return null;
-            }
-            JsonReader reader = new JsonReader(new FileReader(filePath));
-            Mission[] missions = gson.fromJson(reader, missionClass);
-            for (Mission mission : missions)
-                if (mission.getId().equals(missionId))
-                    return mission;
-        } catch (IOException e) {
-            System.err.println("An error occurred while reading a file: " + e.getMessage());
+        String filePath;
+        Class<?> missionClass;
+        switch (missionId.charAt(0)) {
+            case 's':
+                filePath = "json/missions/static_missions.json";
+                missionClass = StaticMission[].class;
+                break;
+            case 'o':
+                filePath = "json/missions/object_missions.json";
+                missionClass = ObjectMission[].class;
+                break;
+            case 'p':
+                filePath = "json/missions/simple_position_missions.json";
+                missionClass = SimplePositionMission[].class;
+                break;
+            case 'h':
+                filePath = "json/missions/hard_position_missions.json";
+                missionClass = HardPositionMission[].class;
+                break;
+            default:
+                System.err.println("Invalid mission Id!");
+                return null;
         }
+        InputStreamReader reader = new InputStreamReader(Objects.requireNonNull(getClass().getClassLoader().getResourceAsStream(filePath)));
+        Mission[] missions = (Mission[]) gson.fromJson(reader, missionClass);
+        for (Mission mission : missions)
+            if (mission.getId().equals(missionId))
+                return mission;
         return null;
     }
     /**
