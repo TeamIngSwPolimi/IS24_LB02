@@ -65,10 +65,10 @@ The final project will include:
 Embark on a quest to reunite the Codex Naturalis, a secret manuscript listing forest kingdom species. Strategically place cards to gather resources, achieve goals, and create a complex manuscript. In this tabletop game, players strategically use cards to gather resources, wealth, and complete objectives. Compete to craft the most elaborate manuscript while facing forest kingdom challenges. 
 
 Game Elements:
-40 Resource cards
-40 Gold cards
-6 Initial (Terrain) cards
-16 Objective cards
+- 40 Resource cards
+- 40 Gold cards
+- 6 Initial (Terrain) cards
+- 16 Objective cards
 
 Published by Cranio Creations.
 
