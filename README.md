@@ -12,7 +12,6 @@ Members of the group:
 - Tommaso Tosca (tommaso.tosca@mail.polimi.it)
 
 ## Implemented features
-
 Legend:
 
 - 🟢: Implemented
@@ -21,19 +20,22 @@ Legend:
 
 | Feature        | Status |
 |----------------|--------|
-| UML            | 🟢     | 
-| Network        | 🟢     |  
-| Model          | 🟢     |  
+| UML            | 🟢     |
+| Network        | 🟢     |
+| Model          | 🟢     |
 | Controller     | 🟡     |
 | Test           | 🟡     |
-| CLI            | 🟡     |
+| TUI            | 🟡     |
 | GUI            | 🟡     |
 | Persistence    | 🟡     |
 
 ## Advanced features
-| Feature     | Status |
-|-------------|--------|
-| Persistence | 🟢     |  
+| Feature                         | Status |
+|---------------------------------|--------|
+| Persistence                     | 🟢     |
+| Multiple Games                  | 🔴     |
+| Resilience to Disconnections    | 🔴     |
+| Chat                            | 🔴     |
 
 ## Grade table
 | Requirements                                     | Grade  | Implementation |
@@ -41,8 +43,35 @@ Legend:
 | Simplified rules + communication + CLI           | 18     |                | 
 | Complete rules + communication + CLI             | 21     |                |  
 | Complete rules + communication + GUI             | 24     |                |  
-| Complete rules + communication + GUI + 1FA       | 27     |                |
-| Complete rules + communication + CLI + GUI + 1FA | 30/30L |                |
+| Complete rules + communication + GUI + 1AF       | 27     |                |
+| Complete rules + communication + CLI + GUI + 1AF | 30/30L |                |
+
+AF = Advanced Features
+
+## About the Project
+The project entails developing a software version of the Codex Naturalis tabletop game.
+The final project will include:
+
+- High-level UML diagrams depicting the application's overall structure with all relevant details.
+- Detailed UML diagrams showcasing all aspects of the application, possibly generated from the project's source code using automated tools.
+- A functional implementation of the game adhering to the game rules and specifications outlined in this document.
+- Documentation of the communication protocol between client and server.
+- Source code of the implementation.
+- Javadoc documentation of the implementation (generated from the code).
+- Source code of unit tests.
+
+
+## About Codex Naturalis
+Embark on a quest to reunite the Codex Naturalis, a secret manuscript listing forest kingdom species. Strategically place cards to gather resources, achieve goals, and create a complex manuscript. In this tabletop game, players strategically use cards to gather resources, wealth, and complete objectives. Compete to craft the most elaborate manuscript while facing forest kingdom challenges. 
+
+Game Elements:
+40 Resource cards
+40 Gold cards
+6 Initial (Terrain) cards
+16 Objective cards
+
+Published by Cranio Creations.
+
 ## Documentation
 WIP
 
