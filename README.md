@@ -18,16 +18,16 @@ Legend:
 - 🟡: Work in Progress
 - 🔴: Not Implemented
 
-| Feature        | Status |
-|----------------|--------|
-| UML            | 🟢     |
-| Network        | 🟢     |
-| Model          | 🟢     |
-| Controller     | 🟡     |
-| Test           | 🟡     |
-| CLI (TUI)      | 🟡     |
-| GUI            | 🟡     |
-| Persistence    | 🟡     |
+| Feature                        | Status |
+|--------------------------------|--------|
+| UML                            | 🟢     |
+| Network                        | 🟢     |
+| Model (Complete Rules)         | 🟢     |
+| Controller                     | 🟡     |
+| Test                           | 🟡     |
+| CLI (TUI)                      | 🟡     |
+| GUI                            | 🟡     |
+| Persistence                    | 🟡     |
 
 ## Advanced features
 | Feature                         | Status |
