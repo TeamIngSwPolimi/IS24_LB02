@@ -37,10 +37,12 @@ public class ObjectMission extends Mission {
             int seedAmount = seed[i];
             if (seedAmount != 0)
                 result.append(indexToChar.get(i));
-            if (seedAmount == 3)
-                count = 3;
+            while (seedAmount > 1) {
+                count++;
+                seedAmount--;
+            }
         }
-        if (count == 3)
+        if (count != 1)
             return count + "x" + result;
         return result.toString();
     }
