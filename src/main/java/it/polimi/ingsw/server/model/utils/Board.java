@@ -290,4 +290,9 @@ public class Board implements Serializable {
     public void setObjectives(ObjectiveCard[] objectives) {
         this.objectives = objectives;
     }
+
+    public void setTerrainDeck(ArrayList<TerrainCard> terrainDeck) {
+        this.terrainDeck = terrainDeck;
+        
+    }
 }

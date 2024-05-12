@@ -48,7 +48,6 @@ public class GameController {
         shuffleDecks(board);
         drawAndFlipCards(board);
         giveCardsToPlayers(board);
-        shuffleObjectiveDeck(board);
         giveObjectivesToGame(board);
         giveSecretObjectivesToPlayers(board);
         giveTerrainToPlayers(board);
@@ -60,6 +59,7 @@ public class GameController {
         board.setResourceDeck(board.shuffleDeck(board.getResourceDeck()));
         board.setGoldDeck(board.shuffleDeck(board.getGoldDeck()));
         board.setObjectiveDeck(board.shuffleDeck(board.getObjectiveDeck()));
+        board.setTerrainDeck(board.shuffleDeck(board.getTerrainDeck()));
     }
 
     private void drawAndFlipCards(@NotNull Board board) {
@@ -70,10 +70,6 @@ public class GameController {
     public void giveCardsToPlayers(Board board) {
         for (User player : game.getPlayers())
             player.firstDraw(board.getResourceDeck(), board.getGoldDeck());
-    }
-
-    private void shuffleObjectiveDeck(@NotNull Board board) {
-        board.setObjectiveDeck(board.shuffleDeck(board.getObjectiveDeck()));
     }
 
     private void giveObjectivesToGame(@NotNull Board board) {

@@ -77,6 +77,29 @@ public class CLIApplication implements View {
             "════"};
     String nullNoCard = "                 ";
 
+    public static class TextColorizer {
+        private static final String RESET = "\u001B[0m";
+        private static final String PURPLE = "\u001B[35m"; // Purple
+        private static final String GREEN = "\u001B[32m"; // Green
+        private static final String BLUE = "\u001B[34m"; // Blue
+        private static final String RED = "\u001B[31m"; // Red
+        private static final String LIGHT_BROWN = "\u001B[33;2m"; // Light Brown
+        private static final String DARK_GRAY = "\u001B[90m"; // Dark Gray
+        private static final String LIGHT_GRAY = "\u001B[37m"; // Light Gray
+
+        public static @NotNull String colorizeString(String str) { // Method to colorize a string
+            str = str.replace("B", PURPLE + "B" + RESET);
+            str = str.replace("L", GREEN + "L" + RESET);
+            str = str.replace("W", BLUE + "W" + RESET);
+            str = str.replace("M", RED + "M" + RESET);
+            str = str.replace("I", DARK_GRAY + "I" + RESET);
+            str = str.replace("P", LIGHT_BROWN + "P" + RESET);
+            str = str.replace("Q", LIGHT_GRAY + "Q" + RESET);
+            return str;
+        }
+    }
+
+
     public CLIApplication() {
     }
 
@@ -98,14 +121,22 @@ public class CLIApplication implements View {
 
     }
 
+    // Method to print content of String array
     public static void printContent(String @NotNull [] content) {
-        for (String line : content)
+        for (String line : content) {
+            // Apply coloring before printing
+            line = TextColorizer.colorizeString(line);
             System.out.println(line);
+        }
     }
 
-    public void printContent(@NotNull ArrayList<StringBuilder> content) {
-        for (StringBuilder line : content)
-            System.out.println(line.toString());
+    // Method to print content of ArrayList of StringBuilder
+    public static void printContent(@NotNull ArrayList<StringBuilder> content) {
+        for (StringBuilder line : content) {
+            // Apply coloring before printing
+            String coloredLine = TextColorizer.colorizeString(line.toString());
+            System.out.println(coloredLine);
+        }
     }
 
     private static String @NotNull [] getStartingFile() {
@@ -613,6 +644,7 @@ public class CLIApplication implements View {
                     break;
                 default:
                     printingRow.append(objectiveCard[3].replace('T', mission.getFirstRequirementType()));
+                    break;
             }
         } else
             printingRow.append(objectiveCard[3].replace("T", " "));
@@ -639,8 +671,8 @@ public class CLIApplication implements View {
                     break;
                 default:
                     printingRow.append(objectiveCard[5].replace('U', mission.getSecondRequirementType()));
+                    break;
             }
-
         } else
             printingRow.append(objectiveCard[5].replace("U", " "));
     }
