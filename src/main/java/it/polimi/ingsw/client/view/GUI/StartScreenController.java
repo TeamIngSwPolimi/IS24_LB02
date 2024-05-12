@@ -77,11 +77,10 @@ public class StartScreenController extends GUIController {
 
                 if(!lobby.getPlayersUsernames().contains(username)) {
 
-                    player = new User();
-                    player.setUsername(username);
+                    client.setPlayer(new User(username));
 
                     if(lobby.getNumOfPlayers() == 0)
-                        player.setMaster(true);
+                        client.getPlayer().setMaster(true);
 
                     FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/WaitingRoomScreen.fxml"));
                     Parent root = loader.load();

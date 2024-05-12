@@ -72,6 +72,31 @@ public class MainGameController extends GUIController {
     public ImageView randomGoldCard1;
     @FXML
     public ImageView randomGoldCard2;
+    @FXML
+    public ImageView handCard0BackPlayerMaster;
+    @FXML
+    public ImageView handCard1BackPlayerMaster;
+    @FXML
+    public ImageView handCard2BackPlayerMaster;
+    @FXML
+    public ImageView handCard0BackPlayerTwo;
+    @FXML
+    public ImageView handCard1BackPlayerTwo;
+    @FXML
+    public ImageView handCard2BackPlayerTwo;
+    @FXML
+    public ImageView handCard0BackPlayerThree;
+    @FXML
+    public ImageView handCard1BackPlayerThree;
+    @FXML
+    public ImageView handCard2BackPlayerThree;
+    @FXML
+    public ImageView handCard0BackPlayerFour;
+    @FXML
+    public ImageView handCard1BackPlayerFour;
+    @FXML
+    public ImageView handCard2BackPlayerFour;
+
 
     private ArrayList<GridPane> gridPlayers;
     private ArrayList<Label> namePlayers;
@@ -79,21 +104,26 @@ public class MainGameController extends GUIController {
     private ArrayList<ImageView> flippedResourceCards;
     private ArrayList<ImageView> flippedGoldCards;
     private ArrayList<ImageView> commonObjectives;
+    private ArrayList<ImageView> secretObjectiveCards;
 
     @FXML
     public void initialize() {
         guideLabel.setVisible(true);
 
+        Image terrainCardImage = new Image(client.getPlayer().getCodex().getTerrain().getFrontUrl());
+        terrainCard.setImage(terrainCardImage);
+
         gridPlayersPreparation();
 
         handPlayerPreparation();
-        ;
 
         deckPreparation();
 
         flippedCardsPreparation();
 
-        commonObjectivesPreparation();
+        commonObjectiveCardsPreparation();
+
+        secretObjectiveCardsPreparation();
     }
 
     public void flippedCardsPreparation() {
@@ -124,7 +154,7 @@ public class MainGameController extends GUIController {
         hand.add(handCard2);
 
         for (int i = 0; i < hand.size(); i++) {
-            Image card = new Image(player.getHand().get(i).getFrontUrl());
+            Image card = new Image(client.getPlayer().getHand().get(i).getFrontUrl());
             hand.get(i).setImage(card);
         }
     }
@@ -148,20 +178,29 @@ public class MainGameController extends GUIController {
         }
     }
 
-    public void commonObjectivesPreparation() {
+    public void commonObjectiveCardsPreparation() {
         commonObjectives = new ArrayList<>();
         commonObjectives.add(commonObjectiveOne);
         commonObjectives.add(commonObjectiveTwo);
         ObjectiveCard[] flippedGameObjectiveCards = client.getBoard().getObjectives();
         for (int i = 0; i < flippedGameObjectiveCards.length; i++) {
-            System.out.println(flippedGameObjectiveCards[i].getFrontUrl());
             Image goldCard = new Image(flippedGameObjectiveCards[i].getFrontUrl());
             commonObjectives.get(i).setImage(goldCard);
         }
     }
 
+    public void secretObjectiveCardsPreparation() {
+        secretObjectiveCards = new ArrayList<>();
+        secretObjectiveCards.add(randomSecretObjectiveCard1);
+        secretObjectiveCards.add(randomSecretObjectiveCard2);
+        ArrayList<ObjectiveCard> secretGameObjectiveCards = client.getPlayer().getCodex().getSecretObjectiveCards();
+        for (int i = 0; i < secretGameObjectiveCards.size(); i++) {
+            Image secretObjectiveCard = new Image(secretGameObjectiveCards.get(i).getFrontUrl());
+            secretObjectiveCards.get(i).setImage(secretObjectiveCard);
+        }
+    }
+
     public void addImagesToImageViewArraylist(ArrayList<ImageView> arrayListImageView, ArrayList<GameCard> arrayListCards) {
-        ArrayList<GameCard> flippedCards = client.getBoard().getFlippedResourceCards();
         for (int i = 0; i < arrayListCards.size(); i++) {
             Image goldCard = new Image(arrayListCards.get(i).getFrontUrl());
             arrayListImageView.get(i).setImage(goldCard);

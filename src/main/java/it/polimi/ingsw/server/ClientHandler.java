@@ -6,6 +6,7 @@ import it.polimi.ingsw.server.model.Game;
 import it.polimi.ingsw.server.model.Lobby;
 import it.polimi.ingsw.server.model.User;
 import it.polimi.ingsw.server.exceptions.EmptyLobbyException;
+import it.polimi.ingsw.server.model.utils.Board;
 import javafx.stage.Stage;
 import org.jetbrains.annotations.NotNull;
 
@@ -19,7 +20,6 @@ public class ClientHandler implements Runnable {
     private final Socket clientSocket;
     private final ObjectInputStream in;
     private final ObjectOutputStream out;
-    private GameController controller;
     private boolean pong;
     private boolean disconnection;
     private User player;
@@ -71,8 +71,21 @@ public class ClientHandler implements Runnable {
                     server.broadcast("RESPONSELOBBYEMPTY", gameAlreadyExists);
                     break;
                 case "UPDATEPLAYERREQUEST":
-                    server.startGame();
-                    sendObject(player);
+                    try {
+                        Board board = (Board)in.readObject();
+                        server.getGameController().giveCardsToPlayers(board);
+                        server.getGameController().giveTerrainToPlayers(board);
+                        sendObject(player);
+                    } catch (IOException | ClassNotFoundException e) {
+                        throw new RuntimeException(e);
+                    }
+                    break;
+                case "UPDATEPLAYERONCLIENTHANDLER":
+                    try {
+                        player = (User)in.readObject();
+                    } catch (IOException | ClassNotFoundException e) {
+                        throw new RuntimeException(e);
+                    }
                     break;
                 case "JOINLOBBY":
                     try {
@@ -87,8 +100,6 @@ public class ClientHandler implements Runnable {
                         System.out.println(this.player.getUsername() + " can't join lobby: the lobby is full");
                         break;
                     }
-                    System.out.println(this.player.getUsername() + " join server.getLobby()");
-                    System.out.println(server.getLobby().getNumOfPlayers());
                     break;
                 case "REMOVEPLAYERFROMLOBBY":
                     removePlayerFromLobby();

@@ -93,9 +93,11 @@ public class GameController {
         }
     }
 
-    private void giveTerrainToPlayers(Board board) {
-        for (User player : this.game.getPlayers())
+    public void giveTerrainToPlayers(Board board) {
+        for (User player : this.game.getPlayers()) {
             player.getCodex().setTerrain(board.getTerrainDeck().getFirst());
+            board.getTerrainDeck().removeFirst();
+        }
     }
 
     private void setFirstPlayer() {
