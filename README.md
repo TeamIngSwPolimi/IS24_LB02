@@ -30,6 +30,19 @@ Legend:
 | GUI            | 🟡     |
 | Persistence    | 🟡     |
 
+## Advanced features
+| Feature     | Status |
+|-------------|--------|
+| Persistence | 🟢     |  
+
+## Grade table
+| Requirements                                     | Grade  | Implementation |
+|--------------------------------------------------|--------|----------------|
+| Simplified rules + communication + CLI           | 18     |                | 
+| Complete rules + communication + CLI             | 21     |                |  
+| Complete rules + communication + GUI             | 24     |                |  
+| Complete rules + communication + GUI + 1FA       | 27     |                |
+| Complete rules + communication + CLI + GUI + 1FA | 30/30L |                |
 ## Documentation
 WIP
 
