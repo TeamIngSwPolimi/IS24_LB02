@@ -25,7 +25,7 @@ Legend:
 | Model          | 🟢     |
 | Controller     | 🟡     |
 | Test           | 🟡     |
-| TUI            | 🟡     |
+| CLI (TUI)      | 🟡     |
 | GUI            | 🟡     |
 | Persistence    | 🟡     |
 
