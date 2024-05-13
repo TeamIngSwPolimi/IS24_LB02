@@ -7,11 +7,14 @@ import it.polimi.ingsw.server.model.Lobby;
 import it.polimi.ingsw.server.model.User;
 import it.polimi.ingsw.server.exceptions.EmptyLobbyException;
 import it.polimi.ingsw.server.model.utils.Board;
+import it.polimi.ingsw.server.model.utils.card.GameCard;
 import javafx.stage.Stage;
 import org.jetbrains.annotations.NotNull;
 
 import java.io.*;
 import java.net.Socket;
+import java.util.ArrayList;
+import java.util.Objects;
 import java.util.Timer;
 import java.util.TimerTask;
 
@@ -71,14 +74,7 @@ public class ClientHandler implements Runnable {
                     server.broadcast("RESPONSELOBBYEMPTY", gameAlreadyExists);
                     break;
                 case "UPDATEPLAYERREQUEST":
-                    try {
-                        Board board = (Board)in.readObject();
-                        server.getGameController().giveCardsToPlayers(board);
-                        server.getGameController().giveTerrainToPlayers(board);
-                        sendObject(player);
-                    } catch (IOException | ClassNotFoundException e) {
-                        throw new RuntimeException(e);
-                    }
+                    updatePlayerRequest();
                     break;
                 case "UPDATEPLAYERONCLIENTHANDLER":
                     try {
@@ -86,6 +82,10 @@ public class ClientHandler implements Runnable {
                     } catch (IOException | ClassNotFoundException e) {
                         throw new RuntimeException(e);
                     }
+                    break;
+                case "UPDATELOBBYONCLIENTHANDLER":
+                    updateLobbyOnClientHandler();
+                    server.broadcast("UPDATELOBBY", server.getLobby());
                     break;
                 case "JOINLOBBY":
                     try {
@@ -112,11 +112,7 @@ public class ClientHandler implements Runnable {
                     sendObject(server.getGameAlreadyStarted());
                     break;
                 case "CLOSE":
-                    disconnection = true;
-                    server.getClientList().remove(this);
-                    if(server.getLobby().getPlayers().contains(player))
-                        removePlayerFromLobby();
-                    System.out.println("it.polimi.ingsw.client disconnected");
+                    close();
                     break;
                 default:
                     System.err.println("error");
@@ -219,6 +215,46 @@ public class ClientHandler implements Runnable {
             server.getClientList().get(i).sendObject(server.getGameController().getGame().getPlayers().get(i));
         }
         server.broadcast("STARTGAME", server.getGameAlreadyStarted());
+    }
+
+    public void updateLobbyOnClientHandler() {
+        try {
+            GameCard terrainCard = (GameCard)in.readObject();
+            //cos'è currentPlayer e come vengono aggiornati i valori dei player della lobby
+            server.getGameController().placeCard(terrainCard, terrainCard.getPosition());
+        } catch (IOException | ClassNotFoundException e) {
+            throw new RuntimeException(e);
+        }
+
+        ArrayList<User> players = server.getLobby().getPlayers();
+        for(int i=0; i<server.getLobby().getNumOfPlayers(); i++) {
+            if(Objects.equals(server.getLobby().getPlayers().get(i).getUsername(), player.getUsername())) {
+                players.get(i).setCodex(player.getCodex());
+                players.get(i).setHand(player.getHand());
+                players.get(i).setScore(player.getScore());
+                players.get(i).setTurnToken(player.getTurnToken());
+                players.get(i).setStartTurnToken(player.getTurnStartToken());
+            }
+        }
+    }
+
+    public void updatePlayerRequest() {
+        try {
+            Board board = (Board)in.readObject();
+            server.getGameController().giveCardsToPlayers(board);
+            server.getGameController().giveTerrainToPlayers(board);
+            sendObject(player);
+        } catch (IOException | ClassNotFoundException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public void close() {
+        disconnection = true;
+        server.getClientList().remove(this);
+        if(server.getLobby().getPlayers().contains(player))
+            removePlayerFromLobby();
+        System.out.println("it.polimi.ingsw.client disconnected");
     }
 
     public Socket getSocket() {

@@ -15,6 +15,7 @@ public class Server implements Runnable {
     private ServerSocket serverSocket;
     private static boolean gameAlreadyStarted;
     private GameController gameController;
+    private static int readyPlayers;
 
     /**
      * open server on port 8001
@@ -47,6 +48,7 @@ public class Server implements Runnable {
         clientList = new ArrayList<>();
         lobby = new Lobby();
         gameAlreadyStarted = false;
+        readyPlayers = 0;
         Thread serverThread = new Thread(server);
         serverThread.start();
     }
@@ -72,6 +74,14 @@ public class Server implements Runnable {
 
     public void setGameAlreadyStarted(boolean gameAlreadyStartedParam) {
         gameAlreadyStarted = gameAlreadyStartedParam;
+    }
+
+    public int getReadyPlayers() {
+        return readyPlayers;
+    }
+
+    public void setReadyPlayers(int readyPlayersParam) {
+        readyPlayers = readyPlayersParam;
     }
 
     public ArrayList<ClientHandler> getClientList() {

@@ -42,7 +42,7 @@
             <children>
                 <AnchorPane prefHeight="680.0" prefWidth="842.0">
                     <children>
-                        <AnchorPane layoutX="81.0" layoutY="181.0" prefHeight="25.0" prefWidth="842.0"
+                        <AnchorPane fx:id="menuPane" layoutX="81.0" layoutY="181.0" prefHeight="25.0" prefWidth="842.0"
                                     AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                             <children>
                                 <HBox prefHeight="30.0" prefWidth="933.0" spacing="5.0" AnchorPane.bottomAnchor="21.0"
@@ -86,14 +86,14 @@
                                                 <Font name="Carlito Bold Italic" size="18.0"/>
                                             </font>
                                             <HBox.margin>
-                                                <Insets left="120.0" top="5.0"/>
+                                                <Insets top="5.0"/>
                                             </HBox.margin>
                                         </Label>
                                     </children>
                                 </HBox>
                             </children>
                         </AnchorPane>
-                        <ScrollPane fx:id="GamescreenPane" layoutX="343.0" layoutY="229.0" pannable="true"
+                        <ScrollPane fx:id="gamescreenPane" layoutX="343.0" layoutY="229.0" pannable="true"
                                     prefHeight="200.0" prefWidth="200.0" AnchorPane.bottomAnchor="0.0"
                                     AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0"
                                     AnchorPane.topAnchor="35.0">
@@ -115,8 +115,8 @@
                         </ScrollPane>
                     </children>
                 </AnchorPane>
-                <AnchorPane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: khaki;"
-                            GridPane.rowIndex="1">
+                <AnchorPane fx:id="handPane" prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: khaki;"
+                            GridPane.rowIndex="1" visible="false">
                     <children>
                         <GridPane prefHeight="175.0" prefWidth="842.0" AnchorPane.bottomAnchor="0.0"
                                   AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
@@ -977,8 +977,8 @@
                               AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0"/>
                     </children>
                 </AnchorPane>
-                <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="10.0"
-                      style="-fx-background-color: darkhaki;" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                <VBox fx:id="secretObjectivesVBox" alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="10.0"
+                      style="-fx-background-color: darkhaki;" GridPane.columnIndex="1" GridPane.rowIndex="1" visible="false">
                     <children>
                         <ImageView fx:id="randomSecretObjectiveCard1" fitHeight="70.0" fitWidth="101.0"
                                    pickOnBounds="true" preserveRatio="true">

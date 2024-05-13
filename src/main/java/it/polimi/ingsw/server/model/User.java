@@ -15,8 +15,8 @@ import java.util.stream.IntStream;
  * User class representing a player in the game.
  */
 public class User implements Serializable {
-    private final ArrayList<GameCard> hand;
-    private final CodexNaturalis codex;
+    private ArrayList<GameCard> hand;
+    private CodexNaturalis codex;
     private String username;
     private int score;
     private Game game;
@@ -189,6 +189,10 @@ public class User implements Serializable {
         return this.codex;
     }
 
+    public void setCodex(CodexNaturalis codex) {
+        this.codex = codex;
+    }
+
     /**
      * Retrieves the game associated with the user.
      *
@@ -215,6 +219,10 @@ public class User implements Serializable {
      */
     public ArrayList<GameCard> getHand() {
         return this.hand;
+    }
+
+    public void setHand(ArrayList<GameCard> hand) {
+        this.hand = hand;
     }
 
     /**
