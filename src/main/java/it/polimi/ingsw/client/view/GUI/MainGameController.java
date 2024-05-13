@@ -5,11 +5,14 @@ import it.polimi.ingsw.server.model.utils.Board;
 import it.polimi.ingsw.server.model.utils.card.Card;
 import it.polimi.ingsw.server.model.utils.card.GameCard;
 import it.polimi.ingsw.server.model.utils.card.ObjectiveCard;
+import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.MouseButton;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.GridPane;
 import org.jetbrains.annotations.NotNull;
 
@@ -183,6 +186,27 @@ public class MainGameController extends GUIController {
     public void initialize() {
         guideLabel.setVisible(true);
 
+        terrainCard.setOnMouseClicked(new EventHandler<MouseEvent>() {
+            @Override
+            public void handle(MouseEvent event) {
+                MouseButton button = event.getButton();
+                String urlBackTerrainCard = client.getPlayer().getCodex().getTerrain().getBackUrl();
+                String urlFrontTerrainCard = client.getPlayer().getCodex().getTerrain().getFrontUrl();
+                if(button==MouseButton.SECONDARY){
+                    String terrainCardUrl = terrainCard.getImage().getUrl();
+                    if(terrainCardUrl.substring(terrainCardUrl.indexOf("/images/")).equals(urlFrontTerrainCard)) {
+                        System.out.println("1: " + urlBackTerrainCard);
+                        Image terrainGameCard = new Image(urlBackTerrainCard);
+                        terrainCard.setImage(terrainGameCard);
+                    } else {
+                        System.out.println("2: " + urlFrontTerrainCard);
+                        Image terrainGameCard = new Image(urlFrontTerrainCard);
+                        terrainCard.setImage(terrainGameCard);
+                    }
+                }
+            }
+        });
+
         this.playerMasterGrid = new PlayerGrid(namePlayerMaster, playerMasterGameScore, playerMasterLeafPoints, playerMasterMushroomPoints, playerMasterWolfPoints, playerMasterButterflyPoints, playerMasterGoldenJarPoints, playerMasterGoldenPaperPoints, playerMasterGoldenFeatherPoints, handCard0BackPlayerMaster, handCard1BackPlayerMaster, handCard2BackPlayerMaster);
         this.playerTwoGrid = new PlayerGrid(namePlayerTwo, playerTwoGameScore, playerTwoLeafPoints, playerTwoMushroomPoints, playerTwoWolfPoints, playerTwoButterflyPoints, playerTwoGoldenJarPoints, playerTwoGoldenPaperPoints, playerTwoGoldenFeatherPoints, handCard0BackPlayerTwo, handCard1BackPlayerTwo, handCard2BackPlayerTwo);
         this.playerThreeGrid = new PlayerGrid(namePlayerThree, playerThreeGameScore, playerThreeLeafPoints, playerThreeMushroomPoints, playerThreeWolfPoints, playerThreeButterflyPoints, playerThreeGoldenJarPoints, playerThreeGoldenPaperPoints, playerThreeGoldenFeatherPoints, handCard0BackPlayerThree, handCard1BackPlayerThree, handCard2BackPlayerThree);
@@ -210,6 +234,7 @@ public class MainGameController extends GUIController {
         secretObjectiveCardsPreparation();
 
         backCardsPreparation();
+
     }
 
 
