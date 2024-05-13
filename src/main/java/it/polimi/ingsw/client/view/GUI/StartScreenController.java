@@ -10,6 +10,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
+import javafx.scene.input.KeyCode;
 import javafx.stage.Stage;
 import it.polimi.ingsw.server.model.User;
 import org.jetbrains.annotations.NotNull;
@@ -25,7 +26,7 @@ public class StartScreenController extends GUIController {
     @FXML
     public ChoiceBox<String> numberOfPlayers;
     @FXML
-    public Button playGameButton;
+    public Button newGameButton;
     @FXML
     public Label usernameWarning;
 
@@ -49,7 +50,7 @@ public class StartScreenController extends GUIController {
             }
         }
 
-        playGameButton.setDisable(true);
+        newGameButton.setDisable(true);
         usernameWarning.setVisible(false);
 
         usernameField.textProperty().addListener((observableValue, oldValue, newValue) -> {
@@ -58,12 +59,12 @@ public class StartScreenController extends GUIController {
                 usernameWarning.setVisible(true);
             } else {
                 boolean isValid = newValue.matches("^[a-zA-Z0-9_-]{3,12}$");
-                playGameButton.setDisable(newValue.isEmpty() || !isValid);
+                newGameButton.setDisable(newValue.isEmpty() || !isValid);
                 usernameWarning.setVisible(!isValid);
             }
         });
-    }
 
+    }
 
     /**
      * Method that switches the start screen to the waiting room screen when triggered the button "Play game".
@@ -71,8 +72,10 @@ public class StartScreenController extends GUIController {
      * @throws IOException if an I/O exception occurs while loading the WaitingScreen.fxml file
      */
     public void switchToWaitingRoomScreen(@NotNull ActionEvent event) throws IOException {
+
         if(!client.getGameAlreadyStarted()) {
             if(lobby.getNumOfPlayers() < lobby.getLobbySize()) {
+
                 String username = usernameField.getText();
 
                 if(!lobby.getPlayersUsernames().contains(username)) {
@@ -92,17 +95,16 @@ public class StartScreenController extends GUIController {
 
                     stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
 
+
                     boolean isFullScreenBefore = stage.isFullScreen();
 
                     stage.fullScreenProperty().addListener((observable, oldValue, newValue) -> waitingRoomController.setFullScreenBefore(newValue));
-
                     scene = new Scene(root);
 
                     stage.setScene(scene);
+
                     stage.setMinHeight(700);
                     stage.setMinWidth(1200);
-
-
                     stage.setFullScreen(isFullScreenBefore);
 
                     stage.show();

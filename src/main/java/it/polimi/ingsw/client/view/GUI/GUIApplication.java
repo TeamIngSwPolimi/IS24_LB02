@@ -44,7 +44,7 @@ public class GUIApplication extends Application {
 
             stage.setScene(new Scene(root));
             stage.setMinHeight(710);
-            stage.setMinWidth(850);
+            stage.setMinWidth(1100);
             stage.show();
 
         } catch (IOException e) {
