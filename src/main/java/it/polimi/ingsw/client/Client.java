@@ -211,6 +211,10 @@ public class Client implements Runnable {
         waitingRoomController = controllerParam;
     }
 
+    public Lobby getLobby() {
+        return lobby;
+    }
+
     public Board getBoard() {
         return board;
     }

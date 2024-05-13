@@ -11,8 +11,10 @@ import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
+import java.util.Objects;
 
 public class MainGameController extends GUIController {
 
@@ -72,24 +74,28 @@ public class MainGameController extends GUIController {
     public ImageView randomGoldCard1;
     @FXML
     public ImageView randomGoldCard2;
+
     @FXML
     public ImageView handCard0BackPlayerMaster;
     @FXML
     public ImageView handCard1BackPlayerMaster;
     @FXML
     public ImageView handCard2BackPlayerMaster;
+
     @FXML
     public ImageView handCard0BackPlayerTwo;
     @FXML
     public ImageView handCard1BackPlayerTwo;
     @FXML
     public ImageView handCard2BackPlayerTwo;
+
     @FXML
     public ImageView handCard0BackPlayerThree;
     @FXML
     public ImageView handCard1BackPlayerThree;
     @FXML
     public ImageView handCard2BackPlayerThree;
+
     @FXML
     public ImageView handCard0BackPlayerFour;
     @FXML
@@ -97,6 +103,73 @@ public class MainGameController extends GUIController {
     @FXML
     public ImageView handCard2BackPlayerFour;
 
+    @FXML
+    public Label playerMasterLeafPoints;
+    @FXML
+    public Label playerMasterMushroomPoints;
+    @FXML
+    public Label playerMasterWolfPoints;
+    @FXML
+    public Label playerMasterButterflyPoints;
+    @FXML
+    public Label playerMasterGoldenJarPoints;
+    @FXML
+    public Label playerMasterGoldenPaperPoints;
+    @FXML
+    public Label playerMasterGoldenFeatherPoints;
+
+    @FXML
+    public Label playerTwoLeafPoints;
+    @FXML
+    public Label playerTwoMushroomPoints;
+    @FXML
+    public Label playerTwoWolfPoints;
+    @FXML
+    public Label playerTwoButterflyPoints;
+    @FXML
+    public Label playerTwoGoldenJarPoints;
+    @FXML
+    public Label playerTwoGoldenPaperPoints;
+    @FXML
+    public Label playerTwoGoldenFeatherPoints;
+
+    @FXML
+    public Label playerThreeLeafPoints;
+    @FXML
+    public Label playerThreeMushroomPoints;
+    @FXML
+    public Label playerThreeWolfPoints;
+    @FXML
+    public Label playerThreeButterflyPoints;
+    @FXML
+    public Label playerThreeGoldenJarPoints;
+    @FXML
+    public Label playerThreeGoldenPaperPoints;
+    @FXML
+    public Label playerThreeGoldenFeatherPoints;
+
+    @FXML
+    public Label playerFourLeafPoints;
+    @FXML
+    public Label playerFourMushroomPoints;
+    @FXML
+    public Label playerFourWolfPoints;
+    @FXML
+    public Label playerFourButterflyPoints;
+    @FXML
+    public Label playerFourGoldenJarPoints;
+    @FXML
+    public Label playerFourGoldenPaperPoints;
+    @FXML
+    public Label playerFourGoldenFeatherPoints;
+
+
+    PlayerGrid playerMasterGrid;
+    PlayerGrid playerTwoGrid;
+    PlayerGrid playerThreeGrid;
+    PlayerGrid playerFourGrid;
+
+    ArrayList<PlayerGrid> playersGrid;
 
     private ArrayList<GridPane> gridPlayers;
     private ArrayList<Label> namePlayers;
@@ -109,6 +182,17 @@ public class MainGameController extends GUIController {
     @FXML
     public void initialize() {
         guideLabel.setVisible(true);
+
+        this.playerMasterGrid = new PlayerGrid(namePlayerMaster, playerMasterGameScore, playerMasterLeafPoints, playerMasterMushroomPoints, playerMasterWolfPoints, playerMasterButterflyPoints, playerMasterGoldenJarPoints, playerMasterGoldenPaperPoints, playerMasterGoldenFeatherPoints, handCard0BackPlayerMaster, handCard1BackPlayerMaster, handCard2BackPlayerMaster);
+        this.playerTwoGrid = new PlayerGrid(namePlayerTwo, playerTwoGameScore, playerTwoLeafPoints, playerTwoMushroomPoints, playerTwoWolfPoints, playerTwoButterflyPoints, playerTwoGoldenJarPoints, playerTwoGoldenPaperPoints, playerTwoGoldenFeatherPoints, handCard0BackPlayerTwo, handCard1BackPlayerTwo, handCard2BackPlayerTwo);
+        this.playerThreeGrid = new PlayerGrid(namePlayerThree, playerThreeGameScore, playerThreeLeafPoints, playerThreeMushroomPoints, playerThreeWolfPoints, playerThreeButterflyPoints, playerThreeGoldenJarPoints, playerThreeGoldenPaperPoints, playerThreeGoldenFeatherPoints, handCard0BackPlayerThree, handCard1BackPlayerThree, handCard2BackPlayerThree);
+        this.playerFourGrid = new PlayerGrid(namePlayerFour, playerFourGameScore, playerFourLeafPoints, playerFourMushroomPoints, playerFourWolfPoints, playerFourButterflyPoints, playerFourGoldenJarPoints, playerFourGoldenPaperPoints, playerFourGoldenFeatherPoints, handCard0BackPlayerFour, handCard1BackPlayerFour, handCard2BackPlayerFour);
+
+        playersGrid = new ArrayList<>();
+        playersGrid.add(playerMasterGrid);
+        playersGrid.add(playerTwoGrid);
+        playersGrid.add(playerThreeGrid);
+        playersGrid.add(playerFourGrid);
 
         Image terrainCardImage = new Image(client.getPlayer().getCodex().getTerrain().getFrontUrl());
         terrainCard.setImage(terrainCardImage);
@@ -124,7 +208,10 @@ public class MainGameController extends GUIController {
         commonObjectiveCardsPreparation();
 
         secretObjectiveCardsPreparation();
+
+        backCardsPreparation();
     }
+
 
     public void flippedCardsPreparation() {
         flippedResourceCards = new ArrayList<>();
@@ -200,10 +287,20 @@ public class MainGameController extends GUIController {
         }
     }
 
-    public void addImagesToImageViewArraylist(ArrayList<ImageView> arrayListImageView, ArrayList<GameCard> arrayListCards) {
+    public void addImagesToImageViewArraylist(ArrayList<ImageView> arrayListImageView, @NotNull ArrayList<GameCard> arrayListCards) {
         for (int i = 0; i < arrayListCards.size(); i++) {
             Image goldCard = new Image(arrayListCards.get(i).getFrontUrl());
             arrayListImageView.get(i).setImage(goldCard);
+        }
+    }
+
+    private void backCardsPreparation() {
+        ArrayList<User> lobbyPlayers = client.getLobby().getPlayers();
+        for(int i=0; i<client.getLobby().getLobbySize(); i++) {
+            for (int j = 0; j < lobbyPlayers.get(i).getHand().size(); j++) {
+                Image backCard = new Image(lobbyPlayers.get(i).getHand().get(j).getBackUrl());
+                playersGrid.get(i).handCardsBack.get(j).setImage(backCard);
+            }
         }
     }
 
