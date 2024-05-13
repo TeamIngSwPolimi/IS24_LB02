@@ -141,16 +141,16 @@ public class CLIApplication implements View {
 
         private static @NotNull String applyPrecedenceSubstitutions(String str) {
             // Apply remaining substitutions
-            str = str.replaceAll("(?i)(m|mushroom)", RED + "$1" + RESET);
-            str = str.replaceAll("(?i)(b|butterfly)", LIGHT_PURPLE + "$1" + RESET);
-            str = str.replaceAll("(?i)(l|leaf)", GREEN + "$1" + RESET);
-            str = str.replaceAll("(?i)(w|wolf)", BLUE + "$1" + RESET);
-            str = str.replaceAll("(?i)(g|gold)", GOLD + "$1" + RESET);
-            str = str.replaceAll("(?i)(t|terrain|initial)", SAND + "$1" + RESET);
-            str = str.replaceAll("(?i)(r|resource|resources)", SILVER + "$1" + RESET);
-            str = str.replaceAll("(?i)(i|ink)", PURPLE + "$1" + RESET);
-            str = str.replaceAll("(?i)(p|parchment)", YELLOW_OCHRE + "$1" + RESET);
-            str = str.replaceAll("(?i)(q|quill)", SILVER + "$1" + RESET);
+            str = str.replaceAll("(?i)(mushroom|m)", RED + "$1" + RESET);
+            str = str.replaceAll("(?i)(butterfly|b)", LIGHT_PURPLE + "$1" + RESET);
+            str = str.replaceAll("(?i)(leaf|l)", GREEN + "$1" + RESET);
+            str = str.replaceAll("(?i)(wolf|w)", BLUE + "$1" + RESET);
+            str = str.replaceAll("(?i)(gold|g)", GOLD + "$1" + RESET);
+            str = str.replaceAll("(?i)(terrain|initial|t)", SAND + "$1" + RESET);
+            str = str.replaceAll("(?i)(resources|resource|r)", SILVER + "$1" + RESET);
+            str = str.replaceAll("(?i)(ink|i)", PURPLE + "$1" + RESET);
+            str = str.replaceAll("(?i)(parchment|p)", YELLOW_OCHRE + "$1" + RESET);
+            str = str.replaceAll("(?i)(quill|q)", SILVER + "$1" + RESET);
             str = str.replace("©", DARK_GRAY + "©" + RESET);
             return str;
         }
