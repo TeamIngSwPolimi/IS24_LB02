@@ -122,7 +122,15 @@ public class GameController {
         }.getType();
         Type booleanType = new TypeToken<Boolean>() {
         }.getType();
-        try (BufferedReader reader = new BufferedReader(new FileReader("saves/" + fileName))) {
+
+        String filePath = "saves/" + fileName;
+        File file = new File(filePath);
+        if (!file.exists()) {
+            System.err.println("Error: File " + fileName + " not found.");
+            return;
+        }
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
             JsonObject jsonData = gson.fromJson(reader, JsonObject.class);
             this.game = gson.fromJson(jsonData.get("game"), gameType); // Deserialize game
             Integer currentPlayerValue = gson.fromJson(jsonData.get("currentPlayer"), intType); // Deserialize currentPlayer
@@ -278,16 +286,26 @@ public class GameController {
      * Saves the current game state to a file.
      */
     //// IF AT ANY TIME ACTION "SAVE" creates gameDateTime.json
-    public void saveGame(boolean createNewFile) { // true if create new file, false if saving automatically the game
+    public void saveGame(boolean createNewFile) {
+        String savesDirectory = "saves/";
+        File directory = new File(savesDirectory);
+        if (!directory.exists()) {
+            if (!directory.mkdirs()) {
+                System.err.println("Error: Failed to create directory " + savesDirectory);
+                return;
+            }
+        }
+
+        String filePath;
         if (createNewFile) {
             SimpleDateFormat dateFormat = new SimpleDateFormat("yyyyMMdd_HHmmss");
             String currentTimeStamp = dateFormat.format(new Date());
-            String filePath = "saves/gamesave_" + currentTimeStamp + ".json";
-            serializeJSON(filePath);
+            filePath = savesDirectory + "gamesave_" + currentTimeStamp + ".json";
         } else {
-            String filePath = "saves/autosave.json"; // Path to existing "autosave" file
-            serializeJSON(filePath);
+            filePath = savesDirectory + "autosave.json"; // Path to existing "autosave" file
         }
+
+        serializeJSON(filePath);
     }
 
     private void serializeJSON(String filePath) {

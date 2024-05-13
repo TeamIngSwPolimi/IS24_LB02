@@ -3,6 +3,7 @@ package it.polimi.ingsw.server.model.utils.card;
 import it.polimi.ingsw.server.model.utils.mission.*;
 import org.jetbrains.annotations.NotNull;
 
+import java.io.InputStreamReader;
 import java.io.Serializable;
 import java.util.Objects;
 
@@ -19,11 +20,13 @@ public class Card implements Serializable {
     protected boolean flipped = false, canBePlaced = false; // Card.getFlipped() == false means that you see its back
     protected String id, frontUrl, backUrl, missionId, position;
     protected Mission mission;
+
     /**
      * Default constructor for the Card class.
      */
     public Card() {
     }
+
     /**
      * Deserializes a JSON string to a Card object.
      *
@@ -34,12 +37,14 @@ public class Card implements Serializable {
         Gson gson = new Gson();
         return gson.fromJson(json, Card.class);
     }
+
     /**
      * Flips the card.
      */
     public void flip() {
         this.flipped = !this.flipped;
     }
+
     /**
      * Calculates the hash code of the card.
      *
@@ -49,6 +54,7 @@ public class Card implements Serializable {
     public int hashCode() {
         return Objects.hash(this.id);
     }
+
     /**
      * Checks if the card is equal to another object.
      *
@@ -61,6 +67,7 @@ public class Card implements Serializable {
         Card card = (Card) o;
         return Objects.equals(this.id, card.id);
     }
+
     /**
      * Retrieves the type of the card.
      *
@@ -69,6 +76,7 @@ public class Card implements Serializable {
     public char getType() {
         return this.id.charAt(0);
     }
+
     /**
      * Retrieves the URL of the back image of the card.
      *
@@ -77,6 +85,7 @@ public class Card implements Serializable {
     public String getBackUrl() {
         return this.backUrl;
     }
+
     /**
      * Retrieves the flipped status of the card.
      *
@@ -85,6 +94,7 @@ public class Card implements Serializable {
     public boolean isFlipped() {
         return this.flipped;
     }
+
     /**
      * Retrieves the URL of the front image of the card.
      *
@@ -93,6 +103,7 @@ public class Card implements Serializable {
     public String getFrontUrl() {
         return this.frontUrl;
     }
+
     /**
      * Retrieves the ID of the card.
      *
@@ -101,6 +112,7 @@ public class Card implements Serializable {
     public String getId() {
         return this.id;
     }
+
     /**
      * Sets the ID of the card.
      *
@@ -109,6 +121,7 @@ public class Card implements Serializable {
     public void setId(String newId) {
         this.id = newId;
     }
+
     /**
      * Retrieves the mission associated with the card.
      *
@@ -116,9 +129,10 @@ public class Card implements Serializable {
      */
     public Mission getMission() {
         if (this.mission == null)
-            this.mission =  missionSearch(missionId);
+            this.mission = missionSearch(missionId);
         return this.mission;
     }
+
     /**
      * Searches for a mission based on the given mission ID.
      *
@@ -132,35 +146,40 @@ public class Card implements Serializable {
             Class<?> missionClass;
             switch (missionId.charAt(0)) {
                 case 's':
-                    filePath = "src/main/resources/json/missions/static_missions.json";
+                    filePath = "json/missions/static_missions.json";
                     missionClass = StaticMission[].class;
                     break;
                 case 'o':
-                    filePath = "src/main/resources/json/missions/object_missions.json";
+                    filePath = "json/missions/object_missions.json";
                     missionClass = ObjectMission[].class;
                     break;
                 case 'p':
-                    filePath = "src/main/resources/json/missions/simple_position_missions.json";
+                    filePath = "json/missions/simple_position_missions.json";
                     missionClass = SimplePositionMission[].class;
                     break;
                 case 'h':
-                    filePath = "src/main/resources/json/missions/hard_position_missions.json";
+                    filePath = "json/missions/hard_position_missions.json";
                     missionClass = HardPositionMission[].class;
                     break;
                 default:
                     System.err.println("Invalid mission Id!");
                     return null;
             }
-            JsonReader reader = new JsonReader(new FileReader(filePath));
-            Mission[] missions = gson.fromJson(reader, missionClass);
-            for (Mission mission : missions)
-                if (mission.getId().equals(missionId))
-                    return mission;
+            try (InputStreamReader inputStreamReader = new InputStreamReader(Objects.requireNonNull(ClassLoader.getSystemResourceAsStream(filePath)))) {
+                JsonReader reader = new JsonReader(inputStreamReader);
+                Mission[] missions = gson.fromJson(reader, missionClass);
+                for (Mission mission : missions) {
+                    if (mission.getId().equals(missionId)) {
+                        return mission;
+                    }
+                }
+            }
         } catch (IOException e) {
             System.err.println("An error occurred while reading a file: " + e.getMessage());
         }
         return null;
     }
+
     /**
      * Retrieves the ID of the associated mission.
      *
@@ -173,6 +192,7 @@ public class Card implements Serializable {
     public void setMissionId(String missionId) {
         this.missionId = missionId;
     }
+
     /**
      * Retrieves the position of the card.
      *
@@ -181,6 +201,7 @@ public class Card implements Serializable {
     public String getPosition() {
         return this.position;
     }
+
     /**
      * Sets the position of the card.
      *
@@ -189,9 +210,11 @@ public class Card implements Serializable {
     public void setPosition(String newPosition) {
         this.position = newPosition;
     }
+
     public boolean isPlaceable() {
         return this.canBePlaced;
     }
+
     /**
      * Sets whether the card can be placed or not.
      *

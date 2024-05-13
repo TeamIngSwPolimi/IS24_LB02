@@ -15,6 +15,8 @@ import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.NoSuchElementException;
+import java.util.Objects;
+import java.util.regex.Pattern;
 import java.util.stream.IntStream;
 
 @SuppressWarnings("SpellCheckingInspection")
@@ -80,25 +82,79 @@ public class CLIApplication implements View {
     public static class TextColorizer {
         private static final String RESET = "\u001B[0m";
         private static final String PURPLE = "\u001B[35m"; // Purple
+        private static final String LIGHT_PURPLE = "\u001B[95m"; // Light Purple
         private static final String GREEN = "\u001B[32m"; // Green
         private static final String BLUE = "\u001B[34m"; // Blue
         private static final String RED = "\u001B[31m"; // Red
-        private static final String LIGHT_BROWN = "\u001B[33;2m"; // Light Brown
         private static final String DARK_GRAY = "\u001B[90m"; // Dark Gray
         private static final String LIGHT_GRAY = "\u001B[37m"; // Light Gray
+        private static final String YELLOW_OCHRE = "\u001B[38;5;95m"; // Yellow Ochre
+        private static final String GOLD = "\u001B[33m"; // Gold
+        private static final String SAND = "\u001B[38;2;210;180;140m"; // Sand
+        private static final String SILVER = "\u001B[37m"; // Silver
+        private static final String TURQUOISE = "\u001B[38;2;0;255;255m"; // Turquoise
+        private static final String CYAN = "\u001B[36m"; // Cyan
+        private static final String MIDNIGHT_BLUE = "\u001B[34;1m"; // Midnight Blue
+        private static final String RED_BOLD = "\u001B[31;1m"; // Bold Red
 
-        public static @NotNull String colorizeString(String str) { // Method to colorize a string
-            str = str.replace("B", PURPLE + "B" + RESET);
-            str = str.replace("L", GREEN + "L" + RESET);
-            str = str.replace("W", BLUE + "W" + RESET);
-            str = str.replace("M", RED + "M" + RESET);
-            str = str.replace("I", DARK_GRAY + "I" + RESET);
-            str = str.replace("P", LIGHT_BROWN + "P" + RESET);
-            str = str.replace("Q", LIGHT_GRAY + "Q" + RESET);
+        public static @NotNull String colorizeString(String str) {
+            str = applyPrecedenceSubstitutions(str);  // Apply substitutions with precedence
+            str = applyRemainingSubstitutions(str); // Apply remaining substitutions and Easter Eggs
+            return str;
+        }
+
+        private static @NotNull String applyRemainingSubstitutions(String str) {
+            str = str.replaceAll("(?i)(sascha|sas)", MIDNIGHT_BLUE + "$1" + RESET);
+          /*  str = str.replaceAll("(?i)(" + Pattern.quote("a" + GREEN + "l" + RESET + "e") + "|" // Alessandro
+                    + Pattern.quote("a" + GREEN + "l" + RESET + "essand" + SILVER + "r" + RESET + "o") + "|"
+                    + Pattern.quote(RED + "m" + RESET + "a" + SILVER + "r" + RESET + PURPLE + "i" + RESET + "na"), MIDNIGHT_BLUE + "$1" + RESET);
+
+           */
+
+            str = str.replaceAll("(?i)(ash|singh|ses)", TURQUOISE + "$1" + RESET);
+         /*   str = str.replaceAll("(?i)(" + Pattern.quote("ash") + "|"  // Ashvinder
+                    + Pattern.quote("ashvinde" + SILVER + "r" + RESET) + "|"
+                    + Pattern.quote("so" + RED + "m" + RESET + "esh"), TURQUOISE + "$1" + RESET);
+
+          */
+
+            str = str.replaceAll("(?i)(sus)", CYAN + "$1" + RESET);
+         /*   str = str.replaceAll("(?i)(" + Pattern.quote(RED + "m" + RESET + "a" + SILVER + "r" + RESET + "co") + "|" // Marco
+                    + Pattern.quote(YELLOW_OCHRE + "p" + RESET + "a" + SILVER + "r" + RESET + "co") + "|"
+                    + Pattern.quote(YELLOW_OCHRE + "p" + RESET + "a" + GREEN + "l" + RESET + "ese") + "|"
+                    + Pattern.quote(RED + "m" + RESET + "a" + GREEN + "l" + RESET + "ese"), CYAN + "$1" + RESET);
+
+          */
+
+            str = str.replaceAll("(?i)(soscaso|sosca|sos)", RED_BOLD + "$1" + RESET);
+           /* str = str.replaceAll("(?i)(" + Pattern.quote(SAND + "t" + RESET + "o" + RED + "m" + RESET + RED + "m" + RESET + "aso") + "|" // Tommaso
+                    + Pattern.quote(SAND + "t" + RESET + "o" + RED + "m" + RESET + RED + "m" + RESET + "y") + "|"
+                    + Pattern.quote(SAND + "t" + RESET + "osca"), RED_BOLD + "$1" + RESET);
+
+            */
+
+            str = str.replace("aa" + RED + "m" + RESET + SAND + "t" + RESET, MIDNIGHT_BLUE + "a" + TURQUOISE + "a" + CYAN + "m" + RED_BOLD + "t" + RESET);
+            str = str.replace("o" + LIGHT_PURPLE + "b" + RESET, LIGHT_GRAY + "ob" + RESET);
+
+            return str;
+        }
+
+        private static @NotNull String applyPrecedenceSubstitutions(String str) {
+            // Apply remaining substitutions
+            str = str.replaceAll("(?i)(m|mushroom)", RED + "$1" + RESET);
+            str = str.replaceAll("(?i)(b|butterfly)", LIGHT_PURPLE + "$1" + RESET);
+            str = str.replaceAll("(?i)(l|leaf)", GREEN + "$1" + RESET);
+            str = str.replaceAll("(?i)(w|wolf)", BLUE + "$1" + RESET);
+            str = str.replaceAll("(?i)(g|gold)", GOLD + "$1" + RESET);
+            str = str.replaceAll("(?i)(t|terrain|initial)", SAND + "$1" + RESET);
+            str = str.replaceAll("(?i)(r|resource|resources)", SILVER + "$1" + RESET);
+            str = str.replaceAll("(?i)(i|ink)", PURPLE + "$1" + RESET);
+            str = str.replaceAll("(?i)(p|parchment)", YELLOW_OCHRE + "$1" + RESET);
+            str = str.replaceAll("(?i)(q|quill)", SILVER + "$1" + RESET);
+            str = str.replace("©", DARK_GRAY + "©" + RESET);
             return str;
         }
     }
-
 
     public CLIApplication() {
     }
@@ -141,7 +197,7 @@ public class CLIApplication implements View {
 
     private static String @NotNull [] getStartingFile() {
         List<String> content = new ArrayList<>();
-        try (BufferedReader br = new BufferedReader(new FileReader("src/main/resources/cli/starting_page.txt"))) {
+        try (BufferedReader br = new BufferedReader(new InputStreamReader(Objects.requireNonNull(ClassLoader.getSystemResourceAsStream("cli/starting_page.txt"))))) {
             String line;
             while ((line = br.readLine()) != null)
                 content.add(line);
@@ -843,7 +899,7 @@ public class CLIApplication implements View {
 
     public @NotNull ArrayList<StringBuilder> drawEnd(int numPlayers, ArrayList<String> usernames, ArrayList<Integer> points) {
         ArrayList<StringBuilder> endContent = new ArrayList<>();
-        String END_1_FILE = "src/main/resources/cli/end1_page.txt";
+        String END_1_FILE = "cli/end1_page.txt";
         readAndPrintFileContent(END_1_FILE, endContent);    // Read and print content of first endDraw file
         endContent.add(new StringBuilder());
         int maxWidth = 115; // Max width as per your requirement
@@ -867,13 +923,13 @@ public class CLIApplication implements View {
             playerInfo.append(score);
             endContent.add(playerInfo); // Add the formatted player info to the list
         }
-        String END_2_FILE = "src/main/resources/cli/end2_page.txt";
+        String END_2_FILE = "cli/end2_page.txt";
         readAndPrintFileContent(END_2_FILE, endContent); // Read and print content of second endDraw file
         return endContent;
     }
 
     private void readAndPrintFileContent(String fileName, ArrayList<StringBuilder> content) {
-        try (BufferedReader br = new BufferedReader(new FileReader(fileName))) {
+        try (BufferedReader br = new BufferedReader(new InputStreamReader(Objects.requireNonNull(ClassLoader.getSystemResourceAsStream(fileName))))) {
             String line;
             while ((line = br.readLine()) != null) {
                 content.add(new StringBuilder(line));
