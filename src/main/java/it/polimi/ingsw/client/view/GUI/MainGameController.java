@@ -1,5 +1,7 @@
 package it.polimi.ingsw.client.view.GUI;
 
+import it.polimi.ingsw.client.view.View;
+import it.polimi.ingsw.server.model.CodexNaturalis;
 import it.polimi.ingsw.server.model.User;
 import it.polimi.ingsw.server.model.utils.Board;
 import it.polimi.ingsw.server.model.utils.card.Card;
@@ -9,18 +11,22 @@ import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.Objects;
 
-public class MainGameController extends GUIController {
+public class MainGameController extends GUIController implements View {
 
+    @FXML
+    public ScrollPane GamescreenPane;
     @FXML
     public Label guideLabel;
     @FXML
@@ -192,9 +198,9 @@ public class MainGameController extends GUIController {
                 MouseButton button = event.getButton();
                 String urlBackTerrainCard = client.getPlayer().getCodex().getTerrain().getBackUrl();
                 String urlFrontTerrainCard = client.getPlayer().getCodex().getTerrain().getFrontUrl();
-                if(button==MouseButton.SECONDARY){
+                if (button == MouseButton.SECONDARY) {
                     String terrainCardUrl = terrainCard.getImage().getUrl();
-                    if(terrainCardUrl.substring(terrainCardUrl.indexOf("/images/")).equals(urlFrontTerrainCard)) {
+                    if (terrainCardUrl.substring(terrainCardUrl.indexOf("/images/")).equals(urlFrontTerrainCard)) {
                         System.out.println("1: " + urlBackTerrainCard);
                         Image terrainGameCard = new Image(urlBackTerrainCard);
                         terrainCard.setImage(terrainGameCard);
@@ -321,7 +327,7 @@ public class MainGameController extends GUIController {
 
     private void backCardsPreparation() {
         ArrayList<User> lobbyPlayers = client.getLobby().getPlayers();
-        for(int i=0; i<client.getLobby().getLobbySize(); i++) {
+        for (int i = 0; i < client.getLobby().getLobbySize(); i++) {
             for (int j = 0; j < lobbyPlayers.get(i).getHand().size(); j++) {
                 Image backCard = new Image(lobbyPlayers.get(i).getHand().get(j).getBackUrl());
                 playersGrid.get(i).handCardsBack.get(j).setImage(backCard);
@@ -329,4 +335,37 @@ public class MainGameController extends GUIController {
         }
     }
 
+    public void drawCodexNaturalis(@NotNull CodexNaturalis codex) {
+        int codexSize = codex.getField().size();
+        if (codexSize == 1) return;
+        double width = terrainCard.getFitWidth();
+        double height = terrainCard.getFitHeight();
+        double x0 = terrainCard.getLayoutX();
+        double y0 = terrainCard.getLayoutY();
+
+        for (int cardIndex = 1; cardIndex < codexSize; cardIndex++) {
+            GameCard gameCard = codex.getField().get(cardIndex);
+            ImageView imageView = new ImageView();
+
+            double imageX = gameCard.getX() * width;
+            double imageY = gameCard.getY() * height;
+
+            if (gameCard.getX() > 0)
+                imageView.setLayoutX(x0 + imageX + width);
+            else
+                imageView.setLayoutX(x0 - imageX - width);
+            if (gameCard.getY() > 0)
+                imageView.setLayoutY(y0 + imageY + height);
+            else
+                imageView.setLayoutY(y0 - imageY - height);
+
+
+            imageView.setImage(new Image(gameCard.getFrontUrl()));
+            imageView.setFitHeight(135.0);
+            imageView.setFitWidth(155.0);
+            imageView.setPickOnBounds(true);
+            imageView.setPreserveRatio(true);
+            ((AnchorPane) GamescreenPane.getContent()).getChildren().add(imageView);
+        }
+    }
 }
