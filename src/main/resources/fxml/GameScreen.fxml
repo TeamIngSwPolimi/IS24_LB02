@@ -68,7 +68,7 @@
                                                 <Font name="Carlito Bold Italic" size="18.0" />
                                             </font>
                                             <HBox.margin>
-                                                <Insets left="120.0" top="5.0" />
+                                                <Insets left="90.0" top="5.0" />
                                             </HBox.margin></Label>
                                     </children>
                                 </HBox>
@@ -90,7 +90,7 @@
                 </AnchorPane>
                 <AnchorPane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: khaki;" GridPane.rowIndex="1">
                     <children>
-                        <GridPane prefHeight="175.0" prefWidth="842.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                        <GridPane visible="false" prefHeight="175.0" prefWidth="842.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                             <columnConstraints>
                                 <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
                                 <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
@@ -778,7 +778,7 @@
                         <VBox alignment="CENTER" prefHeight="200.0" prefWidth="239.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
                     </children>
                 </AnchorPane>
-                <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="10.0" style="-fx-background-color: darkhaki;" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                <VBox visible="false" alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="10.0" style="-fx-background-color: darkhaki;" GridPane.columnIndex="1" GridPane.rowIndex="1">
                     <children>
                         <ImageView fx:id="randomSecretObjectiveCard1" fitHeight="70.0" fitWidth="101.0" pickOnBounds="true" preserveRatio="true">
                             <image>

@@ -123,10 +123,11 @@ public class Client implements Runnable {
                     break;
                 case "STARTGAME":
                     setGameAlreadyStarted();
-                    if(lobby.getPlayers().contains(player))
+                    if(lobby.getPlayers().contains(player)) {
                         sendMessage("UPDATEPLAYERONCLIENTHANDLER");
                         sendMessage(player);
                         WaitingRoomController.changeScene("/fxml/GameScreen.fxml", GUIController.stage);
+                    }
                     break;
                 case "CLOSE":
                     disconnection = true;
