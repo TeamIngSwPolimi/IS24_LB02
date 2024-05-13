@@ -3,10 +3,9 @@ package it.polimi.ingsw.client.view.GUI;
 import it.polimi.ingsw.client.view.View;
 import it.polimi.ingsw.server.model.CodexNaturalis;
 import it.polimi.ingsw.server.model.User;
-import it.polimi.ingsw.server.model.utils.Board;
-import it.polimi.ingsw.server.model.utils.card.Card;
 import it.polimi.ingsw.server.model.utils.card.GameCard;
 import it.polimi.ingsw.server.model.utils.card.ObjectiveCard;
+import it.polimi.ingsw.server.model.utils.card.TerrainCard;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -18,15 +17,21 @@ import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.VBox;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
-import java.util.Objects;
 
 public class MainGameController extends GUIController implements View {
 
     @FXML
-    public ScrollPane GamescreenPane;
+    public ScrollPane gamescreenPane;
+    @FXML
+    public AnchorPane menuPane;
+    @FXML
+    public VBox secretObjectivesVBox;
+    @FXML
+    public AnchorPane handPane;
     @FXML
     public Label guideLabel;
     @FXML
@@ -188,30 +193,20 @@ public class MainGameController extends GUIController implements View {
     private ArrayList<ImageView> commonObjectives;
     private ArrayList<ImageView> secretObjectiveCards;
 
+    private Button confirmButton;
+
     @FXML
     public void initialize() {
         guideLabel.setVisible(true);
 
-        terrainCard.setOnMouseClicked(new EventHandler<MouseEvent>() {
-            @Override
-            public void handle(MouseEvent event) {
-                MouseButton button = event.getButton();
-                String urlBackTerrainCard = client.getPlayer().getCodex().getTerrain().getBackUrl();
-                String urlFrontTerrainCard = client.getPlayer().getCodex().getTerrain().getFrontUrl();
-                if (button == MouseButton.SECONDARY) {
-                    String terrainCardUrl = terrainCard.getImage().getUrl();
-                    if (terrainCardUrl.substring(terrainCardUrl.indexOf("/images/")).equals(urlFrontTerrainCard)) {
-                        System.out.println("1: " + urlBackTerrainCard);
-                        Image terrainGameCard = new Image(urlBackTerrainCard);
-                        terrainCard.setImage(terrainGameCard);
-                    } else {
-                        System.out.println("2: " + urlFrontTerrainCard);
-                        Image terrainGameCard = new Image(urlFrontTerrainCard);
-                        terrainCard.setImage(terrainGameCard);
-                    }
-                }
-            }
-        });
+        terrainCard.setOnMouseClicked(this::terrainCardClick);
+
+        this.confirmButton = new Button();
+        this.confirmButton.setText("Confirm");
+        this.confirmButton.setLayoutX(785);
+        menuPane.getChildren().add(this.confirmButton);
+
+        confirmButton.setOnMouseClicked(this::confirmButtonClick);
 
         this.playerMasterGrid = new PlayerGrid(namePlayerMaster, playerMasterGameScore, playerMasterLeafPoints, playerMasterMushroomPoints, playerMasterWolfPoints, playerMasterButterflyPoints, playerMasterGoldenJarPoints, playerMasterGoldenPaperPoints, playerMasterGoldenFeatherPoints, handCard0BackPlayerMaster, handCard1BackPlayerMaster, handCard2BackPlayerMaster);
         this.playerTwoGrid = new PlayerGrid(namePlayerTwo, playerTwoGameScore, playerTwoLeafPoints, playerTwoMushroomPoints, playerTwoWolfPoints, playerTwoButterflyPoints, playerTwoGoldenJarPoints, playerTwoGoldenPaperPoints, playerTwoGoldenFeatherPoints, handCard0BackPlayerTwo, handCard1BackPlayerTwo, handCard2BackPlayerTwo);
@@ -241,6 +236,35 @@ public class MainGameController extends GUIController implements View {
 
         backCardsPreparation();
 
+    }
+
+    private void terrainCardClick(MouseEvent event) {
+        if(!confirmButton.isDisable()) {
+            MouseButton button = event.getButton();
+            TerrainCard terrainPlayerCard = client.getPlayer().getCodex().getTerrain();
+            String urlBackTerrainCard = terrainPlayerCard.getBackUrl();
+            String urlFrontTerrainCard = terrainPlayerCard.getFrontUrl();
+            if (button == MouseButton.SECONDARY) {
+                String terrainCardUrl = terrainCard.getImage().getUrl();
+                if (terrainCardUrl.substring(terrainCardUrl.indexOf("/images/")).equals(urlFrontTerrainCard)) {
+                    Image terrainGameCard = new Image(urlBackTerrainCard);
+                    terrainCard.setImage(terrainGameCard);
+                } else {
+                    Image terrainGameCard = new Image(urlFrontTerrainCard);
+                    terrainCard.setImage(terrainGameCard);
+                }
+                terrainPlayerCard.flip();
+            }
+        }
+    }
+
+    private void confirmButtonClick(MouseEvent event) {
+        confirmButton.setVisible(false);
+        confirmButton.setDisable(true);
+        secretObjectivesVBox.setVisible(true);
+        guideLabel.setText("CHOOSE YOU SECRET OBJECTIVE");
+        //client.sendMessage("UPDATELOBBYONCLIENTHANDLER");
+        //client.sendMessage(terrainCard);
     }
 
 
@@ -365,7 +389,7 @@ public class MainGameController extends GUIController implements View {
             imageView.setFitWidth(155.0);
             imageView.setPickOnBounds(true);
             imageView.setPreserveRatio(true);
-            ((AnchorPane) GamescreenPane.getContent()).getChildren().add(imageView);
+            ((AnchorPane) gamescreenPane.getContent()).getChildren().add(imageView);
         }
     }
 }
