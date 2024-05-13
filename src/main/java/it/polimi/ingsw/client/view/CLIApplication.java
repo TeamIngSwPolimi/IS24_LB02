@@ -16,7 +16,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Objects;
-import java.util.regex.Pattern;
 import java.util.stream.IntStream;
 
 @SuppressWarnings("SpellCheckingInspection")
@@ -229,7 +228,7 @@ public class CLIApplication implements View {
         return secretObjectivesString;
     }
 
-    public @NotNull ArrayList<StringBuilder> drawCodexNaturalis(@NotNull CodexNaturalis codex) { // Draw CodexNaturalis
+    public void drawCodexNaturalis(@NotNull CodexNaturalis codex) { // Draw CodexNaturalis
         ArrayList<GameCard> orderedField = sortCardsField(codex.getField());
         ArrayList<StringBuilder> printingField = new ArrayList<>(7);
         ArrayList<Integer> indexEvenY = new ArrayList<>();
@@ -270,7 +269,7 @@ public class CLIApplication implements View {
         }
         if (lastBottomNeeded) // LAST BOTTOM
             lastBottomDraw(codex, orderedField, printingField, minX, maxX, orderedField.getLast().getY(), maxY);
-        return printingField;
+        printContent(printingField);
     }
 
     private @NotNull ArrayList<GameCard> sortCardsField(ArrayList<GameCard> unorderedField) {  // Order Cards by position (From Top to Bottom and from Left to Right)

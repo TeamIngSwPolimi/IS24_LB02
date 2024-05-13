@@ -106,7 +106,7 @@ class CLIApplicationTest {
         // OK
         System.out.println("1 Card:\n");
         user1.getCodex().setTerrain(t2);
-        CLIApplication.printContent(cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex()));
+        cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex());
     }
 
     @Test
@@ -116,7 +116,7 @@ class CLIApplicationTest {
         user1.getCodex().setTerrain(t1);
         user1.getCodex().placeCard(card3, "#-1|1");
         user1.getCodex().updateCorners("#-1|1", card3);
-        CLIApplication.printContent(cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex()));
+        cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex());
     }
 
     @Test
@@ -126,7 +126,7 @@ class CLIApplicationTest {
         user1.getCodex().setTerrain(t2);
         user1.getCodex().placeCard(card4, "#1|1");
         user1.getCodex().updateCorners("#1|1", card4);
-        CLIApplication.printContent(cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex()));
+        cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex());
     }
 
     @Test
@@ -136,7 +136,7 @@ class CLIApplicationTest {
         user1.getCodex().setTerrain(t2);
         user1.getCodex().placeCard(card9, "#-1|-1");
         user1.getCodex().updateCorners("#-1|-1", card9);
-        CLIApplication.printContent(cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex()));
+        cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex());
     }
 
     @Test
@@ -146,7 +146,7 @@ class CLIApplicationTest {
         user1.getCodex().setTerrain(t2);
         user1.getCodex().placeCard(card3, "#1|-1");
         user1.getCodex().updateCorners("#1|-1", card3);
-        CLIApplication.printContent(cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex()));
+        cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex());
     }
 
     @Test
@@ -158,7 +158,7 @@ class CLIApplicationTest {
         user1.getCodex().updateCorners("#1|1", card7);
         user1.getCodex().placeCard(card8, "#-1|1");
         user1.getCodex().updateCorners("#-1|1", card8);
-        CLIApplication.printContent(cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex()));
+        cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex());
     }
 
     @Test
@@ -170,7 +170,7 @@ class CLIApplicationTest {
         user1.getCodex().updateCorners("#1|-1", card1);
         user1.getCodex().placeCard(card2, "#-1|-1");
         user1.getCodex().updateCorners("#-1|-1", card2);
-        CLIApplication.printContent(cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex()));
+        cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex());
     }
 
     @Test
@@ -182,7 +182,7 @@ class CLIApplicationTest {
         user1.getCodex().updateCorners("#1|-1", card3);
         user1.getCodex().placeCard(card1, "#2|0");
         user1.getCodex().updateCorners("#2|0", card1);
-        CLIApplication.printContent(cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex()));
+        cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex());
     }
 
     @Test
@@ -196,7 +196,7 @@ class CLIApplicationTest {
         user1.getCodex().updateCorners("#-1|1", card2);
         user1.getCodex().placeCard(card1, "#2|0");
         user1.getCodex().updateCorners("#2|0", card1);
-        CLIApplication.printContent(cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex()));
+        cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex());
     }
 
     @Test
@@ -210,7 +210,7 @@ class CLIApplicationTest {
         user1.getCodex().updateCorners("#-1|1", card2);
         user1.getCodex().placeCard(card1, "#-2|0");
         user1.getCodex().updateCorners("#-2|0", card1);
-        CLIApplication.printContent(cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex()));
+        cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex());
     }
 
     @Test
@@ -224,7 +224,7 @@ class CLIApplicationTest {
         user1.getCodex().updateCorners("#-1|1", card8);
         user1.getCodex().placeCard(card9, "#-2|0");
         user1.getCodex().updateCorners("#-2|0", card9);
-        CLIApplication.printContent(cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex()));
+        cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex());
     }
 
     @Test
@@ -238,7 +238,7 @@ class CLIApplicationTest {
         user1.getCodex().updateCorners("#-1|-1", card2);
         user1.getCodex().placeCard(t1, "#1|1");
         user1.getCodex().updateCorners("#1|1", t1);
-        CLIApplication.printContent(cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex()));
+        cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex());
     }
 
     @Test
@@ -252,7 +252,7 @@ class CLIApplicationTest {
         user1.getCodex().updateCorners("#-1|-1", card6);
         user1.getCodex().placeCard(t1, "#-1|1");
         user1.getCodex().updateCorners("#-1|1", t1);
-        CLIApplication.printContent(cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex()));
+        cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex());
     }
 
     @Test
@@ -266,7 +266,7 @@ class CLIApplicationTest {
         user1.getCodex().updateCorners("#1|1", card11);
         user1.getCodex().placeCard(t1, "#-1|1");
         user1.getCodex().updateCorners("#-1|1", t1);
-        CLIApplication.printContent(cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex()));
+        cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex());
     }
 
     @Test
@@ -280,7 +280,7 @@ class CLIApplicationTest {
         user1.getCodex().updateCorners("#1|1", card11);
         user1.getCodex().placeCard(t1, "#-1|1");
         user1.getCodex().updateCorners("#-1|1", t1);
-        CLIApplication.printContent(cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex()));
+        cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex());
     }
 
     @Test
@@ -304,7 +304,7 @@ class CLIApplicationTest {
         user1.getCodex().updateCorners("#1|1", t1);
         user1.getCodex().placeCard(card7, "#-1|1");
         user1.getCodex().updateCorners("#-1|1", card7);
-        CLIApplication.printContent(cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex()));
+        cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex());
     }
 
     @Test
@@ -338,7 +338,7 @@ class CLIApplicationTest {
         user1.getCodex().updateCorners("#-1|3", card10);
         user1.getCodex().placeCard(card11, "#-1|-3");
         user1.getCodex().updateCorners("#-1|-3", card11);
-        CLIApplication.printContent(cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex()));
+        cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex());
     }
 
     @Test
