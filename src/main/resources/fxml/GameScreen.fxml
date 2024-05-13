@@ -18,7 +18,7 @@
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane fx:id="GamescreenPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="800.0" minWidth="1000.0" prefHeight="841.0" prefWidth="1275.0" style="-fx-background-color: beige;" xmlns="http://javafx.com/javafx/21.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.polimi.ingsw.client.view.GUI.MainGameController">
+<AnchorPane fx:id="GamescreenPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="800.0" minWidth="1000.0" prefHeight="841.0" prefWidth="1275.0" style="-fx-background-color: beige;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.polimi.ingsw.client.view.GUI.MainGameController">
     <effect>
         <ColorAdjust />
     </effect>
@@ -50,7 +50,7 @@
                                                 <Font name="Comfortaa Medium" size="15.0" />
                                             </font>
                                         </Button>
-                                        <Button fx:id="exitGameButton" mnemonicParsing="false" style="-fx-background-color: black;" text="Exit game" textFill="#cfc395">
+                                        <Button fx:id="exitGameButton" mnemonicParsing="false" onAction="#exitGame" style="-fx-background-color: black;" text="Exit game" textFill="#cfc395">
                                             <font>
                                                 <Font name="Comfortaa Medium" size="15.0" />
                                             </font>
@@ -292,7 +292,7 @@
                                         <RowConstraints maxHeight="137.0" minHeight="10.0" prefHeight="130.0" vgrow="SOMETIMES" />
                                     </rowConstraints>
                                     <children>
-                                        <GridPane GridPane.rowIndex="1" fx:id="gridPlayerMaster" visible="false">
+                                        <GridPane fx:id="gridPlayerMaster" visible="false" GridPane.rowIndex="1">
                                             <columnConstraints>
                                                 <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
                                                 <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
@@ -406,7 +406,7 @@
                                         </HBox>
                                     </children>
                                 </GridPane>
-                                <GridPane GridPane.rowIndex="1" fx:id="gridPlayerTwo" visible="false">
+                                <GridPane fx:id="gridPlayerTwo" visible="false" GridPane.rowIndex="1">
                                     <columnConstraints>
                                         <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
                                     </columnConstraints>
@@ -526,7 +526,7 @@
                                         </HBox>
                                     </children>
                                 </GridPane>
-                                <GridPane layoutX="10.0" layoutY="175.0" GridPane.rowIndex="2" fx:id="gridPlayerThree" visible="false">
+                                <GridPane fx:id="gridPlayerThree" layoutX="10.0" layoutY="175.0" visible="false" GridPane.rowIndex="2">
                                     <columnConstraints>
                                         <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
                                     </columnConstraints>
@@ -646,7 +646,7 @@
                                         </HBox>
                                     </children>
                                 </GridPane>
-                                <GridPane layoutX="10.0" layoutY="340.0" GridPane.rowIndex="3" fx:id="gridPlayerFour" visible="false">
+                                <GridPane fx:id="gridPlayerFour" layoutX="10.0" layoutY="340.0" visible="false" GridPane.rowIndex="3">
                                     <columnConstraints>
                                         <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
                                     </columnConstraints>

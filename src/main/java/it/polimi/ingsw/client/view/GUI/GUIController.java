@@ -35,6 +35,8 @@ public class GUIController extends GUIApplication {
     @FXML
     public Button backButton;
     @FXML
+    public Button exitGameButton;
+    @FXML
     public Button fullScreenButton;
     @FXML
     protected TextField usernameField;
@@ -89,7 +91,7 @@ public class GUIController extends GUIApplication {
      * @param event the event that triggers this method is the button "< Back"
      * @throws IOException if an I/O exception occurs while loading the StartScreen.fxml file
      */
-    public void switchBackToStartScreen(@NotNull ActionEvent event) throws IOException, EmptyLobbyException {
+    public void switchBackToStartScreen(@NotNull ActionEvent event) throws IOException {
 
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/StartScreen.fxml"));
         Parent root = loader.load();
@@ -111,9 +113,23 @@ public class GUIController extends GUIApplication {
 
         stage.setScene(newScene);
         stage.setMinHeight(710);
-        stage.setMinWidth(850);
+        stage.setMinWidth(1100);
         stage.setFullScreen(isFullScreenBefore);
         stage.show();
     }
+
+
+    /**
+     * Method triggered when "Exit Game" button is clicked.
+     * Closes the current stage, exiting the game.
+     *
+     * @param event the event that triggers this method is the "Exit Game" button
+     */
+    public void exitGame(@NotNull ActionEvent event) {
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        stage.close();
+    }
+
+
 
 }

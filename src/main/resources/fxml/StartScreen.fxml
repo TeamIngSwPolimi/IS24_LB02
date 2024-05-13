@@ -13,12 +13,13 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane fx:id="anchorPane" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="600.0" minWidth="1000.0" prefHeight="734.0" prefWidth="1230.0" stylesheets="@../css/StartScreen.css" xmlns="http://javafx.com/javafx/21.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.polimi.ingsw.client.view.GUI.StartScreenController">
+<AnchorPane fx:id="anchorPane" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="600.0" minWidth="1000.0" prefHeight="734.0" prefWidth="1230.0" stylesheets="@../css/StartScreen.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.polimi.ingsw.client.view.GUI.StartScreenController">
     <children>
-        <GridPane prefHeight="648.0" prefWidth="1152.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+        <GridPane prefHeight="734.0" prefWidth="1230.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
             <columnConstraints>
                 <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
                 <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
@@ -41,7 +42,7 @@
                         <Insets top="20.0" />
                     </GridPane.margin>
                 </ImageView>
-                <TextField fx:id="usernameField" alignment="CENTER" maxHeight="40.0" maxWidth="190.0" minHeight="60.0" minWidth="130.0" prefHeight="60.0" prefWidth="170.0" promptText="Username" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="BOTTOM">
+                <TextField fx:id="usernameField" alignment="CENTER" maxHeight="40.0" maxWidth="200.0" minHeight="60.0" minWidth="130.0" prefHeight="60.0" prefWidth="180.0" promptText="Username" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="BOTTOM">
                     <font>
                         <Font name="FreeMono" size="21.0" />
                     </font>
@@ -49,7 +50,7 @@
                         <Cursor fx:constant="TEXT" />
                     </cursor>
                 </TextField>
-                <ChoiceBox fx:id="numberOfPlayers" maxHeight="50.0" maxWidth="100.0" prefHeight="45.0" prefWidth="100.0" style="-fx-background-color: white;" stylesheets="@../css/StartScreen.css" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="TOP">
+                <ChoiceBox fx:id="numberOfPlayers" maxHeight="50.0" maxWidth="100.0" prefHeight="45.0" prefWidth="100.0" style="-fx-background-color: GAINSBORO;" stylesheets="@../css/StartScreen.css" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="TOP">
                     <effect>
                         <DropShadow />
                     </effect>
@@ -65,18 +66,7 @@
                         <Cursor fx:constant="CLOSED_HAND" />
                     </cursor>
                 </Button>
-                <Button fx:id="playGameButton" alignment="CENTER" maxHeight="60.0" maxWidth="170.0" mnemonicParsing="false" onAction="#switchToWaitingRoomScreen" style="-fx-background-color: black;" text="Play game" textAlignment="CENTER" textFill="#cfc395" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="BOTTOM">
-                    <font>
-                        <Font name="Comfortaa Medium" size="20.0" />
-                    </font>
-                    <GridPane.margin>
-                        <Insets bottom="2.0" />
-                    </GridPane.margin>
-                    <cursor>
-                        <Cursor fx:constant="CLOSED_HAND" />
-                    </cursor>
-                </Button>
-                <Label fx:id="usernameWarning" contentDisplay="CENTER" prefHeight="61.0" prefWidth="276.0" style="-fx-background-color: white;" text="- Min 3 and Max 12 characters&#10;- Cannot include special characters &#10;(only alphanumeric characters are accepted)" textFill="#e81212" GridPane.columnIndex="2" GridPane.halignment="LEFT" GridPane.hgrow="NEVER" GridPane.rowIndex="1" GridPane.valignment="BOTTOM">
+                <Label fx:id="usernameWarning" alignment="CENTER" contentDisplay="CENTER" prefHeight="70.0" prefWidth="220.0" style="-fx-background-color: FIREBRICK;" text="- Min 3 and max 12 characters&#10;- Alphanumeric characters&#10;- Allows &quot;-&quot; and &quot;_&quot;&#10;" textFill="WHITE" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.hgrow="NEVER" GridPane.rowIndex="1" GridPane.valignment="CENTER">
                     <font>
                         <Font name="Carlito Bold" size="14.0" />
                     </font>
@@ -90,6 +80,34 @@
                         <Insets />
                     </GridPane.margin>
                 </Label>
+            <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="50.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
+               <children>
+                      <Button fx:id="newGameButton" alignment="CENTER" maxHeight="60.0" maxWidth="170.0" mnemonicParsing="false" onAction="#switchToWaitingRoomScreen" style="-fx-background-color: black;" text="New Game" textAlignment="CENTER" textFill="#cfc395">
+                          <font>
+                              <Font name="Comfortaa Medium" size="20.0" />
+                          </font>
+                          <cursor>
+                              <Cursor fx:constant="CLOSED_HAND" />
+                          </cursor>
+                      </Button>
+                  <Button fx:id="loadGameButton" alignment="CENTER" disable="true" layoutX="10.0" layoutY="10.0" maxHeight="60.0" maxWidth="170.0" mnemonicParsing="false" style="-fx-background-color: black;" text="Load Game" textAlignment="CENTER" textFill="#cfc395">
+                     <font>
+                        <Font name="Comfortaa Medium" size="20.0" />
+                     </font>
+                     <cursor>
+                        <Cursor fx:constant="CLOSED_HAND" />
+                     </cursor>
+                  </Button>
+               </children>
+            </HBox>
+            <Button fx:id="exitGameButton" alignment="CENTER" layoutX="1060.0" layoutY="10.0" minHeight="20.0" minWidth="100.0" mnemonicParsing="false" onAction="#exitGame" prefHeight="35.0" prefWidth="180.0" style="-fx-background-color: black;" text="Exit Game" textAlignment="CENTER" textFill="#cfc395" GridPane.halignment="LEFT" GridPane.valignment="TOP">
+               <font>
+                  <Font name="Comfortaa Medium" size="16.0" />
+               </font>
+               <cursor>
+                  <Cursor fx:constant="CLOSED_HAND" />
+               </cursor>
+            </Button>
             </children>
         </GridPane>
     </children>
