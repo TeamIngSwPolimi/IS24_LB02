@@ -122,14 +122,12 @@ public class GameController {
         }.getType();
         Type booleanType = new TypeToken<Boolean>() {
         }.getType();
-
         String filePath = "saves/" + fileName;
         File file = new File(filePath);
         if (!file.exists()) {
             System.err.println("Error: File " + fileName + " not found.");
             return;
         }
-
         try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
             JsonObject jsonData = gson.fromJson(reader, JsonObject.class);
             this.game = gson.fromJson(jsonData.get("game"), gameType); // Deserialize game
@@ -196,7 +194,7 @@ public class GameController {
     //// IF you flip a card in your hand card.isPlaceable = true
     public void flipCard(@NotNull GameCard card) {
         card.flip();
-        if (card.getType() != 't') {
+        if (card.getType() != 't') { // remove ?
             if (card.isFlipped()) card.setCanBePlaced(true);
             else this.game.getLobby().getPlayers().get(currentPlayer).checkCardRequirements(card);
         }
@@ -288,23 +286,13 @@ public class GameController {
     //// IF AT ANY TIME ACTION "SAVE" creates gameDateTime.json
     public void saveGame(boolean createNewFile) {
         String savesDirectory = "saves/";
-        File directory = new File(savesDirectory);
-        if (!directory.exists()) {
-            if (!directory.mkdirs()) {
-                System.err.println("Error: Failed to create directory " + savesDirectory);
-                return;
-            }
-        }
-
         String filePath;
         if (createNewFile) {
             SimpleDateFormat dateFormat = new SimpleDateFormat("yyyyMMdd_HHmmss");
             String currentTimeStamp = dateFormat.format(new Date());
             filePath = savesDirectory + "gamesave_" + currentTimeStamp + ".json";
-        } else {
+        } else
             filePath = savesDirectory + "autosave.json"; // Path to existing "autosave" file
-        }
-
         serializeJSON(filePath);
     }
 
