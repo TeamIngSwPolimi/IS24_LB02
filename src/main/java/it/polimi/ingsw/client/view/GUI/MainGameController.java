@@ -254,7 +254,7 @@ public class MainGameController extends GUIController implements View {
         user1.getCodex().updateCorners("#1|1", card2);
 
         drawCodexNaturalis(user1.getCodex());
-        drawAvailableCorners(user1.getCodex().getAvailablePositions());
+        drawAvailablePositions(user1.getCodex().getAvailablePositions());
 
         System.out.println(user1.getCodex().getAvailablePositions());
 
@@ -399,7 +399,7 @@ public class MainGameController extends GUIController implements View {
         }
     }
 
-    public void drawAvailableCorners(@NotNull Set<String> availablePositions) {
+    public void drawAvailablePositions(@NotNull Set<String> availablePositions) {
         double fitWidth = 150; // 993 px
         double fitHeight = 100; // 662 px
         for (String position : availablePositions) {
