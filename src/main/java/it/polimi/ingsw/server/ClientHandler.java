@@ -60,11 +60,7 @@ public class ClientHandler implements Runnable {
 
             switch (request) {
                 case "CONNECTION":
-                    new Thread(this::ping).start();
-                    sendObject("UPDATEGAMESTATUS");
-                    sendObject(server.getGameAlreadyStarted());
-                    sendObject("UPDATELOBBY");
-                    sendObject(server.getLobby());
+                    connection();
                     break;
                 case "PONG":
                     pong = true;
@@ -88,18 +84,7 @@ public class ClientHandler implements Runnable {
                     server.broadcast("UPDATELOBBY", server.getLobby());
                     break;
                 case "JOINLOBBY":
-                    try {
-                        String username = (String)in.readObject(); //player's username
-                        if (checkUsername(username)) {
-                            sendObject("INVALIDUSERNAME");
-                            break;
-                        }
-                        this.player = new User(username);
-                        addPlayerToLobbyAndNotifyAllClients();
-                    } catch (Exception e) {
-                        System.out.println(this.player.getUsername() + " can't join lobby: the lobby is full");
-                        break;
-                    }
+                    joinLobby();
                     break;
                 case "REMOVEPLAYERFROMLOBBY":
                     removePlayerFromLobby();
@@ -112,18 +97,7 @@ public class ClientHandler implements Runnable {
                     sendObject(server.getGameAlreadyStarted());
                     break;
                 case "TERRAINCARDPLACED":
-                    try {
-                        User user = (User)in.readObject();
-                        boolean isTerrainCardFlipped = (boolean)in.readObject();
-                        ArrayList<User> players = server.getGameController().getGame().getLobby().getPlayers();
-                        for (User lobbyPlayer : players)
-                            if (Objects.equals(user.getUsername(), lobbyPlayer.getUsername()))
-                                user = lobbyPlayer;
-                        server.getGameController().flipTerrain(isTerrainCardFlipped, user);
-                        server.broadcast("UPDATELOBBY", server.getGameController().getGame().getLobby());
-                    } catch (IOException | ClassNotFoundException e) {
-                        throw new RuntimeException(e);
-                    }
+                    terrainCardPlaced();
                     break;
                 case "CLOSE":
                     close();
@@ -136,7 +110,20 @@ public class ClientHandler implements Runnable {
     }
 
     /**
-     * ping it.polimi.ingsw.client to verify that is still connected
+     * start ping session
+     * send game status updated to all clients
+     * send lobby updated to all clients
+     */
+    public void connection() {
+        new Thread(this::ping).start();
+        sendObject("UPDATEGAMESTATUS");
+        sendObject(server.getGameAlreadyStarted());
+        sendObject("UPDATELOBBY");
+        sendObject(server.getLobby());
+    }
+
+    /**
+     * set pong=false and ping it.polimi.ingsw.client to verify that is still connected
      */
     public void ping() {
         Timer timer = new Timer();
@@ -154,6 +141,11 @@ public class ClientHandler implements Runnable {
         }, 10000);
     }
 
+    /**
+     * remove player from lobby
+     * send player updated to the client
+     * send lobby updated to all clients
+     */
     public void removePlayerFromLobby(){
         if(this.player.getMaster()) {
             server.getLobby().removeAllPlayers();
@@ -175,6 +167,9 @@ public class ClientHandler implements Runnable {
         }
     }
 
+    /**
+     * check if client's username is valid
+     */
     public boolean checkUsername(String username) {
         boolean invalid = false;
         for (User player : this.server.getLobby().getPlayers()) {
@@ -186,6 +181,11 @@ public class ClientHandler implements Runnable {
         return invalid;
     }
 
+    /**
+     * add player to lobby
+     * send player updated to the client
+     * send lobby updated to all clients
+     */
     public void addPlayerToLobbyAndNotifyAllClients() throws Exception {
         int lobbySize = Integer.parseInt((String)in.readObject());
         if (server.getLobby().getNumOfPlayers() == 0) {
@@ -205,6 +205,39 @@ public class ClientHandler implements Runnable {
         }
         server.getLobby().addPlayerToLobby(this.player);
         server.broadcast("UPDATELOBBY", server.getLobby());
+    }
+
+    public void joinLobby() {
+        try {
+            String username = (String)in.readObject(); //player's username
+            if (checkUsername(username)) {
+                sendObject("INVALIDUSERNAME");
+                return;
+            }
+            this.player = new User(username);
+            addPlayerToLobbyAndNotifyAllClients();
+        } catch (Exception e) {
+            System.out.println(this.player.getUsername() + " can't join lobby: the lobby is full");
+        }
+    }
+
+    /**
+     * place terrain card
+     * send lobby updated to all clients
+     */
+    public void terrainCardPlaced() {
+        try {
+            User user = (User)in.readObject();
+            boolean isTerrainCardFlipped = (boolean)in.readObject();
+            ArrayList<User> players = server.getGameController().getGame().getLobby().getPlayers();
+            for (User lobbyPlayer : players)
+                if (Objects.equals(user.getUsername(), lobbyPlayer.getUsername()))
+                    user = lobbyPlayer;
+            server.getGameController().flipTerrain(isTerrainCardFlipped, user);
+            server.broadcast("UPDATELOBBY", server.getGameController().getGame().getLobby());
+        } catch (IOException | ClassNotFoundException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     public void sendObject(Object object) {

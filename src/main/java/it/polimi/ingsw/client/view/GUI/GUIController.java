@@ -47,6 +47,7 @@ public class GUIController extends GUIApplication {
     @FXML
     public void initialize() {
         stage = new Stage();
+        client.setStage(stage);
     }
 
 
@@ -101,7 +102,7 @@ public class GUIController extends GUIApplication {
         startScreenController.setFullScreenButtonText(fullScreenButton.getText());
         client.setStartScreenController(startScreenController);
 
-        if(lobby.getNumOfPlayers() > 0)
+        if(client.getLobby().getNumOfPlayers() > 0)
             client.sendMessage("REMOVEPLAYERFROMLOBBY");
         client.sendMessage("ASKIFEMPTYLOBBY");
 

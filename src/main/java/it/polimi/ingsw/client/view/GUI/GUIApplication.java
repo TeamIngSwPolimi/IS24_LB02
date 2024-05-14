@@ -20,15 +20,13 @@ import java.util.Objects;
 
 public class GUIApplication extends Application {
     protected static Client client;
-    protected static Lobby lobby;
-    protected static Board board;
 
     @Override
     public void start(@NotNull Stage stage) {
         try {
-            if (lobby.getLobbySize() == 0) {
+            if (client.getLobby().getLobbySize() == 0) {
                 try {
-                    lobby.setLobbySize(1);
+                    client.getLobby().setLobbySize(1);
                 } catch (Exception e) {
                     throw new RuntimeException(e);
                 }
@@ -64,13 +62,12 @@ public class GUIApplication extends Application {
     }
 
     public static Lobby getLobby() {
-        return lobby;
+        return client.getLobby();
     }
 
-    public static void setLobby(Lobby lobbyParam) {
-        lobby = lobbyParam;
-    }
-
+    /**
+     * show alert on GUI
+     */
     public static void showAlert(String textAlert) {
         Platform.runLater(() -> {
             Alert alert = new Alert(Alert.AlertType.INFORMATION);
