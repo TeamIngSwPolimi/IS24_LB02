@@ -203,8 +203,6 @@ public class MainGameController extends GUIController implements View {
 
 
 
-    private boolean isTerrainCardFlipped;
-
     private static @NotNull Rectangle createRectangle(double @NotNull [] layout, double fitWidth, double fitHeight) {
         Rectangle rectangle = new Rectangle();
         rectangle.setLayoutX(layout[0]);
@@ -223,8 +221,6 @@ public class MainGameController extends GUIController implements View {
         client.setMainGameController(this);
 
         guideLabel.setVisible(true);
-
-        isTerrainCardFlipped = false;
 
         terrainCard.setOnMouseClicked(this::terrainCardClick);
 
@@ -289,11 +285,9 @@ public class MainGameController extends GUIController implements View {
                 if (terrainCardUrl.substring(terrainCardUrl.indexOf("/images/")).equals(urlFrontTerrainCard)) {
                     Image terrainGameCard = new Image(urlBackTerrainCard);
                     terrainCard.setImage(terrainGameCard);
-                    isTerrainCardFlipped = true;
                 } else {
                     Image terrainGameCard = new Image(urlFrontTerrainCard);
                     terrainCard.setImage(terrainGameCard);
-                    isTerrainCardFlipped = false;
                 }
                 terrainPlayerCard.flip();
             }
@@ -307,14 +301,13 @@ public class MainGameController extends GUIController implements View {
         guideLabel.setText("CHOOSE YOU SECRET OBJECTIVE");
         client.sendMessage("TERRAINCARDPLACED");
         client.sendMessage(client.getPlayer());
-        client.sendMessage(isTerrainCardFlipped);
+        client.sendMessage(client.getPlayer().getCodex().getTerrain().isFlipped());
     }
 
     public void addPointsToPlayer() {
         Platform.runLater(() -> {
             ArrayList<User> players = client.getLobby().getPlayers();
             for(int i=0; i<players.size(); i++) {
-                //System.out.println(players.get(i).getUsername() + ": score=" + players.get(i).getScore() + " leaf=" + players.get(i).getCodex().getLeaves() + " wolf=" + players.get(i).getCodex().getWolves() + " mushroom=" + players.get(i).getCodex().getMushrooms() + " butterfly=" + players.get(i).getCodex().getButterflies());
                 playersGrid.get(i).gameScore.setText("score: " + players.get(i).getScore());
                 playersGrid.get(i).mushroomPoints.setText(Integer.toString(players.get(i).getCodex().getMushrooms()));
                 playersGrid.get(i).leafPoints.setText(Integer.toString(players.get(i).getCodex().getLeaves()));
@@ -325,11 +318,6 @@ public class MainGameController extends GUIController implements View {
                 playersGrid.get(i).goldenFeatherPoints.setText(Integer.toString(players.get(i).getCodex().getInkwells()));
             }
         });
-
-        /*for (int i = 0; i < hand.size(); i++) {
-            Image card = new Image(client.getPlayer().getHand().get(i).getFrontUrl());
-            hand.get(i).setImage(card);
-        }*/
     }
 
     public void flippedCardsPreparation() {
@@ -378,8 +366,8 @@ public class MainGameController extends GUIController implements View {
         namePlayers.add(namePlayerThree);
         namePlayers.add(namePlayerFour);
 
-        for (int i = 0; i < lobby.getNumOfPlayers(); i++) {
-            namePlayers.get(i).setText(lobby.getPlayers().get(i).getUsername());
+        for (int i = 0; i < client.getLobby().getNumOfPlayers(); i++) {
+            namePlayers.get(i).setText(client.getLobby().getPlayers().get(i).getUsername());
             gridPlayers.get(i).setVisible(true);
         }
     }
@@ -415,7 +403,7 @@ public class MainGameController extends GUIController implements View {
 
     private void backCardsPreparation() {
         ArrayList<User> lobbyPlayers = client.getLobby().getPlayers();
-        for (int i = 0; i < client.getLobby().getLobbySize(); i++) {
+        for (int i = 0; i < client.getLobby().getNumOfPlayers(); i++) {
             for (int j = 0; j < lobbyPlayers.get(i).getHand().size(); j++) {
                 Image backCard = new Image(lobbyPlayers.get(i).getHand().get(j).getBackUrl());
                 playersGrid.get(i).handCardsBack.get(j).setImage(backCard);

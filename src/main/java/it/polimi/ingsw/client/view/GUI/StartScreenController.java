@@ -82,15 +82,15 @@ public class StartScreenController extends GUIController {
     public void switchToWaitingRoomScreen(@NotNull ActionEvent event) throws IOException {
 
         if(!client.getGameAlreadyStarted()) {
-            if(lobby.getNumOfPlayers() < lobby.getLobbySize()) {
+            if(client.getLobby().getNumOfPlayers() < client.getLobby().getLobbySize()) {
 
                 String username = usernameField.getText();
 
-                if(!lobby.getPlayersUsernames().contains(username)) {
+                if(!client.getLobby().getPlayersUsernames().contains(username)) {
 
                     client.setPlayer(new User(username));
 
-                    if(lobby.getNumOfPlayers() == 0)
+                    if(client.getLobby().getNumOfPlayers() == 0)
                         client.getPlayer().setMaster(true);
 
                     FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/WaitingRoomScreen.fxml"));

@@ -31,6 +31,7 @@ public class Client implements Runnable {
     private boolean ping;
     private boolean disconnection;
     private boolean gameAlreadyStarted;
+    private Stage stage;
 
     public Client(@NotNull Socket socket) {
         waitingRoomController = new WaitingRoomController();
@@ -88,33 +89,10 @@ public class Client implements Runnable {
 
             switch (response) {
                 case "PING":
-                    if (!ping) {
-                        new Thread(this::serverStillOnline).start();
-                    }
-                    ping = true;
-                    sendMessage("PONG");
+                    pongServer();
                     break;
                 case "RESPONSELOBBYEMPTY":
-                    try {
-                        boolean gameAlreadyExists = (boolean) in.readObject();
-                        Platform.runLater(()-> {
-                            if (startScreenController != null) {
-                                startScreenController.numberOfPlayers.setVisible(!gameAlreadyExists);
-                                startScreenController.newGameButton.setVisible(!gameAlreadyExists);
-                                startScreenController.loadGameButton.setVisible(!gameAlreadyExists);
-                                if (gameAlreadyExists) {
-                                    startScreenController.newGameButton.setText("");
-                                    startScreenController.loadGameButton.setText("");
-                                }
-                                if (startScreenController.loadGameButton.getText().isEmpty() && startScreenController.loadGameButton.getText().isEmpty()) {
-                                    startScreenController.joinGameButton.setText("Join Game");
-                                    startScreenController.joinGameButton.setVisible(gameAlreadyExists);
-                                }
-                            }
-                        });
-                    } catch (IOException | ClassNotFoundException e) {
-                        throw new RuntimeException(e);
-                    }
+                    responseLobbyEmpty();
                     break;
                 case "UPDATEGAMESTATUS":
                     setGameAlreadyStarted();
@@ -137,48 +115,91 @@ public class Client implements Runnable {
                     }
                     break;
                 case "SHOWALERT":
-                    try {
-                        String alert = (String) in.readObject();
-                        if (!(Objects.equals(alert, "a lobby has just been created") && player.getMaster()))
-                            GUIApplication.showAlert(alert);
-                    } catch (IOException | ClassNotFoundException e) {
-                        throw new RuntimeException(e);
-                    }
+                    showAlert();
                     break;
                 case "LOBBYCLOSED":
                     showLobbyClosedLabel();
                     break;
                 case "READYTOSTART":
-                    sendMessage("UPDATEPLAYERREQUEST");
-                    sendMessage(board);
-                    try {
-                        player = (User) in.readObject();
-                    } catch (IOException | ClassNotFoundException e) {
-                        throw new RuntimeException(e);
-                    }
-                    sendMessage("GAMEREADY");
+                    readyToStart();
                     break;
                 case "STARTGAME":
-                    setGameAlreadyStarted();
-                    if (lobby.getPlayers().contains(player)) {
-                        sendMessage("UPDATEPLAYERONCLIENTHANDLER");
-                        sendMessage(player);
-                        WaitingRoomController.changeScene("/fxml/GameScreen.fxml", GUIController.stage);
-                    }
+                    startGame();
                     break;
                 case "CLOSE":
-                    disconnection = true;
-                    try {
-                        socket.close();
-                    } catch (IOException e) {
-                        throw new RuntimeException(e);
-                    }
-                    System.out.println("server closed");
+                    close();
                     break;
                 default:
                     System.err.println("error");
                     break;
             }
+        }
+    }
+
+    /**
+     * set ping=true
+     * pong server to verify is still online
+     */
+    public void pongServer() {
+        if (!ping) {
+            new Thread(this::serverStillOnline).start();
+        }
+        ping = true;
+        sendMessage("PONG");
+    }
+
+    /**
+     * change start screen menu based on server response about if lobby is empty or not
+     */
+    public void responseLobbyEmpty() {
+        try {
+            boolean gameAlreadyExists = (boolean) in.readObject();
+            Platform.runLater(()-> {
+                if (startScreenController != null) {
+                    startScreenController.numberOfPlayers.setVisible(!gameAlreadyExists);
+                    startScreenController.newGameButton.setVisible(!gameAlreadyExists);
+                    startScreenController.loadGameButton.setVisible(!gameAlreadyExists);
+                    if (gameAlreadyExists) {
+                        startScreenController.newGameButton.setText("");
+                        startScreenController.loadGameButton.setText("");
+                    }
+                    if (startScreenController.loadGameButton.getText().isEmpty() && startScreenController.loadGameButton.getText().isEmpty()) {
+                        startScreenController.joinGameButton.setText("Join Game");
+                        startScreenController.joinGameButton.setVisible(gameAlreadyExists);
+                    }
+                }
+            });
+        } catch (IOException | ClassNotFoundException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    /**
+     * update player's stats
+     * communicate to server that the client is ready to play
+     */
+    public void readyToStart() {
+        sendMessage("UPDATEPLAYERREQUEST");
+        sendMessage(board);
+        try {
+            player = (User) in.readObject();
+        } catch (IOException | ClassNotFoundException e) {
+            throw new RuntimeException(e);
+        }
+        sendMessage("GAMEREADY");
+    }
+
+    /**
+     * set gameAlreadyStarted
+     * update player on client handler
+     * change scene from waitingRoomScreen.fxml to gameScreen.fxml
+     */
+    public void startGame() {
+        setGameAlreadyStarted();
+        if (lobby.getPlayers().contains(player)) {
+            sendMessage("UPDATEPLAYERONCLIENTHANDLER");
+            sendMessage(player);
+            WaitingRoomController.changeScene("/fxml/GameScreen.fxml", GUIController.stage);
         }
     }
 
@@ -197,6 +218,19 @@ public class Client implements Runnable {
                 }
             }
         }, 10000);
+    }
+
+    /**
+     * show alert into GUI
+     */
+    public void showAlert() {
+        try {
+            String alert = (String) in.readObject();
+            if (!(Objects.equals(alert, "a lobby has just been created") && player.getMaster()))
+                GUIApplication.showAlert(alert);
+        } catch (IOException | ClassNotFoundException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     /**
@@ -247,7 +281,7 @@ public class Client implements Runnable {
     public void updateLobby() {
         try {
             lobby = (Lobby) in.readObject();
-            GUIApplication.setLobby(lobby);
+            GUIApplication.setClient(this);
             if (waitingRoomController.playerMasterNameLabel != null) {
                 waitingRoomController.setWaitingRoomLabelText();
                 waitingRoomController.startGameButton.setDisable(lobby.getNumOfPlayers() <= 1);
@@ -276,6 +310,9 @@ public class Client implements Runnable {
         return this.gameAlreadyStarted;
     }
 
+    /**
+     * set boolean gameAlreadyStarted = server response
+     */
     public void setGameAlreadyStarted() {
         try {
             this.gameAlreadyStarted = (boolean) in.readObject();
@@ -290,5 +327,23 @@ public class Client implements Runnable {
 
     public void setPlayer(User playerParam) {
         player = playerParam;
+    }
+
+    public void setStage(Stage stage) {
+        this.stage = stage;
+    }
+
+    /**
+     * set disconnection=true
+     * close the connection with the server
+     */
+    public void close() {
+        disconnection = true;
+        try {
+            socket.close();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        System.out.println("server closed");
     }
 }

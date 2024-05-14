@@ -145,17 +145,17 @@ public class WaitingRoomController extends GUIController {
     public void setWaitingRoomLabelText() {
 
 
-        for (int i=0; i< lobby.getNumOfPlayers(); i++) {
-            setTextLabel(i+1, "Player " + (i+1) + ": " + lobby.getPlayers().get(i).getUsername());
+        for (int i=0; i< client.getLobby().getNumOfPlayers(); i++) {
+            setTextLabel(i+1, "Player " + (i+1) + ": " + client.getLobby().getPlayers().get(i).getUsername());
         }
 
-        for (int i=lobby.getNumOfPlayers(); i< 4; i++) {
+        for (int i=client.getLobby().getNumOfPlayers(); i< 4; i++) {
             setTextLabel(i+1, "Waiting Player " + (i+1) + "...");
         }
 
-        if(lobby.getLobbySize() < 4) {
+        if(client.getLobby().getLobbySize() < 4) {
             playerFourNameLabel.setVisible(false);
-            if(lobby.getLobbySize() == 2)
+            if(client.getLobby().getLobbySize() == 2)
                 playerThreeNameLabel.setVisible(false);
         }
 
@@ -185,6 +185,7 @@ public class WaitingRoomController extends GUIController {
 
                 newStage.show();
             } catch (IOException e) {
+                System.out.println(e);
                 throw new RuntimeException();
             }
         });
