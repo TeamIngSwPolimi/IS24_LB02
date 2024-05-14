@@ -380,15 +380,13 @@ public class MainGameController extends GUIController implements View {
     }
 
     public void drawCodexNaturalis(@NotNull CodexNaturalis codex) {
-        int codexSize = codex.getField().size();
-        if (codexSize == 1) return;
         double fitWidth = 150.0; // 990 px
         double fitHeight = 104.54545454545454545454545454545; // 690px px
-        for (int cardIndex = 1; cardIndex < codexSize; cardIndex++) {
+        for (int cardIndex = 1; cardIndex < codex.getField().size(); cardIndex++) {
             GameCard gameCard = codex.getField().get(cardIndex);
             imageView = new ImageView(new Image(gameCard.getFrontUrl()));
-            imageView.setLayoutX(terrainCard.getLayoutX() + gameCard.getX() * fitWidth * 0.74242424242424242424242424242424); // 735 px / 990 px
-            imageView.setLayoutY(terrainCard.getLayoutY() + gameCard.getY() * fitHeight * 0.56521739130434782608695652173913); // 390 px / 690 px
+            imageView.setLayoutX(1000.00 + gameCard.getX() * fitWidth * 0.74242424242424242424242424242424); // terrainCard.getLayoutX() + x * fitWitdh * 735 px / 990 px
+            imageView.setLayoutY(1000.00 + gameCard.getY() * fitHeight * 0.56521739130434782608695652173913); // terrainCard.getLayoutY() * y * fitHeight * 390 px / 690 px
             imageView.setFitWidth(fitWidth);
             imageView.setFitHeight(fitHeight);
             imageView.setPreserveRatio(true);
