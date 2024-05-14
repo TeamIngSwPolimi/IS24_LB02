@@ -387,8 +387,8 @@ public class MainGameController extends GUIController implements View {
         for (int cardIndex = 1; cardIndex < codexSize; cardIndex++) {
             GameCard gameCard = codex.getField().get(cardIndex);
             imageView = new ImageView(new Image(gameCard.getFrontUrl()));
-            imageView.setLayoutX(terrainCard.getLayoutX() + gameCard.getX() * fitWidth * 0.74242424242424242424242424242424); // 255 px / 990 px
-            imageView.setLayoutY(terrainCard.getLayoutY() + gameCard.getY() * fitHeight * 0.56521739130434782608695652173913); // 300 px / 690 px
+            imageView.setLayoutX(terrainCard.getLayoutX() + gameCard.getX() * fitWidth * 0.74242424242424242424242424242424); // 735 px / 990 px
+            imageView.setLayoutY(terrainCard.getLayoutY() + gameCard.getY() * fitHeight * 0.56521739130434782608695652173913); // 390 px / 690 px
             imageView.setFitWidth(fitWidth);
             imageView.setFitHeight(fitHeight);
             imageView.setPreserveRatio(true);
