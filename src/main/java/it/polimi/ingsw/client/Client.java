@@ -19,15 +19,15 @@ import java.util.TimerTask;
 public class Client implements Runnable {
     private static ObjectOutputStream out;
     private static ObjectInputStream in;
-    private final Socket socket;
-    private boolean ping;
-    private boolean disconnection;
     private static Lobby lobby;
     private static User player;
     private static Board board;
     private static WaitingRoomController waitingRoomController;
     private static StartScreenController startScreenController;
     private static ConnectionUtil conn;
+    private final Socket socket;
+    private boolean ping;
+    private boolean disconnection;
     private boolean gameAlreadyStarted;
 
     public Client(@NotNull Socket socket) {
@@ -43,6 +43,27 @@ public class Client implements Runnable {
         }
         this.disconnection = false;
         ping = false;
+    }
+
+    public static void launch(String mode, String[] args) {
+        conn = new ConnectionUtil();
+        Client client;
+        try {
+            Socket socket = new Socket(conn.host, conn.port);
+            client = new Client(socket);
+            player.setMaster(false);
+            Thread thread = new Thread(client);
+            thread.start();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+
+        if (Objects.equals(mode, "GUI")) {
+            GUIApplication.setClient(client);
+            GUIApplication.main(args);
+        } else {
+            CLIApplication.launch();
+        }
     }
 
     @Override
@@ -74,7 +95,8 @@ public class Client implements Runnable {
                 case "RESPONSELOBBYEMPTY":
                     try {
                         boolean gameAlreadyExists = (boolean) in.readObject();
-                        startScreenController.numberOfPlayers.setVisible(!gameAlreadyExists);
+                        if (startScreenController != null)
+                            startScreenController.numberOfPlayers.setVisible(!gameAlreadyExists);
                     } catch (IOException | ClassNotFoundException e) {
                         throw new RuntimeException(e);
                     }
@@ -84,7 +106,7 @@ public class Client implements Runnable {
                     break;
                 case "UPDATEBOARD":
                     try {
-                        board = (Board)in.readObject();
+                        board = (Board) in.readObject();
                     } catch (IOException | ClassNotFoundException e) {
                         throw new RuntimeException(e);
                     }
@@ -102,7 +124,7 @@ public class Client implements Runnable {
                 case "SHOWALERT":
                     try {
                         String alert = (String) in.readObject();
-                        if(!(Objects.equals(alert, "a lobby has just been created") && player.getMaster()))
+                        if (!(Objects.equals(alert, "a lobby has just been created") && player.getMaster()))
                             GUIApplication.showAlert(alert);
                     } catch (IOException | ClassNotFoundException e) {
                         throw new RuntimeException(e);
@@ -115,7 +137,7 @@ public class Client implements Runnable {
                     sendMessage("UPDATEPLAYERREQUEST");
                     sendMessage(board);
                     try {
-                        player = (User)in.readObject();
+                        player = (User) in.readObject();
                     } catch (IOException | ClassNotFoundException e) {
                         throw new RuntimeException(e);
                     }
@@ -123,7 +145,7 @@ public class Client implements Runnable {
                     break;
                 case "STARTGAME":
                     setGameAlreadyStarted();
-                    if(lobby.getPlayers().contains(player)) {
+                    if (lobby.getPlayers().contains(player)) {
                         sendMessage("UPDATEPLAYERONCLIENTHANDLER");
                         sendMessage(player);
                         WaitingRoomController.changeScene("/fxml/GameScreen.fxml", GUIController.stage);
@@ -142,27 +164,6 @@ public class Client implements Runnable {
                     System.err.println("error");
                     break;
             }
-        }
-    }
-
-    public static void launch(String mode, String[] args) {
-        conn = new ConnectionUtil();
-        Client client;
-        try {
-            Socket socket = new Socket(conn.host, conn.port);
-            client = new Client(socket);
-            player.setMaster(false);
-            Thread thread = new Thread(client);
-            thread.start();
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-
-        if (Objects.equals(mode, "GUI")) {
-            GUIApplication.setClient(client);
-            GUIApplication.main(args);
-        } else {
-            CLIApplication.launch();
         }
     }
 
@@ -224,7 +225,7 @@ public class Client implements Runnable {
         try {
             lobby = (Lobby) in.readObject();
             GUIApplication.setLobby(lobby);
-            if(waitingRoomController.playerMasterNameLabel != null) {
+            if (waitingRoomController.playerMasterNameLabel != null) {
                 waitingRoomController.setWaitingRoomLabelText();
                 waitingRoomController.startGameButton.setDisable(lobby.getNumOfPlayers() <= 1);
             }
@@ -234,8 +235,8 @@ public class Client implements Runnable {
     }
 
     public void showLobbyClosedLabel() {
-        if(waitingRoomController != null) {
-            if(waitingRoomController.lobbyClosedLabel != null) {
+        if (waitingRoomController != null) {
+            if (waitingRoomController.lobbyClosedLabel != null) {
                 waitingRoomController.lobbyClosedLabel.setVisible(true);
                 waitingRoomController.playerMasterNameLabel.setVisible(false);
                 waitingRoomController.playerTwoNameLabel.setVisible(false);
@@ -251,7 +252,7 @@ public class Client implements Runnable {
 
     public void setGameAlreadyStarted() {
         try {
-            this.gameAlreadyStarted = (boolean)in.readObject();
+            this.gameAlreadyStarted = (boolean) in.readObject();
         } catch (IOException | ClassNotFoundException e) {
             throw new RuntimeException(e);
         }
