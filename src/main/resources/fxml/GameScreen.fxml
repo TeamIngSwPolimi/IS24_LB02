@@ -18,7 +18,7 @@
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="800.0" minWidth="1000.0" prefHeight="841.0" prefWidth="1275.0" style="-fx-background-color: beige;" xmlns="http://javafx.com/javafx/21.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.polimi.ingsw.client.view.GUI.MainGameController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="800.0" minWidth="1000.0" prefHeight="841.0" prefWidth="1275.0" style="-fx-background-color: #F5F5DC;" xmlns="http://javafx.com/javafx/21.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.polimi.ingsw.client.view.GUI.MainGameController">
     <effect>
         <ColorAdjust />
     </effect>
@@ -80,7 +80,7 @@
                                                 <Insets left="5.0" top="5.0" />
                                             </HBox.margin>
                                         </Label>
-                              <Button fx:id="confirmButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" style="-fx-background-color: springgreen;" text="Confirm" visible="false">
+                              <Button fx:id="confirmButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" style="-fx-background-color: #00FF7F;" text="Confirm" visible="false">
                                  <font>
                                     <Font name="Comfortaa SemiBold" size="14.0" />
                                  </font>
@@ -97,7 +97,7 @@
                         </AnchorPane>
                         <ScrollPane fx:id="gameScreenPane" pannable="true" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="35.0">
                             <content>
-                                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="2000.0" prefWidth="2000.0" style="-fx-background-color: oldlace;">
+                                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="2000.0" prefWidth="2000.0" style="-fx-background-color: #FDF5E6;">
                                     <children>
                                         <ImageView fx:id="terrainCard" fitHeight="104.54545454545454545454545454545" fitWidth="150.0" layoutX="1000.0" layoutY="1000.0" pickOnBounds="true" preserveRatio="true">
                                             <image>
@@ -110,7 +110,7 @@
                         </ScrollPane>
                     </children>
                 </AnchorPane>
-                <AnchorPane fx:id="handPane" prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: beige;" GridPane.rowIndex="1">
+                <AnchorPane fx:id="handPane" prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #F5F5DC;" GridPane.rowIndex="1">
                     <children>
                         <GridPane prefHeight="175.0" prefWidth="842.0" visible="false" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                             <columnConstraints>
@@ -211,7 +211,7 @@
                         </GridPane>
                     </children>
                 </AnchorPane>
-                <AnchorPane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: darkkhaki;" GridPane.columnIndex="1">
+                <AnchorPane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #BDB76B;" GridPane.columnIndex="1">
                     <children>
                         <GridPane layoutY="246.0" prefHeight="625.0" prefWidth="200.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                             <columnConstraints>
@@ -292,7 +292,7 @@
                         </GridPane>
                     </children>
                 </AnchorPane>
-                <AnchorPane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: khaki;" GridPane.columnIndex="2">
+                <AnchorPane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #F0E68C;" GridPane.columnIndex="2">
                     <children>
                         <GridPane layoutX="20.0" layoutY="262.0" prefHeight="658.0" prefWidth="220.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                             <columnConstraints>
@@ -429,7 +429,7 @@
                                           <Font name="DejaVu Sans Condensed Bold" size="13.0" />
                                        </font>
                                                 </Label>
-                                                <Label fx:id="playerMasterGameScore" text="Points : 0" />
+                                                <Label fx:id="playerMasterGameScore" text="score: 0" />
                                             </children>
                                         </HBox>
                                     </children>
@@ -558,7 +558,7 @@
                                           <Font name="System Bold" size="13.0" />
                                        </font>
                                                 </Label>
-                                                <Label fx:id="playerTwoGameScore" text="Points : 0" />
+                                                <Label fx:id="playerTwoGameScore" text="score: 0" />
                                             </children>
                                         </HBox>
                                     </children>
@@ -687,7 +687,7 @@
                                           <Font name="System Bold" size="13.0" />
                                        </font>
                                                 </Label>
-                                                <Label fx:id="playerThreeGameScore" text="Points : 0" />
+                                                <Label fx:id="playerThreeGameScore" text="score: 0" />
                                             </children>
                                         </HBox>
                                     </children>
@@ -816,7 +816,7 @@
                                           <Font name="DejaVu Sans Condensed Bold" size="13.0" />
                                        </font>
                                                 </Label>
-                                                <Label fx:id="playerFourGameScore" text="Points : 0" />
+                                                <Label fx:id="playerFourGameScore" text="score: 0" />
                                             </children>
                                         </HBox>
                                     </children>
@@ -828,11 +828,11 @@
                         </GridPane>
                     </children>
                 </AnchorPane>
-                <AnchorPane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: oldlace;" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                <AnchorPane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #FDF5E6;" GridPane.columnIndex="2" GridPane.rowIndex="1">
                     <children>
                         <VBox alignment="CENTER" prefHeight="200.0" prefWidth="239.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                      <children>
-                        <Button fx:id="scorePlateauButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" style="-fx-background-color: olive;" text="Score Plateau" textFill="WHITE">
+                        <Button fx:id="scorePlateauButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" style="-fx-background-color: #808000;" text="Score Plateau" textFill="WHITE">
                            <font>
                               <Font name="Comfortaa SemiBold" size="18.0" />
                            </font>
@@ -843,7 +843,7 @@
                      </children></VBox>
                     </children>
                 </AnchorPane>
-                <VBox fx:id="secretObjectivesVBox" alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="10.0" style="-fx-background-color: darkhaki;" visible="false" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                <VBox fx:id="secretObjectivesVBox" alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="10.0" style="-fx-background-color: #BDB76B;" visible="false" GridPane.columnIndex="1" GridPane.rowIndex="1">
                     <children>
                         <ImageView fx:id="randomSecretObjectiveCard1" fitHeight="70.0" fitWidth="101.0" pickOnBounds="true" preserveRatio="true">
                             <image>
