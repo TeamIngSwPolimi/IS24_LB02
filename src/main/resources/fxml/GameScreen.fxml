@@ -56,7 +56,7 @@
                                     <Cursor fx:constant="CLOSED_HAND" />
                                  </cursor>
                                         </Button>
-                                        <Button fx:id="exitGameButton" mnemonicParsing="false" onAction="#exitGame" style="-fx-background-color: black;" text="Exit" textFill="#cfc395">
+                                        <Button fx:id="exitGameButton" mnemonicParsing="false" onAction="#exitGame" style="-fx-background-color: black;" text="Quit" textFill="#cfc395">
                                             <font>
                                                 <Font name="Comfortaa Medium" size="15.0" />
                                             </font>
@@ -80,7 +80,7 @@
                                                 <Insets left="5.0" top="5.0" />
                                             </HBox.margin>
                                         </Label>
-                              <Button fx:id="confirmButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" style="-fx-background-color: #00FF7F;" text="Confirm" visible="false">
+                              <Button fx:id="confirmButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" style="-fx-background-color: #90EE90;" text="Confirm" visible="false">
                                  <font>
                                     <Font name="Comfortaa SemiBold" size="14.0" />
                                  </font>
@@ -845,6 +845,11 @@
                 </AnchorPane>
                 <VBox fx:id="secretObjectivesVBox" alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="10.0" style="-fx-background-color: #BDB76B;" visible="false" GridPane.columnIndex="1" GridPane.rowIndex="1">
                     <children>
+                  <Label text="Secret Objectives">
+                     <font>
+                        <Font name="Comfortaa SemiBold" size="14.0" />
+                     </font>
+                  </Label>
                         <ImageView fx:id="randomSecretObjectiveCard1" fitHeight="70.0" fitWidth="101.0" pickOnBounds="true" preserveRatio="true">
                             <image>
                                 <Image url="@../images/cards/objective/ob14.png" />

@@ -1,5 +1,6 @@
 package it.polimi.ingsw.client.view.GUI;
 
+import com.sun.tools.javac.Main;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -16,6 +17,7 @@ import javafx.stage.Stage;
 import org.jetbrains.annotations.NotNull;
 
 import java.io.IOException;
+import java.util.Objects;
 
 
 /**
@@ -108,7 +110,6 @@ public class WaitingRoomController extends GUIController {
 
 
 
-
     /**
      * Sets the name text label for the player in the waiting room screen based on the player's number.
      *
@@ -159,22 +160,28 @@ public class WaitingRoomController extends GUIController {
                 playerThreeNameLabel.setVisible(false);
         }
 
-
-
     }
 
     public void startGame(@NotNull ActionEvent event) throws IOException {
         client.sendMessage("READYTOPLAY");
     }
 
-    public static void changeScene(String fxmlFileName, Stage newStage) {
+    public static void changeScene(String fxmlFileName, Stage newStage ) {
+
         Platform.runLater(() -> {
             try {
                 FXMLLoader loader = new FXMLLoader(GUIApplication.class.getResource(fxmlFileName));
                 Parent root = loader.load();
 
-
                 boolean isFullScreenBefore = newStage.isFullScreen();
+
+                GUIController guiController = loader.getController();
+
+                if (isFullScreenBefore) {
+                    guiController.setFullScreenButtonText("Exit Full Screen");
+                } else {
+                    guiController.setFullScreenButtonText("Full Screen");
+                }
 
                 Scene scene = new Scene(root);
 
@@ -182,8 +189,8 @@ public class WaitingRoomController extends GUIController {
                 newStage.setFullScreen(isFullScreenBefore);
                 newStage.setMinWidth(1270);
                 newStage.setMinHeight(840);
-
                 newStage.show();
+
             } catch (IOException e) {
                 System.out.println(e);
                 throw new RuntimeException();
