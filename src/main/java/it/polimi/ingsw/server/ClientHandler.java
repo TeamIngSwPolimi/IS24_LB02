@@ -111,6 +111,20 @@ public class ClientHandler implements Runnable {
                     sendObject("STARTGAME");
                     sendObject(server.getGameAlreadyStarted());
                     break;
+                case "TERRAINCARDPLACED":
+                    try {
+                        User user = (User)in.readObject();
+                        boolean isTerrainCardFlipped = (boolean)in.readObject();
+                        ArrayList<User> players = server.getGameController().getGame().getLobby().getPlayers();
+                        for (User lobbyPlayer : players)
+                            if (Objects.equals(user.getUsername(), lobbyPlayer.getUsername()))
+                                user = lobbyPlayer;
+                        server.getGameController().flipTerrain(isTerrainCardFlipped, user);
+                        server.broadcast("UPDATELOBBY", server.getGameController().getGame().getLobby());
+                    } catch (IOException | ClassNotFoundException e) {
+                        throw new RuntimeException(e);
+                    }
+                    break;
                 case "CLOSE":
                     close();
                     break;

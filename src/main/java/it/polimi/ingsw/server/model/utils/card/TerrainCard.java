@@ -97,6 +97,6 @@ public class TerrainCard extends GameCard {
             corners[i] = back[i];
             back[i] = temp;
         }
-        super.flip();
+        this.flipped=true;
     }
 }

@@ -124,7 +124,7 @@ public class GameControllerTest {
         TerrainCard test = gameController.getCurrentPlayer().getCodex().getTerrain();
         test.flip();
         assertTrue(test.isFlipped());
-        gameController.flipTerrain();
+        gameController.flipTerrain(test.isFlipped(), player1);
         assertEquals(test, gameController.getCurrentPlayer().getCodex().getTerrain());
     }
 
