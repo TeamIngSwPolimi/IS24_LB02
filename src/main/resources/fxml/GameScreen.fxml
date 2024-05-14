@@ -93,15 +93,16 @@
                                 </HBox>
                             </children>
                         </AnchorPane>
-                        <ScrollPane fx:id="gamescreenPane" layoutX="343.0" layoutY="229.0" pannable="true"
-                                    prefHeight="200.0" prefWidth="200.0" AnchorPane.bottomAnchor="0.0"
+                        <ScrollPane fx:id="gameScreenPane" pannable="true"
+                                    AnchorPane.bottomAnchor="0.0"
                                     AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0"
                                     AnchorPane.topAnchor="35.0">
                             <content>
                                 <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="2000.0" prefWidth="2000.0"
                                             style="-fx-background-color: oldlace;">
                                     <children>
-                                        <ImageView fx:id="terrainCard" fitHeight="135.0" fitWidth="155.0"
+                                        <ImageView fx:id="terrainCard" fitHeight="104.54545454545454545454545454545"
+                                                   fitWidth="150.0"
                                                    layoutX="1000.0"
                                                    layoutY="1000.0"
                                                    pickOnBounds="true" preserveRatio="true">
@@ -977,8 +978,10 @@
                               AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0"/>
                     </children>
                 </AnchorPane>
-                <VBox fx:id="secretObjectivesVBox" alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="10.0"
-                      style="-fx-background-color: darkhaki;" GridPane.columnIndex="1" GridPane.rowIndex="1" visible="false">
+                <VBox fx:id="secretObjectivesVBox" alignment="CENTER" prefHeight="200.0" prefWidth="100.0"
+                      spacing="10.0"
+                      style="-fx-background-color: darkhaki;" GridPane.columnIndex="1" GridPane.rowIndex="1"
+                      visible="false">
                     <children>
                         <ImageView fx:id="randomSecretObjectiveCard1" fitHeight="70.0" fitWidth="101.0"
                                    pickOnBounds="true" preserveRatio="true">

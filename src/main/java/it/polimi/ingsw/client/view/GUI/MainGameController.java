@@ -6,7 +6,6 @@ import it.polimi.ingsw.server.model.User;
 import it.polimi.ingsw.server.model.utils.card.GameCard;
 import it.polimi.ingsw.server.model.utils.card.ObjectiveCard;
 import it.polimi.ingsw.server.model.utils.card.TerrainCard;
-import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -25,7 +24,7 @@ import java.util.ArrayList;
 public class MainGameController extends GUIController implements View {
 
     @FXML
-    public ScrollPane gamescreenPane;
+    public ScrollPane gameScreenPane;
     @FXML
     public AnchorPane menuPane;
     @FXML
@@ -236,10 +235,29 @@ public class MainGameController extends GUIController implements View {
 
         backCardsPreparation();
 
+
+        User user1 = client.getPlayer();
+        GameCard card1 = client.getBoard().getGoldDeck().get(1);
+        GameCard card2 = client.getBoard().getResourceDeck().get(2);
+        GameCard card3 = client.getBoard().getGoldDeck().get(3);
+        GameCard card4 = client.getBoard().getGoldDeck().get(4);
+        GameCard card5 = client.getBoard().getGoldDeck().get(5);
+        GameCard card6 = client.getBoard().getGoldDeck().get(6);
+        GameCard card7 = client.getBoard().getGoldDeck().get(7);
+        GameCard card12 = client.getBoard().getGoldDeck().get(12);
+        user1.getCodex().placeCard(card1, "#1|-1");
+        user1.getCodex().placeCard(card2, "#-2|0");
+        user1.getCodex().placeCard(card3, "#2|2");
+        user1.getCodex().placeCard(card4, "#-2|2");
+        user1.getCodex().placeCard(card5, "#3|3");
+        user1.getCodex().placeCard(card6, "#-1|3");
+        user1.getCodex().placeCard(card12, "#1|1");
+        user1.getCodex().placeCard(card7, "#-1|1");
+        drawCodexNaturalis(user1.getCodex());
     }
 
     private void terrainCardClick(MouseEvent event) {
-        if(!confirmButton.isDisable()) {
+        if (!confirmButton.isDisable()) {
             MouseButton button = event.getButton();
             TerrainCard terrainPlayerCard = client.getPlayer().getCodex().getTerrain();
             String urlBackTerrainCard = terrainPlayerCard.getBackUrl();
@@ -362,34 +380,18 @@ public class MainGameController extends GUIController implements View {
     public void drawCodexNaturalis(@NotNull CodexNaturalis codex) {
         int codexSize = codex.getField().size();
         if (codexSize == 1) return;
-        double width = terrainCard.getFitWidth();
-        double height = terrainCard.getFitHeight();
-        double x0 = terrainCard.getLayoutX();
-        double y0 = terrainCard.getLayoutY();
-
+        double fitWidth = 150.0; // 990 px
+        double fitHeight = 104.54545454545454545454545454545; // 690px px
         for (int cardIndex = 1; cardIndex < codexSize; cardIndex++) {
             GameCard gameCard = codex.getField().get(cardIndex);
-            ImageView imageView = new ImageView();
-
-            double imageX = gameCard.getX() * width;
-            double imageY = gameCard.getY() * height;
-
-            if (gameCard.getX() > 0)
-                imageView.setLayoutX(x0 + imageX + width);
-            else
-                imageView.setLayoutX(x0 - imageX - width);
-            if (gameCard.getY() > 0)
-                imageView.setLayoutY(y0 + imageY + height);
-            else
-                imageView.setLayoutY(y0 - imageY - height);
-
-
-            imageView.setImage(new Image(gameCard.getFrontUrl()));
-            imageView.setFitHeight(135.0);
-            imageView.setFitWidth(155.0);
-            imageView.setPickOnBounds(true);
+            imageView = new ImageView(new Image(gameCard.getFrontUrl()));
+            imageView.setLayoutX(terrainCard.getLayoutX() + gameCard.getX() * fitWidth * 0.74242424242424242424242424242424); // 255 px / 990 px
+            imageView.setLayoutY(terrainCard.getLayoutY() + gameCard.getY() * fitHeight * 0.56521739130434782608695652173913); // 300 px / 690 px
+            imageView.setFitWidth(fitWidth);
+            imageView.setFitHeight(fitHeight);
             imageView.setPreserveRatio(true);
-            ((AnchorPane) gamescreenPane.getContent()).getChildren().add(imageView);
+            imageView.setPickOnBounds(true);
+            ((AnchorPane) gameScreenPane.getContent()).getChildren().add(imageView);
         }
     }
 }
