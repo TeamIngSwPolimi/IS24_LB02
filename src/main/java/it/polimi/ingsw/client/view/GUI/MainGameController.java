@@ -17,9 +17,13 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
+import javafx.scene.shape.Rectangle;
+import javafx.scene.shape.StrokeType;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
+import java.util.Set;
 
 public class MainGameController extends GUIController implements View {
 
@@ -245,17 +249,18 @@ public class MainGameController extends GUIController implements View {
         GameCard card6 = client.getBoard().getGoldDeck().get(6);
         GameCard card7 = client.getBoard().getGoldDeck().get(7);
         GameCard card12 = client.getBoard().getGoldDeck().get(12);
-        user1.getCodex().placeCard(card1, "#1|-1");
-        user1.getCodex().placeCard(card2, "#-2|0");
-        user1.getCodex().placeCard(card3, "#2|2");
-        user1.getCodex().placeCard(card4, "#-2|2");
-        user1.getCodex().placeCard(card5, "#3|3");
-        user1.getCodex().placeCard(card6, "#-1|3");
-        user1.getCodex().placeCard(card12, "#1|1");
-        user1.getCodex().placeCard(card7, "#-1|1");
+        user1.getCodex().placeCard(card1, "#-1|-1");
+        user1.getCodex().updateCorners("#-1|-1", card1);
+        user1.getCodex().placeCard(card2, "#1|1");
+        user1.getCodex().updateCorners("#1|1", card2);
+
         drawCodexNaturalis(user1.getCodex());
+        drawAvailableCorners(user1.getCodex().getAvailablePositions());
+
+        System.out.println(user1.getCodex().getAvailablePositions());
 
  */
+
     }
 
     private void terrainCardClick(MouseEvent event) {
@@ -382,8 +387,7 @@ public class MainGameController extends GUIController implements View {
     public void drawCodexNaturalis(@NotNull CodexNaturalis codex) {
         double fitWidth = 150.0; // 990 px
         double fitHeight = 104.54545454545454545454545454545; // 690px px
-        for (int cardIndex = 1; cardIndex < codex.getField().size(); cardIndex++) {
-            GameCard gameCard = codex.getField().get(cardIndex);
+        for (GameCard gameCard : codex.getField()) {
             imageView = new ImageView(new Image(gameCard.getFrontUrl()));
             imageView.setLayoutX(1000.00 + gameCard.getX() * fitWidth * 0.74242424242424242424242424242424); // terrainCard.getLayoutX() + x * fitWitdh * 735 px / 990 px
             imageView.setLayoutY(1000.00 + gameCard.getY() * fitHeight * 0.56521739130434782608695652173913); // terrainCard.getLayoutY() * y * fitHeight * 390 px / 690 px
@@ -392,6 +396,36 @@ public class MainGameController extends GUIController implements View {
             imageView.setPreserveRatio(true);
             imageView.setPickOnBounds(true);
             ((AnchorPane) gameScreenPane.getContent()).getChildren().add(imageView);
+        }
+    }
+
+    public void drawAvailableCorners(@NotNull Set<String> availablePositions) {
+        double fitWidth = 150.0; // 990 px
+        double fitHeight = 104.54545454545454545454545454545; // 690px px
+        for (String position : availablePositions) {
+            String[] parts = position.split("\\|");
+            int x = Integer.parseInt(parts[0].substring(1));
+            int y = Integer.parseInt(parts[1]);
+            Rectangle rectangle = new Rectangle();
+
+            // WIP
+            double layoutX = 1000.00 + x * fitWidth * 0.74242424242424242424242424242424;
+            double layoutY = 1000.00 + y * fitHeight * 0.56521739130434782608695652173913;
+            if (x < 0)
+                layoutX += fitWidth * 0.74242424242424242424242424242424;
+            if (y > 0)
+                layoutY -= fitHeight * 0.56521739130434782608695652173913;
+            //
+
+            rectangle.setLayoutX(layoutX);
+            rectangle.setLayoutY(layoutY);
+            rectangle.setWidth(fitWidth * 0.25757575757575757575757575757576);
+            rectangle.setHeight(fitHeight * 0.43478260869565217391304347826087);
+            rectangle.setFill(new Color(1, 1, 1, 0.5)); // RGBA: (1, 1, 1, 0.5) -> White with 50% opacity
+            rectangle.setStroke(Color.GOLD); // Setting golden border
+            rectangle.setStrokeWidth(2); // Border thickness
+            rectangle.setStrokeType(StrokeType.OUTSIDE); // Border type
+            ((AnchorPane) gameScreenPane.getContent()).getChildren().add(rectangle);
         }
     }
 }

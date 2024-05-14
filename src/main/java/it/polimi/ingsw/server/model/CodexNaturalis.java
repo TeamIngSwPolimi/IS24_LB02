@@ -175,7 +175,7 @@ public class CodexNaturalis implements Serializable {
      *
      * @return Set<String> of available positions.
      */
-    public Set<String> searchAvailablePositions() {
+    private @NotNull Set<String> searchAvailablePositions() {
         Set<String> availablePositions = new LinkedHashSet<>();
         for (GameCard card : field)
             for (int cornerNumber = 0; cornerNumber < 4; cornerNumber++) {
@@ -252,8 +252,9 @@ public class CodexNaturalis implements Serializable {
      * @return The available positions.
      */
     public Set<String> getAvailablePositions() {
-        return this.availablePositions;
+        return this.availablePositions = (this.availablePositions.isEmpty()) ? searchAvailablePositions() : this.availablePositions;
     }
+
 
     /**
      * Retrieves the number of butterflies.
@@ -311,6 +312,10 @@ public class CodexNaturalis implements Serializable {
      */
     public int getObjectivePoints() {
         return this.objectivePoints;
+    }
+
+    public void setObjectivePoints(int objectivePoint) {
+        this.objectivePoints = objectivePoint;
     }
 
     /**
@@ -382,12 +387,12 @@ public class CodexNaturalis implements Serializable {
         return this.resources[2];
     }
 
-    public void setSecretObjective(int indexSecret) {
-        this.secretObjectives.remove(indexSecret == 0 ? 1 : 0);
-    }
-
     public ObjectiveCard getSecretObjective() {
         return this.secretObjectives.getFirst();
+    }
+
+    public void setSecretObjective(int indexSecret) {
+        this.secretObjectives.remove(indexSecret == 0 ? 1 : 0);
     }
 
     /**
@@ -399,6 +404,10 @@ public class CodexNaturalis implements Serializable {
         this.secretObjectives = secretObjectives;
     }
 
+    public TerrainCard getTerrain() {
+        return this.terrainCard;
+    }
+
     /**
      * Sets the terrain card.
      *
@@ -408,13 +417,5 @@ public class CodexNaturalis implements Serializable {
         terrain.setPosition("#0|0");
         this.field.add(terrain);
         this.terrainCard = terrain;
-    }
-
-    public TerrainCard getTerrain() {
-        return this.terrainCard;
-    }
-
-    public void setObjectivePoints(int objectivePoint) {
-        this.objectivePoints = objectivePoint;
     }
 }
