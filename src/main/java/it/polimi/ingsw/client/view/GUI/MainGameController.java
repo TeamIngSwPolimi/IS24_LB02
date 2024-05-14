@@ -238,7 +238,6 @@ public class MainGameController extends GUIController implements View {
         secretObjectiveCardsPreparation();
 
         backCardsPreparation();
-
 /*
         User user1 = client.getPlayer();
         GameCard card1 = client.getBoard().getGoldDeck().get(1);
@@ -258,6 +257,7 @@ public class MainGameController extends GUIController implements View {
         drawAvailableCorners(user1.getCodex().getAvailablePositions());
 
         System.out.println(user1.getCodex().getAvailablePositions());
+
 
  */
 
@@ -385,12 +385,12 @@ public class MainGameController extends GUIController implements View {
     }
 
     public void drawCodexNaturalis(@NotNull CodexNaturalis codex) {
-        double fitWidth = 150.0; // 990 px
-        double fitHeight = 104.54545454545454545454545454545; // 690px px
+        double fitWidth = 150; // 993 px
+        double fitHeight = 100; // 662 px
         for (GameCard gameCard : codex.getField()) {
             imageView = new ImageView(new Image(gameCard.getFrontUrl()));
-            imageView.setLayoutX(1000.00 + gameCard.getX() * fitWidth * 0.74242424242424242424242424242424); // terrainCard.getLayoutX() + x * fitWitdh * 735 px / 990 px
-            imageView.setLayoutY(1000.00 + gameCard.getY() * fitHeight * 0.56521739130434782608695652173913); // terrainCard.getLayoutY() * y * fitHeight * 390 px / 690 px
+            imageView.setLayoutX(1000.00 + gameCard.getX() * fitWidth * 0.76132930513595166163141993957704); // terrainCard.getLayoutX() + x * fitWitdh * 756 px / 993 px
+            imageView.setLayoutY(1000.00 + gameCard.getY() * fitHeight * 0.57099697885196374622356495468278); // terrainCard.getLayoutY() * y * fitHeight * 378 px / 662 px
             imageView.setFitWidth(fitWidth);
             imageView.setFitHeight(fitHeight);
             imageView.setPreserveRatio(true);
@@ -400,29 +400,21 @@ public class MainGameController extends GUIController implements View {
     }
 
     public void drawAvailableCorners(@NotNull Set<String> availablePositions) {
-        double fitWidth = 150.0; // 990 px
-        double fitHeight = 104.54545454545454545454545454545; // 690px px
+        double fitWidth = 150; // 993 px
+        double fitHeight = 100; // 662 px
         for (String position : availablePositions) {
             String[] parts = position.split("\\|");
             int x = Integer.parseInt(parts[0].substring(1));
             int y = Integer.parseInt(parts[1]);
             Rectangle rectangle = new Rectangle();
-
-            // WIP
-            double layoutX = 1000.00 + x * fitWidth * 0.74242424242424242424242424242424;
-            double layoutY = 1000.00 + y * fitHeight * 0.56521739130434782608695652173913;
-            if (x < 0)
-                layoutX += fitWidth * 0.74242424242424242424242424242424;
-            if (y > 0)
-                layoutY -= fitHeight * 0.56521739130434782608695652173913;
-            //
-
+            double layoutX = 1000.00 + x * fitWidth * 0.76132930513595166163141993957704;
+            double layoutY = 1000.00 + y * fitHeight * 0.57099697885196374622356495468278;
             rectangle.setLayoutX(layoutX);
             rectangle.setLayoutY(layoutY);
-            rectangle.setWidth(fitWidth * 0.25757575757575757575757575757576);
-            rectangle.setHeight(fitHeight * 0.43478260869565217391304347826087);
+            rectangle.setWidth(fitWidth); // corner is 237 px
+            rectangle.setHeight(fitHeight); // corner is 284 px
             rectangle.setFill(new Color(1, 1, 1, 0.5)); // RGBA: (1, 1, 1, 0.5) -> White with 50% opacity
-            rectangle.setStroke(Color.GOLD); // Setting golden border
+            rectangle.setStroke(Color.rgb(255, 215, 0, 0.5)); // Setting golden border -> White with 50% opacity
             rectangle.setStrokeWidth(2); // Border thickness
             rectangle.setStrokeType(StrokeType.OUTSIDE); // Border type
             ((AnchorPane) gameScreenPane.getContent()).getChildren().add(rectangle);
