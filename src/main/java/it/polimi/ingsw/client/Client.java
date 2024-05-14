@@ -22,8 +22,9 @@ public class Client implements Runnable {
     private static Lobby lobby;
     private static User player;
     private static Board board;
-    private static WaitingRoomController waitingRoomController;
     private static StartScreenController startScreenController;
+    private static WaitingRoomController waitingRoomController;
+    private static MainGameController mainGameController;
     private static ConnectionUtil conn;
     private final Socket socket;
     private boolean ping;
@@ -213,6 +214,14 @@ public class Client implements Runnable {
         waitingRoomController = controllerParam;
     }
 
+    public MainGameController getMainGameController() {
+        return mainGameController;
+    }
+
+    public void setMainGameController(MainGameController controllerParam) {
+        mainGameController = controllerParam;
+    }
+
     public Lobby getLobby() {
         return lobby;
     }
@@ -228,6 +237,9 @@ public class Client implements Runnable {
             if (waitingRoomController.playerMasterNameLabel != null) {
                 waitingRoomController.setWaitingRoomLabelText();
                 waitingRoomController.startGameButton.setDisable(lobby.getNumOfPlayers() <= 1);
+            }
+            if(mainGameController != null) {
+                mainGameController.addPointsToPlayer();
             }
         } catch (IOException | ClassNotFoundException e) {
             throw new RuntimeException(e);

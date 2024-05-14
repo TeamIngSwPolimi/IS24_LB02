@@ -2,10 +2,12 @@ package it.polimi.ingsw.client.view.GUI;
 
 import it.polimi.ingsw.client.view.View;
 import it.polimi.ingsw.server.model.CodexNaturalis;
+import it.polimi.ingsw.server.model.Lobby;
 import it.polimi.ingsw.server.model.User;
 import it.polimi.ingsw.server.model.utils.card.GameCard;
 import it.polimi.ingsw.server.model.utils.card.ObjectiveCard;
 import it.polimi.ingsw.server.model.utils.card.TerrainCard;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -199,6 +201,8 @@ public class MainGameController extends GUIController implements View {
 
     private Button confirmButton;
 
+    private boolean isTerrainCardFlipped;
+
     private static @NotNull Rectangle createRectangle(double @NotNull [] layout, double fitWidth, double fitHeight) {
         Rectangle rectangle = new Rectangle();
         rectangle.setLayoutX(layout[0]);
@@ -214,7 +218,11 @@ public class MainGameController extends GUIController implements View {
 
     @FXML
     public void initialize() {
+        client.setMainGameController(this);
+
         guideLabel.setVisible(true);
+
+        isTerrainCardFlipped = false;
 
         terrainCard.setOnMouseClicked(this::terrainCardClick);
 
@@ -252,7 +260,8 @@ public class MainGameController extends GUIController implements View {
         secretObjectiveCardsPreparation();
 
         backCardsPreparation();
-        User user1 = client.getPlayer();
+
+        /*User user1 = client.getPlayer();
         GameCard card1 = client.getBoard().getGoldDeck().get(1);
         card1.flip();
         GameCard card2 = client.getBoard().getResourceDeck().get(2);
@@ -266,7 +275,7 @@ public class MainGameController extends GUIController implements View {
         drawCodexNaturalis(user1.getCodex());
         drawAvailablePositions(user1.getCodex().getAvailablePositions());
 
-        System.out.println(user1.getCodex().getAvailablePositions());
+        System.out.println(user1.getCodex().getAvailablePositions());*/
 
 
     }
@@ -282,9 +291,11 @@ public class MainGameController extends GUIController implements View {
                 if (terrainCardUrl.substring(terrainCardUrl.indexOf("/images/")).equals(urlFrontTerrainCard)) {
                     Image terrainGameCard = new Image(urlBackTerrainCard);
                     terrainCard.setImage(terrainGameCard);
+                    isTerrainCardFlipped = true;
                 } else {
                     Image terrainGameCard = new Image(urlFrontTerrainCard);
                     terrainCard.setImage(terrainGameCard);
+                    isTerrainCardFlipped = false;
                 }
                 terrainPlayerCard.flip();
             }
@@ -296,8 +307,31 @@ public class MainGameController extends GUIController implements View {
         confirmButton.setDisable(true);
         secretObjectivesVBox.setVisible(true);
         guideLabel.setText("CHOOSE YOU SECRET OBJECTIVE");
-        //client.sendMessage("UPDATELOBBYONCLIENTHANDLER");
-        //client.sendMessage(terrainCard);
+        client.sendMessage("TERRAINCARDPLACED");
+        client.sendMessage(client.getPlayer());
+        client.sendMessage(isTerrainCardFlipped);
+    }
+
+    public void addPointsToPlayer() {
+        Platform.runLater(() -> {
+            ArrayList<User> players = client.getLobby().getPlayers();
+            for(int i=0; i<players.size(); i++) {
+                //System.out.println(players.get(i).getUsername() + ": score=" + players.get(i).getScore() + " leaf=" + players.get(i).getCodex().getLeaves() + " wolf=" + players.get(i).getCodex().getWolves() + " mushroom=" + players.get(i).getCodex().getMushrooms() + " butterfly=" + players.get(i).getCodex().getButterflies());
+                playersGrid.get(i).gameScore.setText("score: " + players.get(i).getScore());
+                playersGrid.get(i).mushroomPoints.setText(Integer.toString(players.get(i).getCodex().getMushrooms()));
+                playersGrid.get(i).leafPoints.setText(Integer.toString(players.get(i).getCodex().getLeaves()));
+                playersGrid.get(i).wolfPoints.setText(Integer.toString(players.get(i).getCodex().getWolves()));
+                playersGrid.get(i).butterflyPoints.setText(Integer.toString(players.get(i).getCodex().getButterflies()));
+                playersGrid.get(i).goldenJarPoints.setText(Integer.toString(players.get(i).getCodex().getQuills()));
+                playersGrid.get(i).goldenPaperPoints.setText(Integer.toString(players.get(i).getCodex().getParchments()));
+                playersGrid.get(i).goldenFeatherPoints.setText(Integer.toString(players.get(i).getCodex().getInkwells()));
+            }
+        });
+
+        /*for (int i = 0; i < hand.size(); i++) {
+            Image card = new Image(client.getPlayer().getHand().get(i).getFrontUrl());
+            hand.get(i).setImage(card);
+        }*/
     }
 
     public void flippedCardsPreparation() {

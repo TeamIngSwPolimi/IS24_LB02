@@ -177,13 +177,18 @@ public class GameController {
 
     //// FLIP A CARD
     // IF FLIP THE TERRAIN
-    public void flipTerrain() {
-        CodexNaturalis codex = this.game.getLobby().getPlayers().get(currentPlayer).getCodex();
+    public void flipTerrain(boolean isFlipped, @NotNull User player) {
+        CodexNaturalis codex = player.getCodex();
         if (codex.getField().size() > 1) return;
+        if(!isFlipped) {
+            codex.resourcesUpdater();
+            return;
+        }
         TerrainCard playerTerrain = codex.getTerrain();
         codex.getField().removeFirst();
         playerTerrain.flip();
         codex.setTerrain(playerTerrain);
+        codex.resourcesUpdater();
     }
 
     /**
