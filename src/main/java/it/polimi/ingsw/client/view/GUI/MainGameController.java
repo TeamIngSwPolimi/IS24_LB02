@@ -20,6 +20,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.shape.StrokeType;
+import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -198,6 +199,19 @@ public class MainGameController extends GUIController implements View {
 
     private Button confirmButton;
 
+    private static @NotNull Rectangle createRectangle(double @NotNull [] layout, double fitWidth, double fitHeight) {
+        Rectangle rectangle = new Rectangle();
+        rectangle.setLayoutX(layout[0]);
+        rectangle.setLayoutY(layout[1]);
+        rectangle.setWidth(fitWidth); // corner is 237 px
+        rectangle.setHeight(fitHeight); // corner is 284 px
+        rectangle.setFill(new Color(1, 1, 1, 0.5)); // RGBA: (1, 1, 1, 0.5) -> White with 50% opacity
+        rectangle.setStroke(Color.rgb(255, 215, 0, 0.5)); // Setting golden border -> White with 50% opacity
+        rectangle.setStrokeWidth(2); // Border thickness
+        rectangle.setStrokeType(StrokeType.OUTSIDE); // Border type
+        return rectangle;
+    }
+
     @FXML
     public void initialize() {
         guideLabel.setVisible(true);
@@ -238,16 +252,12 @@ public class MainGameController extends GUIController implements View {
         secretObjectiveCardsPreparation();
 
         backCardsPreparation();
-/*
         User user1 = client.getPlayer();
         GameCard card1 = client.getBoard().getGoldDeck().get(1);
+        card1.flip();
         GameCard card2 = client.getBoard().getResourceDeck().get(2);
-        GameCard card3 = client.getBoard().getGoldDeck().get(3);
-        GameCard card4 = client.getBoard().getGoldDeck().get(4);
-        GameCard card5 = client.getBoard().getGoldDeck().get(5);
-        GameCard card6 = client.getBoard().getGoldDeck().get(6);
-        GameCard card7 = client.getBoard().getGoldDeck().get(7);
-        GameCard card12 = client.getBoard().getGoldDeck().get(12);
+        card2.flip();
+
         user1.getCodex().placeCard(card1, "#-1|-1");
         user1.getCodex().updateCorners("#-1|-1", card1);
         user1.getCodex().placeCard(card2, "#1|1");
@@ -258,8 +268,6 @@ public class MainGameController extends GUIController implements View {
 
         System.out.println(user1.getCodex().getAvailablePositions());
 
-
- */
 
     }
 
@@ -291,7 +299,6 @@ public class MainGameController extends GUIController implements View {
         //client.sendMessage("UPDATELOBBYONCLIENTHANDLER");
         //client.sendMessage(terrainCard);
     }
-
 
     public void flippedCardsPreparation() {
         flippedResourceCards = new ArrayList<>();
@@ -384,13 +391,22 @@ public class MainGameController extends GUIController implements View {
         }
     }
 
+    @Contract(pure = true)
+    private double @NotNull [] calculateLayout(double x, double y, double fitWidth, double fitHeight) {
+        double[] layout = new double[2];
+        layout[0] = 1000.00 + x * fitWidth * 0.76132930513595166163141993957704;
+        layout[1] = 1000.00 + y * fitHeight * 0.57099697885196374622356495468278;
+        return layout;
+    }
+
     public void drawCodexNaturalis(@NotNull CodexNaturalis codex) {
         double fitWidth = 150; // 993 px
         double fitHeight = 100; // 662 px
         for (GameCard gameCard : codex.getField()) {
-            imageView = new ImageView(new Image(gameCard.getFrontUrl()));
-            imageView.setLayoutX(1000.00 + gameCard.getX() * fitWidth * 0.76132930513595166163141993957704); // terrainCard.getLayoutX() + x * fitWitdh * 756 px / 993 px
-            imageView.setLayoutY(1000.00 + gameCard.getY() * fitHeight * 0.57099697885196374622356495468278); // terrainCard.getLayoutY() * y * fitHeight * 378 px / 662 px
+            imageView = new ImageView(new Image(gameCard.isFlipped() ? gameCard.getBackUrl() : gameCard.getFrontUrl()));
+            double[] layout = calculateLayout(gameCard.getX(), gameCard.getY(), fitWidth, fitHeight);
+            imageView.setLayoutX(layout[0]);
+            imageView.setLayoutY(layout[1]);
             imageView.setFitWidth(fitWidth);
             imageView.setFitHeight(fitHeight);
             imageView.setPreserveRatio(true);
@@ -406,17 +422,8 @@ public class MainGameController extends GUIController implements View {
             String[] parts = position.split("\\|");
             int x = Integer.parseInt(parts[0].substring(1));
             int y = Integer.parseInt(parts[1]);
-            Rectangle rectangle = new Rectangle();
-            double layoutX = 1000.00 + x * fitWidth * 0.76132930513595166163141993957704;
-            double layoutY = 1000.00 + y * fitHeight * 0.57099697885196374622356495468278;
-            rectangle.setLayoutX(layoutX);
-            rectangle.setLayoutY(layoutY);
-            rectangle.setWidth(fitWidth); // corner is 237 px
-            rectangle.setHeight(fitHeight); // corner is 284 px
-            rectangle.setFill(new Color(1, 1, 1, 0.5)); // RGBA: (1, 1, 1, 0.5) -> White with 50% opacity
-            rectangle.setStroke(Color.rgb(255, 215, 0, 0.5)); // Setting golden border -> White with 50% opacity
-            rectangle.setStrokeWidth(2); // Border thickness
-            rectangle.setStrokeType(StrokeType.OUTSIDE); // Border type
+            double[] layout = calculateLayout(x, y, fitWidth, fitHeight);
+            Rectangle rectangle = createRectangle(layout, fitWidth, fitHeight);
             ((AnchorPane) gameScreenPane.getContent()).getChildren().add(rectangle);
         }
     }
