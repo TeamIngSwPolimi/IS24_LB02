@@ -180,6 +180,8 @@ public class MainGameController extends GUIController implements View {
     public Label playerFourGoldenPaperPoints;
     @FXML
     public Label playerFourGoldenFeatherPoints;
+    @FXML
+    public Button confirmButton;
 
 
     PlayerGrid playerMasterGrid;
@@ -197,7 +199,7 @@ public class MainGameController extends GUIController implements View {
     private ArrayList<ImageView> commonObjectives;
     private ArrayList<ImageView> secretObjectiveCards;
 
-    private Button confirmButton;
+
 
     private static @NotNull Rectangle createRectangle(double @NotNull [] layout, double fitWidth, double fitHeight) {
         Rectangle rectangle = new Rectangle();
@@ -214,16 +216,13 @@ public class MainGameController extends GUIController implements View {
 
     @FXML
     public void initialize() {
+
         guideLabel.setVisible(true);
 
         terrainCard.setOnMouseClicked(this::terrainCardClick);
 
-        this.confirmButton = new Button();
-        this.confirmButton.setText("Confirm");
-        this.confirmButton.setLayoutX(785);
-        menuPane.getChildren().add(this.confirmButton);
-
         confirmButton.setOnMouseClicked(this::confirmButtonClick);
+        confirmButton.setVisible(true);
 
         this.playerMasterGrid = new PlayerGrid(namePlayerMaster, playerMasterGameScore, playerMasterLeafPoints, playerMasterMushroomPoints, playerMasterWolfPoints, playerMasterButterflyPoints, playerMasterGoldenJarPoints, playerMasterGoldenPaperPoints, playerMasterGoldenFeatherPoints, handCard0BackPlayerMaster, handCard1BackPlayerMaster, handCard2BackPlayerMaster);
         this.playerTwoGrid = new PlayerGrid(namePlayerTwo, playerTwoGameScore, playerTwoLeafPoints, playerTwoMushroomPoints, playerTwoWolfPoints, playerTwoButterflyPoints, playerTwoGoldenJarPoints, playerTwoGoldenPaperPoints, playerTwoGoldenFeatherPoints, handCard0BackPlayerTwo, handCard1BackPlayerTwo, handCard2BackPlayerTwo);
@@ -295,7 +294,7 @@ public class MainGameController extends GUIController implements View {
         confirmButton.setVisible(false);
         confirmButton.setDisable(true);
         secretObjectivesVBox.setVisible(true);
-        guideLabel.setText("CHOOSE YOU SECRET OBJECTIVE");
+        guideLabel.setText(" CHOOSE YOUR SECRET OBJECTIVE CARD");
         //client.sendMessage("UPDATELOBBYONCLIENTHANDLER");
         //client.sendMessage(terrainCard);
     }
