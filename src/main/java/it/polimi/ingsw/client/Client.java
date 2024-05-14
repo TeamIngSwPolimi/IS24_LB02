@@ -6,6 +6,7 @@ import it.polimi.ingsw.server.ConnectionUtil;
 import it.polimi.ingsw.server.model.Lobby;
 import it.polimi.ingsw.server.model.User;
 import it.polimi.ingsw.server.model.utils.Board;
+import javafx.application.Platform;
 import javafx.stage.Stage;
 import org.jetbrains.annotations.NotNull;
 
@@ -96,8 +97,21 @@ public class Client implements Runnable {
                 case "RESPONSELOBBYEMPTY":
                     try {
                         boolean gameAlreadyExists = (boolean) in.readObject();
-                        if (startScreenController != null)
-                            startScreenController.numberOfPlayers.setVisible(!gameAlreadyExists);
+                        Platform.runLater(()-> {
+                            if (startScreenController != null) {
+                                startScreenController.numberOfPlayers.setVisible(!gameAlreadyExists);
+                                startScreenController.newGameButton.setVisible(!gameAlreadyExists);
+                                startScreenController.loadGameButton.setVisible(!gameAlreadyExists);
+                                if (gameAlreadyExists) {
+                                    startScreenController.newGameButton.setText("");
+                                    startScreenController.loadGameButton.setText("");
+                                }
+                                if (startScreenController.loadGameButton.getText().isEmpty() && startScreenController.loadGameButton.getText().isEmpty()) {
+                                    startScreenController.joinGameButton.setText("Join Game");
+                                    startScreenController.joinGameButton.setVisible(gameAlreadyExists);
+                                }
+                            }
+                        });
                     } catch (IOException | ClassNotFoundException e) {
                         throw new RuntimeException(e);
                     }

@@ -4,6 +4,7 @@ package it.polimi.ingsw.client.view.GUI;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.geometry.HPos;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
@@ -11,6 +12,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import javafx.scene.input.KeyCode;
+import javafx.scene.layout.GridPane;
 import javafx.stage.Stage;
 import it.polimi.ingsw.server.model.User;
 import org.jetbrains.annotations.NotNull;
@@ -28,7 +30,11 @@ public class StartScreenController extends GUIController {
     @FXML
     public Button newGameButton;
     @FXML
+    public Button loadGameButton;
+    @FXML
     public Label usernameWarning;
+    @FXML
+    public Button joinGameButton;
 
     private final String[] numOfPlayers = new String[]{"2", "3", "4"};
 
@@ -52,6 +58,7 @@ public class StartScreenController extends GUIController {
 
         newGameButton.setDisable(true);
         usernameWarning.setVisible(false);
+        joinGameButton.setVisible(false);
 
         usernameField.textProperty().addListener((observableValue, oldValue, newValue) -> {
             if (newValue.length() > 12) {
@@ -60,6 +67,7 @@ public class StartScreenController extends GUIController {
             } else {
                 boolean isValid = newValue.matches("^[a-zA-Z0-9_-]{3,12}$");
                 newGameButton.setDisable(newValue.isEmpty() || !isValid);
+                joinGameButton.setDisable(newValue.isEmpty() || !isValid);
                 usernameWarning.setVisible(!isValid);
             }
         });
