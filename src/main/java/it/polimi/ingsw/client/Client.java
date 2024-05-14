@@ -16,6 +16,7 @@ import java.util.Objects;
 import java.util.Timer;
 import java.util.TimerTask;
 
+
 @SuppressWarnings("SpellCheckingInspection")
 public class Client implements Runnable {
     private static ObjectOutputStream out;
@@ -31,6 +32,8 @@ public class Client implements Runnable {
     private boolean ping;
     private boolean disconnection;
     private boolean gameAlreadyStarted;
+
+
     private Stage stage;
 
     public Client(@NotNull Socket socket) {
@@ -160,12 +163,12 @@ public class Client implements Runnable {
                     startScreenController.newGameButton.setVisible(!gameAlreadyExists);
                     startScreenController.loadGameButton.setVisible(!gameAlreadyExists);
                     if (gameAlreadyExists) {
-                        startScreenController.newGameButton.setText("");
-                        startScreenController.loadGameButton.setText("");
-                    }
-                    if (startScreenController.loadGameButton.getText().isEmpty() && startScreenController.loadGameButton.getText().isEmpty()) {
                         startScreenController.joinGameButton.setText("Join Game");
-                        startScreenController.joinGameButton.setVisible(gameAlreadyExists);
+                        startScreenController.joinGameButton.setVisible(true);
+                    }
+                    else {
+                        startScreenController.joinGameButton.setText("");
+                        startScreenController.joinGameButton.setVisible(false);
                     }
                 }
             });
