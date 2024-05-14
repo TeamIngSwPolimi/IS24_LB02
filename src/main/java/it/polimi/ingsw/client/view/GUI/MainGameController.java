@@ -235,7 +235,7 @@ public class MainGameController extends GUIController implements View {
 
         backCardsPreparation();
 
-
+/*
         User user1 = client.getPlayer();
         GameCard card1 = client.getBoard().getGoldDeck().get(1);
         GameCard card2 = client.getBoard().getResourceDeck().get(2);
@@ -254,6 +254,8 @@ public class MainGameController extends GUIController implements View {
         user1.getCodex().placeCard(card12, "#1|1");
         user1.getCodex().placeCard(card7, "#-1|1");
         drawCodexNaturalis(user1.getCodex());
+
+ */
     }
 
     private void terrainCardClick(MouseEvent event) {
