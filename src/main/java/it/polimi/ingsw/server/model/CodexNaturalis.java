@@ -41,7 +41,11 @@ public class CodexNaturalis implements Serializable {
         Gson gson = new Gson();
         return gson.fromJson(json, CodexNaturalis.class);
     }
-
+    /**
+     * Generates a mapping of integer indices to characters representing card types.
+     *
+     * @return A map where integer indices are mapped to characters representing card types.
+     */
     public static @NotNull Map<Integer, Character> generateIndexToCharMap() {
         Map<Integer, Character> indexToChar = new HashMap<>();
         indexToChar.put(0, 'M');
@@ -53,7 +57,12 @@ public class CodexNaturalis implements Serializable {
         indexToChar.put(6, 'I');
         return indexToChar;
     }
-
+    /**
+     * Counts the number of cards touched at the given position.
+     *
+     * @param position The position to check for touched cards.
+     * @return The count of cards touched at the specified position.
+     */
     public int countTouchedCards(String position) {
         int countTouched = 0;
         GameCard[] cards = {getCardAtRelativePosition(position, -1, 1),   // TopLeft
@@ -65,8 +74,14 @@ public class CodexNaturalis implements Serializable {
             if (cards[cardIndex] != null) countTouched++;
         return countTouched;
     }
-
-    private GameCard getCardAtRelativePosition(@NotNull String position, int offsetX, int offsetY) {
+    /**
+     * Retrieves the card at the position offset by the specified values.
+     *
+     * @param position The initial position.
+     * @param offsetX  The offset in the x-direction.
+     * @param offsetY  The offset in the y-direction.
+     * @return The card at the relative position.
+     */    private GameCard getCardAtRelativePosition(@NotNull String position, int offsetX, int offsetY) {
         String[] parts = position.split("\\|");
         int newX = Integer.parseInt(parts[0].substring(1)) + offsetX;
         int newY = Integer.parseInt(parts[1]) + offsetY;
@@ -211,7 +226,17 @@ public class CodexNaturalis implements Serializable {
             default -> false;
         };
     }
-
+    /**
+     * Checks if placing a card in the specified corner is valid.
+     *
+     * @param card            The card to be placed.
+     * @param adjacentCard1   The first adjacent card.
+     * @param adjacentCard2   The second adjacent card.
+     * @param thisAngle       The angle of the current card.
+     * @param offsetX         The x-offset for the corner.
+     * @param offsetY         The y-offset for the corner.
+     * @return True if placing the card in the specified corner is valid, false otherwise.
+     */
     private boolean isValidCorner(GameCard card, GameCard adjacentCard1, GameCard adjacentCard2, String thisAngle, int offsetX, int offsetY) {
         if (getCardAtRelativePosition(card, offsetX, offsetY) != null) return false;
         if (adjacentCard1 != null && adjacentCard1.getCorners().length > (3 - offsetX)) return false;
@@ -313,7 +338,11 @@ public class CodexNaturalis implements Serializable {
     public int getObjectivePoints() {
         return this.objectivePoints;
     }
-
+    /**
+     * Sets the objective points for the game.
+     *
+     * @param objectivePoint The objective points to be set.
+     */
     public void setObjectivePoints(int objectivePoint) {
         this.objectivePoints = objectivePoint;
     }
@@ -355,7 +384,11 @@ public class CodexNaturalis implements Serializable {
     public int[] getResources() {
         return this.resources;
     }
-
+    /**
+     * Sets the resources array for the player.
+     *
+     * @param resources An array representing the resources to be set.
+     */
     public void setResources(int[] resources) {
         this.resources = resources;
     }
@@ -386,11 +419,19 @@ public class CodexNaturalis implements Serializable {
     public int getWolves() {
         return this.resources[2];
     }
-
+    /**
+     * Retrieves the secret objective of the player.
+     *
+     * @return The first secret objective in the list.
+     */
     public ObjectiveCard getSecretObjective() {
         return this.secretObjectives.getFirst();
     }
-
+    /**
+     * Sets the secret objective of the player.
+     *
+     * @param indexSecret The index of the secret objective to be removed.
+     */
     public void setSecretObjective(int indexSecret) {
         this.secretObjectives.remove(indexSecret == 0 ? 1 : 0);
     }
@@ -403,6 +444,11 @@ public class CodexNaturalis implements Serializable {
     public void setSecretObjectives(ArrayList<ObjectiveCard> secretObjectives) {
         this.secretObjectives = secretObjectives;
     }
+    /**
+     * Retrieves the terrain card associated with the player.
+     *
+     * @return The terrain card held by the player.
+     */
 
     public TerrainCard getTerrain() {
         return this.terrainCard;

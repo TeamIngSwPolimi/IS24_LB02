@@ -99,7 +99,11 @@ public class GameCard extends Card {
     public void setBLCorner(String cardId) {
         this.corners[2] = cardId;
     }
-
+    /**
+     * Retrieves the bottom-right corner of the card.
+     *
+     * @return The bottom-right corner of the card.
+     */
     public String getBRCorner() {
         return this.corners[3];
     }
@@ -121,11 +125,19 @@ public class GameCard extends Card {
     public String[] getCorners() {
         return this.corners;
     }
-
+    /**
+     * Sets the corners of the card.
+     *
+     * @param corners An array containing the corners to be set.
+     */
     public void setCorners(String[] corners) {
         this.corners = corners;
     }
-
+    /**
+     * Retrieves the top-left corner of the card.
+     *
+     * @return The top-left corner of the card.
+     */
     public String getTLCorner() {
         return this.corners[0];
     }
@@ -138,7 +150,11 @@ public class GameCard extends Card {
     public void setTLCorner(String cardId) {
         this.corners[0] = cardId;
     }
-
+    /**
+     * Retrieves the top-right corner of the card.
+     *
+     * @return The top-right corner of the card.
+     */
     public String getTRCorner() {
         return this.corners[1];
     }
@@ -151,7 +167,11 @@ public class GameCard extends Card {
     public void setTRCorner(String cardId) {
         this.corners[1] = cardId;
     }
-
+    /**
+     * Retrieves the seed of the card.
+     *
+     * @return The seed of the card.
+     */
     public char getSeed() {
         return this.id.charAt(1);
     }
@@ -175,7 +195,11 @@ public class GameCard extends Card {
         String[] parts = this.position.split("\\|");
         return Integer.parseInt(parts[1]);
     }
-
+    /**
+     * Sets the flip status of the card.
+     *
+     * @param flip True if the card is flipped, false otherwise.
+     */
     public void setFlip(boolean flip) {
         this.isFlipped = flip;
     }

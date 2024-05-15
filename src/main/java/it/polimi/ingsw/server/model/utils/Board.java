@@ -219,7 +219,11 @@ public class Board implements Serializable {
     public ArrayList<GameCard> getGoldDeck() {
         return this.goldDeck;
     }
-
+    /**
+     * Sets the gold deck for the game.
+     *
+     * @param goldDeck An ArrayList containing game cards to be set as the gold deck.
+     */
     public void setGoldDeck(ArrayList<GameCard> goldDeck) {
         this.goldDeck = goldDeck;
     }
@@ -241,7 +245,11 @@ public class Board implements Serializable {
     public ArrayList<ObjectiveCard> getObjectiveDeck() {
         return this.objectiveDeck;
     }
-
+    /**
+     * Sets the objective deck for the game.
+     *
+     * @param objectiveDeck An ArrayList containing objective cards to be set as the objective deck.
+     */
     public void setObjectiveDeck(ArrayList<ObjectiveCard> objectiveDeck) {
         this.objectiveDeck = objectiveDeck;
     }
@@ -263,7 +271,11 @@ public class Board implements Serializable {
     public ArrayList<GameCard> getResourceDeck() {
         return this.resourceDeck;
     }
-
+    /**
+     * Sets the resource deck for the game.
+     *
+     * @param resourceDeck An ArrayList containing game cards to be set as the resource deck.
+     */
     public void setResourceDeck(ArrayList<GameCard> resourceDeck) {
         this.resourceDeck = resourceDeck;
     }
@@ -276,11 +288,19 @@ public class Board implements Serializable {
     public ArrayList<TerrainCard> getTerrainDeck() {
         return this.terrainDeck;
     }
-
+    /**
+     * Sets the objectives array for the player.
+     *
+     * @param objectives An array representing the objectives to be set.
+     */
     public void setObjectives(ObjectiveCard[] objectives) {
         this.objectives = objectives;
     }
-
+    /**
+     * Sets the terrain deck for the game.
+     *
+     * @param terrainDeck An ArrayList containing terrain cards to be set as the terrain deck.
+     */
     public void setTerrainDeck(ArrayList<TerrainCard> terrainDeck) {
         this.terrainDeck = terrainDeck;
 

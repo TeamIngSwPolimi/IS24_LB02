@@ -27,7 +27,11 @@ public class ObjectMission extends Mission {
         this.requirements = requirements;
         this.seed = seed;
     }
-
+    /**
+     * Retrieves a string representation of the requirements associated with the mission.
+     *
+     * @return A string representing the requirements of the mission.
+     */
     public String getRequirementsToString() {
         int[] seed = this.seed;
         StringBuilder result = new StringBuilder();
@@ -151,7 +155,11 @@ public class ObjectMission extends Mission {
     public int[] getSeed() {
         return this.seed;
     }
-
+    /**
+     * Retrieves the simple seed of the mission.
+     *
+     * @return The simple seed of the mission.
+     */
     public String getSimpleSeed() {
         int simpleSeed = 0;
         for (int seedIndex = 4; seedIndex < 7; seedIndex++)

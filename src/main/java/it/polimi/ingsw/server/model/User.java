@@ -21,7 +21,10 @@ public class User implements Serializable {
     private int score;
     private Game game;
     private boolean turnToken, turnStartToken, isInGame, isMaster;
-
+    /**
+     * Constructs a User object with default settings.
+     * Initializes the user's score to 0, isInGame status to false, an empty hand, and a CodexNaturalis.
+     */
     public User() {
         this.score = 0;
         this.isInGame = false;
@@ -188,7 +191,11 @@ public class User implements Serializable {
     public CodexNaturalis getCodex() {
         return this.codex;
     }
-
+    /**
+     * Sets the CodexNaturalis for the user.
+     *
+     * @param codex The CodexNaturalis to be set.
+     */
     public void setCodex(CodexNaturalis codex) {
         this.codex = codex;
     }
@@ -220,7 +227,11 @@ public class User implements Serializable {
     public ArrayList<GameCard> getHand() {
         return this.hand;
     }
-
+    /**
+     * Sets the hand of game cards for the user.
+     *
+     * @param hand An ArrayList containing game cards to be set as the user's hand.
+     */
     public void setHand(ArrayList<GameCard> hand) {
         this.hand = hand;
     }
@@ -242,11 +253,19 @@ public class User implements Serializable {
     public void setInGame(boolean state) {
         this.isInGame = state;
     }
-
+    /**
+     * Retrieves the master status of the user.
+     *
+     * @return True if the user is the master, false otherwise.
+     */
     public Boolean getMaster() {
         return this.isMaster;
     }
-
+    /**
+     * Sets the master status of the user.
+     *
+     * @param master True if the user is the master, false otherwise.
+     */
     public void setMaster(Boolean master) {
         this.isMaster = master;
     }

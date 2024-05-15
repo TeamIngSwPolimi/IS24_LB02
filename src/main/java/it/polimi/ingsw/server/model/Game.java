@@ -75,9 +75,19 @@ public class Game implements Serializable {
     public void setBoard(Board board) {
         this.board = board;
     }
+    /**
+     * Returns the Lobby object associated with this object.
+     *
+     * @return The associated Lobby object.
+     */
     public Lobby getLobby() {
         return this.lobby;
     }
+    /**
+     * Sets the Lobby object associated with this object.
+     *
+     * @param lobby The new Lobby object to associate.
+     */
     public void setLobby(Lobby lobby) {
         this.lobby = lobby;
     }
