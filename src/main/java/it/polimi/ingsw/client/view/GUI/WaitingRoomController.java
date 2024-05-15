@@ -192,7 +192,6 @@ public class WaitingRoomController extends GUIController {
                 newStage.show();
 
             } catch (IOException e) {
-                System.out.println(e);
                 throw new RuntimeException();
             }
         });

@@ -213,7 +213,7 @@
                 </AnchorPane>
                 <AnchorPane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #BDB76B;" GridPane.columnIndex="1">
                     <children>
-                        <GridPane layoutY="246.0" prefHeight="625.0" prefWidth="200.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                        <GridPane fx:id="drawDecksPane" layoutY="246.0" prefHeight="625.0" prefWidth="200.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                             <columnConstraints>
                                 <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
                             </columnConstraints>
@@ -843,19 +843,19 @@
                      </children></VBox>
                     </children>
                 </AnchorPane>
-                <VBox fx:id="secretObjectivesVBox" alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="10.0" style="-fx-background-color: #BDB76B;" visible="false" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="10.0" style="-fx-background-color: #BDB76B;" GridPane.columnIndex="1" GridPane.rowIndex="1">
                     <children>
-                  <Label text="Secret Objectives">
+                  <Label fx:id="labelSecretObjectives" text="Secret Objectives" visible="false">
                      <font>
                         <Font name="Comfortaa SemiBold" size="14.0" />
                      </font>
                   </Label>
-                        <ImageView fx:id="randomSecretObjectiveCard1" fitHeight="70.0" fitWidth="101.0" pickOnBounds="true" preserveRatio="true">
+                        <ImageView fx:id="randomSecretObjectiveCard1" fitHeight="70.0" fitWidth="101.0" pickOnBounds="true" preserveRatio="true" visible="false">
                             <image>
                                 <Image url="@../images/cards/objective/ob14.png" />
                             </image>
                         </ImageView>
-                        <ImageView fx:id="randomSecretObjectiveCard2" fitHeight="70.0" fitWidth="101.0" layoutX="10.0" layoutY="10.0" pickOnBounds="true" preserveRatio="true">
+                        <ImageView fx:id="randomSecretObjectiveCard2" fitHeight="70.0" fitWidth="101.0" layoutX="10.0" layoutY="10.0" pickOnBounds="true" preserveRatio="true" visible="false">
                             <image>
                                 <Image url="@../images/cards/objective/ob2.png" />
                             </image>
