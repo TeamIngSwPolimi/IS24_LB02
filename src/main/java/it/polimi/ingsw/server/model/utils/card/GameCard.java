@@ -8,8 +8,10 @@ import org.jetbrains.annotations.NotNull;
  */
 public class GameCard extends Card {
     protected String[] corners;
+
     public GameCard() {
     }
+
     /**
      * Constructor for the GameCard class.*
      *
@@ -26,6 +28,7 @@ public class GameCard extends Card {
         this.corners = corners;
         this.missionId = missionId;
     }
+
     /**
      * Updates the position of the card.
      *
@@ -37,6 +40,7 @@ public class GameCard extends Card {
     public static @NotNull String updatePosition(String startingPosition, int xDifference, int yDifference) {
         return "#" + (getX(startingPosition) + xDifference) + "|" + (getY(startingPosition) + yDifference);
     }
+
     /**
      * Retrieves the x-coordinate from a given position string.
      *
@@ -47,6 +51,7 @@ public class GameCard extends Card {
         String[] parts = position.split("\\|");
         return Integer.parseInt(parts[0].substring(1));
     }
+
     /**
      * Retrieves the y-coordinate from a given position string.
      *
@@ -57,6 +62,7 @@ public class GameCard extends Card {
         String[] parts = position.split("\\|");
         return Integer.parseInt(parts[1]);
     }
+
     /**
      * Deserializes a JSON string to a GameCard object.
      *
@@ -67,6 +73,7 @@ public class GameCard extends Card {
         Gson gson = new Gson();
         return gson.fromJson(json, GameCard.class);
     }
+
     /**
      * Checks if the card meets the mission requirements.
      *
@@ -79,9 +86,11 @@ public class GameCard extends Card {
         for (int i = 0; i < 4; i++) if (fieldResources[i] < missionRequirements[i]) return false;
         return true;
     }
+
     public String getBLCorner() {
         return this.corners[2];
     }
+
     /**
      * Sets the bottom-left corner of the card.
      *
@@ -90,9 +99,11 @@ public class GameCard extends Card {
     public void setBLCorner(String cardId) {
         this.corners[2] = cardId;
     }
+
     public String getBRCorner() {
         return this.corners[3];
     }
+
     /**
      * Sets the bottom-right corner of the card.
      *
@@ -101,6 +112,7 @@ public class GameCard extends Card {
     public void setBRCorner(String cardId) {
         this.corners[3] = cardId;
     }
+
     /**
      * Retrieves the corners of the card.
      *
@@ -109,9 +121,15 @@ public class GameCard extends Card {
     public String[] getCorners() {
         return this.corners;
     }
+
+    public void setCorners(String[] corners) {
+        this.corners = corners;
+    }
+
     public String getTLCorner() {
         return this.corners[0];
     }
+
     /**
      * Sets the top-left corner of the card.
      *
@@ -120,9 +138,11 @@ public class GameCard extends Card {
     public void setTLCorner(String cardId) {
         this.corners[0] = cardId;
     }
+
     public String getTRCorner() {
         return this.corners[1];
     }
+
     /**
      * Sets the top-right corner of the card.
      *
@@ -135,6 +155,7 @@ public class GameCard extends Card {
     public char getSeed() {
         return this.id.charAt(1);
     }
+
     /**
      * Retrieves the x-coordinate of the card's position.
      *
@@ -144,6 +165,7 @@ public class GameCard extends Card {
         String[] parts = this.position.split("\\|");
         return Integer.parseInt(parts[0].substring(1));
     }
+
     /**
      * Retrieves the y-coordinate of the card's position.
      *
@@ -153,11 +175,9 @@ public class GameCard extends Card {
         String[] parts = this.position.split("\\|");
         return Integer.parseInt(parts[1]);
     }
+
     public void setFlip(boolean flip) {
-        this.flipped = flip;
-    }
-    public void setCorners(String[] corners) {
-        this.corners = corners;
+        this.isFlipped = flip;
     }
 }
 

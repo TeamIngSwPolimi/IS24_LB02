@@ -10,14 +10,13 @@ import java.util.Objects;
 import com.google.gson.Gson;
 import com.google.gson.stream.JsonReader;
 
-import java.io.FileReader;
 import java.io.IOException;
 
 /**
  * Represents a generic Card in the game.
  */
 public class Card implements Serializable {
-    protected boolean flipped = false, canBePlaced = false; // Card.getFlipped() == false means that you see its back
+    protected boolean isFlipped = false, isPlaceable = false; // Card.getFlipped() == false means that you see its back
     protected String id, frontUrl, backUrl, missionId, position;
     protected Mission mission;
 
@@ -42,7 +41,7 @@ public class Card implements Serializable {
      * Flips the card.
      */
     public void flip() {
-        this.flipped = !this.flipped;
+        this.isFlipped = !this.isFlipped;
     }
 
     /**
@@ -92,7 +91,7 @@ public class Card implements Serializable {
      * @return True if the card is flipped, false otherwise.
      */
     public boolean isFlipped() {
-        return this.flipped;
+        return this.isFlipped;
     }
 
     /**
@@ -212,16 +211,16 @@ public class Card implements Serializable {
     }
 
     public boolean isPlaceable() {
-        return this.canBePlaced;
+        return this.isPlaceable;
     }
 
     /**
      * Sets whether the card can be placed or not.
      *
-     * @param canBe The flag indicating if the card can be placed.
+     * @param isPlaceable The flag indicating if the card can be placed.
      */
-    public void setCanBePlaced(boolean canBe) {
-        this.canBePlaced = canBe;
+    public void setPlaceable(boolean isPlaceable) {
+        this.isPlaceable = isPlaceable;
     }
 }
 

@@ -7,12 +7,14 @@ import com.google.gson.Gson;
 
 import java.util.Arrays;
 import java.util.Map;
+
 /**
  * Represents a Terrain Card in the game.
  */
 public class TerrainCard extends GameCard {
     protected int[] terrain;
     protected String[] back;
+
     /**
      * Constructor for the TerrainCard class.
      *
@@ -32,8 +34,9 @@ public class TerrainCard extends GameCard {
         this.terrain = terrain;
         this.missionId = "sm0";
         this.mission = new StaticMission(this.missionId, 0, null);
-        this.canBePlaced = true;
+        this.isPlaceable = true;
     }
+
     /**
      * Deserializes a JSON string to a TerrainCard object.
      *
@@ -44,6 +47,7 @@ public class TerrainCard extends GameCard {
         Gson gson = new Gson();
         return gson.fromJson(json, TerrainCard.class);
     }
+
     /**
      * Retrieves the back data associated with the card.
      *
@@ -52,6 +56,7 @@ public class TerrainCard extends GameCard {
     public String[] getBack() {
         return this.back;
     }
+
     /**
      * Retrieves the terrain data associated with the card.
      *
@@ -60,10 +65,11 @@ public class TerrainCard extends GameCard {
     public int[] getTerrain() {
         return this.terrain;
     }
+
     public String getTerrainToString() {
         StringBuilder result = new StringBuilder();
         Map<Integer, Character> indexToChar = CodexNaturalis.generateIndexToCharMap();
-        if (!this.flipped)
+        if (!this.isFlipped)
             if (getTerrainSum() == 2)
                 appendNonZeroTerrainCharsWithSpace(result, indexToChar);
             else
@@ -72,11 +78,13 @@ public class TerrainCard extends GameCard {
             result.append(" ");
         return result.toString();
     }
+
     private void appendNonZeroTerrainChars(StringBuilder result, Map<Integer, Character> indexToChar) {
         for (int i = 0; i < this.terrain.length; i++)
             if (this.terrain[i] > 0)
                 result.append(indexToChar.get(i));
     }
+
     private void appendNonZeroTerrainCharsWithSpace(StringBuilder result, Map<Integer, Character> indexToChar) {
         int count = 0;
         for (int i = 0; i < this.terrain.length; i++)
@@ -87,9 +95,11 @@ public class TerrainCard extends GameCard {
                     result.append(" ");
             }
     }
+
     private int getTerrainSum() {
         return Arrays.stream(terrain).sum();
     }
+
     @Override
     public void flip() {
         for (int i = 0; i < 4; i++) {
@@ -97,6 +107,6 @@ public class TerrainCard extends GameCard {
             corners[i] = back[i];
             back[i] = temp;
         }
-        this.flipped=true;
+        this.isFlipped = true;
     }
 }

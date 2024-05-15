@@ -180,7 +180,7 @@ public class GameController {
     public void flipTerrain(boolean isFlipped, @NotNull User player) {
         CodexNaturalis codex = player.getCodex();
         if (codex.getField().size() > 1) return;
-        if(!isFlipped) {
+        if (!isFlipped) {
             codex.resourcesUpdater();
             return;
         }
@@ -200,7 +200,7 @@ public class GameController {
     public void flipCard(@NotNull GameCard card) {
         card.flip();
         if (card.getType() != 't') { // remove ?
-            if (card.isFlipped()) card.setCanBePlaced(true);
+            if (card.isFlipped()) card.setPlaceable(true);
             else this.game.getLobby().getPlayers().get(currentPlayer).checkCardRequirements(card);
         }
     }

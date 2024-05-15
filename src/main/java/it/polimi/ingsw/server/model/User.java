@@ -76,7 +76,7 @@ public class User implements Serializable {
      * @param card The card to check.
      */
     public void checkCardRequirements(@NotNull GameCard card) {
-        card.setCanBePlaced(card.checkRequirements(this.codex.getRequirementResources()));
+        card.setPlaceable(card.checkRequirements(this.codex.getRequirementResources()));
     }
 
     /**
