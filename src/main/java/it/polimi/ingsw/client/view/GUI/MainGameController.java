@@ -2,14 +2,12 @@ package it.polimi.ingsw.client.view.GUI;
 
 import it.polimi.ingsw.client.view.View;
 import it.polimi.ingsw.server.model.CodexNaturalis;
-import it.polimi.ingsw.server.model.Lobby;
 import it.polimi.ingsw.server.model.User;
 import it.polimi.ingsw.server.model.utils.card.GameCard;
 import it.polimi.ingsw.server.model.utils.card.ObjectiveCard;
 import it.polimi.ingsw.server.model.utils.card.TerrainCard;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
-import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
@@ -20,16 +18,13 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
-import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.shape.StrokeType;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 
-import java.sql.SQLOutput;
 import java.util.ArrayList;
-import java.util.List;
 import java.util.Set;
 
 public class MainGameController extends GUIController implements View {
@@ -224,7 +219,7 @@ public class MainGameController extends GUIController implements View {
         secretObjectiveCards = new ArrayList<>();
         secretObjectiveCards.add(randomSecretObjectiveCard1);
         secretObjectiveCards.add(randomSecretObjectiveCard2);
-        for(int i=0; i<2; i++) {
+        for (int i = 0; i < 2; i++) {
             int finalI = i;
             secretObjectiveCards.get(i).setOnMouseClicked(event -> secretObjectiveCardSelected(secretObjectiveCards.get(finalI), finalI));
         }
@@ -233,8 +228,13 @@ public class MainGameController extends GUIController implements View {
         hand.add(handCard0);
         hand.add(handCard1);
         hand.add(handCard2);
-        for(ImageView handCard: hand)
-            handCard.setOnMouseClicked(mouseEvent -> handCardSelected(handCard));
+        for (ImageView handCard : hand)
+            handCard.setOnMouseClicked(mouseEvent -> {
+                String id = handCard.getId();
+                cardHandSelected = client.getPlayer().getHand().get(Character.getNumericValue(id.charAt(id.length() - 1)));
+                drawAvailablePositions(client.getPlayer().getCodex().getAvailablePositions());
+            });
+
 
         this.playerMasterGrid = new PlayerGrid(namePlayerMaster, playerMasterGameScore, playerMasterLeafPoints, playerMasterMushroomPoints, playerMasterWolfPoints, playerMasterButterflyPoints, playerMasterGoldenJarPoints, playerMasterGoldenPaperPoints, playerMasterGoldenFeatherPoints, handCard0BackPlayerMaster, handCard1BackPlayerMaster, handCard2BackPlayerMaster);
         this.playerTwoGrid = new PlayerGrid(namePlayerTwo, playerTwoGameScore, playerTwoLeafPoints, playerTwoMushroomPoints, playerTwoWolfPoints, playerTwoButterflyPoints, playerTwoGoldenJarPoints, playerTwoGoldenPaperPoints, playerTwoGoldenFeatherPoints, handCard0BackPlayerTwo, handCard1BackPlayerTwo, handCard2BackPlayerTwo);
@@ -290,12 +290,7 @@ public class MainGameController extends GUIController implements View {
 
     }
 
-    private void handCardSelected(ImageView card) {
-        System.out.println(card.getId().charAt(card.getId().length() - 1));
-        cardHandSelected = client.getPlayer().getHand().get(card.getId().charAt(card.getId().length() - 1));
-    }
-
-    private void secretObjectiveCardSelected(ImageView secretObjective, int index) {
+    private void secretObjectiveCardSelected(@NotNull ImageView secretObjective, int index) {
         secretObjectiveCard.setImage(secretObjective.getImage());
         objectiveCardSelectedGraphicManagement();
         client.sendMessage("SECRETOBJECTIVESELECTED");
@@ -485,8 +480,8 @@ public class MainGameController extends GUIController implements View {
     public void drawCodexNaturalis(@NotNull CodexNaturalis codex) {
         double fitWidth = 150; // 993 px
         double fitHeight = 100; // 662 px
-        for (GameCard gameCard : codex.getField())
-            cardDrawHelper(fitWidth, fitHeight, gameCard);
+        for (GameCard ignored : codex.getField())
+            cardDrawHelper(fitWidth, fitHeight);
     }
 
     private @NotNull Rectangle createRectangle(double @NotNull [] layout, double fitWidth, double fitHeight, String position) {
@@ -517,21 +512,21 @@ public class MainGameController extends GUIController implements View {
             int y = Integer.parseInt(parts[1]);
             double[] layout = calculateLayout(x, y, fitWidth, fitHeight);
             Rectangle rectangle = createRectangle(layout, fitWidth, fitHeight, position);
-            ((AnchorPane) gameScreenPane.getContent()).getChildren().add(rectangle);
+            ((StackPane) gameScreenPane.getContent()).getChildren().add(rectangle);
         }
     }
 
     public void drawPlaceCard(String position) {
         double fitWidth = 150; // 993 px
         double fitHeight = 100; // 662 px
-        ((AnchorPane) gameScreenPane.getContent()).getChildren().removeIf(node -> node instanceof Rectangle);
-        cardDrawHelper(fitWidth, fitHeight, cardHandSelected);
+        ((StackPane) gameScreenPane.getContent()).getChildren().removeIf(node -> node instanceof Rectangle);
+        cardDrawHelper(fitWidth, fitHeight);
         client.getPlayer().placeCard(cardHandSelected, position);
 
         // Call to server to add card on codex
     }
 
-    private void cardDrawHelper(double fitWidth, double fitHeight, GameCard gameCard) {
+    private void cardDrawHelper(double fitWidth, double fitHeight) {
         imageView = new ImageView(new Image(cardHandSelected.isFlipped() ? cardHandSelected.getBackUrl() : cardHandSelected.getFrontUrl()));
         double[] layout = calculateLayout(cardHandSelected.getX(), cardHandSelected.getY(), fitWidth, fitHeight);
         imageView.setLayoutX(layout[0]);
@@ -540,6 +535,6 @@ public class MainGameController extends GUIController implements View {
         imageView.setFitHeight(fitHeight);
         imageView.setPreserveRatio(true);
         imageView.setPickOnBounds(true);
-        ((AnchorPane) gameScreenPane.getContent()).getChildren().add(imageView);
+        ((StackPane) gameScreenPane.getContent()).getChildren().add(imageView);
     }
 }
