@@ -8,7 +8,9 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
@@ -17,6 +19,7 @@ import javafx.stage.Stage;
 import it.polimi.ingsw.server.exceptions.EmptyLobbyException;
 import org.jetbrains.annotations.NotNull;
 import java.io.IOException;
+import java.util.Optional;
 
 
 /**
@@ -123,15 +126,27 @@ public class GUIController extends GUIApplication {
 
     /**
      * Method triggered when "Exit Game" button is clicked.
-     * Closes the current stage, exiting the game.
+     * Closes the current stage, exiting the game after confirmation.
      *
      * @param event the event that triggers this method is the "Exit Game" button
      */
     public void exitGame(@NotNull ActionEvent event) {
-        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-        stage.close();
-    }
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setHeaderText("EXIT");
+        alert.setTitle("Exit Game");
+        alert.setContentText("Are you sure you want to exit the game?");
 
+        ButtonType buttonTypeOK = new ButtonType("OK");
+        ButtonType buttonTypeCancel = new ButtonType("Cancel");
+
+        alert.getButtonTypes().setAll(buttonTypeOK, buttonTypeCancel);
+
+        Optional<ButtonType> result = alert.showAndWait();
+        if (result.isPresent() && result.get() == buttonTypeOK) {
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            stage.close();
+        }
+    }
 
 
     @FXML

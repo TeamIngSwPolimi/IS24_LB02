@@ -7,10 +7,13 @@ import it.polimi.ingsw.server.model.utils.card.GameCard;
 import it.polimi.ingsw.server.model.utils.card.ObjectiveCard;
 import it.polimi.ingsw.server.model.utils.card.TerrainCard;
 import javafx.application.Platform;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.ScrollPane;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseButton;
@@ -21,10 +24,13 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.shape.StrokeType;
+import javafx.stage.Stage;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 
+import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Optional;
 import java.util.Set;
 
 public class MainGameController extends GUIController implements View {
@@ -538,4 +544,52 @@ public class MainGameController extends GUIController implements View {
         imageView.setPickOnBounds(true);
         ((StackPane) gameScreenPane.getContent()).getChildren().add(imageView); // stackpane ? anchorpane gave errors
     }
+
+    public void quitGame(ActionEvent event) {
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setHeaderText("QUIT");
+        alert.setTitle("Quit Game");
+        alert.setContentText("Do you want to quit the game?");
+
+        ButtonType buttonTypeQuit = new ButtonType("Quit");
+        ButtonType buttonTypeStartScreen = new ButtonType("Return to Start Screen");
+        ButtonType buttonTypeCancel = new ButtonType("Cancel");
+
+        alert.getButtonTypes().setAll(buttonTypeQuit, buttonTypeStartScreen, buttonTypeCancel);
+
+        Optional<ButtonType> result = alert.showAndWait();
+        if (result.isPresent()) {
+            if (result.get() == buttonTypeQuit) {
+                closeGame(event);
+            } else if (result.get() == buttonTypeStartScreen) {
+                returnToStartScreen(event);
+            }
+        }
+    }
+
+    private void closeGame(@NotNull ActionEvent event) {
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        stage.close();
+    }
+
+    private void returnToStartScreen(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/StartScreen.fxml"));
+            Parent root = loader.load();
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+
+            boolean isFullScreenBefore = stage.isFullScreen();
+            Scene newScene = new Scene(root);
+
+            stage.setScene(newScene);
+            stage.setMinHeight(710);
+            stage.setMinWidth(1100);
+            stage.setFullScreen(isFullScreenBefore);
+            stage.show();
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
 }

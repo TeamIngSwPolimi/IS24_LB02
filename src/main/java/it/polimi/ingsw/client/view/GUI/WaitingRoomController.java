@@ -187,8 +187,8 @@ public class WaitingRoomController extends GUIController {
 
                 newStage.setScene(scene);
                 newStage.setFullScreen(isFullScreenBefore);
-                newStage.setMinWidth(1270);
-                newStage.setMinHeight(840);
+                newStage.setMinWidth(1300);
+                newStage.setMinHeight(850);
                 newStage.show();
 
             } catch (IOException e) {
