@@ -69,6 +69,8 @@ Game Elements:
 - 40 Gold cards
 - 6 Initial (Terrain) cards
 - 16 Objective cards
+- 9 Markers (Pions)
+- 1 Score Track (Plateau Score)
 
 Published by Cranio Creations.
 
