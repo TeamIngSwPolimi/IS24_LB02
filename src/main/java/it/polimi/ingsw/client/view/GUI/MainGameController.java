@@ -9,6 +9,7 @@ import it.polimi.ingsw.server.model.utils.card.ObjectiveCard;
 import it.polimi.ingsw.server.model.utils.card.TerrainCard;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
+import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
@@ -26,6 +27,7 @@ import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Set;
 
 public class MainGameController extends GUIController implements View {
@@ -201,20 +203,8 @@ public class MainGameController extends GUIController implements View {
     private ArrayList<ImageView> commonObjectives;
     private ArrayList<ImageView> secretObjectiveCards;
 
+    private GameCard cardHandSelected;
 
-
-    private static @NotNull Rectangle createRectangle(double @NotNull [] layout, double fitWidth, double fitHeight) {
-        Rectangle rectangle = new Rectangle();
-        rectangle.setLayoutX(layout[0]);
-        rectangle.setLayoutY(layout[1]);
-        rectangle.setWidth(fitWidth); // corner is 237 px
-        rectangle.setHeight(fitHeight); // corner is 284 px
-        rectangle.setFill(new Color(1, 1, 1, 0.5)); // RGBA: (1, 1, 1, 0.5) -> White with 50% opacity
-        rectangle.setStroke(Color.rgb(255, 215, 0, 0.5)); // Setting golden border -> White with 50% opacity
-        rectangle.setStrokeWidth(2); // Border thickness
-        rectangle.setStrokeType(StrokeType.OUTSIDE); // Border type
-        return rectangle;
-    }
 
     @FXML
     public void initialize() {
@@ -292,7 +282,7 @@ public class MainGameController extends GUIController implements View {
     }
 
     private void objectiveCardSelectedGraphicManagement() {
-        for(ImageView card: secretObjectiveCards)
+        for (ImageView card : secretObjectiveCards)
             card.setVisible(false);
         handPane.setVisible(true);
         secretObjectiveCard.setVisible(true);
@@ -333,7 +323,7 @@ public class MainGameController extends GUIController implements View {
     public void addPointsToPlayer() {
         Platform.runLater(() -> {
             ArrayList<User> players = client.getLobby().getPlayers();
-            for(int i=0; i<players.size(); i++) {
+            for (int i = 0; i < players.size(); i++) {
                 playersGrid.get(i).gameScore.setText("score: " + players.get(i).getScore());
                 playersGrid.get(i).mushroomPoints.setText(Integer.toString(players.get(i).getCodex().getMushrooms()));
                 playersGrid.get(i).leafPoints.setText(Integer.toString(players.get(i).getCodex().getLeaves()));
@@ -459,17 +449,27 @@ public class MainGameController extends GUIController implements View {
     public void drawCodexNaturalis(@NotNull CodexNaturalis codex) {
         double fitWidth = 150; // 993 px
         double fitHeight = 100; // 662 px
-        for (GameCard gameCard : codex.getField()) {
-            imageView = new ImageView(new Image(gameCard.isFlipped() ? gameCard.getBackUrl() : gameCard.getFrontUrl()));
-            double[] layout = calculateLayout(gameCard.getX(), gameCard.getY(), fitWidth, fitHeight);
-            imageView.setLayoutX(layout[0]);
-            imageView.setLayoutY(layout[1]);
-            imageView.setFitWidth(fitWidth);
-            imageView.setFitHeight(fitHeight);
-            imageView.setPreserveRatio(true);
-            imageView.setPickOnBounds(true);
-            ((AnchorPane) gameScreenPane.getContent()).getChildren().add(imageView);
-        }
+        for (GameCard gameCard : codex.getField())
+            cardDrawHelper(fitWidth, fitHeight, gameCard);
+    }
+
+    private @NotNull Rectangle createRectangle(double @NotNull [] layout, double fitWidth, double fitHeight, String position) {
+        Rectangle rectangle = new Rectangle();
+        rectangle.setLayoutX(layout[0]);
+        rectangle.setLayoutY(layout[1]);
+        rectangle.setWidth(fitWidth); // corner is 237 px
+        rectangle.setHeight(fitHeight); // corner is 284 px
+        rectangle.setFill(new Color(1, 1, 1, 0.5)); // RGBA: (1, 1, 1, 0.5) -> White with 50% opacity
+        rectangle.setStroke(Color.rgb(255, 215, 0, 0.5)); // Setting golden border -> White with 50% opacity
+        rectangle.setStrokeWidth(2); // Border thickness
+        rectangle.setStrokeType(StrokeType.OUTSIDE); // Border type
+
+        // WIP
+        rectangle.setId(position); // Set ID based on position
+        rectangle.setOnMouseClicked(event -> drawPlaceCard(rectangle.getId()));    // Add a click event
+        // CHECK IF NEEDED SETID
+
+        return rectangle;
     }
 
     public void drawAvailablePositions(@NotNull Set<String> availablePositions) {
@@ -480,8 +480,30 @@ public class MainGameController extends GUIController implements View {
             int x = Integer.parseInt(parts[0].substring(1));
             int y = Integer.parseInt(parts[1]);
             double[] layout = calculateLayout(x, y, fitWidth, fitHeight);
-            Rectangle rectangle = createRectangle(layout, fitWidth, fitHeight);
+            Rectangle rectangle = createRectangle(layout, fitWidth, fitHeight, position);
             ((AnchorPane) gameScreenPane.getContent()).getChildren().add(rectangle);
         }
+    }
+
+    public void drawPlaceCard(String position) {
+        double fitWidth = 150; // 993 px
+        double fitHeight = 100; // 662 px
+        ((AnchorPane) gameScreenPane.getContent()).getChildren().removeIf(node -> node instanceof Rectangle);
+        cardDrawHelper(fitWidth, fitHeight, cardHandSelected);
+        client.getPlayer().placeCard(cardHandSelected, position);
+
+        // Call to server to add card on codex
+    }
+
+    private void cardDrawHelper(double fitWidth, double fitHeight, GameCard gameCard) {
+        imageView = new ImageView(new Image(cardHandSelected.isFlipped() ? cardHandSelected.getBackUrl() : cardHandSelected.getFrontUrl()));
+        double[] layout = calculateLayout(cardHandSelected.getX(), cardHandSelected.getY(), fitWidth, fitHeight);
+        imageView.setLayoutX(layout[0]);
+        imageView.setLayoutY(layout[1]);
+        imageView.setFitWidth(fitWidth);
+        imageView.setFitHeight(fitHeight);
+        imageView.setPreserveRatio(true);
+        imageView.setPickOnBounds(true);
+        ((AnchorPane) gameScreenPane.getContent()).getChildren().add(imageView);
     }
 }
