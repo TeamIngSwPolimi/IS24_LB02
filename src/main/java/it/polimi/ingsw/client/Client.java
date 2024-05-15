@@ -129,6 +129,9 @@ public class Client implements Runnable {
                 case "STARTGAME":
                     startGame();
                     break;
+                case "STARTTURN":
+                    startTurn();
+                    break;
                 case "CLOSE":
                     close();
                     break;
@@ -149,6 +152,18 @@ public class Client implements Runnable {
         }
         ping = true;
         sendMessage("PONG");
+    }
+
+    public void startTurn() {
+        try {
+            String currentPlayerUsername = (String) in.readObject();
+            if(Objects.equals(player.getUsername(), currentPlayerUsername))
+                mainGameController.myTurn();
+            else
+                mainGameController.waitYourTurn(currentPlayerUsername);
+        } catch (IOException | ClassNotFoundException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     /**

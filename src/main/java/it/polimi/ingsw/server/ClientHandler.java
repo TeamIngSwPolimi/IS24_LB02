@@ -8,6 +8,7 @@ import it.polimi.ingsw.server.model.User;
 import it.polimi.ingsw.server.exceptions.EmptyLobbyException;
 import it.polimi.ingsw.server.model.utils.Board;
 import it.polimi.ingsw.server.model.utils.card.GameCard;
+import it.polimi.ingsw.server.model.utils.card.ObjectiveCard;
 import javafx.stage.Stage;
 import org.jetbrains.annotations.NotNull;
 
@@ -99,6 +100,9 @@ public class ClientHandler implements Runnable {
                 case "TERRAINCARDPLACED":
                     terrainCardPlaced();
                     break;
+                case "SECRETOBJECTIVESELECTED":
+                    secretObjectiveCardSelected();
+                    break;
                 case "CLOSE":
                     close();
                     break;
@@ -139,6 +143,22 @@ public class ClientHandler implements Runnable {
                 }
             }
         }, 10000);
+    }
+
+    public void secretObjectiveCardSelected() {
+        try {
+            int secretObjectiveCardIndex = (int) in.readObject();
+            server.getGameController().secretObjectiveSelection(player, secretObjectiveCardIndex);
+            sendObject("UPDATEPLAYER");
+            sendObject(player);
+            server.incrementPlayersReadyToStartTurn();
+            if(server.getPlayersReadyToStartTurn() == server.getLobby().getNumOfPlayers()) {
+                User currentPlayer = server.getGameController().getCurrentPlayer();
+                server.broadcast("STARTTURN", currentPlayer.getUsername());
+            }
+        } catch (IOException | ClassNotFoundException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     /**
