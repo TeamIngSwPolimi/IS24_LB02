@@ -14,11 +14,12 @@
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="800.0" minWidth="1000.0" prefHeight="841.0" prefWidth="1275.0" style="-fx-background-color: #F5F5DC;" xmlns="http://javafx.com/javafx/21.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.polimi.ingsw.client.view.GUI.MainGameController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="800.0" minWidth="1000.0" prefHeight="950.0" prefWidth="1500.0" style="-fx-background-color: #F5F5DC;" xmlns="http://javafx.com/javafx/21.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.polimi.ingsw.client.view.GUI.MainGameController">
     <effect>
         <ColorAdjust />
     </effect>
@@ -26,12 +27,12 @@
         <GridPane layoutX="447.0" layoutY="255.0" prefHeight="2000.0" prefWidth="1500.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
             <columnConstraints>
                 <ColumnConstraints hgrow="ALWAYS" maxWidth="1500.0" minWidth="10.0" prefWidth="850.0" />
-                <ColumnConstraints halignment="CENTER" hgrow="ALWAYS" maxWidth="250.0" minWidth="0.0" prefWidth="160.0" />
+                <ColumnConstraints halignment="CENTER" hgrow="ALWAYS" maxWidth="210.0" minWidth="0.0" prefWidth="160.0" />
                 <ColumnConstraints halignment="CENTER" hgrow="ALWAYS" maxWidth="300.0" minWidth="10.0" prefWidth="246.0" />
             </columnConstraints>
             <rowConstraints>
-                <RowConstraints maxHeight="850.0" minHeight="10.0" prefHeight="658.0" vgrow="ALWAYS" />
-                <RowConstraints maxHeight="250.0" minHeight="183.0" prefHeight="183.0" valignment="CENTER" vgrow="ALWAYS" />
+                <RowConstraints maxHeight="850.0" minHeight="10.0" prefHeight="735.6666870117188" vgrow="ALWAYS" />
+                <RowConstraints maxHeight="250.0" minHeight="183.0" prefHeight="214.33331298828125" valignment="CENTER" vgrow="ALWAYS" />
             </rowConstraints>
             <children>
                 <AnchorPane prefHeight="680.0" prefWidth="842.0">
@@ -97,12 +98,16 @@
                         </AnchorPane>
                         <ScrollPane fx:id="gameScreenPane" pannable="true" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="35.0">
                             <content>
-                                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="2000.0" prefWidth="2000.0" style="-fx-background-color: #FDF5E6;">
+                                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="3000.0" prefWidth="5000.0" style="-fx-background-color: #FDF5E6;">
                                     <children>
+                              <StackPane fx:id="stackPane" prefHeight="3000.0" prefWidth="5000.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
                                         <ImageView fx:id="terrainCard" fitHeight="104.54545454545454545454545454545" fitWidth="150.0" layoutX="1000.0" layoutY="1000.0" pickOnBounds="true" preserveRatio="true">
                                             <image>
                                                 <Image url="@../images/cards/terrain/t4.png" />
                                             </image>
+                                 <cursor>
+                                    <Cursor fx:constant="CLOSED_HAND" />
+                                 </cursor>
                                         </ImageView>
                                     </children>
                                 </AnchorPane>
@@ -112,7 +117,7 @@
                 </AnchorPane>
                 <AnchorPane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #F5F5DC;" GridPane.rowIndex="1">
                     <children>
-                        <GridPane fx:id="handPane" visible="false" prefHeight="175.0" prefWidth="842.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                        <GridPane fx:id="handPane" prefHeight="175.0" prefWidth="842.0" visible="false" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                             <columnConstraints>
                                 <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
                                 <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
@@ -131,31 +136,49 @@
                                     <image>
                                         <Image url="@../images/cards/objective/ob5.png" />
                                     </image>
+                           <cursor>
+                              <Cursor fx:constant="CLOSED_HAND" />
+                           </cursor>
                                 </ImageView>
                                 <ImageView fx:id="commonObjectiveTwo" fitHeight="115.0" fitWidth="135.0" layoutX="16.0" layoutY="54.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
                                     <image>
                                         <Image url="@../images/cards/objective/ob11.png" />
                                     </image>
+                           <cursor>
+                              <Cursor fx:constant="CLOSED_HAND" />
+                           </cursor>
                                 </ImageView>
                                 <ImageView fx:id="handCard0" fitHeight="115.0" fitWidth="135.0" layoutX="162.0" layoutY="55.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
                                     <image>
                                         <Image url="@../images/cards/resource/rl3.png" />
                                     </image>
+                           <cursor>
+                              <Cursor fx:constant="CLOSED_HAND" />
+                           </cursor>
                                 </ImageView>
                                 <ImageView fx:id="handCard1" fitHeight="115.0" fitWidth="135.0" layoutX="307.0" layoutY="55.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="4" GridPane.halignment="CENTER">
                                     <image>
                                         <Image url="@../images/cards/gold/gm0.png" />
                                     </image>
+                           <cursor>
+                              <Cursor fx:constant="CLOSED_HAND" />
+                           </cursor>
                                 </ImageView>
                                 <ImageView fx:id="handCard2" fitHeight="115.0" fitWidth="135.0" layoutX="452.0" layoutY="55.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="5" GridPane.halignment="CENTER">
                                     <image>
                                         <Image url="@../images/cards/resource/rw5.png" />
                                     </image>
+                           <cursor>
+                              <Cursor fx:constant="CLOSED_HAND" />
+                           </cursor>
                                 </ImageView>
                                 <ImageView fx:id="secretObjectiveCard" fitHeight="115.0" fitWidth="135.0" layoutX="597.0" layoutY="55.0" pickOnBounds="true" preserveRatio="true" visible="false" GridPane.columnIndex="7" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
                                     <image>
                                         <Image url="@../images/cards/objective/ob15.png" />
                                     </image>
+                           <cursor>
+                              <Cursor fx:constant="CLOSED_HAND" />
+                           </cursor>
                                 </ImageView>
                                 <Label text="OBJECTIVE 1" GridPane.halignment="CENTER" GridPane.valignment="TOP">
                                     <font>
@@ -242,16 +265,25 @@
                                             <image>
                                                 <Image url="@../images/cards/resource/rb8.png" />
                                             </image>
+                                 <cursor>
+                                    <Cursor fx:constant="CLOSED_HAND" />
+                                 </cursor>
                                         </ImageView>
                                         <ImageView fx:id="randomResourceCard1" fitHeight="121.0" fitWidth="116.0" layoutX="65.0" layoutY="74.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER">
                                             <image>
                                                 <Image url="@../images/cards/resource/rl4.png" />
                                             </image>
+                                 <cursor>
+                                    <Cursor fx:constant="CLOSED_HAND" />
+                                 </cursor>
                                         </ImageView>
                                         <ImageView fx:id="randomResourceCard2" fitHeight="121.0" fitWidth="116.0" layoutX="65.0" layoutY="164.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="CENTER">
                                             <image>
                                                 <Image url="@../images/cards/resource/rm7.png" />
                                             </image>
+                                 <cursor>
+                                    <Cursor fx:constant="CLOSED_HAND" />
+                                 </cursor>
                                         </ImageView>
                                     </children>
                                 </GridPane>
@@ -275,16 +307,25 @@
                                             <image>
                                                 <Image url="@../images/cards/gold/gw5.png" />
                                             </image>
+                                 <cursor>
+                                    <Cursor fx:constant="CLOSED_HAND" />
+                                 </cursor>
                                         </ImageView>
                                         <ImageView fx:id="randomGoldCard1" fitHeight="121.0" fitWidth="116.0" layoutX="65.0" layoutY="74.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER">
                                             <image>
                                                 <Image url="@../images/cards/gold/gbb.png" />
                                             </image>
+                                 <cursor>
+                                    <Cursor fx:constant="CLOSED_HAND" />
+                                 </cursor>
                                         </ImageView>
                                         <ImageView fx:id="randomGoldCard2" fitHeight="121.0" fitWidth="116.0" layoutX="65.0" layoutY="164.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="CENTER">
                                             <image>
                                                 <Image url="@../images/cards/gold/gb7.png" />
                                             </image>
+                                 <cursor>
+                                    <Cursor fx:constant="CLOSED_HAND" />
+                                 </cursor>
                                         </ImageView>
                                     </children>
                                 </GridPane>
@@ -832,9 +873,9 @@
                     <children>
                         <VBox alignment="CENTER" prefHeight="200.0" prefWidth="239.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                      <children>
-                        <Button fx:id="scorePlateauButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" style="-fx-background-color: #808000;" text="Score Plateau" textFill="WHITE">
+                        <Button fx:id="scorePlateauButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" prefHeight="100.0" prefWidth="200.0" style="-fx-background-color: #808000;" text="Score Plateau" textFill="WHITE">
                            <font>
-                              <Font name="Comfortaa SemiBold" size="18.0" />
+                              <Font name="Comfortaa SemiBold" size="22.0" />
                            </font>
                            <cursor>
                               <Cursor fx:constant="CLOSED_HAND" />
@@ -843,22 +884,23 @@
                      </children></VBox>
                     </children>
                 </AnchorPane>
-                <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="10.0" style="-fx-background-color: #BDB76B;" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="10.0" style="-fx-background-color: #FDF5E6;" visible="false" GridPane.columnIndex="1" GridPane.rowIndex="1">
                     <children>
-                  <Label fx:id="labelSecretObjectives" text="Secret Objectives" visible="false">
-                     <font>
-                        <Font name="Comfortaa SemiBold" size="14.0" />
-                     </font>
-                  </Label>
                         <ImageView fx:id="randomSecretObjectiveCard1" fitHeight="70.0" fitWidth="101.0" pickOnBounds="true" preserveRatio="true" visible="false">
                             <image>
                                 <Image url="@../images/cards/objective/ob14.png" />
                             </image>
+                     <cursor>
+                        <Cursor fx:constant="CLOSED_HAND" />
+                     </cursor>
                         </ImageView>
                         <ImageView fx:id="randomSecretObjectiveCard2" fitHeight="70.0" fitWidth="101.0" layoutX="10.0" layoutY="10.0" pickOnBounds="true" preserveRatio="true" visible="false">
                             <image>
                                 <Image url="@../images/cards/objective/ob2.png" />
                             </image>
+                     <cursor>
+                        <Cursor fx:constant="CLOSED_HAND" />
+                     </cursor>
                         </ImageView>
                     </children>
                 </VBox>

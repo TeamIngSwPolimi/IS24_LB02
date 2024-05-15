@@ -19,6 +19,7 @@ import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
@@ -44,7 +45,7 @@ public class MainGameController extends GUIController implements View {
     @FXML
     public Label guideLabel;
     @FXML
-    public Label labelSecretObjectives;
+    public StackPane stackPane;
     @FXML
     public GridPane gridPlayerMaster;
     @FXML
@@ -263,6 +264,13 @@ public class MainGameController extends GUIController implements View {
 
         backCardsPreparation();
 
+        stackPane.getChildren().add(terrainCard);
+
+        gameScreenPane.setContent(stackPane);
+        gameScreenPane.layout();
+        gameScreenPane.setHvalue(0.5);
+        gameScreenPane.setVvalue(0.5);
+
         /*User user1 = client.getPlayer();
         GameCard card1 = client.getBoard().getGoldDeck().get(1);
         card1.flip();
@@ -297,9 +305,8 @@ public class MainGameController extends GUIController implements View {
     private void objectiveCardSelectedGraphicManagement() {
         for (ImageView card : secretObjectiveCards)
             card.setVisible(false);
-        handPane.setVisible(true);
         secretObjectiveCard.setVisible(true);
-        labelSecretObjectives.setVisible(false);
+        terrainCard.setOpacity(1.0);
         randomSecretObjectiveCard1.setVisible(false);
         randomSecretObjectiveCard2.setVisible(false);
         guideLabel.setText("WAITING OTHER PLAYERS...");
@@ -329,7 +336,22 @@ public class MainGameController extends GUIController implements View {
     private void confirmButtonClick(MouseEvent event) {
         confirmButton.setVisible(false);
         confirmButton.setDisable(true);
-        labelSecretObjectives.setVisible(true);
+
+        handPane.setVisible(true);
+
+        terrainCard.setOpacity(0.5);
+        double cardWidth = 300;
+        double cardHeight = 400;
+        randomSecretObjectiveCard1.setFitWidth(cardWidth);
+        randomSecretObjectiveCard1.setFitHeight(cardHeight);
+        randomSecretObjectiveCard1.setTranslateX(-300);
+        randomSecretObjectiveCard1.setTranslateY(0);
+        randomSecretObjectiveCard2.setFitWidth(cardWidth);
+        randomSecretObjectiveCard2.setFitHeight(cardHeight);
+        randomSecretObjectiveCard2.setTranslateX(300);
+        randomSecretObjectiveCard2.setTranslateY(0);
+        stackPane.getChildren().addAll(randomSecretObjectiveCard1, randomSecretObjectiveCard2);
+
         randomSecretObjectiveCard1.setVisible(true);
         randomSecretObjectiveCard2.setVisible(true);
         guideLabel.setText("CHOOSE YOU SECRET OBJECTIVE");
