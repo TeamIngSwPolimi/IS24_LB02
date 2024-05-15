@@ -228,6 +228,7 @@ public class MainGameController extends GUIController implements View {
         hand.add(handCard0);
         hand.add(handCard1);
         hand.add(handCard2);
+        // client.getPlayer().getCodex().updateAvailablePositions(); to be placed somewhere after terrain selection
         for (ImageView handCard : hand)
             handCard.setOnMouseClicked(mouseEvent -> {
                 String id = handCard.getId();
@@ -512,15 +513,15 @@ public class MainGameController extends GUIController implements View {
             int y = Integer.parseInt(parts[1]);
             double[] layout = calculateLayout(x, y, fitWidth, fitHeight);
             Rectangle rectangle = createRectangle(layout, fitWidth, fitHeight, position);
-            ((StackPane) gameScreenPane.getContent()).getChildren().add(rectangle);
+            ((StackPane) gameScreenPane.getContent()).getChildren().add(rectangle); // stackpane ? anchorpane gave errors
         }
     }
 
     public void drawPlaceCard(String position) {
         double fitWidth = 150; // 993 px
         double fitHeight = 100; // 662 px
-        ((StackPane) gameScreenPane.getContent()).getChildren().removeIf(node -> node instanceof Rectangle);
-        cardDrawHelper(fitWidth, fitHeight);
+        cardDrawHelper(fitWidth, fitHeight); // needs to be changed
+        ((StackPane) gameScreenPane.getContent()).getChildren().removeIf(node -> node instanceof Rectangle); // stackpane ? anchorpane gave errors
         client.getPlayer().placeCard(cardHandSelected, position);
 
         // Call to server to add card on codex
@@ -535,6 +536,6 @@ public class MainGameController extends GUIController implements View {
         imageView.setFitHeight(fitHeight);
         imageView.setPreserveRatio(true);
         imageView.setPickOnBounds(true);
-        ((StackPane) gameScreenPane.getContent()).getChildren().add(imageView);
+        ((StackPane) gameScreenPane.getContent()).getChildren().add(imageView); // stackpane ? anchorpane gave errors
     }
 }
