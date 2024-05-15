@@ -37,7 +37,7 @@ public class MainGameController extends GUIController implements View {
     @FXML
     public VBox secretObjectivesVBox;
     @FXML
-    public AnchorPane handPane;
+    public GridPane handPane;
     @FXML
     public Label guideLabel;
     @FXML
@@ -227,6 +227,9 @@ public class MainGameController extends GUIController implements View {
         confirmButton.setOnMouseClicked(this::confirmButtonClick);
         confirmButton.setVisible(true);
 
+        randomSecretObjectiveCard1.setOnMouseClicked(this::secretObjectiveCard1Selected);
+        randomSecretObjectiveCard2.setOnMouseClicked(this::secretObjectiveCard2Selected);
+
         this.playerMasterGrid = new PlayerGrid(namePlayerMaster, playerMasterGameScore, playerMasterLeafPoints, playerMasterMushroomPoints, playerMasterWolfPoints, playerMasterButterflyPoints, playerMasterGoldenJarPoints, playerMasterGoldenPaperPoints, playerMasterGoldenFeatherPoints, handCard0BackPlayerMaster, handCard1BackPlayerMaster, handCard2BackPlayerMaster);
         this.playerTwoGrid = new PlayerGrid(namePlayerTwo, playerTwoGameScore, playerTwoLeafPoints, playerTwoMushroomPoints, playerTwoWolfPoints, playerTwoButterflyPoints, playerTwoGoldenJarPoints, playerTwoGoldenPaperPoints, playerTwoGoldenFeatherPoints, handCard0BackPlayerTwo, handCard1BackPlayerTwo, handCard2BackPlayerTwo);
         this.playerThreeGrid = new PlayerGrid(namePlayerThree, playerThreeGameScore, playerThreeLeafPoints, playerThreeMushroomPoints, playerThreeWolfPoints, playerThreeButterflyPoints, playerThreeGoldenJarPoints, playerThreeGoldenPaperPoints, playerThreeGoldenFeatherPoints, handCard0BackPlayerThree, handCard1BackPlayerThree, handCard2BackPlayerThree);
@@ -272,6 +275,29 @@ public class MainGameController extends GUIController implements View {
         System.out.println(user1.getCodex().getAvailablePositions());*/
 
 
+    }
+
+    private void secretObjectiveCard1Selected(MouseEvent event) {
+        secretObjectiveCard.setImage(randomSecretObjectiveCard1.getImage());
+        objectiveCardSelectedGraphicManagement();
+        client.sendMessage("SECRETOBJECTIVESELECTED");
+        client.sendMessage(0);
+    }
+
+    private void secretObjectiveCard2Selected(MouseEvent event) {
+        secretObjectiveCard.setImage(randomSecretObjectiveCard2.getImage());
+        objectiveCardSelectedGraphicManagement();
+        client.sendMessage("SECRETOBJECTIVESELECTED");
+        client.sendMessage(1);
+    }
+
+    private void objectiveCardSelectedGraphicManagement() {
+        for(ImageView card: secretObjectiveCards)
+            card.setVisible(false);
+        handPane.setVisible(true);
+        secretObjectiveCard.setVisible(true);
+        guideLabel.setText("WAITING OTHER PLAYERS...");
+        client.sendMessage("READYTOSTARTTURN");
     }
 
     private void terrainCardClick(MouseEvent event) {
@@ -403,12 +429,23 @@ public class MainGameController extends GUIController implements View {
 
     private void backCardsPreparation() {
         ArrayList<User> lobbyPlayers = client.getLobby().getPlayers();
-        for (int i = 0; i < client.getLobby().getNumOfPlayers(); i++) {
+        for (int i = 0; i < client.getLobby().getNumOfPlayers(); i++)
             for (int j = 0; j < lobbyPlayers.get(i).getHand().size(); j++) {
                 Image backCard = new Image(lobbyPlayers.get(i).getHand().get(j).getBackUrl());
                 playersGrid.get(i).handCardsBack.get(j).setImage(backCard);
             }
-        }
+    }
+
+    public void myTurn() {
+        Platform.runLater(() -> {
+            guideLabel.setText("IT'S YOUR TURN!");
+        });
+    }
+
+    public void waitYourTurn(String username) {
+        Platform.runLater(() -> {
+            guideLabel.setText("IT'S " + username.toUpperCase() + "'S TURN");
+        });
     }
 
     @Contract(pure = true)
