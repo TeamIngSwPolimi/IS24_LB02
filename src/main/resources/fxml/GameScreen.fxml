@@ -57,7 +57,7 @@
                                     <Cursor fx:constant="CLOSED_HAND" />
                                  </cursor>
                                         </Button>
-                                        <Button fx:id="exitGameButton" mnemonicParsing="false" onAction="#exitGame" style="-fx-background-color: black;" text="Quit" textFill="#cfc395">
+                                        <Button fx:id="exitGameButton" mnemonicParsing="false" onAction="#quitGame" style="-fx-background-color: black;" text="Quit" textFill="#cfc395">
                                             <font>
                                                 <Font name="Comfortaa Medium" size="15.0" />
                                             </font>
