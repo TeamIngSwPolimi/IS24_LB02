@@ -76,7 +76,12 @@ public class Mission implements Serializable {
     public int getPoints() {
         return this.points;
     }
-
+    /**
+     * Retrieves the points associated with the mission.
+     *
+     * @param codex The CodexNaturalis object containing game cards.
+     * @return The points associated with the mission.
+     */
     public int getPoints(CodexNaturalis codex) {
         return this.points;
     }
@@ -89,7 +94,11 @@ public class Mission implements Serializable {
     public int[] getRequirements() {
         return this.requirements;
     }
-
+    /**
+     * Retrieves a string representation of the requirements associated with the mission.
+     *
+     * @return A string representing the requirements of the mission.
+     */
     public String getRequirementsToString() {
         int[] requirements = this.requirements;
         StringBuilder result = new StringBuilder();
@@ -108,11 +117,19 @@ public class Mission implements Serializable {
             }
         return result.toString();
     }
-
+    /**
+     * Retrieves the total number of requirements associated with the mission.
+     *
+     * @return The total number of requirements.
+     */
     public int getRequirementsNumber() {
         return this.requirements == null ? 0 : Arrays.stream(this.requirements).sum();
     }
-
+    /**
+     * Retrieves the type of the mission.
+     *
+     * @return The type of the mission.
+     */
     public char getType() {
         return this.id.charAt(0);
     }

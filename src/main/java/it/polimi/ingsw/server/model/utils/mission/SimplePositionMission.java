@@ -30,6 +30,13 @@ public class SimplePositionMission extends Mission {
         Gson gson = new Gson();
         return gson.fromJson(json, SimplePositionMission.class);
     }
+    /**
+     * Retrieves the points associated with the mission based on touched cards.
+     *
+     * @param codex    The CodexNaturalis object containing game cards.
+     * @param position The position to check for touched cards.
+     * @return The points associated with the mission multiplied by the number of touched cards at the specified position.
+     */
     public int getPoints(@NotNull CodexNaturalis codex, String position) {
         return this.points * codex.countTouchedCards(position);
     }

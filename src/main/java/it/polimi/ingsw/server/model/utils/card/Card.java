@@ -209,7 +209,11 @@ public class Card implements Serializable {
     public void setPosition(String newPosition) {
         this.position = newPosition;
     }
-
+    /**
+     * Checks if the user is placeable.
+     *
+     * @return True if the user is placeable, false otherwise.
+     */
     public boolean isPlaceable() {
         return this.isPlaceable;
     }

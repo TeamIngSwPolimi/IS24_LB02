@@ -72,7 +72,15 @@ public class HardPositionMission extends Mission {
         }
         return Math.max(missionPointsBottom, missionPointsTop);
     }
-
+    /**
+     * Helper method to calculate points based on certain conditions.
+     *
+     * @param codex          The CodexNaturalis object containing game cards.
+     * @param missionPoints  The current mission points.
+     * @param usedPositions  The list of used positions.
+     * @param gameCard       The game card to check for conditions.
+     * @return The updated mission points.
+     */
     private int getPointsHelper(@NotNull CodexNaturalis codex, int missionPoints, ArrayList<String> usedPositions, @NotNull GameCard gameCard) {
         String cardPosition = gameCard.getPosition();
         if (Character.toUpperCase(gameCard.getSeed()) == this.middle && !usedPositions.contains(cardPosition)) {
@@ -127,23 +135,43 @@ public class HardPositionMission extends Mission {
             return this.y;
         }
     }
-
+    /**
+     * Retrieves the first requirement type.
+     *
+     * @return The first requirement type.
+     */
     public Character getFirstRequirementType() {
         return this.firstRequirementType;
     }
-
+    /**
+     * Retrieves the middle character.
+     *
+     * @return The middle character.
+     */
     public Character getMiddle() {
         return this.middle;
     }
-
+    /**
+     * Retrieves the second requirement type.
+     *
+     * @return The second requirement type.
+     */
     public Character getSecondRequirementType() {
         return this.secondRequirementType;
     }
-
+    /**
+     * Retrieves the x-coordinate of the first requirement position.
+     *
+     * @return The x-coordinate of the first requirement position.
+     */
     public int getXFirstRequirementPosition() {
         return this.firstRequirementPosition.x();
     }
-
+    /**
+     * Retrieves the x-coordinate of the second requirement position.
+     *
+     * @return The x-coordinate of the second requirement position.
+     */
     public int getXSecondRequirementPosition() {
         return this.secondRequirementPosition.x();
     }

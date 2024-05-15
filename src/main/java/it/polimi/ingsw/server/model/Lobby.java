@@ -18,12 +18,21 @@ public class Lobby implements Serializable {
     private ArrayList<User> players;
     private User master;
     private int lobbySize;
-
+    /**
+     * Constructs a lobby object with default settings.
+     * Initializes an empty list of players and sets the lobby size to 1.
+     */
     public Lobby() {
         this.players = new ArrayList<>();
         this.lobbySize = 1;
     }
-
+    /**
+     * Constructs a lobby object with specified parameters.
+     *
+     * @param players   The list of players in the lobby.
+     * @param master    The master user who created the lobby.
+     * @param lobbySize The size of the lobby.
+     */
     public Lobby(ArrayList<User> players, User master, int lobbySize) {
         this.players = players;
         this.master = master;
@@ -56,7 +65,9 @@ public class Lobby implements Serializable {
             throw new EmptyLobbyException("Empty lobby");
         }
     }
-
+    /**
+     * Removes all players from the lobby.
+     */
     public void removeAllPlayers() {
         this.players = new ArrayList<>();
     }
@@ -69,6 +80,13 @@ public class Lobby implements Serializable {
         }
     }
   // old version
+     */
+    /**
+     * Deserializes a lobby object from a JSON file.
+     *
+     * @param filePath The path to the JSON file containing lobby data.
+     * @return The deserialized Lobby object.
+     * @throws IOException If an I/O error occurs.
      */
     public static Lobby deserialize(String filePath) throws IOException {
         Gson gson = new Gson();
@@ -124,11 +142,19 @@ public class Lobby implements Serializable {
     public ArrayList<User> getPlayers() {
         return this.players;
     }
-
+    /**
+     * Sets the list of players in the lobby.
+     *
+     * @param players The list of players to be set.
+     */
     public void setPlayers(ArrayList<User> players) {
         this.players = players;
     }
-
+    /**
+     * Retrieves the usernames of all players in the lobby.
+     *
+     * @return An ArrayList containing the usernames of all players.
+     */
     public ArrayList<String> getPlayersUsernames() {
         return players.stream()
                 .map(User::getUsername)
