@@ -26,6 +26,7 @@ import javafx.scene.shape.StrokeType;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 
+import java.sql.SQLOutput;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
@@ -37,11 +38,13 @@ public class MainGameController extends GUIController implements View {
     @FXML
     public AnchorPane menuPane;
     @FXML
-    public VBox secretObjectivesVBox;
+    public GridPane drawDecksPane;
     @FXML
     public GridPane handPane;
     @FXML
     public Label guideLabel;
+    @FXML
+    public Label labelSecretObjectives;
     @FXML
     public GridPane gridPlayerMaster;
     @FXML
@@ -217,8 +220,20 @@ public class MainGameController extends GUIController implements View {
         confirmButton.setOnMouseClicked(this::confirmButtonClick);
         confirmButton.setVisible(true);
 
-        randomSecretObjectiveCard1.setOnMouseClicked(this::secretObjectiveCard1Selected);
-        randomSecretObjectiveCard2.setOnMouseClicked(this::secretObjectiveCard2Selected);
+        secretObjectiveCards = new ArrayList<>();
+        secretObjectiveCards.add(randomSecretObjectiveCard1);
+        secretObjectiveCards.add(randomSecretObjectiveCard2);
+        for(int i=0; i<2; i++) {
+            int finalI = i;
+            secretObjectiveCards.get(i).setOnMouseClicked(event -> secretObjectiveCardSelected(secretObjectiveCards.get(finalI), finalI));
+        }
+
+        hand = new ArrayList<>();
+        hand.add(handCard0);
+        hand.add(handCard1);
+        hand.add(handCard2);
+        for(ImageView handCard: hand)
+            handCard.setOnMouseClicked(mouseEvent -> handCardSelected(handCard));
 
         this.playerMasterGrid = new PlayerGrid(namePlayerMaster, playerMasterGameScore, playerMasterLeafPoints, playerMasterMushroomPoints, playerMasterWolfPoints, playerMasterButterflyPoints, playerMasterGoldenJarPoints, playerMasterGoldenPaperPoints, playerMasterGoldenFeatherPoints, handCard0BackPlayerMaster, handCard1BackPlayerMaster, handCard2BackPlayerMaster);
         this.playerTwoGrid = new PlayerGrid(namePlayerTwo, playerTwoGameScore, playerTwoLeafPoints, playerTwoMushroomPoints, playerTwoWolfPoints, playerTwoButterflyPoints, playerTwoGoldenJarPoints, playerTwoGoldenPaperPoints, playerTwoGoldenFeatherPoints, handCard0BackPlayerTwo, handCard1BackPlayerTwo, handCard2BackPlayerTwo);
@@ -267,18 +282,16 @@ public class MainGameController extends GUIController implements View {
 
     }
 
-    private void secretObjectiveCard1Selected(MouseEvent event) {
-        secretObjectiveCard.setImage(randomSecretObjectiveCard1.getImage());
-        objectiveCardSelectedGraphicManagement();
-        client.sendMessage("SECRETOBJECTIVESELECTED");
-        client.sendMessage(0);
+    private void handCardSelected(ImageView card) {
+        System.out.println(card.getId().charAt(card.getId().length() - 1));
+        cardHandSelected = client.getPlayer().getHand().get(card.getId().charAt(card.getId().length() - 1));
     }
 
-    private void secretObjectiveCard2Selected(MouseEvent event) {
-        secretObjectiveCard.setImage(randomSecretObjectiveCard2.getImage());
+    private void secretObjectiveCardSelected(ImageView secretObjective, int index) {
+        secretObjectiveCard.setImage(secretObjective.getImage());
         objectiveCardSelectedGraphicManagement();
         client.sendMessage("SECRETOBJECTIVESELECTED");
-        client.sendMessage(1);
+        client.sendMessage(index);
     }
 
     private void objectiveCardSelectedGraphicManagement() {
@@ -286,6 +299,9 @@ public class MainGameController extends GUIController implements View {
             card.setVisible(false);
         handPane.setVisible(true);
         secretObjectiveCard.setVisible(true);
+        labelSecretObjectives.setVisible(false);
+        randomSecretObjectiveCard1.setVisible(false);
+        randomSecretObjectiveCard2.setVisible(false);
         guideLabel.setText("WAITING OTHER PLAYERS...");
         client.sendMessage("READYTOSTARTTURN");
     }
@@ -313,7 +329,9 @@ public class MainGameController extends GUIController implements View {
     private void confirmButtonClick(MouseEvent event) {
         confirmButton.setVisible(false);
         confirmButton.setDisable(true);
-        secretObjectivesVBox.setVisible(true);
+        labelSecretObjectives.setVisible(true);
+        randomSecretObjectiveCard1.setVisible(true);
+        randomSecretObjectiveCard2.setVisible(true);
         guideLabel.setText("CHOOSE YOU SECRET OBJECTIVE");
         client.sendMessage("TERRAINCARDPLACED");
         client.sendMessage(client.getPlayer());
@@ -358,11 +376,6 @@ public class MainGameController extends GUIController implements View {
     }
 
     public void handPlayerPreparation() {
-        hand = new ArrayList<>();
-        hand.add(handCard0);
-        hand.add(handCard1);
-        hand.add(handCard2);
-
         for (int i = 0; i < hand.size(); i++) {
             Image card = new Image(client.getPlayer().getHand().get(i).getFrontUrl());
             hand.get(i).setImage(card);
@@ -400,9 +413,6 @@ public class MainGameController extends GUIController implements View {
     }
 
     public void secretObjectiveCardsPreparation() {
-        secretObjectiveCards = new ArrayList<>();
-        secretObjectiveCards.add(randomSecretObjectiveCard1);
-        secretObjectiveCards.add(randomSecretObjectiveCard2);
         ArrayList<ObjectiveCard> secretGameObjectiveCards = client.getPlayer().getCodex().getSecretObjectiveCards();
         for (int i = 0; i < secretGameObjectiveCards.size(); i++) {
             Image secretObjectiveCard = new Image(secretGameObjectiveCards.get(i).getFrontUrl());
@@ -429,20 +439,24 @@ public class MainGameController extends GUIController implements View {
     public void myTurn() {
         Platform.runLater(() -> {
             guideLabel.setText("IT'S YOUR TURN!");
+            handPane.setDisable(false);
+            drawDecksPane.setDisable(false);
         });
     }
 
     public void waitYourTurn(String username) {
         Platform.runLater(() -> {
             guideLabel.setText("IT'S " + username.toUpperCase() + "'S TURN");
+            handPane.setDisable(true);
+            drawDecksPane.setDisable(true);
         });
     }
 
     @Contract(pure = true)
     private double @NotNull [] calculateLayout(double x, double y, double fitWidth, double fitHeight) {
         double[] layout = new double[2];
-        layout[0] = 1000.00 + x * fitWidth * 0.76132930513595166163141993957704;
-        layout[1] = 1000.00 + y * fitHeight * 0.57099697885196374622356495468278;
+        layout[0] = 2500.00 + x * fitWidth * 0.76132930513595166163141993957704;
+        layout[1] = 1500.00 + y * fitHeight * 0.57099697885196374622356495468278;
         return layout;
     }
 
