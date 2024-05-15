@@ -32,7 +32,7 @@ Legend:
 ## Advanced features
 | Feature                         | Status |
 |---------------------------------|--------|
-| Persistence                     | 🟢     |
+| Persistence                     | 🟡    |
 | Multiple Games                  | 🔴     |
 | Resilience to Disconnections    | 🔴     |
 | Chat                            | 🔴     |
