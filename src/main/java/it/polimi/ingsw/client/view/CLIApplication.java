@@ -353,12 +353,7 @@ public class CLIApplication implements View {
 
     @NotNull
     private String middleHelper(@NotNull ArrayList<GameCard> orderedField, int cardIndex) {
-        String middleString;
-        if (orderedField.get(cardIndex).getType() == 't')
-            middleString = "║ " + (orderedField.get(cardIndex).getX() < 0 ? "x:" : "x: ") + orderedField.get(cardIndex).getX() + " ⌠" + orderedField.get(cardIndex).getType() + "⌡ y:" + (orderedField.get(cardIndex).getY() < 0 ? "" : " ") + orderedField.get(cardIndex).getY() + " ║";
-        else
-            middleString = "║ " + (orderedField.get(cardIndex).getX() < 0 ? "x:" : "x: ") + orderedField.get(cardIndex).getX() + " " + orderedField.get(cardIndex).getType() + "¦" + orderedField.get(cardIndex).getSeed() + (orderedField.get(cardIndex).getY() < 0 ? " y:" : " y: ") + orderedField.get(cardIndex).getY() + " ║";
-        return middleString;
+        return "║" + ((orderedField.get(cardIndex).getX() < -9) ? "" : " ") + ((orderedField.get(cardIndex).getX() < 0 || orderedField.get(cardIndex).getX() > 9) ? "x:" : "x: ") + orderedField.get(cardIndex).getX() + " " + ((orderedField.get(cardIndex).getType() == 't') ? "⌠" + orderedField.get(cardIndex).getType() + "⌡" : orderedField.get(cardIndex).getType() + "¦" + orderedField.get(cardIndex).getSeed()) + " y:" + ((orderedField.get(cardIndex).getY() < 0 || orderedField.get(cardIndex).getY() > 9) ? "" : " ") + orderedField.get(cardIndex).getY() + ((orderedField.get(cardIndex).getY() < -9) ? "" : " ") + "║";
     }
 
     private void cardDrawerLeft(@NotNull String cornerLeft, @NotNull StringBuilder printingRow, int printIndex, String[] cornerNullLeft, String[] cornerNotNullLeft) {
