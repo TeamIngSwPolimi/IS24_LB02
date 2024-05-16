@@ -311,7 +311,7 @@ public class Client implements Runnable {
         try {
             lobby = (Lobby) in.readObject();
             GUIApplication.setClient(this);
-            if (waitingRoomController.PlayerOneNameLabel != null) {
+            if (waitingRoomController.playerOneNameLabel != null) {
                 waitingRoomController.setWaitingRoomLabelText();
                 waitingRoomController.startGameButton.setDisable(lobby.getNumOfPlayers() <= 1);
             }
@@ -327,7 +327,7 @@ public class Client implements Runnable {
         if (waitingRoomController != null) {
             if (waitingRoomController.lobbyClosedLabel != null) {
                 waitingRoomController.lobbyClosedLabel.setVisible(true);
-                waitingRoomController.PlayerOneNameLabel.setVisible(false);
+                waitingRoomController.playerOneNameLabel.setVisible(false);
                 waitingRoomController.playerTwoNameLabel.setVisible(false);
                 waitingRoomController.playerThreeNameLabel.setVisible(false);
                 waitingRoomController.playerFourNameLabel.setVisible(false);

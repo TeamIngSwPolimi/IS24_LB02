@@ -54,7 +54,7 @@ public class MainGameController extends GUIController implements View {
     public Label namePlayerTwo;
     public Label namePlayerThree;
     public Label namePlayerFour;
-    public Label PlayerOneGameScore;
+    public Label playerOneGameScore;
     public Label playerTwoGameScore;
     public Label playerThreeGameScore;
     public Label playerFourGameScore;
@@ -85,13 +85,13 @@ public class MainGameController extends GUIController implements View {
     public ImageView handCard0BackPlayerFour;
     public ImageView handCard1BackPlayerFour;
     public ImageView handCard2BackPlayerFour;
-    public Label PlayerOneLeafPoints;
-    public Label PlayerOneMushroomPoints;
-    public Label PlayerOneWolfPoints;
-    public Label PlayerOneButterflyPoints;
-    public Label PlayerOneGoldenJarPoints;
-    public Label PlayerOneGoldenPaperPoints;
-    public Label PlayerOneGoldenFeatherPoints;
+    public Label playerOneLeafPoints;
+    public Label playerOneMushroomPoints;
+    public Label playerOneWolfPoints;
+    public Label playerOneButterflyPoints;
+    public Label playerOneGoldenJarPoints;
+    public Label playerOneGoldenPaperPoints;
+    public Label playerOneGoldenFeatherPoints;
     public Label playerTwoLeafPoints;
     public Label playerTwoMushroomPoints;
     public Label playerTwoWolfPoints;
@@ -114,7 +114,7 @@ public class MainGameController extends GUIController implements View {
     public Label playerFourGoldenPaperPoints;
     public Label playerFourGoldenFeatherPoints;
     public GridPane drawDecksPane;
-    PlayerGrid PlayerOneGrid;
+    PlayerGrid playerOneGrid;
     PlayerGrid playerTwoGrid;
     PlayerGrid playerThreeGrid;
     PlayerGrid playerFourGrid;
@@ -176,12 +176,12 @@ public class MainGameController extends GUIController implements View {
                 }
             });
 
-        this.PlayerOneGrid = new PlayerGrid(namePlayerOne, PlayerOneGameScore, PlayerOneLeafPoints, PlayerOneMushroomPoints, PlayerOneWolfPoints, PlayerOneButterflyPoints, PlayerOneGoldenJarPoints, PlayerOneGoldenPaperPoints, PlayerOneGoldenFeatherPoints, handCard0BackPlayerOne, handCard1BackPlayerOne, handCard2BackPlayerOne);
+        this.playerOneGrid = new PlayerGrid(namePlayerOne, playerOneGameScore, playerOneLeafPoints, playerOneMushroomPoints, playerOneWolfPoints, playerOneButterflyPoints, playerOneGoldenJarPoints, playerOneGoldenPaperPoints, playerOneGoldenFeatherPoints, handCard0BackPlayerOne, handCard1BackPlayerOne, handCard2BackPlayerOne);
         this.playerTwoGrid = new PlayerGrid(namePlayerTwo, playerTwoGameScore, playerTwoLeafPoints, playerTwoMushroomPoints, playerTwoWolfPoints, playerTwoButterflyPoints, playerTwoGoldenJarPoints, playerTwoGoldenPaperPoints, playerTwoGoldenFeatherPoints, handCard0BackPlayerTwo, handCard1BackPlayerTwo, handCard2BackPlayerTwo);
         this.playerThreeGrid = new PlayerGrid(namePlayerThree, playerThreeGameScore, playerThreeLeafPoints, playerThreeMushroomPoints, playerThreeWolfPoints, playerThreeButterflyPoints, playerThreeGoldenJarPoints, playerThreeGoldenPaperPoints, playerThreeGoldenFeatherPoints, handCard0BackPlayerThree, handCard1BackPlayerThree, handCard2BackPlayerThree);
         this.playerFourGrid = new PlayerGrid(namePlayerFour, playerFourGameScore, playerFourLeafPoints, playerFourMushroomPoints, playerFourWolfPoints, playerFourButterflyPoints, playerFourGoldenJarPoints, playerFourGoldenPaperPoints, playerFourGoldenFeatherPoints, handCard0BackPlayerFour, handCard1BackPlayerFour, handCard2BackPlayerFour);
         playersGrid = new ArrayList<>();
-        playersGrid.add(PlayerOneGrid);
+        playersGrid.add(playerOneGrid);
         playersGrid.add(playerTwoGrid);
         playersGrid.add(playerThreeGrid);
         playersGrid.add(playerFourGrid);
@@ -436,10 +436,10 @@ public class MainGameController extends GUIController implements View {
     }
 
     @Contract(pure = true)
-    private double @NotNull [] calculateLayout(double x, double y) {
+    private double @NotNull [] calculateLayout(int x, int y) {
         return new double[]{
                 2425.00 + x * CARD_FIT_WIDTH * 0.76132930513595166163141993957704,
-                1450.00 + y * CARD_FIT_HEIGHT * 0.57099697885196374622356495468278
+                1450.00 - y * CARD_FIT_HEIGHT * 0.57099697885196374622356495468278
         };
     }
 

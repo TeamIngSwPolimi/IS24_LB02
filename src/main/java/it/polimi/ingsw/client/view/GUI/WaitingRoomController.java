@@ -1,23 +1,19 @@
 package it.polimi.ingsw.client.view.GUI;
 
-import com.sun.tools.javac.Main;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.stage.Stage;
 import org.jetbrains.annotations.NotNull;
 
 import java.io.IOException;
-import java.util.Objects;
 
 
 /**
@@ -29,7 +25,7 @@ public class WaitingRoomController extends GUIController {
 
     public Button startGameButton;
     public Label lobbyClosedLabel;
-    public Label PlayerOneNameLabel;
+    public Label playerOneNameLabel;
     public Label playerTwoNameLabel;
     public Label playerThreeNameLabel;
     public Label playerFourNameLabel;
@@ -95,8 +91,8 @@ public class WaitingRoomController extends GUIController {
         originalStartButtonHeight = startGameButton.getPrefHeight();
         originalWaitingRoomLabelWidth = waitingRoomLabel.getPrefWidth();
         originalWaitingRoomLabelHeight = waitingRoomLabel.getPrefHeight();
-        originalPlayerNameLabelWidth = PlayerOneNameLabel.getPrefWidth();
-        originalPlayerNameLabelHeight = PlayerOneNameLabel.getPrefHeight();
+        originalPlayerNameLabelWidth = playerOneNameLabel.getPrefWidth();
+        originalPlayerNameLabelHeight = playerOneNameLabel.getPrefHeight();
 
     }
 
@@ -117,7 +113,7 @@ public class WaitingRoomController extends GUIController {
             setButtonProperties(backButton, 150, 80, 30);
             setButtonProperties(startGameButton, 250, 80, 30);
             setLabelProperties(waitingRoomLabel, 500, 100, 42);
-            setLabelProperties(PlayerOneNameLabel, 600, 80, 38);
+            setLabelProperties(playerOneNameLabel, 600, 80, 38);
             setLabelProperties(playerTwoNameLabel, 600, 80, 38);
             setLabelProperties(playerThreeNameLabel, 600, 80, 38);
             setLabelProperties(playerFourNameLabel, 600, 80, 38);
@@ -125,7 +121,7 @@ public class WaitingRoomController extends GUIController {
             setButtonProperties(backButton, originalBackButtonWidth, originalBackButtonHeight, 20);
             setButtonProperties(startGameButton, originalStartButtonWidth, originalStartButtonHeight, 20);
             setLabelProperties(waitingRoomLabel, originalWaitingRoomLabelWidth, originalWaitingRoomLabelHeight, 28);
-            setLabelProperties(PlayerOneNameLabel, originalPlayerNameLabelWidth, originalPlayerNameLabelHeight, 30);
+            setLabelProperties(playerOneNameLabel, originalPlayerNameLabelWidth, originalPlayerNameLabelHeight, 30);
             setLabelProperties(playerTwoNameLabel, originalPlayerNameLabelWidth, originalPlayerNameLabelHeight, 30);
             setLabelProperties(playerThreeNameLabel, originalPlayerNameLabelWidth, originalPlayerNameLabelHeight, 30);
             setLabelProperties(playerFourNameLabel, originalPlayerNameLabelWidth, originalPlayerNameLabelHeight, 30);
@@ -142,7 +138,7 @@ public class WaitingRoomController extends GUIController {
         Platform.runLater(() -> {
             switch (numOfPlayer) {
                 case 1:
-                    PlayerOneNameLabel.setText(username);
+                    playerOneNameLabel.setText(username);
                     break;
                 case 2:
                     playerTwoNameLabel.setText(username);
