@@ -65,7 +65,7 @@
                         <Cursor fx:constant="CLOSED_HAND" />
                     </cursor>
                 </Button>
-                <Label alignment="CENTER" contentDisplay="CENTER" layoutX="500.0" layoutY="34.0" maxHeight="50.0" maxWidth="220.0" style="-fx-background-color: grey;" text="Player name" textFill="#cfc395" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER">
+                <Label alignment="CENTER" contentDisplay="CENTER" layoutX="500.0" layoutY="34.0" maxHeight="50.0" maxWidth="220.0" style="-fx-background-color: #6B8E23;" text="Player name" textFill="#cfc395" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER">
                     <font>
                         <Font name="Comfortaa Medium" size="23.0" />
                     </font>
@@ -73,7 +73,7 @@
                         <Cursor fx:constant="TEXT" />
                     </cursor>
                 </Label>
-                <Label alignment="CENTER" contentDisplay="CENTER" layoutX="500.0" layoutY="120.0" maxHeight="50.0" maxWidth="220.0" style="-fx-background-color: grey;" text="Ranking" textFill="#cfc395" GridPane.halignment="CENTER" GridPane.rowIndex="1">
+                <Label alignment="CENTER" contentDisplay="CENTER" layoutX="500.0" layoutY="120.0" maxHeight="50.0" maxWidth="220.0" style="-fx-background-color: #6B8E23;" text="Ranking" textFill="#cfc395" GridPane.halignment="CENTER" GridPane.rowIndex="1">
                     <font>
                         <Font name="Comfortaa Medium" size="23.0" />
                     </font>
@@ -81,7 +81,7 @@
                         <Cursor fx:constant="TEXT" />
                     </cursor>
                 </Label>
-                <Label alignment="CENTER" contentDisplay="CENTER" layoutX="500.0" layoutY="120.0" maxHeight="50.0" maxWidth="220.0" style="-fx-background-color: grey;" text="Score points" textFill="#cfc395" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER">
+                <Label alignment="CENTER" contentDisplay="CENTER" layoutX="500.0" layoutY="120.0" maxHeight="50.0" maxWidth="220.0" style="-fx-background-color: #6B8E23;" text="Score points" textFill="#cfc395" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER">
                     <font>
                         <Font name="Comfortaa Medium" size="23.0" />
                     </font>

@@ -8,9 +8,7 @@ import javafx.geometry.HPos;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.ChoiceBox;
-import javafx.scene.control.Label;
+import javafx.scene.control.*;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.GridPane;
 import javafx.stage.Stage;
@@ -18,6 +16,7 @@ import it.polimi.ingsw.server.model.User;
 import org.jetbrains.annotations.NotNull;
 
 import java.io.IOException;
+import java.util.Optional;
 
 /**
  * Controller class for the start screen.
@@ -27,14 +26,11 @@ import java.io.IOException;
 public class StartScreenController extends GUIController {
     @FXML
     public ChoiceBox<String> numberOfPlayers;
-    @FXML
     public Button newGameButton;
-    @FXML
     public Button loadGameButton;
-    @FXML
     public Label usernameWarning;
-    @FXML
     public Button joinGameButton;
+    public Button exitGameButton;
 
     private final String[] numOfPlayers = new String[]{"2", "3", "4"};
 
@@ -132,6 +128,30 @@ public class StartScreenController extends GUIController {
             showAlert("game already started");
         }
 
+    }
+
+    /**
+     * Method triggered when "Exit Game" button is clicked.
+     * Closes the current stage, exiting the game after confirmation.
+     *
+     * @param event the event that triggers this method is the "Exit Game" button
+     */
+    public void exitGame(@NotNull ActionEvent event) {
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setHeaderText("EXIT");
+        alert.setTitle("Exit Game");
+        alert.setContentText("Are you sure you want to exit the game?");
+
+        ButtonType buttonTypeOK = new ButtonType("OK");
+        ButtonType buttonTypeCancel = new ButtonType("Cancel");
+
+        alert.getButtonTypes().setAll(buttonTypeOK, buttonTypeCancel);
+
+        Optional<ButtonType> result = alert.showAndWait();
+        if (result.isPresent() && result.get() == buttonTypeOK) {
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            stage.close();
+        }
     }
 
 }

@@ -108,7 +108,7 @@
                   </Button>
                </children>
             </HBox>
-            <Button fx:id="exitGameButton" alignment="CENTER" layoutX="1060.0" layoutY="10.0" minHeight="20.0" minWidth="100.0" mnemonicParsing="false" onAction="#exitGame" prefHeight="35.0" prefWidth="180.0" style="-fx-background-color: black;" text="Exit Game" textAlignment="CENTER" textFill="#cfc395" GridPane.halignment="LEFT" GridPane.valignment="TOP">
+            <Button fx:id="exitGameButton" alignment="CENTER" layoutX="1060.0" layoutY="10.0" minHeight="20.0" minWidth="100.0" mnemonicParsing="false" onAction="#exitGame" prefHeight="35.0" prefWidth="100.0" style="-fx-background-color: black;" text="Exit" textAlignment="CENTER" textFill="#cfc395" GridPane.halignment="LEFT" GridPane.valignment="TOP">
                <font>
                   <Font name="Comfortaa Medium" size="16.0" />
                </font>
