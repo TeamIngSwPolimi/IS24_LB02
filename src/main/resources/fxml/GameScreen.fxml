@@ -453,7 +453,7 @@
                                     </ImageView>
                                     <ImageView fx:id="secretObjectiveCardBackPlayerOne" visible="false" fitHeight="50.0" fitWidth="56.0" layoutX="157.0" layoutY="99.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="2">
                                        <image>
-                                          <Image url="@../images/cards/objective/boc.png" />
+                                          <Image url="@../images/cards/objective/aamt.png" />
                                        </image>
                                     </ImageView>
                                             </children>
@@ -579,7 +579,7 @@
                                                 </ImageView>
                                     <ImageView fx:id="secretObjectiveCardBackPlayerTwo" visible="false" fitHeight="50.0" fitWidth="56.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="2">
                                        <image>
-                                          <Image url="@../images/cards/objective/boc.png" />
+                                          <Image url="@../images/cards/objective/obb.png" />
                                        </image>
                                     </ImageView>
                                             </children>
@@ -705,7 +705,7 @@
                                                 </ImageView>
                                     <ImageView fx:id="secretObjectiveCardBackPlayerThree" visible="false" fitHeight="50.0" fitWidth="56.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="2">
                                        <image>
-                                          <Image url="@../images/cards/objective/boc.png" />
+                                          <Image url="@../images/cards/objective/obb.png" />
                                        </image>
                                     </ImageView>
                                             </children>
@@ -831,7 +831,7 @@
                                                 </ImageView>
                                     <ImageView fx:id="secretObjectiveCardBackPlayerFour" visible="false" fitHeight="50.0" fitWidth="56.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="2">
                                        <image>
-                                          <Image url="@../images/cards/objective/boc.png" />
+                                          <Image url="@../images/cards/objective/obb.png" />
                                        </image>
                                     </ImageView>
                                             </children>
@@ -874,7 +874,7 @@
                     <children>
                         <ImageView fx:id="randomSecretObjectiveCard1" fitHeight="70.0" fitWidth="101.0" pickOnBounds="true" preserveRatio="true">
                             <image>
-                                <Image url="@../images/cards/objective/ob14.png" />
+                                <Image url="@../images/cards/objective/ob13.png" />
                             </image>
                      <cursor>
                         <Cursor fx:constant="CLOSED_HAND" />
