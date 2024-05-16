@@ -126,6 +126,8 @@ public class MainGameController extends GUIController implements View {
     private ArrayList<ImageView> flippedGoldCards;
     private ArrayList<ImageView> commonObjectives;
     private ArrayList<ImageView> secretObjectiveCards;
+    private ArrayList<ImageView> randomResourceCards;
+    private ArrayList<ImageView> randomGoldCards;
     private GameCard cardHandSelected;
 
     @FXML
@@ -166,10 +168,10 @@ public class MainGameController extends GUIController implements View {
                 }
             });
 
-        this.PlayerOneGrid = new PlayerGrid(namePlayerOne, PlayerOneGameScore, PlayerOneLeafPoints, PlayerOneMushroomPoints, PlayerOneWolfPoints, PlayerOneButterflyPoints, PlayerOneGoldenJarPoints, PlayerOneGoldenPaperPoints, PlayerOneGoldenFeatherPoints, handCard0BackPlayerOne, handCard1BackPlayerOne, handCard2BackPlayerOne);
-        this.playerTwoGrid = new PlayerGrid(namePlayerTwo, playerTwoGameScore, playerTwoLeafPoints, playerTwoMushroomPoints, playerTwoWolfPoints, playerTwoButterflyPoints, playerTwoGoldenJarPoints, playerTwoGoldenPaperPoints, playerTwoGoldenFeatherPoints, handCard0BackPlayerTwo, handCard1BackPlayerTwo, handCard2BackPlayerTwo);
-        this.playerThreeGrid = new PlayerGrid(namePlayerThree, playerThreeGameScore, playerThreeLeafPoints, playerThreeMushroomPoints, playerThreeWolfPoints, playerThreeButterflyPoints, playerThreeGoldenJarPoints, playerThreeGoldenPaperPoints, playerThreeGoldenFeatherPoints, handCard0BackPlayerThree, handCard1BackPlayerThree, handCard2BackPlayerThree);
-        this.playerFourGrid = new PlayerGrid(namePlayerFour, playerFourGameScore, playerFourLeafPoints, playerFourMushroomPoints, playerFourWolfPoints, playerFourButterflyPoints, playerFourGoldenJarPoints, playerFourGoldenPaperPoints, playerFourGoldenFeatherPoints, handCard0BackPlayerFour, handCard1BackPlayerFour, handCard2BackPlayerFour);
+        this.PlayerOneGrid = new PlayerGrid(namePlayerOne, PlayerOneGameScore, PlayerOneLeafPoints, PlayerOneMushroomPoints, PlayerOneWolfPoints, PlayerOneButterflyPoints, PlayerOneGoldenFeatherPoints, PlayerOneGoldenPaperPoints, PlayerOneGoldenJarPoints, handCard0BackPlayerOne, handCard1BackPlayerOne, handCard2BackPlayerOne);
+        this.playerTwoGrid = new PlayerGrid(namePlayerTwo, playerTwoGameScore, playerTwoLeafPoints, playerTwoMushroomPoints, playerTwoWolfPoints, playerTwoButterflyPoints, playerTwoGoldenFeatherPoints, playerTwoGoldenPaperPoints, playerTwoGoldenJarPoints, handCard0BackPlayerTwo, handCard1BackPlayerTwo, handCard2BackPlayerTwo);
+        this.playerThreeGrid = new PlayerGrid(namePlayerThree, playerThreeGameScore, playerThreeLeafPoints, playerThreeMushroomPoints, playerThreeWolfPoints, playerThreeButterflyPoints, playerThreeGoldenFeatherPoints, playerThreeGoldenPaperPoints, playerThreeGoldenJarPoints, handCard0BackPlayerThree, handCard1BackPlayerThree, handCard2BackPlayerThree);
+        this.playerFourGrid = new PlayerGrid(namePlayerFour, playerFourGameScore, playerFourLeafPoints, playerFourMushroomPoints, playerFourWolfPoints, playerFourButterflyPoints, playerFourGoldenFeatherPoints, playerFourGoldenPaperPoints, playerFourGoldenJarPoints, handCard0BackPlayerFour, handCard1BackPlayerFour, handCard2BackPlayerFour);
 
         playersGrid = new ArrayList<>();
         playersGrid.add(PlayerOneGrid);
@@ -324,10 +326,13 @@ public class MainGameController extends GUIController implements View {
     }
 
     public void handPlayerPreparation() {
-        for (int i = 0; i < hand.size(); i++) {
+        for (int i = 0; i < client.getPlayer().getHand().size(); i++) {
             Image card = new Image(client.getPlayer().getHand().get(i).getFrontUrl());
+            hand.get(i).setVisible(true);
             hand.get(i).setImage(card);
         }
+        for(int i=client.getPlayer().getHand().size(); i<hand.size(); i++)
+            hand.get(i).setVisible(false);
     }
 
     public void gridPlayersPreparation() {
@@ -376,7 +381,7 @@ public class MainGameController extends GUIController implements View {
         }
     }
 
-    private void backCardsPreparation() {
+    public void backCardsPreparation() {
         ArrayList<User> lobbyPlayers = client.getLobby().getPlayers();
         for (int i = 0; i < client.getLobby().getNumOfPlayers(); i++) {
             for (int j = 0; j < lobbyPlayers.get(i).getHand().size(); j++) {
@@ -442,8 +447,10 @@ public class MainGameController extends GUIController implements View {
         imageView = new ImageView(new Image(cardHandSelected.isFlipped() ? cardHandSelected.getBackUrl() : cardHandSelected.getFrontUrl()));
         drawCardHelper(layout);
         gameScreenPane.getChildren().removeIf(node -> node instanceof Rectangle);
-        client.getPlayer().placeCard(cardHandSelected, position);
-        // Call to server to refresh user
+        //client.getPlayer().placeCard(cardHandSelected, position);
+        client.sendMessage("CARDPLACED");
+        client.sendMessage(cardHandSelected);
+        client.sendMessage(position);
         // TODO
     }
 

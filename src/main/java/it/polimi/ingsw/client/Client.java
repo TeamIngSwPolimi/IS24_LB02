@@ -132,6 +132,9 @@ public class Client implements Runnable {
                 case "STARTTURN":
                     startTurn();
                     break;
+                case "DRAWCARD":
+                    drawCard();
+                    break;
                 case "CLOSE":
                     close();
                     break;
@@ -152,6 +155,12 @@ public class Client implements Runnable {
         }
         ping = true;
         sendMessage("PONG");
+    }
+
+    public void drawCard() {
+        mainGameController.handPane.setDisable(true);
+        mainGameController.handPlayerPreparation();
+        mainGameController.backCardsPreparation();
     }
 
     public void startTurn() {
