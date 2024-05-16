@@ -39,8 +39,6 @@ public class GUIController extends GUIApplication {
     @FXML
     public Button backButton;
     @FXML
-    public Button exitGameButton;
-    @FXML
     public Button fullScreenButton;
     @FXML
     protected TextField usernameField;
@@ -122,32 +120,6 @@ public class GUIController extends GUIApplication {
         stage.setFullScreen(isFullScreenBefore);
         stage.show();
     }
-
-
-    /**
-     * Method triggered when "Exit Game" button is clicked.
-     * Closes the current stage, exiting the game after confirmation.
-     *
-     * @param event the event that triggers this method is the "Exit Game" button
-     */
-    public void exitGame(@NotNull ActionEvent event) {
-        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-        alert.setHeaderText("EXIT");
-        alert.setTitle("Exit Game");
-        alert.setContentText("Are you sure you want to exit the game?");
-
-        ButtonType buttonTypeOK = new ButtonType("OK");
-        ButtonType buttonTypeCancel = new ButtonType("Cancel");
-
-        alert.getButtonTypes().setAll(buttonTypeOK, buttonTypeCancel);
-
-        Optional<ButtonType> result = alert.showAndWait();
-        if (result.isPresent() && result.get() == buttonTypeOK) {
-            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            stage.close();
-        }
-    }
-
 
     @FXML
     public void exitApplication(ActionEvent event) {

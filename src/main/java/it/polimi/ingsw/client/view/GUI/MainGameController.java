@@ -38,10 +38,15 @@ public class MainGameController extends GUIController implements View {
 
     @FXML
     public AnchorPane gameScreenPane;
+    @FXML
     public AnchorPane menuPane;
+    @FXML
+    public ScrollPane gameScrollPane;
     public VBox secretObjectivesVBox;
     public AnchorPane handPane;
     public Label guideLabel;
+    public Button confirmButton;
+    public Button scorePlateauButton;
     public GridPane gridPlayerOne;
     public GridPane gridPlayerTwo;
     public GridPane gridPlayerThree;
@@ -69,6 +74,7 @@ public class MainGameController extends GUIController implements View {
     public ImageView goldDeck;
     public ImageView randomGoldCard1;
     public ImageView randomGoldCard2;
+    @FXML
     public ImageView handCard0BackPlayerOne;
     public ImageView handCard1BackPlayerOne;
     public ImageView handCard2BackPlayerOne;
@@ -110,7 +116,6 @@ public class MainGameController extends GUIController implements View {
     public Label playerFourGoldenPaperPoints;
     public Label playerFourGoldenFeatherPoints;
     public GridPane drawDecksPane;
-    public ScrollPane gameScrollPane;
     PlayerGrid PlayerOneGrid;
     PlayerGrid playerTwoGrid;
     PlayerGrid playerThreeGrid;
@@ -126,7 +131,6 @@ public class MainGameController extends GUIController implements View {
     private ArrayList<ImageView> commonObjectives;
     private ArrayList<ImageView> secretObjectiveCards;
 
-    private Button confirmButton;
     private GameCard cardHandSelected = client.getPlayer().getHand().get(0); // change
 
 
@@ -136,12 +140,9 @@ public class MainGameController extends GUIController implements View {
 
         guideLabel.setVisible(true);
 
-        terrainCard.setOnMouseClicked(this::terrainCardClick);
+        terrainCard.setVisible(true);
 
-        this.confirmButton = new Button();
-        this.confirmButton.setText("Confirm");
-        this.confirmButton.setLayoutX(785);
-        menuPane.getChildren().add(this.confirmButton);
+        terrainCard.setOnMouseClicked(this::terrainCardClick);
 
         confirmButton.setOnMouseClicked(this::confirmButtonClick);
         confirmButton.setVisible(true);
@@ -213,6 +214,13 @@ public class MainGameController extends GUIController implements View {
             System.out.println(user1.getCodex().getAvailablePositions());
         }
 
+
+
+        ////////////////ASH TERRAIN CARD IN CENTER AUTOMATICALLY////////////////
+
+        gameScrollPane.setVvalue(0.5);
+        gameScrollPane.setHvalue(0.5);
+
     }
 
     private void secretObjectiveCardSelected(@NotNull ImageView secretObjective, int index) {
@@ -278,26 +286,23 @@ public class MainGameController extends GUIController implements View {
         terrainCard.setOpacity(0.5);
 
         double cardWidth = 300;
-        double cardHeight = 400;
+        double cardHeight = 200;
 
-        AnchorPane.setLeftAnchor(randomSecretObjectiveCard1, 2500.0);
-        AnchorPane.setTopAnchor(randomSecretObjectiveCard1, 1400.0);
+
         randomSecretObjectiveCard1.setFitWidth(cardWidth);
         randomSecretObjectiveCard1.setFitHeight(cardHeight);
-        randomSecretObjectiveCard1.setTranslateX(-450);
-
-        AnchorPane.setLeftAnchor(randomSecretObjectiveCard2, 2500.0 + cardWidth); // Spazio di un cardWidth
-        AnchorPane.setTopAnchor(randomSecretObjectiveCard2, 1400.0);
+        randomSecretObjectiveCard1.setLayoutX(2095);
+        randomSecretObjectiveCard1.setLayoutY(1395);
         randomSecretObjectiveCard2.setFitWidth(cardWidth);
         randomSecretObjectiveCard2.setFitHeight(cardHeight);
-        randomSecretObjectiveCard2.setTranslateX(150);
+        randomSecretObjectiveCard2.setLayoutX(2605);
+        randomSecretObjectiveCard2.setLayoutY(1395);
 
         gameScreenPane.getChildren().addAll(randomSecretObjectiveCard1, randomSecretObjectiveCard2);
 
-
         randomSecretObjectiveCard1.setVisible(true);
         randomSecretObjectiveCard2.setVisible(true);
-        guideLabel.setText("CHOOSE YOU SECRET OBJECTIVE");
+        guideLabel.setText("CHOOSE YOUR SECRET OBJECTIVE");
         client.sendMessage("TERRAINCARDPLACED");
         client.sendMessage(client.getPlayer());
         client.sendMessage(client.getPlayer().getCodex().getTerrain().isFlipped());
@@ -325,11 +330,6 @@ public class MainGameController extends GUIController implements View {
     }
 
     public void handPlayerPreparation() {
-        hand = new ArrayList<>();
-        hand.add(handCard0);
-        hand.add(handCard1);
-        hand.add(handCard2);
-
         for (int i = 0; i < hand.size(); i++) {
             Image card = new Image(client.getPlayer().getHand().get(i).getFrontUrl());
             hand.get(i).setImage(card);
@@ -411,8 +411,8 @@ public class MainGameController extends GUIController implements View {
     @Contract(pure = true)
     private double @NotNull [] calculateLayout(double x, double y, double fitWidth, double fitHeight) {
         double[] layout = new double[2];
-        layout[0] = 2500.00 + x * fitWidth * 0.76132930513595166163141993957704;
-        layout[1] = 1500.00 + y * fitHeight * 0.57099697885196374622356495468278;
+        layout[0] = 2425.00 + x * fitWidth * 0.76132930513595166163141993957704;
+        layout[1] = 1450.00 + y * fitHeight * 0.57099697885196374622356495468278;
         return layout;
     }
 
@@ -491,35 +491,58 @@ public class MainGameController extends GUIController implements View {
         alert.setHeaderText("QUIT");
         alert.setTitle("Quit Game");
         alert.setContentText("Do you want to quit the game?");
-        ButtonType buttonTypeQuit = new ButtonType("Quit");
-        ButtonType buttonTypeStartScreen = new ButtonType("Return to Start Screen");
+
+        ButtonType buttonTypeQuit = new ButtonType("Quit and end Game");
+        ButtonType buttonTypeStartScreen = new ButtonType("Go to Start screen");
         ButtonType buttonTypeCancel = new ButtonType("Cancel");
+
         alert.getButtonTypes().setAll(buttonTypeQuit, buttonTypeStartScreen, buttonTypeCancel);
+
         Optional<ButtonType> result = alert.showAndWait();
-        if (result.isPresent())
-            if (result.get() == buttonTypeQuit)
-                closeGame(event);
-            else if (result.get() == buttonTypeStartScreen)
+        if (result.isPresent()) {
+            if (result.get() == buttonTypeQuit) {
+                endGame(event);
+            } else if (result.get() == buttonTypeStartScreen) {
                 returnToStartScreen(event);
+            }
+        }
     }
 
-    private void closeGame(@NotNull ActionEvent event) {
-        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-        stage.close();
+    private void endGame(@NotNull ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/ResultScreen.fxml"));
+            Parent root = loader.load();
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+
+            boolean isFullScreenBefore = stage.isFullScreen();
+            Scene newScene = new Scene(root);
+
+            stage.setScene(newScene);
+            stage.setMinHeight(720);
+            stage.setMinWidth(1180);
+            stage.setFullScreen(isFullScreenBefore);
+            stage.show();
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
-    private void returnToStartScreen(@NotNull ActionEvent event) {
+    private void returnToStartScreen(ActionEvent event) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/StartScreen.fxml"));
             Parent root = loader.load();
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+
             boolean isFullScreenBefore = stage.isFullScreen();
             Scene newScene = new Scene(root);
+
             stage.setScene(newScene);
             stage.setMinHeight(710);
             stage.setMinWidth(1100);
             stage.setFullScreen(isFullScreenBefore);
             stage.show();
+
         } catch (IOException e) {
             e.printStackTrace();
         }
