@@ -36,6 +36,8 @@ import java.util.Set;
 
 public class MainGameController extends GUIController implements View {
 
+    private static final double CARD_FIT_WIDTH = 150; // 993 px
+    private static final double CARD_FIT_HEIGHT = 100; // 662 px
     @FXML
     public AnchorPane gameScreenPane;
     @FXML
@@ -120,9 +122,7 @@ public class MainGameController extends GUIController implements View {
     PlayerGrid playerTwoGrid;
     PlayerGrid playerThreeGrid;
     PlayerGrid playerFourGrid;
-
     ArrayList<PlayerGrid> playersGrid;
-
     private ArrayList<GridPane> gridPlayers;
     private ArrayList<Label> namePlayers;
     private ArrayList<ImageView> hand;
@@ -130,9 +130,7 @@ public class MainGameController extends GUIController implements View {
     private ArrayList<ImageView> flippedGoldCards;
     private ArrayList<ImageView> commonObjectives;
     private ArrayList<ImageView> secretObjectiveCards;
-
-    private GameCard cardHandSelected = client.getPlayer().getHand().get(0); // change
-
+    private GameCard cardHandSelected; // change
 
     @FXML
     public void initialize() {
@@ -162,6 +160,7 @@ public class MainGameController extends GUIController implements View {
 
         for (ImageView handCard : hand)
             handCard.setOnMouseClicked(mouseEvent -> {
+                gameScreenPane.getChildren().removeIf(node -> node instanceof Rectangle);
                 String id = handCard.getId();
                 cardHandSelected = client.getPlayer().getHand().get(Character.getNumericValue(id.charAt(id.length() - 1)));
                 drawAvailablePositions(client.getPlayer().getCodex().getAvailablePositions());
@@ -195,9 +194,9 @@ public class MainGameController extends GUIController implements View {
 
         backCardsPreparation();
 
-        // USE USERNAME "aaa" TEST
+        // USE USERNAME "TestUser" TEST
         User user1 = client.getPlayer();
-        if (Objects.equals(client.getPlayer().getUsername(), "aaa")) {
+        if (Objects.equals(client.getPlayer().getUsername(), "TestUser")) {
             GameCard card1 = client.getBoard().getGoldDeck().get(1);
             card1.flip();
             GameCard card2 = client.getBoard().getResourceDeck().get(2);
@@ -214,11 +213,7 @@ public class MainGameController extends GUIController implements View {
             System.out.println(user1.getCodex().getAvailablePositions());
         }
 
-
-
-        ////////////////ASH TERRAIN CARD IN CENTER AUTOMATICALLY////////////////
-
-        gameScrollPane.setVvalue(0.5);
+        gameScrollPane.setVvalue(0.5); // Terrain center
         gameScrollPane.setHvalue(0.5);
 
     }
@@ -285,9 +280,8 @@ public class MainGameController extends GUIController implements View {
 
         terrainCard.setOpacity(0.5);
 
-        double cardWidth = 300;
-        double cardHeight = 200;
-
+        double cardWidth = CARD_FIT_WIDTH * 2;
+        double cardHeight = CARD_FIT_HEIGHT * 2;
 
         randomSecretObjectiveCard1.setFitWidth(cardWidth);
         randomSecretObjectiveCard1.setFitHeight(cardHeight);
@@ -409,142 +403,100 @@ public class MainGameController extends GUIController implements View {
     }
 
     @Contract(pure = true)
-    private double @NotNull [] calculateLayout(double x, double y, double fitWidth, double fitHeight) {
-        double[] layout = new double[2];
-        layout[0] = 2425.00 + x * fitWidth * 0.76132930513595166163141993957704;
-        layout[1] = 1450.00 + y * fitHeight * 0.57099697885196374622356495468278;
-        return layout;
+    private double @NotNull [] calculateLayout(double x, double y) {
+        return new double[]{
+                2425.00 + x * CARD_FIT_WIDTH * 0.76132930513595166163141993957704,
+                1450.00 + y * CARD_FIT_HEIGHT * 0.57099697885196374622356495468278
+        };
     }
 
+
     public void drawCodexNaturalis(@NotNull CodexNaturalis codex) {
-        double fitWidth = 150; // 993 px
-        double fitHeight = 100; // 662 px
         for (GameCard gameCard : codex.getField()) {
             imageView = new ImageView(new Image(gameCard.isFlipped() ? gameCard.getBackUrl() : gameCard.getFrontUrl()));
-            double[] layout = calculateLayout(gameCard.getX(), gameCard.getY(), fitWidth, fitHeight);
-            imageView.setLayoutX(layout[0]);
-            imageView.setLayoutY(layout[1]);
-            imageView.setFitWidth(fitWidth);
-            imageView.setFitHeight(fitHeight);
-            imageView.setPreserveRatio(true);
-            imageView.setPickOnBounds(true);
-            gameScreenPane.getChildren().add(imageView);
+            drawCardHelper(calculateLayout(gameCard.getX(), gameCard.getY()));
         }
     }
 
     public void drawAvailablePositions(@NotNull Set<String> availablePositions) {
-        double fitWidth = 150; // 993 px
-        double fitHeight = 100; // 662 px
         for (String position : availablePositions) {
-            Rectangle rectangle = createRectangle(fitWidth, fitHeight, position);
+            Rectangle rectangle = createRectangle(position);
             gameScreenPane.getChildren().add(rectangle);
         }
     }
 
-    private @NotNull Rectangle createRectangle(double fitWidth, double fitHeight, @NotNull String position) {
-        Rectangle rectangle = new Rectangle();
-        String[] parts = position.split("\\|");
-        int x = Integer.parseInt(parts[0].substring(1));
-        int y = Integer.parseInt(parts[1]);
-        double[] layout = calculateLayout(x, y, fitWidth, fitHeight);
-        rectangle.setLayoutX(layout[0]);
-        rectangle.setLayoutY(layout[1]);
-        rectangle.setWidth(fitWidth); // corner is 237 px
-        rectangle.setHeight(fitHeight); // corner is 284 px
-        rectangle.setFill(new Color(1, 1, 1, 0.5)); // RGBA: (1, 1, 1, 0.5) -> White with 50% opacity
-        rectangle.setStroke(Color.rgb(255, 215, 0, 0.5)); // Setting golden border -> White with 50% opacity
-        rectangle.setStrokeWidth(2); // Border thickness
-        rectangle.setStrokeType(StrokeType.OUTSIDE); // Border type
-
-        // WIP
-        //  rectangle.setId(position); // Set ID based on position
-        rectangle.setOnMouseClicked(event -> drawPlaceCard(position));    // Add a click event
-        // CHECK IF NEEDED SETID
-
+    private @NotNull Rectangle createRectangle(@NotNull String position) {
+        double[] layout = calculateLayout(Integer.parseInt(position.split("\\|")[0].substring(1)), Integer.parseInt(position.split("\\|")[1]));
+        Rectangle rectangle = new Rectangle(layout[0], layout[1], CARD_FIT_WIDTH, CARD_FIT_HEIGHT);
+        rectangle.setFill(new Color(1, 1, 1, 0.5));
+        rectangle.setStroke(Color.rgb(255, 215, 0, 0.5));
+        rectangle.setStrokeWidth(2);
+        rectangle.setStrokeType(StrokeType.OUTSIDE);
+        rectangle.setOnMouseClicked(event -> drawPlaceCard(position));
         return rectangle;
     }
 
     public void drawPlaceCard(@NotNull String position) {
-        double fitWidth = 150; // 993 px
-        double fitHeight = 100; // 662 px
-        String[] parts = position.split("\\|");
-        int x = Integer.parseInt(parts[0].substring(1));
-        int y = Integer.parseInt(parts[1]);
+        double[] layout = calculateLayout(Integer.parseInt(position.split("\\|")[0].substring(1)), Integer.parseInt(position.split("\\|")[1]));
         imageView = new ImageView(new Image(cardHandSelected.isFlipped() ? cardHandSelected.getBackUrl() : cardHandSelected.getFrontUrl()));
-        double[] layout = calculateLayout(x, y, fitWidth, fitHeight);
+        drawCardHelper(layout);
+        gameScreenPane.getChildren().removeIf(node -> node instanceof Rectangle);
+        client.getPlayer().placeCard(cardHandSelected, position);
+        // Call to server to add card on codex
+        // TODO
+    }
+
+    private void drawCardHelper(double @NotNull [] layout) {
         imageView.setLayoutX(layout[0]);
         imageView.setLayoutY(layout[1]);
-        imageView.setFitWidth(fitWidth);
-        imageView.setFitHeight(fitHeight);
+        imageView.setFitWidth(CARD_FIT_WIDTH);
+        imageView.setFitHeight(CARD_FIT_HEIGHT);
         imageView.setPreserveRatio(true);
         imageView.setPickOnBounds(true);
         gameScreenPane.getChildren().add(imageView);
-        gameScreenPane.getChildren().removeIf(node -> node instanceof Rectangle);
-        client.getPlayer().placeCard(cardHandSelected, position);
-
-        // Call to server to add card on codex
     }
 
 
-    public void quitGame(ActionEvent event) {
+    public void quitGame(ActionEvent event) throws IOException {
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
         alert.setHeaderText("QUIT");
         alert.setTitle("Quit Game");
         alert.setContentText("Do you want to quit the game?");
-
         ButtonType buttonTypeQuit = new ButtonType("Quit and end Game");
         ButtonType buttonTypeStartScreen = new ButtonType("Go to Start screen");
         ButtonType buttonTypeCancel = new ButtonType("Cancel");
-
         alert.getButtonTypes().setAll(buttonTypeQuit, buttonTypeStartScreen, buttonTypeCancel);
-
         Optional<ButtonType> result = alert.showAndWait();
-        if (result.isPresent()) {
-            if (result.get() == buttonTypeQuit) {
+        if (result.isPresent())
+            if (result.get() == buttonTypeQuit)
                 endGame(event);
-            } else if (result.get() == buttonTypeStartScreen) {
+            else if (result.get() == buttonTypeStartScreen)
                 returnToStartScreen(event);
-            }
-        }
     }
 
-    private void endGame(@NotNull ActionEvent event) {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/ResultScreen.fxml"));
-            Parent root = loader.load();
-            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-
-            boolean isFullScreenBefore = stage.isFullScreen();
-            Scene newScene = new Scene(root);
-
-            stage.setScene(newScene);
-            stage.setMinHeight(720);
-            stage.setMinWidth(1180);
-            stage.setFullScreen(isFullScreenBefore);
-            stage.show();
-
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+    private void endGame(@NotNull ActionEvent event) throws IOException {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/ResultScreen.fxml"));
+        Parent root = loader.load();
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        boolean isFullScreenBefore = stage.isFullScreen();
+        Scene newScene = new Scene(root);
+        stage.setScene(newScene);
+        stage.setMinHeight(720);
+        stage.setMinWidth(1180);
+        stage.setFullScreen(isFullScreenBefore);
+        stage.show();
     }
 
-    private void returnToStartScreen(ActionEvent event) {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/StartScreen.fxml"));
-            Parent root = loader.load();
-            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-
-            boolean isFullScreenBefore = stage.isFullScreen();
-            Scene newScene = new Scene(root);
-
-            stage.setScene(newScene);
-            stage.setMinHeight(710);
-            stage.setMinWidth(1100);
-            stage.setFullScreen(isFullScreenBefore);
-            stage.show();
-
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+    private void returnToStartScreen(@NotNull ActionEvent event) throws IOException {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/StartScreen.fxml"));
+        Parent root = loader.load();
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        boolean isFullScreenBefore = stage.isFullScreen();
+        Scene newScene = new Scene(root);
+        stage.setScene(newScene);
+        stage.setMinHeight(710);
+        stage.setMinWidth(1100);
+        stage.setFullScreen(isFullScreenBefore);
+        stage.show();
     }
 }
