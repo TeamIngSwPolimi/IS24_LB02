@@ -7,6 +7,7 @@ import it.polimi.ingsw.server.model.utils.card.GameCard;
 
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.IntStream;
@@ -153,7 +154,7 @@ public class User implements Serializable {
      * @param card     The card to be placed.
      * @param position The position where the card is to be placed.
      */
-    public void placeCard(GameCard card, String position) { // test needed
+    public void placeCard(GameCard card, String position) {
         this.codex.placeCard(card, position);
         this.codex.updateCorners(position, card);
         this.codex.resourcesUpdater();
