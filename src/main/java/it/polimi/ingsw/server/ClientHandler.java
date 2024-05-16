@@ -103,6 +103,9 @@ public class ClientHandler implements Runnable {
                 case "SECRETOBJECTIVESELECTED":
                     secretObjectiveCardSelected();
                     break;
+                case "CARDPLACED":
+                    cardPlaced();
+                    break;
                 case "CLOSE":
                     close();
                     break;
@@ -143,6 +146,21 @@ public class ClientHandler implements Runnable {
                 }
             }
         }, 10000);
+    }
+
+    public void cardPlaced() {
+        try {
+            GameCard handCardSelected = (GameCard) in.readObject();
+            String position = (String) in.readObject();
+            server.getGameController().placeCard(handCardSelected, position);
+            player = updatePlayerFromLobby(player);
+            server.broadcast("UPDATELOBBY", server.getGameController().getGame().getLobby());
+            sendObject("UPDATEPLAYER");
+            sendObject(player);
+            sendObject("DRAWCARD");
+        } catch (IOException | ClassNotFoundException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     public void secretObjectiveCardSelected() {
@@ -248,15 +266,20 @@ public class ClientHandler implements Runnable {
         try {
             User user = (User) in.readObject();
             boolean isTerrainCardFlipped = (boolean) in.readObject();
-            ArrayList<User> players = server.getGameController().getGame().getLobby().getPlayers();
-            for (User lobbyPlayer : players)
-                if (Objects.equals(user.getUsername(), lobbyPlayer.getUsername()))
-                    user = lobbyPlayer;
+            user = updatePlayerFromLobby(user);
             server.getGameController().flipTerrain(isTerrainCardFlipped, user);
             server.broadcast("UPDATELOBBY", server.getGameController().getGame().getLobby());
         } catch (IOException | ClassNotFoundException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    public User updatePlayerFromLobby(User user) {
+        ArrayList<User> players = server.getGameController().getGame().getLobby().getPlayers();
+        for (User lobbyPlayer : players)
+            if (Objects.equals(user.getUsername(), lobbyPlayer.getUsername()))
+                return lobbyPlayer;
+        return null;
     }
 
     public void sendObject(Object object) {

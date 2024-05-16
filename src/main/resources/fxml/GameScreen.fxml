@@ -113,7 +113,7 @@
                         </ScrollPane>
                     </children>
                 </AnchorPane>
-                <AnchorPane fx:id="handPane" prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #F0E68C;" visible="false" GridPane.rowIndex="1">
+                <AnchorPane fx:id="handPane" prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #F0E68C;" visible="false" disable="true" GridPane.rowIndex="1">
                     <children>
                         <GridPane prefHeight="175.0" prefWidth="842.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                             <columnConstraints>
