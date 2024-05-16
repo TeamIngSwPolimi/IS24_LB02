@@ -10,9 +10,8 @@ import javafx.stage.Stage;
 import org.jetbrains.annotations.NotNull;
 
 
-public class ResultScreenController extends GUIController{
+public class ResultScreenController extends GUIController {
 
-    @FXML
     public Button closeGameButton;
     public Label firstPlaceLabel;
     public Label secondPlaceLabel;

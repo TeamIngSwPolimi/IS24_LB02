@@ -27,19 +27,12 @@ import java.util.Objects;
  */
 public class WaitingRoomController extends GUIController {
 
-    @FXML
     public Button startGameButton;
-    @FXML
     public Label lobbyClosedLabel;
-    @FXML
     public Label PlayerOneNameLabel;
-    @FXML
     public Label playerTwoNameLabel;
-    @FXML
     public Label playerThreeNameLabel;
-    @FXML
     public Label playerFourNameLabel;
-    @FXML
     public Label waitingRoomLabel;
     private double originalBackButtonWidth;
     private double originalBackButtonHeight;
@@ -72,11 +65,11 @@ public class WaitingRoomController extends GUIController {
 
                 GUIController guiController = loader.getController();
 
-                if (isFullScreenBefore) {
+                if (isFullScreenBefore)
                     guiController.setFullScreenButtonText("Exit Full Screen");
-                } else {
+                else
                     guiController.setFullScreenButtonText("Full Screen");
-                }
+
 
                 Scene scene = new Scene(root);
 
@@ -107,13 +100,13 @@ public class WaitingRoomController extends GUIController {
 
     }
 
-    public void setButtonProperties(Button button, double width, double height, double fontSize) {
+    public void setButtonProperties(@NotNull Button button, double width, double height, double fontSize) {
         button.setPrefWidth(width);
         button.setPrefHeight(height);
         button.setFont(Font.font(button.getFont().getFamily(), FontWeight.BOLD, fontSize));
     }
 
-    public void setLabelProperties(Label label, double width, double height, double fontSize) {
+    public void setLabelProperties(@NotNull Label label, double width, double height, double fontSize) {
         label.setPrefWidth(width);
         label.setPrefHeight(height);
         label.setFont(Font.font(label.getFont().getFamily(), FontWeight.BOLD, fontSize));

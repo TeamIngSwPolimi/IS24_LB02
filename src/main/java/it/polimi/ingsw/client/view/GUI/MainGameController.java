@@ -38,11 +38,8 @@ public class MainGameController extends GUIController implements View {
 
     private static final double CARD_FIT_WIDTH = 150; // 993 px
     private static final double CARD_FIT_HEIGHT = 100; // 662 px
-    @FXML
     public AnchorPane gameScreenPane;
-    @FXML
     public AnchorPane menuPane;
-    @FXML
     public ScrollPane gameScrollPane;
     public VBox secretObjectivesVBox;
     public AnchorPane handPane;
@@ -76,7 +73,6 @@ public class MainGameController extends GUIController implements View {
     public ImageView goldDeck;
     public ImageView randomGoldCard1;
     public ImageView randomGoldCard2;
-    @FXML
     public ImageView handCard0BackPlayerOne;
     public ImageView handCard1BackPlayerOne;
     public ImageView handCard2BackPlayerOne;
@@ -130,7 +126,7 @@ public class MainGameController extends GUIController implements View {
     private ArrayList<ImageView> flippedGoldCards;
     private ArrayList<ImageView> commonObjectives;
     private ArrayList<ImageView> secretObjectiveCards;
-    private GameCard cardHandSelected; // change
+    private GameCard cardHandSelected;
 
     @FXML
     public void initialize() {
@@ -162,8 +158,12 @@ public class MainGameController extends GUIController implements View {
             handCard.setOnMouseClicked(mouseEvent -> {
                 gameScreenPane.getChildren().removeIf(node -> node instanceof Rectangle);
                 String id = handCard.getId();
-                cardHandSelected = client.getPlayer().getHand().get(Character.getNumericValue(id.charAt(id.length() - 1)));
-                drawAvailablePositions(client.getPlayer().getCodex().getAvailablePositions());
+                int index = Character.getNumericValue(id.charAt(id.length() - 1));
+                if (index < client.getPlayer().getHand().size()) {
+                    cardHandSelected = client.getPlayer().getHand().get(index);
+                    if (cardHandSelected.isPlaceable())
+                        drawAvailablePositions(client.getPlayer().getCodex().getAvailablePositions());
+                }
             });
 
         this.PlayerOneGrid = new PlayerGrid(namePlayerOne, PlayerOneGameScore, PlayerOneLeafPoints, PlayerOneMushroomPoints, PlayerOneWolfPoints, PlayerOneButterflyPoints, PlayerOneGoldenJarPoints, PlayerOneGoldenPaperPoints, PlayerOneGoldenFeatherPoints, handCard0BackPlayerOne, handCard1BackPlayerOne, handCard2BackPlayerOne);
@@ -194,7 +194,7 @@ public class MainGameController extends GUIController implements View {
 
         backCardsPreparation();
 
-        // USE USERNAME "TestUser" TEST
+        // USE USERNAME "TestUser" to TEST
         User user1 = client.getPlayer();
         if (Objects.equals(client.getPlayer().getUsername(), "TestUser")) {
             GameCard card1 = client.getBoard().getGoldDeck().get(1);
@@ -378,7 +378,7 @@ public class MainGameController extends GUIController implements View {
 
     private void backCardsPreparation() {
         ArrayList<User> lobbyPlayers = client.getLobby().getPlayers();
-        for (int i = 0; i < client.getLobby().getLobbySize(); i++) {
+        for (int i = 0; i < client.getLobby().getNumOfPlayers(); i++) {
             for (int j = 0; j < lobbyPlayers.get(i).getHand().size(); j++) {
                 Image backCard = new Image(lobbyPlayers.get(i).getHand().get(j).getBackUrl());
                 playersGrid.get(i).handCardsBack.get(j).setImage(backCard);
@@ -419,6 +419,7 @@ public class MainGameController extends GUIController implements View {
     }
 
     public void drawAvailablePositions(@NotNull Set<String> availablePositions) {
+        System.out.println(availablePositions);
         for (String position : availablePositions) {
             Rectangle rectangle = createRectangle(position);
             gameScreenPane.getChildren().add(rectangle);
@@ -442,7 +443,7 @@ public class MainGameController extends GUIController implements View {
         drawCardHelper(layout);
         gameScreenPane.getChildren().removeIf(node -> node instanceof Rectangle);
         client.getPlayer().placeCard(cardHandSelected, position);
-        // Call to server to add card on codex
+        // Call to server to refresh user
         // TODO
     }
 

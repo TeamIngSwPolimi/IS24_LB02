@@ -24,16 +24,13 @@ import java.util.Optional;
  * This controller handles user interactions and data manipulation specific to the start screen.
  */
 public class StartScreenController extends GUIController {
-    @FXML
+    private final String[] numOfPlayers = new String[]{"2", "3", "4"};
     public ChoiceBox<String> numberOfPlayers;
     public Button newGameButton;
     public Button loadGameButton;
     public Label usernameWarning;
     public Button joinGameButton;
     public Button exitGameButton;
-
-    private final String[] numOfPlayers = new String[]{"2", "3", "4"};
-
 
     /**
      * Sets the "Play game" button to DISABLED in the start screen, if username:
@@ -77,16 +74,16 @@ public class StartScreenController extends GUIController {
      */
     public void switchToWaitingRoomScreen(@NotNull ActionEvent event) throws IOException {
 
-        if(!client.getGameAlreadyStarted()) {
-            if(client.getLobby().getNumOfPlayers() < client.getLobby().getLobbySize()) {
+        if (!client.getGameAlreadyStarted()) {
+            if (client.getLobby().getNumOfPlayers() < client.getLobby().getLobbySize()) {
 
                 String username = usernameField.getText();
 
-                if(!client.getLobby().getPlayersUsernames().contains(username)) {
+                if (!client.getLobby().getPlayersUsernames().contains(username)) {
 
                     client.setPlayer(new User(username));
 
-                    if(client.getLobby().getNumOfPlayers() == 0)
+                    if (client.getLobby().getNumOfPlayers() == 0)
                         client.getPlayer().setMaster(true);
 
                     FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/WaitingRoomScreen.fxml"));
