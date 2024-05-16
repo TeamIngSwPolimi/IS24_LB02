@@ -290,14 +290,13 @@ public class MainGameController extends GUIController implements View {
             String urlFrontTerrainCard = terrainPlayerCard.getFrontUrl();
             if (button == MouseButton.SECONDARY) {
                 String terrainCardUrl = terrainCard.getImage().getUrl();
-                if (terrainCardUrl.substring(terrainCardUrl.indexOf("/images/")).equals(urlFrontTerrainCard)) {
-                    Image terrainGameCard = new Image(urlBackTerrainCard);
-                    terrainCard.setImage(terrainGameCard);
-                } else {
-                    Image terrainGameCard = new Image(urlFrontTerrainCard);
-                    terrainCard.setImage(terrainGameCard);
-                }
-                terrainPlayerCard.flip();
+                Image terrainGameCard;
+                if (terrainCardUrl.substring(terrainCardUrl.indexOf("/images/")).equals(urlFrontTerrainCard))
+                    terrainGameCard = new Image(urlBackTerrainCard);
+                else
+                    terrainGameCard = new Image(urlFrontTerrainCard);
+                terrainCard.setImage(terrainGameCard);
+                terrainPlayerCard.flip(); // update terrain card needed
             }
         }
     }
