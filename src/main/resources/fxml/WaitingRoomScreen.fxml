@@ -68,7 +68,7 @@
                                 <Cursor fx:constant="TEXT"/>
                             </cursor>
                         </Label>
-                        <Label fx:id="PlayerOneNameLabel" prefHeight="38.0" prefWidth="395.0" text="Waiting player 1..."
+                        <Label fx:id="playerOneNameLabel" prefHeight="38.0" prefWidth="395.0" text="Waiting player 1..."
                                textFill="WHITE">
                             <font>
                                 <Font name="Comfortaa SemiBold" size="30.0"/>

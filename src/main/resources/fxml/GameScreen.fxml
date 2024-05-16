@@ -373,7 +373,7 @@
                                                                 <Image url="@../images/LeafSymbol.png" />
                                                             </image>
                                                         </ImageView>
-                                                        <Label fx:id="PlayerOneLeafPoints" text="0" />
+                                                        <Label fx:id="playerOneLeafPoints" text="0" />
                                                     </children>
                                                 </HBox>
                                                 <HBox prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
@@ -383,7 +383,7 @@
                                                                 <Image url="@../images/MushroomSymbol.png" />
                                                             </image>
                                                         </ImageView>
-                                                        <Label fx:id="PlayerOneMushroomPoints" text="0" />
+                                                        <Label fx:id= "playerOneMushroomPoints" text="0" />
                                                     </children>
                                                 </HBox>
                                                 <HBox layoutX="10.0" layoutY="10.0" prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.columnIndex="2">
@@ -393,7 +393,7 @@
                                                                 <Image url="@../images/WolfSymbol.png" />
                                                             </image>
                                                         </ImageView>
-                                                        <Label fx:id="PlayerOneWolfPoints" text="0" />
+                                                        <Label fx:id= "playerOneWolfPoints" text="0" />
                                                     </children>
                                                 </HBox>
                                                 <HBox layoutX="98.0" layoutY="10.0" prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.columnIndex="3">
@@ -403,7 +403,7 @@
                                                                 <Image url="@../images/ButterflySymbol.png" />
                                                             </image>
                                                         </ImageView>
-                                                        <Label fx:id="PlayerOneButterflyPoints" text="0" />
+                                                        <Label fx:id= "playerOneButterflyPoints" text="0" />
                                                     </children>
                                                 </HBox>
                                                 <HBox layoutX="98.0" layoutY="10.0" prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.rowIndex="1">
@@ -413,7 +413,7 @@
                                                                 <Image url="@../images/GoldenJarSymbol.png" />
                                                             </image>
                                                         </ImageView>
-                                                        <Label fx:id="PlayerOneGoldenJarPoints" text="0" />
+                                                        <Label fx:id= "playerOneGoldenJarPoints" text="0" />
                                                     </children>
                                                 </HBox>
                                                 <HBox layoutX="10.0" layoutY="54.0" prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
@@ -423,7 +423,7 @@
                                                                 <Image url="@../images/GoldenPaperSymbol.png" />
                                                             </image>
                                                         </ImageView>
-                                                        <Label fx:id="PlayerOneGoldenPaperPoints" text="0" />
+                                                        <Label fx:id= "playerOneGoldenPaperPoints" text="0" />
                                                     </children>
                                                 </HBox>
                                                 <HBox layoutX="54.0" layoutY="54.0" prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.columnIndex="2" GridPane.rowIndex="1">
@@ -433,7 +433,7 @@
                                                                 <Image url="@../images/GoldenFeatherSymbol.png" />
                                                             </image>
                                                         </ImageView>
-                                                        <Label fx:id="PlayerOneGoldenFeatherPoints" text="0" />
+                                                        <Label fx:id= "playerOneGoldenFeatherPoints" text="0" />
                                                     </children>
                                                 </HBox>
                                                 <ImageView fx:id="handCard2BackPlayerOne" fitHeight="50.0" fitWidth="56.0" layoutX="12.0" layoutY="94.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER">
@@ -465,7 +465,7 @@
                                                         <Insets left="10.0" />
                                                     </HBox.margin>
                                                 </Label>
-                                                <Label fx:id="PlayerOneGameScore" text="Points : 0" />
+                                                <Label fx:id= "playerOneGameScore" text="Points : 0" />
                                             </children>
                                         </HBox>
                                     </children>
