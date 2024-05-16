@@ -20,7 +20,7 @@ import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
-import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.shape.StrokeType;
@@ -30,170 +30,88 @@ import org.jetbrains.annotations.NotNull;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 
 public class MainGameController extends GUIController implements View {
 
     @FXML
-    public ScrollPane gameScreenPane;
-    @FXML
+    public AnchorPane gameScreenPane;
     public AnchorPane menuPane;
-    @FXML
-    public GridPane drawDecksPane;
-    @FXML
-    public GridPane handPane;
-    @FXML
+    public VBox secretObjectivesVBox;
+    public AnchorPane handPane;
     public Label guideLabel;
-    @FXML
-    public StackPane stackPane;
-    @FXML
-    public GridPane gridPlayerMaster;
-    @FXML
+    public GridPane gridPlayerOne;
     public GridPane gridPlayerTwo;
-    @FXML
     public GridPane gridPlayerThree;
-    @FXML
     public GridPane gridPlayerFour;
-    @FXML
-    public Label namePlayerMaster;
-    @FXML
+    public Label namePlayerOne;
     public Label namePlayerTwo;
-    @FXML
     public Label namePlayerThree;
-    @FXML
     public Label namePlayerFour;
-    @FXML
-    public Label playerMasterGameScore;
-    @FXML
+    public Label PlayerOneGameScore;
     public Label playerTwoGameScore;
-    @FXML
     public Label playerThreeGameScore;
-    @FXML
     public Label playerFourGameScore;
-    @FXML
     public ImageView terrainCard;
-    @FXML
     public ImageView commonObjectiveOne;
-    @FXML
     public ImageView commonObjectiveTwo;
-    @FXML
     public ImageView handCard0;
-    @FXML
     public ImageView handCard1;
-    @FXML
     public ImageView handCard2;
-    @FXML
     public ImageView secretObjectiveCard;
-    @FXML
     public ImageView randomSecretObjectiveCard1;
-    @FXML
     public ImageView randomSecretObjectiveCard2;
-    @FXML
     public ImageView resourceDeck;
-    @FXML
     public ImageView randomResourceCard1;
-    @FXML
     public ImageView randomResourceCard2;
-    @FXML
     public ImageView goldDeck;
-    @FXML
     public ImageView randomGoldCard1;
-    @FXML
     public ImageView randomGoldCard2;
-
-    @FXML
-    public ImageView handCard0BackPlayerMaster;
-    @FXML
-    public ImageView handCard1BackPlayerMaster;
-    @FXML
-    public ImageView handCard2BackPlayerMaster;
-
-    @FXML
+    public ImageView handCard0BackPlayerOne;
+    public ImageView handCard1BackPlayerOne;
+    public ImageView handCard2BackPlayerOne;
     public ImageView handCard0BackPlayerTwo;
-    @FXML
     public ImageView handCard1BackPlayerTwo;
-    @FXML
     public ImageView handCard2BackPlayerTwo;
-
-    @FXML
     public ImageView handCard0BackPlayerThree;
-    @FXML
     public ImageView handCard1BackPlayerThree;
-    @FXML
     public ImageView handCard2BackPlayerThree;
-
-    @FXML
     public ImageView handCard0BackPlayerFour;
-    @FXML
     public ImageView handCard1BackPlayerFour;
-    @FXML
     public ImageView handCard2BackPlayerFour;
-
-    @FXML
-    public Label playerMasterLeafPoints;
-    @FXML
-    public Label playerMasterMushroomPoints;
-    @FXML
-    public Label playerMasterWolfPoints;
-    @FXML
-    public Label playerMasterButterflyPoints;
-    @FXML
-    public Label playerMasterGoldenJarPoints;
-    @FXML
-    public Label playerMasterGoldenPaperPoints;
-    @FXML
-    public Label playerMasterGoldenFeatherPoints;
-
-    @FXML
+    public Label PlayerOneLeafPoints;
+    public Label PlayerOneMushroomPoints;
+    public Label PlayerOneWolfPoints;
+    public Label PlayerOneButterflyPoints;
+    public Label PlayerOneGoldenJarPoints;
+    public Label PlayerOneGoldenPaperPoints;
+    public Label PlayerOneGoldenFeatherPoints;
     public Label playerTwoLeafPoints;
-    @FXML
     public Label playerTwoMushroomPoints;
-    @FXML
     public Label playerTwoWolfPoints;
-    @FXML
     public Label playerTwoButterflyPoints;
-    @FXML
     public Label playerTwoGoldenJarPoints;
-    @FXML
     public Label playerTwoGoldenPaperPoints;
-    @FXML
     public Label playerTwoGoldenFeatherPoints;
-
-    @FXML
     public Label playerThreeLeafPoints;
-    @FXML
     public Label playerThreeMushroomPoints;
-    @FXML
     public Label playerThreeWolfPoints;
-    @FXML
     public Label playerThreeButterflyPoints;
-    @FXML
     public Label playerThreeGoldenJarPoints;
-    @FXML
     public Label playerThreeGoldenPaperPoints;
-    @FXML
     public Label playerThreeGoldenFeatherPoints;
-
-    @FXML
     public Label playerFourLeafPoints;
-    @FXML
     public Label playerFourMushroomPoints;
-    @FXML
     public Label playerFourWolfPoints;
-    @FXML
     public Label playerFourButterflyPoints;
-    @FXML
     public Label playerFourGoldenJarPoints;
-    @FXML
     public Label playerFourGoldenPaperPoints;
-    @FXML
     public Label playerFourGoldenFeatherPoints;
-    @FXML
-    public Button confirmButton;
-
-
-    PlayerGrid playerMasterGrid;
+    public GridPane drawDecksPane;
+    public ScrollPane gameScrollPane;
+    PlayerGrid PlayerOneGrid;
     PlayerGrid playerTwoGrid;
     PlayerGrid playerThreeGrid;
     PlayerGrid playerFourGrid;
@@ -208,7 +126,8 @@ public class MainGameController extends GUIController implements View {
     private ArrayList<ImageView> commonObjectives;
     private ArrayList<ImageView> secretObjectiveCards;
 
-    private GameCard cardHandSelected;
+    private Button confirmButton;
+    private GameCard cardHandSelected = client.getPlayer().getHand().get(0); // change
 
 
     @FXML
@@ -218,6 +137,11 @@ public class MainGameController extends GUIController implements View {
         guideLabel.setVisible(true);
 
         terrainCard.setOnMouseClicked(this::terrainCardClick);
+
+        this.confirmButton = new Button();
+        this.confirmButton.setText("Confirm");
+        this.confirmButton.setLayoutX(785);
+        menuPane.getChildren().add(this.confirmButton);
 
         confirmButton.setOnMouseClicked(this::confirmButtonClick);
         confirmButton.setVisible(true);
@@ -234,7 +158,7 @@ public class MainGameController extends GUIController implements View {
         hand.add(handCard0);
         hand.add(handCard1);
         hand.add(handCard2);
-        // client.getPlayer().getCodex().updateAvailablePositions(); to be placed somewhere after terrain selection
+
         for (ImageView handCard : hand)
             handCard.setOnMouseClicked(mouseEvent -> {
                 String id = handCard.getId();
@@ -242,14 +166,13 @@ public class MainGameController extends GUIController implements View {
                 drawAvailablePositions(client.getPlayer().getCodex().getAvailablePositions());
             });
 
-
-        this.playerMasterGrid = new PlayerGrid(namePlayerMaster, playerMasterGameScore, playerMasterLeafPoints, playerMasterMushroomPoints, playerMasterWolfPoints, playerMasterButterflyPoints, playerMasterGoldenJarPoints, playerMasterGoldenPaperPoints, playerMasterGoldenFeatherPoints, handCard0BackPlayerMaster, handCard1BackPlayerMaster, handCard2BackPlayerMaster);
+        this.PlayerOneGrid = new PlayerGrid(namePlayerOne, PlayerOneGameScore, PlayerOneLeafPoints, PlayerOneMushroomPoints, PlayerOneWolfPoints, PlayerOneButterflyPoints, PlayerOneGoldenJarPoints, PlayerOneGoldenPaperPoints, PlayerOneGoldenFeatherPoints, handCard0BackPlayerOne, handCard1BackPlayerOne, handCard2BackPlayerOne);
         this.playerTwoGrid = new PlayerGrid(namePlayerTwo, playerTwoGameScore, playerTwoLeafPoints, playerTwoMushroomPoints, playerTwoWolfPoints, playerTwoButterflyPoints, playerTwoGoldenJarPoints, playerTwoGoldenPaperPoints, playerTwoGoldenFeatherPoints, handCard0BackPlayerTwo, handCard1BackPlayerTwo, handCard2BackPlayerTwo);
         this.playerThreeGrid = new PlayerGrid(namePlayerThree, playerThreeGameScore, playerThreeLeafPoints, playerThreeMushroomPoints, playerThreeWolfPoints, playerThreeButterflyPoints, playerThreeGoldenJarPoints, playerThreeGoldenPaperPoints, playerThreeGoldenFeatherPoints, handCard0BackPlayerThree, handCard1BackPlayerThree, handCard2BackPlayerThree);
         this.playerFourGrid = new PlayerGrid(namePlayerFour, playerFourGameScore, playerFourLeafPoints, playerFourMushroomPoints, playerFourWolfPoints, playerFourButterflyPoints, playerFourGoldenJarPoints, playerFourGoldenPaperPoints, playerFourGoldenFeatherPoints, handCard0BackPlayerFour, handCard1BackPlayerFour, handCard2BackPlayerFour);
 
         playersGrid = new ArrayList<>();
-        playersGrid.add(playerMasterGrid);
+        playersGrid.add(PlayerOneGrid);
         playersGrid.add(playerTwoGrid);
         playersGrid.add(playerThreeGrid);
         playersGrid.add(playerFourGrid);
@@ -271,29 +194,24 @@ public class MainGameController extends GUIController implements View {
 
         backCardsPreparation();
 
-        stackPane.getChildren().add(terrainCard);
+        // USE USERNAME "aaa" TEST
+        User user1 = client.getPlayer();
+        if (Objects.equals(client.getPlayer().getUsername(), "aaa")) {
+            GameCard card1 = client.getBoard().getGoldDeck().get(1);
+            card1.flip();
+            GameCard card2 = client.getBoard().getResourceDeck().get(2);
+            card2.flip();
 
-        gameScreenPane.setContent(stackPane);
-        gameScreenPane.layout();
-        gameScreenPane.setHvalue(0.5);
-        gameScreenPane.setVvalue(0.5);
+            user1.getCodex().placeCard(card1, "#-1|-1");
+            user1.getCodex().updateCorners("#-1|-1", card1);
+            user1.getCodex().placeCard(card2, "#1|1");
+            user1.getCodex().updateCorners("#1|1", card2);
 
-        /*User user1 = client.getPlayer();
-        GameCard card1 = client.getBoard().getGoldDeck().get(1);
-        card1.flip();
-        GameCard card2 = client.getBoard().getResourceDeck().get(2);
-        card2.flip();
+            drawCodexNaturalis(user1.getCodex());
+            drawAvailablePositions(user1.getCodex().getAvailablePositions());
 
-        user1.getCodex().placeCard(card1, "#-1|-1");
-        user1.getCodex().updateCorners("#-1|-1", card1);
-        user1.getCodex().placeCard(card2, "#1|1");
-        user1.getCodex().updateCorners("#1|1", card2);
-
-        drawCodexNaturalis(user1.getCodex());
-        drawAvailablePositions(user1.getCodex().getAvailablePositions());
-
-        System.out.println(user1.getCodex().getAvailablePositions());*/
-
+            System.out.println(user1.getCodex().getAvailablePositions());
+        }
 
     }
 
@@ -313,6 +231,22 @@ public class MainGameController extends GUIController implements View {
         randomSecretObjectiveCard2.setVisible(false);
         guideLabel.setText("WAITING OTHER PLAYERS...");
         client.sendMessage("READYTOSTARTTURN");
+    }
+
+    public void addPointsToPlayer() {
+        Platform.runLater(() -> {
+            ArrayList<User> players = client.getLobby().getPlayers();
+            for (int i = 0; i < players.size(); i++) {
+                playersGrid.get(i).gameScore.setText("score: " + players.get(i).getScore());
+                playersGrid.get(i).mushroomPoints.setText(Integer.toString(players.get(i).getCodex().getMushrooms()));
+                playersGrid.get(i).leafPoints.setText(Integer.toString(players.get(i).getCodex().getLeaves()));
+                playersGrid.get(i).wolfPoints.setText(Integer.toString(players.get(i).getCodex().getWolves()));
+                playersGrid.get(i).butterflyPoints.setText(Integer.toString(players.get(i).getCodex().getButterflies()));
+                playersGrid.get(i).goldenJarPoints.setText(Integer.toString(players.get(i).getCodex().getQuills()));
+                playersGrid.get(i).goldenPaperPoints.setText(Integer.toString(players.get(i).getCodex().getParchments()));
+                playersGrid.get(i).goldenFeatherPoints.setText(Integer.toString(players.get(i).getCodex().getInkwells()));
+            }
+        });
     }
 
     private void terrainCardClick(MouseEvent event) {
@@ -342,17 +276,24 @@ public class MainGameController extends GUIController implements View {
         handPane.setVisible(true);
 
         terrainCard.setOpacity(0.5);
+
         double cardWidth = 300;
         double cardHeight = 400;
+
+        AnchorPane.setLeftAnchor(randomSecretObjectiveCard1, 2500.0);
+        AnchorPane.setTopAnchor(randomSecretObjectiveCard1, 1400.0);
         randomSecretObjectiveCard1.setFitWidth(cardWidth);
         randomSecretObjectiveCard1.setFitHeight(cardHeight);
-        randomSecretObjectiveCard1.setTranslateX(-300);
-        randomSecretObjectiveCard1.setTranslateY(0);
+        randomSecretObjectiveCard1.setTranslateX(-450);
+
+        AnchorPane.setLeftAnchor(randomSecretObjectiveCard2, 2500.0 + cardWidth); // Spazio di un cardWidth
+        AnchorPane.setTopAnchor(randomSecretObjectiveCard2, 1400.0);
         randomSecretObjectiveCard2.setFitWidth(cardWidth);
         randomSecretObjectiveCard2.setFitHeight(cardHeight);
-        randomSecretObjectiveCard2.setTranslateX(300);
-        randomSecretObjectiveCard2.setTranslateY(0);
-        stackPane.getChildren().addAll(randomSecretObjectiveCard1, randomSecretObjectiveCard2);
+        randomSecretObjectiveCard2.setTranslateX(150);
+
+        gameScreenPane.getChildren().addAll(randomSecretObjectiveCard1, randomSecretObjectiveCard2);
+
 
         randomSecretObjectiveCard1.setVisible(true);
         randomSecretObjectiveCard2.setVisible(true);
@@ -360,22 +301,6 @@ public class MainGameController extends GUIController implements View {
         client.sendMessage("TERRAINCARDPLACED");
         client.sendMessage(client.getPlayer());
         client.sendMessage(client.getPlayer().getCodex().getTerrain().isFlipped());
-    }
-
-    public void addPointsToPlayer() {
-        Platform.runLater(() -> {
-            ArrayList<User> players = client.getLobby().getPlayers();
-            for (int i = 0; i < players.size(); i++) {
-                playersGrid.get(i).gameScore.setText("score: " + players.get(i).getScore());
-                playersGrid.get(i).mushroomPoints.setText(Integer.toString(players.get(i).getCodex().getMushrooms()));
-                playersGrid.get(i).leafPoints.setText(Integer.toString(players.get(i).getCodex().getLeaves()));
-                playersGrid.get(i).wolfPoints.setText(Integer.toString(players.get(i).getCodex().getWolves()));
-                playersGrid.get(i).butterflyPoints.setText(Integer.toString(players.get(i).getCodex().getButterflies()));
-                playersGrid.get(i).goldenJarPoints.setText(Integer.toString(players.get(i).getCodex().getQuills()));
-                playersGrid.get(i).goldenPaperPoints.setText(Integer.toString(players.get(i).getCodex().getParchments()));
-                playersGrid.get(i).goldenFeatherPoints.setText(Integer.toString(players.get(i).getCodex().getInkwells()));
-            }
-        });
     }
 
     public void flippedCardsPreparation() {
@@ -400,6 +325,11 @@ public class MainGameController extends GUIController implements View {
     }
 
     public void handPlayerPreparation() {
+        hand = new ArrayList<>();
+        hand.add(handCard0);
+        hand.add(handCard1);
+        hand.add(handCard2);
+
         for (int i = 0; i < hand.size(); i++) {
             Image card = new Image(client.getPlayer().getHand().get(i).getFrontUrl());
             hand.get(i).setImage(card);
@@ -408,13 +338,13 @@ public class MainGameController extends GUIController implements View {
 
     public void gridPlayersPreparation() {
         gridPlayers = new ArrayList<>();
-        gridPlayers.add(gridPlayerMaster);
+        gridPlayers.add(gridPlayerOne);
         gridPlayers.add(gridPlayerTwo);
         gridPlayers.add(gridPlayerThree);
         gridPlayers.add(gridPlayerFour);
 
         namePlayers = new ArrayList<>();
-        namePlayers.add(namePlayerMaster);
+        namePlayers.add(namePlayerOne);
         namePlayers.add(namePlayerTwo);
         namePlayers.add(namePlayerThree);
         namePlayers.add(namePlayerFour);
@@ -424,6 +354,7 @@ public class MainGameController extends GUIController implements View {
             gridPlayers.get(i).setVisible(true);
         }
     }
+
 
     public void commonObjectiveCardsPreparation() {
         commonObjectives = new ArrayList<>();
@@ -453,11 +384,12 @@ public class MainGameController extends GUIController implements View {
 
     private void backCardsPreparation() {
         ArrayList<User> lobbyPlayers = client.getLobby().getPlayers();
-        for (int i = 0; i < client.getLobby().getNumOfPlayers(); i++)
+        for (int i = 0; i < client.getLobby().getLobbySize(); i++) {
             for (int j = 0; j < lobbyPlayers.get(i).getHand().size(); j++) {
                 Image backCard = new Image(lobbyPlayers.get(i).getHand().get(j).getBackUrl());
                 playersGrid.get(i).handCardsBack.get(j).setImage(backCard);
             }
+        }
     }
 
     public void myTurn() {
@@ -487,12 +419,34 @@ public class MainGameController extends GUIController implements View {
     public void drawCodexNaturalis(@NotNull CodexNaturalis codex) {
         double fitWidth = 150; // 993 px
         double fitHeight = 100; // 662 px
-        for (GameCard ignored : codex.getField())
-            cardDrawHelper(fitWidth, fitHeight);
+        for (GameCard gameCard : codex.getField()) {
+            imageView = new ImageView(new Image(gameCard.isFlipped() ? gameCard.getBackUrl() : gameCard.getFrontUrl()));
+            double[] layout = calculateLayout(gameCard.getX(), gameCard.getY(), fitWidth, fitHeight);
+            imageView.setLayoutX(layout[0]);
+            imageView.setLayoutY(layout[1]);
+            imageView.setFitWidth(fitWidth);
+            imageView.setFitHeight(fitHeight);
+            imageView.setPreserveRatio(true);
+            imageView.setPickOnBounds(true);
+            gameScreenPane.getChildren().add(imageView);
+        }
     }
 
-    private @NotNull Rectangle createRectangle(double @NotNull [] layout, double fitWidth, double fitHeight, String position) {
+    public void drawAvailablePositions(@NotNull Set<String> availablePositions) {
+        double fitWidth = 150; // 993 px
+        double fitHeight = 100; // 662 px
+        for (String position : availablePositions) {
+            Rectangle rectangle = createRectangle(fitWidth, fitHeight, position);
+            gameScreenPane.getChildren().add(rectangle);
+        }
+    }
+
+    private @NotNull Rectangle createRectangle(double fitWidth, double fitHeight, @NotNull String position) {
         Rectangle rectangle = new Rectangle();
+        String[] parts = position.split("\\|");
+        int x = Integer.parseInt(parts[0].substring(1));
+        int y = Integer.parseInt(parts[1]);
+        double[] layout = calculateLayout(x, y, fitWidth, fitHeight);
         rectangle.setLayoutX(layout[0]);
         rectangle.setLayoutY(layout[1]);
         rectangle.setWidth(fitWidth); // corner is 237 px
@@ -503,68 +457,50 @@ public class MainGameController extends GUIController implements View {
         rectangle.setStrokeType(StrokeType.OUTSIDE); // Border type
 
         // WIP
-        rectangle.setId(position); // Set ID based on position
-        rectangle.setOnMouseClicked(event -> drawPlaceCard(rectangle.getId()));    // Add a click event
+        //  rectangle.setId(position); // Set ID based on position
+        rectangle.setOnMouseClicked(event -> drawPlaceCard(position));    // Add a click event
         // CHECK IF NEEDED SETID
 
         return rectangle;
     }
 
-    public void drawAvailablePositions(@NotNull Set<String> availablePositions) {
+    public void drawPlaceCard(@NotNull String position) {
         double fitWidth = 150; // 993 px
         double fitHeight = 100; // 662 px
-        for (String position : availablePositions) {
-            String[] parts = position.split("\\|");
-            int x = Integer.parseInt(parts[0].substring(1));
-            int y = Integer.parseInt(parts[1]);
-            double[] layout = calculateLayout(x, y, fitWidth, fitHeight);
-            Rectangle rectangle = createRectangle(layout, fitWidth, fitHeight, position);
-            ((StackPane) gameScreenPane.getContent()).getChildren().add(rectangle); // stackpane ? anchorpane gave errors
-        }
-    }
-
-    public void drawPlaceCard(String position) {
-        double fitWidth = 150; // 993 px
-        double fitHeight = 100; // 662 px
-        cardDrawHelper(fitWidth, fitHeight); // needs to be changed
-        ((StackPane) gameScreenPane.getContent()).getChildren().removeIf(node -> node instanceof Rectangle); // stackpane ? anchorpane gave errors
-        client.getPlayer().placeCard(cardHandSelected, position);
-
-        // Call to server to add card on codex
-    }
-
-    private void cardDrawHelper(double fitWidth, double fitHeight) {
+        String[] parts = position.split("\\|");
+        int x = Integer.parseInt(parts[0].substring(1));
+        int y = Integer.parseInt(parts[1]);
         imageView = new ImageView(new Image(cardHandSelected.isFlipped() ? cardHandSelected.getBackUrl() : cardHandSelected.getFrontUrl()));
-        double[] layout = calculateLayout(cardHandSelected.getX(), cardHandSelected.getY(), fitWidth, fitHeight);
+        double[] layout = calculateLayout(x, y, fitWidth, fitHeight);
         imageView.setLayoutX(layout[0]);
         imageView.setLayoutY(layout[1]);
         imageView.setFitWidth(fitWidth);
         imageView.setFitHeight(fitHeight);
         imageView.setPreserveRatio(true);
         imageView.setPickOnBounds(true);
-        ((StackPane) gameScreenPane.getContent()).getChildren().add(imageView); // stackpane ? anchorpane gave errors
+        gameScreenPane.getChildren().add(imageView);
+        gameScreenPane.getChildren().removeIf(node -> node instanceof Rectangle);
+        client.getPlayer().placeCard(cardHandSelected, position);
+
+        // Call to server to add card on codex
     }
+
 
     public void quitGame(ActionEvent event) {
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
         alert.setHeaderText("QUIT");
         alert.setTitle("Quit Game");
         alert.setContentText("Do you want to quit the game?");
-
         ButtonType buttonTypeQuit = new ButtonType("Quit");
         ButtonType buttonTypeStartScreen = new ButtonType("Return to Start Screen");
         ButtonType buttonTypeCancel = new ButtonType("Cancel");
-
         alert.getButtonTypes().setAll(buttonTypeQuit, buttonTypeStartScreen, buttonTypeCancel);
-
         Optional<ButtonType> result = alert.showAndWait();
-        if (result.isPresent()) {
-            if (result.get() == buttonTypeQuit) {
+        if (result.isPresent())
+            if (result.get() == buttonTypeQuit)
                 closeGame(event);
-            } else if (result.get() == buttonTypeStartScreen) {
+            else if (result.get() == buttonTypeStartScreen)
                 returnToStartScreen(event);
-            }
-        }
     }
 
     private void closeGame(@NotNull ActionEvent event) {
@@ -572,24 +508,20 @@ public class MainGameController extends GUIController implements View {
         stage.close();
     }
 
-    private void returnToStartScreen(ActionEvent event) {
+    private void returnToStartScreen(@NotNull ActionEvent event) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/StartScreen.fxml"));
             Parent root = loader.load();
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-
             boolean isFullScreenBefore = stage.isFullScreen();
             Scene newScene = new Scene(root);
-
             stage.setScene(newScene);
             stage.setMinHeight(710);
             stage.setMinWidth(1100);
             stage.setFullScreen(isFullScreenBefore);
             stage.show();
-
         } catch (IOException e) {
             e.printStackTrace();
         }
     }
-
 }

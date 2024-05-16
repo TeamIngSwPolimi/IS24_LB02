@@ -65,6 +65,7 @@ public class TerrainCard extends GameCard {
     public int[] getTerrain() {
         return this.terrain;
     }
+
     /**
      * Retrieves a string representation of the terrain of the card.
      *
@@ -82,10 +83,11 @@ public class TerrainCard extends GameCard {
             result.append(" ");
         return result.toString();
     }
+
     /**
      * Appends non-zero terrain characters to the StringBuilder result.
      *
-     * @param result     The StringBuilder to append characters to.
+     * @param result      The StringBuilder to append characters to.
      * @param indexToChar A map of indices to characters representing terrain types.
      */
     private void appendNonZeroTerrainChars(StringBuilder result, Map<Integer, Character> indexToChar) {
@@ -93,10 +95,11 @@ public class TerrainCard extends GameCard {
             if (this.terrain[i] > 0)
                 result.append(indexToChar.get(i));
     }
+
     /**
      * Appends non-zero terrain characters to the StringBuilder result with space separation.
      *
-     * @param result     The StringBuilder to append characters to.
+     * @param result      The StringBuilder to append characters to.
      * @param indexToChar A map of indices to characters representing terrain types.
      */
     private void appendNonZeroTerrainCharsWithSpace(StringBuilder result, Map<Integer, Character> indexToChar) {
@@ -109,6 +112,7 @@ public class TerrainCard extends GameCard {
                     result.append(" ");
             }
     }
+
     /**
      * Calculates the sum of terrain values.
      *
@@ -125,6 +129,6 @@ public class TerrainCard extends GameCard {
             corners[i] = back[i];
             back[i] = temp;
         }
-        this.isFlipped = true;
+        super.flip();
     }
 }

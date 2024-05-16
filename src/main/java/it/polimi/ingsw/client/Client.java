@@ -157,7 +157,7 @@ public class Client implements Runnable {
     public void startTurn() {
         try {
             String currentPlayerUsername = (String) in.readObject();
-            if(Objects.equals(player.getUsername(), currentPlayerUsername))
+            if (Objects.equals(player.getUsername(), currentPlayerUsername))
                 mainGameController.myTurn();
             else
                 mainGameController.waitYourTurn(currentPlayerUsername);
@@ -172,7 +172,7 @@ public class Client implements Runnable {
     public void responseLobbyEmpty() {
         try {
             boolean gameAlreadyExists = (boolean) in.readObject();
-            Platform.runLater(()-> {
+            Platform.runLater(() -> {
                 if (startScreenController != null) {
                     startScreenController.numberOfPlayers.setVisible(!gameAlreadyExists);
                     startScreenController.newGameButton.setVisible(!gameAlreadyExists);
@@ -180,8 +180,7 @@ public class Client implements Runnable {
                     if (gameAlreadyExists) {
                         startScreenController.joinGameButton.setText("Join Game");
                         startScreenController.joinGameButton.setVisible(true);
-                    }
-                    else {
+                    } else {
                         startScreenController.joinGameButton.setText("");
                         startScreenController.joinGameButton.setVisible(false);
                     }
@@ -300,11 +299,11 @@ public class Client implements Runnable {
         try {
             lobby = (Lobby) in.readObject();
             GUIApplication.setClient(this);
-            if (waitingRoomController.playerMasterNameLabel != null) {
+            if (waitingRoomController.PlayerOneNameLabel != null) {
                 waitingRoomController.setWaitingRoomLabelText();
                 waitingRoomController.startGameButton.setDisable(lobby.getNumOfPlayers() <= 1);
             }
-            if(mainGameController != null) {
+            if (mainGameController != null) {
                 mainGameController.addPointsToPlayer();
             }
         } catch (IOException | ClassNotFoundException e) {
@@ -316,7 +315,7 @@ public class Client implements Runnable {
         if (waitingRoomController != null) {
             if (waitingRoomController.lobbyClosedLabel != null) {
                 waitingRoomController.lobbyClosedLabel.setVisible(true);
-                waitingRoomController.playerMasterNameLabel.setVisible(false);
+                waitingRoomController.PlayerOneNameLabel.setVisible(false);
                 waitingRoomController.playerTwoNameLabel.setVisible(false);
                 waitingRoomController.playerThreeNameLabel.setVisible(false);
                 waitingRoomController.playerFourNameLabel.setVisible(false);
