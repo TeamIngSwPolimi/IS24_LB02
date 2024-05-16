@@ -254,7 +254,6 @@ public class GameController {
         if (!player.getCodex().getAvailablePositions().contains(position))
             throw new RuntimeException("Position is not available: " + position);
         player.placeCard(card, position);
-        player.getCodex().resourcesUpdater();
         char missionId = card.getMission().getType();
         int pointsToAdd = switch (missionId) {
             case 's' -> card.getMission().getPoints();

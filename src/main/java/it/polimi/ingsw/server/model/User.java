@@ -155,9 +155,8 @@ public class User implements Serializable {
      */
     public void placeCard(GameCard card, String position) { // test needed
         this.codex.placeCard(card, position);
-        this.codex.resourcesUpdater();
         this.codex.updateCorners(position, card);
-        this.score += card.getMission().getPoints();
+        this.codex.resourcesUpdater();
         removeCardFromHand(card);
     }
 
