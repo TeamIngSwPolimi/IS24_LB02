@@ -133,6 +133,10 @@ public class Client implements Runnable {
                 case "STARTGAME":
                     startGame();
                     break;
+                case "SHOWBACKSECRETOBJECTIVE":
+                    if(mainGameController != null)
+                        mainGameController.showBackSecretObjectives();
+                    break;
                 case "STARTTURN":
                     startTurn();
                     break;
@@ -162,8 +166,7 @@ public class Client implements Runnable {
 
     public void drawCard() {
         mainGameController.handPane.setDisable(true);
-        mainGameController.handPlayerPreparation();
-        mainGameController.backCardsPreparation();
+        mainGameController.drawDecksPane.setDisable(false);
     }
 
     public void startTurn() {
@@ -317,6 +320,16 @@ public class Client implements Runnable {
             }
             if (mainGameController != null) {
                 mainGameController.addPointsToPlayer();
+                boolean go=true;
+                for(User user: lobby.getPlayers()) {
+                    if (user.getHand().size() < 3) {
+                        go = false;
+                        break;
+                    }
+                }
+                if(go) {
+                    mainGameController.backCardsPreparation();
+                }
             }
         } catch (IOException | ClassNotFoundException e) {
             throw new RuntimeException(e);

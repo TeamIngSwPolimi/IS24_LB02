@@ -234,7 +234,7 @@
                 </AnchorPane>
                 <AnchorPane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #BDB76B;" GridPane.columnIndex="1">
                     <children>
-                        <GridPane fx:id="drawDecksPane" layoutY="246.0" prefHeight="625.0" prefWidth="200.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                        <GridPane fx:id="drawDecksPane" layoutY="246.0" prefHeight="625.0" prefWidth="200.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" disable="true">
                             <columnConstraints>
                                 <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
                             </columnConstraints>
@@ -451,7 +451,7 @@
                                           <Image url="@../images/cards/resource/rwb.png" />
                                        </image>
                                     </ImageView>
-                                    <ImageView fx:id="secretObjectiveCardBackPlayerOne" fitHeight="50.0" fitWidth="56.0" layoutX="157.0" layoutY="99.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="2">
+                                    <ImageView fx:id="secretObjectiveCardBackPlayerOne" visible="false" fitHeight="50.0" fitWidth="56.0" layoutX="157.0" layoutY="99.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="2">
                                        <image>
                                           <Image url="@../images/cards/objective/boc.png" />
                                        </image>
@@ -577,7 +577,7 @@
                                                         <Image url="@../images/cards/resource/rlb.png" />
                                                     </image>
                                                 </ImageView>
-                                    <ImageView fx:id="secretObjectiveCardBackPlayerTwo" fitHeight="50.0" fitWidth="56.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="2">
+                                    <ImageView fx:id="secretObjectiveCardBackPlayerTwo" visible="false" fitHeight="50.0" fitWidth="56.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="2">
                                        <image>
                                           <Image url="@../images/cards/objective/boc.png" />
                                        </image>
@@ -703,7 +703,7 @@
                                                         <Image url="@../images/cards/resource/rwb.png" />
                                                     </image>
                                                 </ImageView>
-                                    <ImageView fx:id="secretObjectiveCardBackPlayerThree" fitHeight="50.0" fitWidth="56.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="2">
+                                    <ImageView fx:id="secretObjectiveCardBackPlayerThree" visible="false" fitHeight="50.0" fitWidth="56.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="2">
                                        <image>
                                           <Image url="@../images/cards/objective/boc.png" />
                                        </image>
@@ -829,7 +829,7 @@
                                                         <Image url="@../images/cards/resource/rwb.png" />
                                                     </image>
                                                 </ImageView>
-                                    <ImageView fx:id="secretObjectiveCardBackPlayerFour" fitHeight="50.0" fitWidth="56.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="2">
+                                    <ImageView fx:id="secretObjectiveCardBackPlayerFour" visible="false" fitHeight="50.0" fitWidth="56.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="2">
                                        <image>
                                           <Image url="@../images/cards/objective/boc.png" />
                                        </image>
