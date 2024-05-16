@@ -103,6 +103,8 @@ public class Client implements Runnable {
                 case "UPDATEBOARD":
                     try {
                         board = (Board) in.readObject();
+                        if(mainGameController != null)
+                            mainGameController.flippedCardsPreparation();
                     } catch (IOException | ClassNotFoundException e) {
                         throw new RuntimeException(e);
                     }
@@ -113,6 +115,8 @@ public class Client implements Runnable {
                 case "UPDATEPLAYER":
                     try {
                         player = (User) in.readObject();
+                        if(mainGameController != null)
+                            mainGameController.handPlayerPreparation();
                     } catch (IOException | ClassNotFoundException e) {
                         throw new RuntimeException(e);
                     }
@@ -139,7 +143,6 @@ public class Client implements Runnable {
                     close();
                     break;
                 default:
-                    System.err.println("error");
                     break;
             }
         }

@@ -106,11 +106,22 @@ public class ClientHandler implements Runnable {
                 case "CARDPLACED":
                     cardPlaced();
                     break;
+                case "GOLDCARDDRAWN":
+                    cardDrawn(server.getGameController().getGame().getBoard().getFlippedGoldCards());
+                    break;
+                case "RESOURCECARDDRAWN":
+                    cardDrawn(server.getGameController().getGame().getBoard().getFlippedResourceCards());
+                    break;
+                case "GOLDDECKCARDDRAWN":
+                    cardDrawn(server.getGameController().getGame().getBoard().getGoldDeck());
+                    break;
+                case "RESOURCEDECKCARDDRAWN":
+                    cardDrawn(server.getGameController().getGame().getBoard().getResourceDeck());
+                    break;
                 case "CLOSE":
                     close();
                     break;
                 default:
-                    System.err.println("error");
                     break;
             }
         }
@@ -146,6 +157,24 @@ public class ClientHandler implements Runnable {
                 }
             }
         }, 10000);
+    }
+
+    public void cardDrawn(ArrayList<GameCard> deck) {
+        try {
+            GameCard cardDrawn = (GameCard) in.readObject();
+            drawCard(cardDrawn, deck);
+            server.broadcast("UPDATEBOARD", server.getGameController().getGame().getBoard());
+            updatePlayerFromLobby(player);
+            sendObject("UPDATEPLAYER");
+            sendObject(player);
+            server.broadcast("STARTTURN", server.getGameController().getCurrentPlayer().getUsername());
+        } catch (IOException | ClassNotFoundException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public void drawCard(GameCard card, ArrayList<GameCard> deck) {
+        server.getGameController().drawCard(card, deck);
     }
 
     public void cardPlaced() {
