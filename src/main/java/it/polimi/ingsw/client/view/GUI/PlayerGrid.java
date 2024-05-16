@@ -16,10 +16,12 @@ public class PlayerGrid {
     public Label goldenPaperPoints;
     public Label goldenFeatherPoints;
 
+    public ImageView secretObjectiveBack;
+
     public ArrayList<ImageView> handCardsBack;
 
 
-    public PlayerGrid(Label username, Label gameScore, Label leafPoints, Label mushroomPoints, Label wolfPoints, Label butterflyPoints, Label goldenJarPoints, Label goldenPaperPoints, Label goldenFeatherPoints, ImageView handCard0Back, ImageView handCard1Back, ImageView handCard2Back) {
+    public PlayerGrid(Label username, Label gameScore, Label leafPoints, Label mushroomPoints, Label wolfPoints, Label butterflyPoints, Label goldenJarPoints, Label goldenPaperPoints, Label goldenFeatherPoints, ImageView handCard0Back, ImageView handCard1Back, ImageView handCard2Back, ImageView secretObjectiveBack) {
         this.username = username;
         this.gameScore = gameScore;
         this.leafPoints = leafPoints;
@@ -29,6 +31,8 @@ public class PlayerGrid {
         this.goldenJarPoints = goldenJarPoints;
         this.goldenPaperPoints = goldenPaperPoints;
         this.goldenFeatherPoints = goldenFeatherPoints;
+
+        this.secretObjectiveBack = secretObjectiveBack;
 
         this.handCardsBack = new ArrayList<>();
         this.handCardsBack.add(handCard0Back);
