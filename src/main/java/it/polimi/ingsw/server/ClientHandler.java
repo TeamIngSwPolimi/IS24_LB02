@@ -298,9 +298,12 @@ public class ClientHandler implements Runnable {
         try {
             User user = (User) in.readObject();
             boolean isTerrainCardFlipped = (boolean) in.readObject();
-            user = updatePlayerFromLobby(user);
-            server.getGameController().flipTerrain(isTerrainCardFlipped, user);
+            player = updatePlayerFromLobby(user);
+            server.getGameController().flipTerrain(isTerrainCardFlipped, player);
             server.broadcast("UPDATELOBBY", server.getGameController().getGame().getLobby());
+            System.out.println(user.getCodex().getTerrain().isFlipped());
+            sendObject("UPDATEPLAYER");
+            sendObject(user);
         } catch (IOException | ClassNotFoundException e) {
             throw new RuntimeException(e);
         }

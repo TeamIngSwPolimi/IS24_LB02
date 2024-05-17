@@ -439,10 +439,6 @@ public class MainGameController extends GUIController implements View {
         }
     }
 
-    public void backSecretObjectivePreparation() {
-
-    }
-
     public void myTurn() {
         Platform.runLater(() -> {
             guideLabel.setText("IT'S YOUR TURN!");
@@ -475,7 +471,7 @@ public class MainGameController extends GUIController implements View {
     }
 
     public void drawAvailablePositions(@NotNull Set<String> availablePositions) {
-        //System.out.println(availablePositions);
+        System.out.println(availablePositions);
         for (String position : availablePositions) {
             Rectangle rectangle = createRectangle(position);
             gameScreenPane.getChildren().add(rectangle);
