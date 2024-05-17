@@ -179,13 +179,19 @@ public class MainGameController extends GUIController implements View {
 
         for (ImageView handCard : hand)
             handCard.setOnMouseClicked(mouseEvent -> {
+                MouseButton button = mouseEvent.getButton();
                 gameScreenPane.getChildren().removeIf(node -> node instanceof Rectangle);
                 String id = handCard.getId();
                 int index = Character.getNumericValue(id.charAt(id.length() - 1));
                 if (index < client.getPlayer().getHand().size()) {
                     cardHandSelected = client.getPlayer().getHand().get(index);
-                    if (cardHandSelected.isPlaceable())
-                        drawAvailablePositions(client.getPlayer().getCodex().getAvailablePositions());
+                    if (button == MouseButton.PRIMARY) {
+                        if (cardHandSelected.isPlaceable())
+                            drawAvailablePositions(client.getPlayer().getCodex().getAvailablePositions());
+                    } else if(button == MouseButton.SECONDARY) {
+                        cardHandSelected.flip();
+                        handPlayerPreparation();
+                    }
                 }
             });
 
@@ -375,7 +381,8 @@ public class MainGameController extends GUIController implements View {
 
     public void handPlayerPreparation() {
         for (int i = 0; i < client.getPlayer().getHand().size(); i++) {
-            Image card = new Image(client.getPlayer().getHand().get(i).getFrontUrl());
+            GameCard handCard = client.getPlayer().getHand().get(i);
+            Image card = new Image(handCard.isFlipped() ? handCard.getBackUrl() : handCard.getFrontUrl());
             hand.get(i).setVisible(true);
             hand.get(i).setImage(card);
         }
