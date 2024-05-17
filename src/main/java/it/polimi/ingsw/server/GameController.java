@@ -329,6 +329,7 @@ public class GameController {
         if (this.endToken && this.currentPlayer == lastPlayerIndex)
             this.game.setIsEnding(true);
         this.currentPlayer = (this.currentPlayer + 1) % (lastPlayerIndex + 1);
+       startTurn();
     }
 
     /**
