@@ -165,6 +165,7 @@ public class ClientHandler implements Runnable {
             server.getGameController().drawCard(cardDrawn, deck);
             server.broadcast("UPDATEBOARD", server.getGameController().getGame().getBoard());
             updatePlayerFromLobby(player);
+            server.broadcast("UPDATEPLAYERFROMLOBBY", server.getGameController().getGame().getLobby());
             sendObject("UPDATEPLAYER");
             sendObject(player);
             server.broadcast("UPDATELOBBY", server.getGameController().getGame().getLobby());
