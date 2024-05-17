@@ -162,7 +162,7 @@ public class ClientHandler implements Runnable {
     public void cardDrawn(ArrayList<GameCard> deck) {
         try {
             GameCard cardDrawn = (GameCard) in.readObject();
-            drawCard(cardDrawn, deck);
+            server.getGameController().drawCard(cardDrawn, deck);
             server.broadcast("UPDATEBOARD", server.getGameController().getGame().getBoard());
             updatePlayerFromLobby(player);
             sendObject("UPDATEPLAYER");
@@ -172,10 +172,6 @@ public class ClientHandler implements Runnable {
         } catch (IOException | ClassNotFoundException e) {
             throw new RuntimeException(e);
         }
-    }
-
-    public void drawCard(GameCard card, ArrayList<GameCard> deck) {
-        server.getGameController().drawCard(card, deck);
     }
 
     public void cardPlaced() {
