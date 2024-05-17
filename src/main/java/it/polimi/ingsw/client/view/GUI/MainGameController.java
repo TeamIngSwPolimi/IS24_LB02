@@ -14,6 +14,9 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseButton;
@@ -28,7 +31,12 @@ import javafx.stage.Stage;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 
+import javax.swing.*;
+import java.awt.*;
+import java.io.File;
 import java.io.IOException;
+import java.net.URISyntaxException;
+import java.net.URL;
 import java.util.ArrayList;
 import java.util.Objects;
 import java.util.Optional;
@@ -46,6 +54,7 @@ public class MainGameController extends GUIController implements View {
     public Label guideLabel;
     public Button confirmButton;
     public Button scorePlateauButton;
+    public Button aboutGameButton;
     public GridPane gridPlayerOne;
     public GridPane gridPlayerTwo;
     public GridPane gridPlayerThree;
@@ -535,6 +544,27 @@ public class MainGameController extends GUIController implements View {
         stage.show();
     }
 
+    public void aboutGame() {
+        try {
+            URL resource = getClass().getResource("/resources/rulebooks/CodexRulebookEN.pdf");
+            if (resource != null) {
+                File file = new File(resource.toURI());
+                if (file.exists()) {
+                    Desktop.getDesktop().open(file);
+                } else {
+                    throw new IOException("File not found");
+                }
+            } else {
+                throw new IOException("Resource not found");
+            }
+        } catch (IOException | URISyntaxException e) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setHeaderText("Error");
+            alert.setContentText("An error occurred while opening the file: " + e.getMessage());
+            alert.showAndWait();
+        }
+    }
+
     private void returnToStartScreen(@NotNull ActionEvent event) throws IOException {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/StartScreen.fxml"));
         Parent root = loader.load();
@@ -546,5 +576,23 @@ public class MainGameController extends GUIController implements View {
         stage.setMinWidth(1100);
         stage.setFullScreen(isFullScreenBefore);
         stage.show();
+    }
+
+    public void saveGame(@NotNull ActionEvent event) throws IOException {
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setHeaderText("SAVE");
+        alert.setTitle("Save Game");
+        alert.setContentText("Are you sure you want to save the game?");
+
+        ButtonType buttonTypeYes = new ButtonType("Yes");
+        ButtonType buttonTypeCancel = new ButtonType("Cancel");
+
+        alert.getButtonTypes().setAll(buttonTypeYes, buttonTypeCancel);
+
+        Optional<ButtonType> result = alert.showAndWait();
+        if (result.isPresent())
+            if (result.get() == buttonTypeYes)
+                returnToStartScreen(event);
+
     }
 }

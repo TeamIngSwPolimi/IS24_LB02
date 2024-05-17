@@ -33,7 +33,7 @@
             <children>
                 <ImageView fx:id="imageView" fitHeight="294.0" fitWidth="308.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="TOP" GridPane.vgrow="ALWAYS">
                     <image>
-                        <Image url="@../images/CodexNaturalisIcon.png" />
+                        <Image url="@../images/CodexNaturalisLogo.png" />
                     </image>
                     <viewport>
                         <Rectangle2D />
