@@ -162,7 +162,7 @@ public class ClientHandler implements Runnable {
     public void cardDrawn(ArrayList<GameCard> deck) {
         try {
             GameCard cardDrawn = (GameCard) in.readObject();
-            drawCard(cardDrawn, deck);
+            server.getGameController().drawCard(cardDrawn, deck);
             server.broadcast("UPDATEBOARD", server.getGameController().getGame().getBoard());
             updatePlayerFromLobby(player);
             sendObject("UPDATEPLAYER");
@@ -172,10 +172,6 @@ public class ClientHandler implements Runnable {
         } catch (IOException | ClassNotFoundException e) {
             throw new RuntimeException(e);
         }
-    }
-
-    public void drawCard(GameCard card, ArrayList<GameCard> deck) {
-        server.getGameController().drawCard(card, deck);
     }
 
     public void cardPlaced() {
@@ -298,9 +294,12 @@ public class ClientHandler implements Runnable {
         try {
             User user = (User) in.readObject();
             boolean isTerrainCardFlipped = (boolean) in.readObject();
-            user = updatePlayerFromLobby(user);
-            server.getGameController().flipTerrain(isTerrainCardFlipped, user);
+            player = updatePlayerFromLobby(user);
+            server.getGameController().flipTerrain(isTerrainCardFlipped, player);
             server.broadcast("UPDATELOBBY", server.getGameController().getGame().getLobby());
+            System.out.println(user.getCodex().getTerrain().isFlipped());
+            sendObject("UPDATEPLAYER");
+            sendObject(user);
         } catch (IOException | ClassNotFoundException e) {
             throw new RuntimeException(e);
         }

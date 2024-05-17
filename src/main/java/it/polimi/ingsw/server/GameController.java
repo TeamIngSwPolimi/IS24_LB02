@@ -188,6 +188,7 @@ public class GameController {
         codex.getField().removeFirst();
         playerTerrain.flip();
         codex.setTerrain(playerTerrain);
+        codex.updateAvailablePositions();
         codex.resourcesUpdater();
     }
 
