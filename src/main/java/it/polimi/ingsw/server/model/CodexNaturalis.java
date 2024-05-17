@@ -134,9 +134,11 @@ public class CodexNaturalis implements Serializable {
      */
     public void resourcesUpdater() {
         Arrays.fill(this.resources, 0);
-        for (GameCard card : field)
+        for (GameCard card : field) {
             for (String cornerValue : card.getCorners())
                 updateResourceCount(cornerValue);
+            if(card.isFlipped()) updateResourceCount(String.valueOf(card.getSeed()).toUpperCase());
+        }
         if (!this.terrainCard.isFlipped())
             for (int resourceIndex = 0; resourceIndex < 4; resourceIndex++)
                 this.resources[resourceIndex] += this.terrainCard.getTerrain()[resourceIndex];
