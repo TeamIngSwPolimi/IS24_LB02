@@ -363,12 +363,14 @@ public class MainGameController extends GUIController implements View {
         flippedResourceCards.add(randomResourceCard1);
         flippedResourceCards.add(randomResourceCard2);
         ArrayList<GameCard> flippedGameResourceCards = client.getBoard().getFlippedResourceCards();
+        System.out.println("ImageViewResource: " + flippedResourceCards.size() + ", GameCardResource: " + flippedGameResourceCards.size());
         addImagesToImageViewArraylist(flippedResourceCards, flippedGameResourceCards);
 
         flippedGoldCards = new ArrayList<>();
         flippedGoldCards.add(randomGoldCard1);
         flippedGoldCards.add(randomGoldCard2);
         ArrayList<GameCard> flippedGameGoldCards = client.getBoard().getFlippedGoldCards();
+        System.out.println("ImageViewGold: " + flippedGoldCards.size() + ", GameCardGold: " + flippedGameGoldCards.size());
         addImagesToImageViewArraylist(flippedGoldCards, flippedGameGoldCards);
     }
 
