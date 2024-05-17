@@ -103,8 +103,10 @@ public class Client implements Runnable {
                 case "UPDATEBOARD":
                     try {
                         board = (Board) in.readObject();
-                        if(mainGameController != null)
+                        if(mainGameController != null) {
                             mainGameController.flippedCardsPreparation();
+                            mainGameController.deckPreparation();
+                        }
                     } catch (IOException | ClassNotFoundException e) {
                         throw new RuntimeException(e);
                     }
