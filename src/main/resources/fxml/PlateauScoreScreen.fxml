@@ -1,6 +1,54 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.effect.Lighting?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
 
-
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="900.0" prefWidth="450.0" stylesheets="@../css/PlateauScore.css" xmlns="http://javafx.com/javafx/21.0.1" xmlns:fx="http://javafx.com/fxml/1" />
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="400.0" style="-fx-background-color: beige;" xmlns="http://javafx.com/javafx/21.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.polimi.ingsw.client.view.GUI.PlateauScreenController">
+   <ImageView fitHeight="686.0" fitWidth="319.0" layoutX="41.0" layoutY="81.0" pickOnBounds="true" preserveRatio="true">
+      <image>
+         <Image url="@../images/plateau/PlateauScore.png" />
+      </image>
+   </ImageView>
+   <ImageView fx:id="redPawn" fitHeight="59.0" fitWidth="42.0" layoutX="115.0" layoutY="663.0" pickOnBounds="true" preserveRatio="true">
+      <image>
+         <Image url="@../images/plateau/PionRouge.png" />
+      </image>
+   </ImageView>
+   <ImageView fx:id="greenPawn" fitHeight="59.0" fitWidth="42.0" layoutX="115.0" layoutY="642.0" pickOnBounds="true" preserveRatio="true">
+      <image>
+         <Image url="@../images/plateau/PionVert.png" />
+      </image>
+   </ImageView>
+   <ImageView fx:id="yellowPawn" fitHeight="59.0" fitWidth="42.0" layoutX="94.0" layoutY="635.0" pickOnBounds="true" preserveRatio="true">
+      <image>
+         <Image url="@../images/plateau/PionJaune.png" />
+      </image>
+   </ImageView>
+   <ImageView fx:id="bluePawn" fitHeight="59.0" fitWidth="42.0" layoutX="94.0" layoutY="663.0" pickOnBounds="true" preserveRatio="true">
+      <image>
+         <Image url="@../images/plateau/PionBleu.png" />
+      </image>
+   </ImageView>
+   <Label alignment="CENTER" layoutX="130.0" layoutY="30.0" prefHeight="33.0" prefWidth="140.0" style="-fx-background-color: #CFC395;" text="PLATEAU">
+      <font>
+         <Font name="Comfortaa SemiBold" size="21.0" />
+      </font>
+   </Label>
+    <Button fx:id="closeGameButton" alignment="CENTER" contentDisplay="CENTER" layoutX="158.0" layoutY="746.0" mnemonicParsing="false" onAction="#closeWindow" style="-fx-background-color: black;" text="Close" textFill="#cfc395">
+        <font>
+            <Font name="Comfortaa Medium" size="20.0" />
+        </font>
+        <effect>
+            <Lighting diffuseConstant="1.47" />
+        </effect>
+        <cursor>
+            <Cursor fx:constant="CLOSED_HAND" />
+        </cursor>
+    </Button>
+</AnchorPane>

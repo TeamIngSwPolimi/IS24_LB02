@@ -25,12 +25,12 @@
     <children>
         <GridPane layoutX="447.0" layoutY="255.0" prefHeight="2000.0" prefWidth="1500.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
             <columnConstraints>
-                <ColumnConstraints hgrow="ALWAYS" maxWidth="1500.0" minWidth="10.0" prefWidth="862.0" />
+                <ColumnConstraints hgrow="ALWAYS" maxWidth="2500.0" minWidth="10.0" prefWidth="862.0" />
                 <ColumnConstraints halignment="CENTER" hgrow="ALWAYS" maxWidth="220.0" minWidth="0.0" prefWidth="171.0" />
                 <ColumnConstraints halignment="CENTER" hgrow="ALWAYS" maxWidth="300.0" minWidth="10.0" />
             </columnConstraints>
             <rowConstraints>
-                <RowConstraints maxHeight="850.0" minHeight="10.0" prefHeight="658.0" vgrow="ALWAYS" />
+                <RowConstraints maxHeight="1500.0" minHeight="10.0" prefHeight="658.0" vgrow="ALWAYS" />
                 <RowConstraints maxHeight="230.0" minHeight="183.0" prefHeight="183.0" valignment="CENTER" vgrow="ALWAYS" />
             </rowConstraints>
             <children>
@@ -859,7 +859,7 @@
                     <children>
                         <VBox alignment="CENTER" prefHeight="200.0" prefWidth="239.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                             <children>
-                                <Button fx:id="scorePlateauButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" prefHeight="100.0" prefWidth="200.0" style="-fx-background-color: #808000;" text="Score Plateau" textFill="WHITE">
+                                <Button fx:id="scorePlateauButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#showPlateauScreen" prefHeight="100.0" prefWidth="200.0" style="-fx-background-color: #808000;" text="Score Plateau" textFill="WHITE">
                                     <font>
                                         <Font name="Comfortaa SemiBold" size="22.0" />
                                     </font>
