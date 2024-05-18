@@ -80,6 +80,7 @@ public class CLIApplication implements View {
 
     public CLIApplication() {
     }
+
     /**
      * Launches the CLI application.
      * Displays the starting page and handles user input for various commands like PLAY, QUIT and SAVE.
@@ -124,6 +125,7 @@ public class CLIApplication implements View {
             System.out.println(coloredLine);
         }
     }
+
     /**
      * Reads the starting page file and returns its content as a String array.
      *
@@ -140,6 +142,7 @@ public class CLIApplication implements View {
         }
         return content.toArray(new String[0]);
     }
+
     /**
      * Draws the starting secret objectives and returns their string representation.
      *
@@ -167,6 +170,7 @@ public class CLIApplication implements View {
         }
         return secretObjectivesString;
     }
+
     /**
      * Draws the CodexNaturalis game board and prints it to the console.
      *
@@ -215,6 +219,7 @@ public class CLIApplication implements View {
             lastBottomDraw(codex, orderedField, printingField, minX, maxX, orderedField.getLast().getY(), maxY);
         printContent(printingField);
     }
+
     /**
      * Sorts a list of GameCards by their position, ordering them from top to bottom and from left to right.
      *
@@ -231,10 +236,11 @@ public class CLIApplication implements View {
         });
         return orderedField;
     }
+
     /**
      * Finds the index of the first GameCard with an odd Y-coordinate after a given index in a sorted list.
      *
-     * @param orderedField     the sorted list of GameCards
+     * @param orderedField      the sorted list of GameCards
      * @param indexCurrentEvenY the index to start the search from
      * @return the index of the first GameCard with an odd Y-coordinate
      * @throws NoSuchElementException if no GameCard with an odd Y-coordinate is found after the given index
@@ -245,6 +251,7 @@ public class CLIApplication implements View {
                 .findFirst()
                 .orElseThrow(() -> new NoSuchElementException("No odd Y value found after index " + indexCurrentEvenY));
     }
+
     /**
      * Adjusts the printing row by trimming specified length and appending the provided string if certain conditions are met.
      *
@@ -262,6 +269,7 @@ public class CLIApplication implements View {
             printingRow.setLength(printingRow.length() - 5);
         }
     }
+
     /**
      * Checks if the given StringBuilder has a specific pattern.
      * The method checks for at least 22 trailing spaces and the presence of certain characters.
@@ -286,12 +294,13 @@ public class CLIApplication implements View {
         }
         return false; // If specified characters are not found, return false
     }
+
     /**
      * Processes a printing row by trimming it and appending the null card representation if necessary.
      * This method adjusts the printing row based on its content and specific patterns.
      *
      * @param printingRow the StringBuilder to process
-     * @param isTrimmed an array indicating if the row has been trimmed
+     * @param isTrimmed   an array indicating if the row has been trimmed
      */
     private void processPrintingRow(@NotNull StringBuilder printingRow, boolean[] isTrimmed) {
         if (printingRow.length() >= 17 && printingRow.substring(printingRow.length() - 17).trim().isEmpty()) {
@@ -307,15 +316,16 @@ public class CLIApplication implements View {
         }
         printingRow.append(nullNoCard);
     }
+
     /**
      * Draws the top even and bottom odd rows of the CodexNaturalis game board.
      *
-     * @param codex the CodexNaturalis game instance
-     * @param orderedField the ordered list of game cards
+     * @param codex         the CodexNaturalis game instance
+     * @param orderedField  the ordered list of game cards
      * @param printingField the list to store the printed rows
-     * @param minX the minimum X coordinate
-     * @param maxX the maximum X coordinate
-     * @param currentY the current Y coordinate
+     * @param minX          the minimum X coordinate
+     * @param maxX          the maximum X coordinate
+     * @param currentY      the current Y coordinate
      * @param indexCurrentY the index of the current Y coordinate
      */
     private void drawCodexCardsTopEvenAndBottomOdd(@NotNull CodexNaturalis codex, ArrayList<GameCard> orderedField, ArrayList<StringBuilder> printingField, int minX, int maxX, int currentY, int indexCurrentY) {
@@ -340,14 +350,15 @@ public class CLIApplication implements View {
             printingField.add(printingRow);
         }
     }
+
     /**
      * Draws the middle rows of the CodexNaturalis game board.
      *
-     * @param orderedField the ordered list of game cards
+     * @param orderedField  the ordered list of game cards
      * @param printingField the list to store the printed rows
-     * @param minX the minimum X coordinate
-     * @param maxX the maximum X coordinate
-     * @param currentY the current Y coordinate
+     * @param minX          the minimum X coordinate
+     * @param maxX          the maximum X coordinate
+     * @param currentY      the current Y coordinate
      * @param indexCurrentY the index of the current Y coordinate
      */
     private void drawCodexCardsMiddle(ArrayList<GameCard> orderedField, ArrayList<StringBuilder> printingField, int minX, int maxX, int currentY, int indexCurrentY) {
@@ -364,17 +375,18 @@ public class CLIApplication implements View {
         }
         printingField.add(printingRow);
     }
+
     /**
      * Draws the bottom even and top odd rows of the CodexNaturalis game board.
      * Iterates through the ordered field of game cards to construct and print each row.
      *
-     * @param codex          the CodexNaturalis game instance
-     * @param orderedField   the ordered list of game cards
-     * @param printingField  the list to store the StringBuilder rows
-     * @param minX           the minimum X-coordinate
-     * @param maxX           the maximum X-coordinate
-     * @param currentY       the current Y-coordinate
-     * @param indexCurrentY  the current index in the ordered field
+     * @param codex         the CodexNaturalis game instance
+     * @param orderedField  the ordered list of game cards
+     * @param printingField the list to store the StringBuilder rows
+     * @param minX          the minimum X-coordinate
+     * @param maxX          the maximum X-coordinate
+     * @param currentY      the current Y-coordinate
+     * @param indexCurrentY the current index in the ordered field
      */
     private void drawCodexCardsBottomEvenAndTopOdd(CodexNaturalis codex, ArrayList<GameCard> orderedField, ArrayList<StringBuilder> printingField, int minX, int maxX, int currentY, int indexCurrentY) {
         for (int printIndex = 0; printIndex < 3; printIndex++) {
@@ -398,18 +410,19 @@ public class CLIApplication implements View {
             printingField.add(printingRow);
         }
     }
+
     /**
      * Handles the drawing of the left side of a GameCard.
      *
-     * @param cardLeft        the GameCard to the left
-     * @param cornerNull      the array of corner strings to use if the corner is null
-     * @param cornerNotNull   the array of corner strings to use if the corner is not null
-     * @param intersection1   the array of intersection strings to use for the first intersection type
-     * @param intersection2   the array of intersection strings to use for the second intersection type
-     * @param orderedField    the ordered list of GameCards
-     * @param printingRow     the current row being printed
-     * @param corner          the corner string
-     * @param printIndex      the current print index
+     * @param cardLeft      the GameCard to the left
+     * @param cornerNull    the array of corner strings to use if the corner is null
+     * @param cornerNotNull the array of corner strings to use if the corner is not null
+     * @param intersection1 the array of intersection strings to use for the first intersection type
+     * @param intersection2 the array of intersection strings to use for the second intersection type
+     * @param orderedField  the ordered list of GameCards
+     * @param printingRow   the current row being printed
+     * @param corner        the corner string
+     * @param printIndex    the current print index
      */
     private void leftHelper(GameCard cardLeft, String[] cornerNull, String[] cornerNotNull, String[] intersection1, String[] intersection2, ArrayList<GameCard> orderedField, StringBuilder printingRow, String corner, int printIndex) {
         if (cardLeft == null)
@@ -423,19 +436,20 @@ public class CLIApplication implements View {
                 printingRow.append(intersection2[printIndex]);
         }
     }
+
     /**
      * Handles the drawing of the right side of a GameCard.
      *
-     * @param cardRight       the GameCard to the right
-     * @param cornerNull      the array of corner strings to use if the corner is null
-     * @param cornerNotNull   the array of corner strings to use if the corner is not null
-     * @param intersection1   the array of intersection strings to use for the first intersection type
-     * @param intersection2   the array of intersection strings to use for the second intersection type
-     * @param orderedField    the ordered list of GameCards
-     * @param printingRow     the current row being printed
-     * @param corner          the corner string
-     * @param printIndex      the current print index
-     * @param cardIndex       the index of the current card
+     * @param cardRight     the GameCard to the right
+     * @param cornerNull    the array of corner strings to use if the corner is null
+     * @param cornerNotNull the array of corner strings to use if the corner is not null
+     * @param intersection1 the array of intersection strings to use for the first intersection type
+     * @param intersection2 the array of intersection strings to use for the second intersection type
+     * @param orderedField  the ordered list of GameCards
+     * @param printingRow   the current row being printed
+     * @param corner        the corner string
+     * @param printIndex    the current print index
+     * @param cardIndex     the index of the current card
      */
     private void rightHelper(GameCard cardRight, String[] cornerNull, String[] cornerNotNull, String[] intersection1, String[] intersection2, ArrayList<GameCard> orderedField, StringBuilder printingRow, String corner, int printIndex, int cardIndex) {
         if (cardRight == null)
@@ -448,53 +462,57 @@ public class CLIApplication implements View {
                 replacerHelper(orderedField, "", printingRow, printIndex, cardIndex, intersection2);
         }
     }
+
     /**
      * Draws the top part of the CodexNaturalis field for the first row of cards.
      *
-     * @param codex           the CodexNaturalis object
-     * @param orderedField    the ordered list of GameCards
-     * @param printingField   the list of rows being printed
-     * @param minX            the minimum X-coordinate
-     * @param maxX            the maximum X-coordinate
-     * @param y               the Y-coordinate of the row
+     * @param codex         the CodexNaturalis object
+     * @param orderedField  the ordered list of GameCards
+     * @param printingField the list of rows being printed
+     * @param minX          the minimum X-coordinate
+     * @param maxX          the maximum X-coordinate
+     * @param y             the Y-coordinate of the row
      */
     private void firstTopDraw(@NotNull CodexNaturalis codex, ArrayList<GameCard> orderedField, ArrayList<StringBuilder> printingField, int minX, int maxX, int y) {
         drawCodexCardsTopEvenAndBottomOdd(codex, orderedField, printingField, minX, maxX, y, 0);
         drawCodexCardsMiddle(orderedField, printingField, minX, maxX, y, 0);
     }
+
     /**
      * Draws the bottom part of the CodexNaturalis field for the last row of cards.
      *
-     * @param codex           the CodexNaturalis object
-     * @param orderedField    the ordered list of GameCards
-     * @param printingField   the list of rows being printed
-     * @param minX            the minimum X-coordinate
-     * @param maxX            the maximum X-coordinate
-     * @param y               the Y-coordinate of the row
-     * @param indexY          the index of the current Y-coordinate
+     * @param codex         the CodexNaturalis object
+     * @param orderedField  the ordered list of GameCards
+     * @param printingField the list of rows being printed
+     * @param minX          the minimum X-coordinate
+     * @param maxX          the maximum X-coordinate
+     * @param y             the Y-coordinate of the row
+     * @param indexY        the index of the current Y-coordinate
      */
     private void lastBottomDraw(@NotNull CodexNaturalis codex, ArrayList<GameCard> orderedField, ArrayList<StringBuilder> printingField, int minX, int maxX, int y, int indexY) {
         drawCodexCardsMiddle(orderedField, printingField, minX, maxX, y, indexY);
         drawCodexCardsBottomEvenAndTopOdd(codex, orderedField, printingField, minX, maxX, y, indexY);
     }
+
     /**
      * Generates the string representation of a GameCard for the middle row.
      *
-     * @param orderedField    the ordered list of GameCards
-     * @param cardIndex       the index of the current card
+     * @param orderedField the ordered list of GameCards
+     * @param cardIndex    the index of the current card
      * @return the string representation of the card for the middle row
      */
     @NotNull
     private String middleHelper(@NotNull ArrayList<GameCard> orderedField, int cardIndex) {
         return "║" + ((orderedField.get(cardIndex).getX() < -9) ? "" : " ") + ((orderedField.get(cardIndex).getX() < 0 || orderedField.get(cardIndex).getX() > 9) ? "x:" : "x: ") + orderedField.get(cardIndex).getX() + " " + ((orderedField.get(cardIndex).getType() == 't') ? "⌠" + orderedField.get(cardIndex).getType() + "⌡" : orderedField.get(cardIndex).getType() + "¦" + orderedField.get(cardIndex).getSeed()) + " y:" + ((orderedField.get(cardIndex).getY() < 0 || orderedField.get(cardIndex).getY() > 9) ? "" : " ") + orderedField.get(cardIndex).getY() + ((orderedField.get(cardIndex).getY() < -9) ? "" : " ") + "║";
     }
+
     /**
      * Draws the left corner of a GameCard.
      *
-     * @param cornerLeft      the string representing the left corner
-     * @param printingRow     the current row being printed
-     * @param printIndex      the current print index
-     * @param cornerNullLeft  the array of strings to use if the corner is null
+     * @param cornerLeft        the string representing the left corner
+     * @param printingRow       the current row being printed
+     * @param printIndex        the current print index
+     * @param cornerNullLeft    the array of strings to use if the corner is null
      * @param cornerNotNullLeft the array of strings to use if the corner is not null
      */
     private void cardDrawerLeft(@NotNull String cornerLeft, @NotNull StringBuilder printingRow, int printIndex, String[] cornerNullLeft, String[] cornerNotNullLeft) {
@@ -504,15 +522,16 @@ public class CLIApplication implements View {
             printingRow.append(cornerNotNullLeft[printIndex].replace("R", cornerLeft));
         else printingRow.append(cornerNotNullLeft[printIndex]);
     }
+
     /**
      * Draws the right corner of a GameCard.
      *
-     * @param orderedField    the ordered list of cards
-     * @param cornerRight     the string representing the right corner
-     * @param printingRow     the current row being printed
-     * @param printIndex      the current print index
-     * @param cardIndex       the index of the current card
-     * @param cornerNullRight the array of strings to use if the corner is null
+     * @param orderedField       the ordered list of cards
+     * @param cornerRight        the string representing the right corner
+     * @param printingRow        the current row being printed
+     * @param printIndex         the current print index
+     * @param cardIndex          the index of the current card
+     * @param cornerNullRight    the array of strings to use if the corner is null
      * @param cornerNotNullRight the array of strings to use if the corner is not null
      */
     private void cardDrawerRight(@NotNull ArrayList<? extends Card> orderedField, @NotNull String cornerRight, @NotNull StringBuilder printingRow, int printIndex, int cardIndex, String[] cornerNullRight, String[] cornerNotNullRight) {
@@ -521,20 +540,21 @@ public class CLIApplication implements View {
         else
             replacerHelper(orderedField, cornerRight, printingRow, printIndex, cardIndex, cornerNotNullRight);
     }
+
     /**
      * Helper method to draw an even-positioned GameCard.
      *
-     * @param orderedField    the ordered list of cards
-     * @param cornerLeft      the string representing the left corner
-     * @param cornerRight     the string representing the right corner
-     * @param printingRow     the current row being printed
-     * @param printIndex      the current print index
-     * @param currentX        the current X-coordinate
-     * @param minX            the minimum X-coordinate
-     * @param cardIndex       the index of the current card
-     * @param cornerNullLeft  the array of strings to use if the left corner is null
-     * @param cornerNotNullLeft the array of strings to use if the left corner is not null
-     * @param cornerNullRight the array of strings to use if the right corner is null
+     * @param orderedField       the ordered list of cards
+     * @param cornerLeft         the string representing the left corner
+     * @param cornerRight        the string representing the right corner
+     * @param printingRow        the current row being printed
+     * @param printIndex         the current print index
+     * @param currentX           the current X-coordinate
+     * @param minX               the minimum X-coordinate
+     * @param cardIndex          the index of the current card
+     * @param cornerNullLeft     the array of strings to use if the left corner is null
+     * @param cornerNotNullLeft  the array of strings to use if the left corner is not null
+     * @param cornerNullRight    the array of strings to use if the right corner is null
      * @param cornerNotNullRight the array of strings to use if the right corner is not null
      */
     private void codexHelperEvenCard(@NotNull ArrayList<? extends Card> orderedField, @NotNull String cornerLeft, String cornerRight, @NotNull StringBuilder printingRow, int printIndex, int currentX, int minX, int cardIndex, String[] cornerNullLeft, String[] cornerNotNullLeft, String[] cornerNullRight, String[] cornerNotNullRight) {
@@ -544,22 +564,23 @@ public class CLIApplication implements View {
         if (cornerRight.length() == 1)
             cardDrawerRight(orderedField, cornerRight, printingRow, printIndex, cardIndex, cornerNullRight, cornerNotNullRight);
     }
+
     /**
      * Helper method to draw an odd-positioned GameCard.
      *
-     * @param codex           the CodexNaturalis object
-     * @param currentX        the current X-coordinate
-     * @param currentY        the current Y-coordinate
-     * @param card            the current GameCard
-     * @param minX            the minimum X-coordinate
-     * @param printIndex      the current print index
-     * @param orderedField    the ordered list of GameCards
-     * @param printingRow     the current row being printed
-     * @param cornerLeft      the string representing the left corner
-     * @param cornerRight     the string representing the right corner
-     * @param cornerNullLeft  the array of strings to use if the left corner is null
-     * @param cornerNullRight the array of strings to use if the right corner is null
-     * @param cornerNotNullLeft the array of strings to use if the left corner is not null
+     * @param codex              the CodexNaturalis object
+     * @param currentX           the current X-coordinate
+     * @param currentY           the current Y-coordinate
+     * @param card               the current GameCard
+     * @param minX               the minimum X-coordinate
+     * @param printIndex         the current print index
+     * @param orderedField       the ordered list of GameCards
+     * @param printingRow        the current row being printed
+     * @param cornerLeft         the string representing the left corner
+     * @param cornerRight        the string representing the right corner
+     * @param cornerNullLeft     the array of strings to use if the left corner is null
+     * @param cornerNullRight    the array of strings to use if the right corner is null
+     * @param cornerNotNullLeft  the array of strings to use if the left corner is not null
      * @param cornerNotNullRight the array of strings to use if the right corner is not null
      * @param intersectionRight1 the array of strings to use for the first intersection type on the right
      * @param intersectionLeft1  the array of strings to use for the first intersection type on the left
@@ -574,6 +595,7 @@ public class CLIApplication implements View {
         leftHelper(cardLeft, cornerNullLeft, cornerNotNullLeft, intersectionRight1, intersectionLeft1, orderedField, printingRow, cornerLeft, printIndex);
         rightHelper(cardRight, cornerNullRight, cornerNotNullRight, intersectionLeft2, intersectionRight2, orderedField, printingRow, cornerRight, printIndex, cardAboveIndex);
     }
+
     /**
      * Helper method to replace parts of the printing row with specific strings.
      *
@@ -592,6 +614,7 @@ public class CLIApplication implements View {
                 missionHelper(orderedField, printingRow, printIndex, cardIndex, cornerRight, replacingString);
         else printingRow.append(cornerRight[printIndex]);
     }
+
     /**
      * Helps draw the score part of a card.
      *
@@ -624,6 +647,7 @@ public class CLIApplication implements View {
                 break;
         }
     }
+
     /**
      * Helps draw the mission part of a card.
      *
@@ -649,12 +673,13 @@ public class CLIApplication implements View {
                 break;
         }
     }
+
     /**
      * Replaces parts of a string with specific strings.
      *
-     * @param printingRow      the current row being printed
-     * @param appendingString  the string to append
-     * @param replacingString1 the string to replace
+     * @param printingRow        the current row being printed
+     * @param appendingString    the string to append
+     * @param replacingString1   the string to replace
      * @param replacementString1 the replacement string
      * @param replacementString2 the replacement string
      */
@@ -663,13 +688,14 @@ public class CLIApplication implements View {
                 .replace(replacingString1, replacementString1)
                 .replace("R", replacementString2));
     }
+
     /**
      * Replaces parts of a string with specific strings, trimming the string by a given length.
      *
-     * @param length            the length to trim
-     * @param printingRow      the current row being printed
-     * @param appendingString  the string to append
-     * @param replacingString1 the string to replace
+     * @param length             the length to trim
+     * @param printingRow        the current row being printed
+     * @param appendingString    the string to append
+     * @param replacingString1   the string to replace
      * @param replacementString1 the replacement string
      * @param replacementString2 the replacement string
      */
@@ -679,6 +705,7 @@ public class CLIApplication implements View {
                 .replace(replacingString1, replacementString1)
                 .replace("R", replacementString2));
     }
+
     /**
      * Draws the draw decks for the top part.
      */
@@ -690,13 +717,14 @@ public class CLIApplication implements View {
         drawBottom(drawDecks, drawCardDecks);
         return drawDecks;
     }
+
     /**
      * Creates the list of draw card decks.
      *
-     * @param resourcesDeck   the deck of resource cards
-     * @param flippedResources  the flipped resource cards
-     * @param goldDeck        the deck of gold cards
-     * @param flippedGolds    the flipped gold cards
+     * @param resourcesDeck    the deck of resource cards
+     * @param flippedResources the flipped resource cards
+     * @param goldDeck         the deck of gold cards
+     * @param flippedGolds     the flipped gold cards
      * @return the list of draw card decks
      */
     @Contract("_, _, _, _ -> new")
@@ -710,11 +738,12 @@ public class CLIApplication implements View {
             add(flippedGolds.getLast());
         }};
     }
+
     /**
      * Draws the top part of the draw decks.
      *
-     * @param drawDecks       the list of draw decks
-     * @param drawCardDecks   the list of cards for drawing
+     * @param drawDecks     the list of draw decks
+     * @param drawCardDecks the list of cards for drawing
      */
     private void drawTop(ArrayList<StringBuilder> drawDecks, ArrayList<GameCard> drawCardDecks) {
         for (int printIndex = 0; printIndex < 3; printIndex++) {
@@ -727,14 +756,15 @@ public class CLIApplication implements View {
             drawDecks.add(printingRow);
         }
     }
+
     /**
      * Draws the top cards for the draw decks.
      *
-     * @param printingRow    the current row being printed
-     * @param drawCardDecks  the list of cards for drawing
-     * @param printIndex     the current print index
-     * @param start          the starting index for drawing cards
-     * @param end            the ending index for drawing cards
+     * @param printingRow   the current row being printed
+     * @param drawCardDecks the list of cards for drawing
+     * @param printIndex    the current print index
+     * @param start         the starting index for drawing cards
+     * @param end           the ending index for drawing cards
      */
     private void drawTopCards(StringBuilder printingRow, ArrayList<GameCard> drawCardDecks, int printIndex, int start, int end) {
         for (int cardIndex = start; cardIndex < end; cardIndex++) {
@@ -743,11 +773,12 @@ public class CLIApplication implements View {
             cardDrawerRight(drawCardDecks, card.getTRCorner(), printingRow, printIndex, cardIndex, cornerNullTR, cornerNotNullTR);
         }
     }
+
     /**
      * Draws the middle part of the draw decks.
      *
-     * @param drawDecks      the list of draw decks
-     * @param drawCardDecks  the list of cards for drawing
+     * @param drawDecks     the list of draw decks
+     * @param drawCardDecks the list of cards for drawing
      */
     private void drawMiddle(@NotNull ArrayList<StringBuilder> drawDecks, ArrayList<GameCard> drawCardDecks) {
         StringBuilder printingRow = new StringBuilder();
@@ -756,23 +787,25 @@ public class CLIApplication implements View {
         drawMiddleCards(printingRow, drawCardDecks, 3, 6);
         drawDecks.add(printingRow);
     }
+
     /**
      * Draws the middle cards for the draw decks.
      *
-     * @param printingRow    the current row being printed
-     * @param drawCardDecks  the list of cards for drawing
-     * @param start          the starting index for drawing cards
-     * @param end            the ending index for drawing cards
+     * @param printingRow   the current row being printed
+     * @param drawCardDecks the list of cards for drawing
+     * @param start         the starting index for drawing cards
+     * @param end           the ending index for drawing cards
      */
     private void drawMiddleCards(StringBuilder printingRow, ArrayList<GameCard> drawCardDecks, int start, int end) {
         for (int cardIndex = start; cardIndex < end; cardIndex++)
             printingRow.append("║  x:- ").append(drawCardDecks.get(cardIndex).getType()).append("¦").append(drawCardDecks.get(cardIndex).getSeed()).append(" y:-  ║");
     }
+
     /**
      * Draws the bottom part of the draw decks.
      *
-     * @param drawDecks      the list of draw decks
-     * @param drawCardDecks  the list of cards for drawing
+     * @param drawDecks     the list of draw decks
+     * @param drawCardDecks the list of cards for drawing
      */
     private void drawBottom(ArrayList<StringBuilder> drawDecks, ArrayList<GameCard> drawCardDecks) {
         for (int printIndex = 0; printIndex < 3; printIndex++) {
@@ -785,14 +818,15 @@ public class CLIApplication implements View {
             drawDecks.add(printingRow);
         }
     }
+
     /**
      * Draws the bottom cards for the draw decks.
      *
-     * @param printingRow    the current row being printed
-     * @param drawCardDecks  the list of cards for drawing
-     * @param printIndex     the current print index
-     * @param start          the starting index for drawing cards
-     * @param end            the ending index for drawing cards
+     * @param printingRow   the current row being printed
+     * @param drawCardDecks the list of cards for drawing
+     * @param printIndex    the current print index
+     * @param start         the starting index for drawing cards
+     * @param end           the ending index for drawing cards
      */
     private void drawBottomCards(StringBuilder printingRow, ArrayList<GameCard> drawCardDecks, int printIndex, int start, int end) {
         for (int cardIndex = start; cardIndex < end; cardIndex++) {
@@ -801,6 +835,7 @@ public class CLIApplication implements View {
             cardDrawerRight(drawCardDecks, card.getBRCorner(), printingRow, printIndex, cardIndex, cornerNullBR, cornerNotNullBR);
         }
     }
+
     /**
      * Draws a card deck.
      *
@@ -820,6 +855,7 @@ public class CLIApplication implements View {
         else
             printingRow.append(cornerRightNotNull[printIndex]);
     }
+
     /**
      * Draws the hand and objectives layout.
      *
@@ -878,6 +914,7 @@ public class CLIApplication implements View {
         }
         return handAndObjectives;
     }
+
     /**
      * Helper method for drawing objectives based on the print index.
      *
@@ -904,6 +941,7 @@ public class CLIApplication implements View {
                 break;
         }
     }
+
     /**
      * Prints the first requirement of the card mission.
      *
@@ -928,6 +966,7 @@ public class CLIApplication implements View {
             printingRow.append(objectiveCard[3].replace("T", " "));
 
     }
+
     /**
      * Prints the middle part of the card.
      *
@@ -935,12 +974,12 @@ public class CLIApplication implements View {
      * @param card        the card
      */
     private void printMiddle(@NotNull StringBuilder printingRow, @NotNull Card card) {
-        if (card.getMission().getType() == 'h') {
-            HardPositionMission mission = (HardPositionMission) card.getMission();
-            printingRow.append(objectiveCard[4].replace('G', mission.getMiddle()));
-        } else
-            printingRow.append(objectiveCard[4].replace(" G ", card.getMission().getRequirementsToString()));
+        if (card.getMission().getType() == 'h')
+            printingRow.append(objectiveCard[4].replace('G', ((HardPositionMission) card.getMission()).getMiddle()));
+        else
+            printingRow.append(objectiveCard[4].replace(" G ", ((ObjectMission) card.getMission()).getSeedsToString()));
     }
+
     /**
      * Prints the second requirement of the card mission.
      *
@@ -964,13 +1003,14 @@ public class CLIApplication implements View {
         } else
             printingRow.append(objectiveCard[5].replace("U", " "));
     }
+
     /**
      * Draws the statistics board.
      *
-     * @param hands       the list of hands for each player
+     * @param hands         the list of hands for each player
      * @param resourcesList the list of resources for each player
-     * @param usernames   the list of usernames
-     * @param secrets     the list of secret objectives for each player
+     * @param usernames     the list of usernames
+     * @param secrets       the list of secret objectives for each player
      * @return the list of strings representing the drawn statistics board
      */
     public @NotNull ArrayList<StringBuilder> drawStatisticsBoard(ArrayList<ArrayList<GameCard>> hands, ArrayList<int[]> resourcesList, @NotNull ArrayList<String> usernames, ArrayList<ObjectiveCard> secrets) {
@@ -989,6 +1029,7 @@ public class CLIApplication implements View {
         addSecretBacks(statistics, secrets, maxUsernameLength, columnPadding);
         return statistics;
     }
+
     /**
      * Finds the maximum length among the usernames.
      *
@@ -1000,6 +1041,7 @@ public class CLIApplication implements View {
         for (String username : usernames) maxUsernameLength = Math.max(maxUsernameLength, username.length());
         return maxUsernameLength;
     }
+
     /**
      * Calculates the column padding based on the maximum username length.
      *
@@ -1009,6 +1051,7 @@ public class CLIApplication implements View {
     private int calculateColumnPadding(int maxUsernameLength) {
         return Math.max(1, nullNoCard.length() - maxUsernameLength - 2);
     }
+
     /**
      * Adds aligned usernames to the statistics board.
      *
@@ -1023,6 +1066,7 @@ public class CLIApplication implements View {
             headerRow.append(String.format("%-" + (maxUsernameLength + columnPadding + 2) + "s", username));
         statistics.add(headerRow);
     }
+
     /**
      * Adds an empty line to the statistics board.
      *
@@ -1031,6 +1075,7 @@ public class CLIApplication implements View {
     private void addEmptyLine(@NotNull ArrayList<StringBuilder> statistics) {
         statistics.add(new StringBuilder());
     }
+
     /**
      * Adds resource labels to the statistics board.
      *
@@ -1044,6 +1089,7 @@ public class CLIApplication implements View {
         resourcesLabelRow.append(String.format("%-" + (maxUsernameLength + columnPadding + 2) + "s", "Resources:").repeat(usernamesSize));
         statistics.add(resourcesLabelRow);
     }
+
     /**
      * Adds resource statistics to the statistics board.
      *
@@ -1061,24 +1107,26 @@ public class CLIApplication implements View {
             statistics.add(row);
         }
     }
+
     /**
      * Adds hand labels to the statistics board.
      *
-     * @param statistics    the list of strings representing the statistics board
+     * @param statistics        the list of strings representing the statistics board
      * @param maxUsernameLength the maximum length among the usernames
      * @param columnPadding     the calculated column padding
-     * @param usernamesSize the number of usernames
+     * @param usernamesSize     the number of usernames
      */
     private void addHandLabels(@NotNull ArrayList<StringBuilder> statistics, int maxUsernameLength, int columnPadding, int usernamesSize) {
         StringBuilder handLabelRow = new StringBuilder();
         handLabelRow.append(String.format("%-" + (maxUsernameLength + columnPadding + 2) + "s", "Hand:").repeat(usernamesSize));
         statistics.add(handLabelRow);
     }
+
     /**
      * Adds player hands to the statistics board.
      *
-     * @param statistics    the list of strings representing the statistics board
-     * @param hands         the list of hands for each player
+     * @param statistics        the list of strings representing the statistics board
+     * @param hands             the list of hands for each player
      * @param maxUsernameLength the maximum length among the usernames
      * @param columnPadding     the calculated column padding
      */
@@ -1095,24 +1143,26 @@ public class CLIApplication implements View {
             statistics.add(handRow);
         }
     }
+
     /**
      * Adds secret labels to the statistics board.
      *
-     * @param statistics    the list of strings representing the statistics board
+     * @param statistics        the list of strings representing the statistics board
      * @param maxUsernameLength the maximum length among the usernames
      * @param columnPadding     the calculated column padding
-     * @param usernamesSize the number of usernames
+     * @param usernamesSize     the number of usernames
      */
     private void addSecretLabels(@NotNull ArrayList<StringBuilder> statistics, int maxUsernameLength, int columnPadding, int usernamesSize) {
         StringBuilder secretLabelRow = new StringBuilder();
         secretLabelRow.append(String.format("%-" + (maxUsernameLength + columnPadding + 2) + "s", "Secret Back:").repeat(usernamesSize));
         statistics.add(secretLabelRow);
     }
+
     /**
      * Adds secret backs to the statistics board.
      *
-     * @param statistics    the list of strings representing the statistics board
-     * @param secrets       the list of secret objectives for each player
+     * @param statistics        the list of strings representing the statistics board
+     * @param secrets           the list of secret objectives for each player
      * @param maxUsernameLength the maximum length among the usernames
      * @param columnPadding     the calculated column padding
      */
@@ -1126,6 +1176,7 @@ public class CLIApplication implements View {
         }
         statistics.add(secretRow);
     }
+
     /**
      * Finds the index of the resource from its name.
      *
@@ -1145,6 +1196,7 @@ public class CLIApplication implements View {
             default -> throw new IllegalStateException("Invalid resource Index!");
         };
     }
+
     /**
      * Draws the lobby based on the number of players and usernames.
      *
@@ -1184,6 +1236,7 @@ public class CLIApplication implements View {
         updateLobbyFile(lobbyContent, numPlayers, usernames);
         return lobbyContent;
     }
+
     /**
      * Centers text within a StringBuilder.
      *
@@ -1201,6 +1254,7 @@ public class CLIApplication implements View {
             sb.replace(index, index + oldNameLength, padding + newName + padding);
         }
     }
+
     /**
      * Updates the lobby file with current usernames.
      *
@@ -1218,6 +1272,7 @@ public class CLIApplication implements View {
         if (numPlayers == 4 && getUsername(usernames, 3) != null)
             centerText(printedLobby.get(42), "Player 4", getUsername(usernames, 3));
     }
+
     /**
      * Gets the username from the list of usernames at the specified index.
      *
@@ -1228,6 +1283,7 @@ public class CLIApplication implements View {
     private @Nullable String getUsername(@NotNull ArrayList<String> usernames, int index) {
         return index < usernames.size() ? usernames.get(index) : null;
     }
+
     /**
      * Draws the end content.
      *
@@ -1266,6 +1322,7 @@ public class CLIApplication implements View {
         readAndPrintFileContent(END_2_FILE, endContent); // Read and print content of second endDraw file
         return endContent;
     }
+
     /**
      * Reads and prints file content into the list of strings.
      *
@@ -1299,6 +1356,7 @@ public class CLIApplication implements View {
         private static final String CYAN = "\u001B[36m"; // Cyan
         private static final String MIDNIGHT_BLUE = "\u001B[34;1m"; // Midnight Blue
         private static final String RED_BOLD = "\u001B[31;1m"; // Bold Red
+
         /**
          * Colorizes the input string based on predefined patterns.
          *
@@ -1310,6 +1368,7 @@ public class CLIApplication implements View {
             str = applyRemainingSubstitutions(str); // Apply remaining substitutions and Easter Eggs
             return str;
         }
+
         /**
          * Applies remaining substitutions to the input string based on predefined patterns.
          *
@@ -1351,6 +1410,7 @@ public class CLIApplication implements View {
 
             return str;
         }
+
         /**
          * Applies precedence-based substitutions to the input string based on predefined patterns.
          * This method applies substitutions with higher precedence over the remaining substitutions.

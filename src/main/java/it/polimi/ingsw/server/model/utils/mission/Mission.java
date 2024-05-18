@@ -76,6 +76,7 @@ public class Mission implements Serializable {
     public int getPoints() {
         return this.points;
     }
+
     /**
      * Retrieves the points associated with the mission.
      *
@@ -94,6 +95,7 @@ public class Mission implements Serializable {
     public int[] getRequirements() {
         return this.requirements;
     }
+
     /**
      * Retrieves a string representation of the requirements associated with the mission.
      *
@@ -117,6 +119,7 @@ public class Mission implements Serializable {
             }
         return result.toString();
     }
+
     /**
      * Retrieves the total number of requirements associated with the mission.
      *
@@ -125,6 +128,7 @@ public class Mission implements Serializable {
     public int getRequirementsNumber() {
         return this.requirements == null ? 0 : Arrays.stream(this.requirements).sum();
     }
+
     /**
      * Retrieves the type of the mission.
      *

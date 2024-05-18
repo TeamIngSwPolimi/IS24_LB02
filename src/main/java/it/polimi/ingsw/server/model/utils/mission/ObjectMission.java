@@ -27,12 +27,13 @@ public class ObjectMission extends Mission {
         this.requirements = requirements;
         this.seed = seed;
     }
+
     /**
-     * Retrieves a string representation of the requirements associated with the mission.
+     * Retrieves a string representation of the seed associated with the mission.
      *
-     * @return A string representing the requirements of the mission.
+     * @return A string representing the seed of the mission.
      */
-    public String getRequirementsToString() {
+    public String getSeedsToString() {
         int[] seed = this.seed;
         StringBuilder result = new StringBuilder();
         Map<Integer, Character> indexToChar = CodexNaturalis.generateIndexToCharMap();
@@ -155,6 +156,7 @@ public class ObjectMission extends Mission {
     public int[] getSeed() {
         return this.seed;
     }
+
     /**
      * Retrieves the simple seed of the mission.
      *
