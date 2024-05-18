@@ -6,6 +6,7 @@ import it.polimi.ingsw.server.ConnectionUtil;
 import it.polimi.ingsw.server.model.Lobby;
 import it.polimi.ingsw.server.model.User;
 import it.polimi.ingsw.server.model.utils.Board;
+import it.polimi.ingsw.server.model.utils.card.GameCard;
 import javafx.application.Platform;
 import javafx.stage.Stage;
 import org.jetbrains.annotations.NotNull;
@@ -139,6 +140,9 @@ public class Client implements Runnable {
                 case "STARTTURN":
                     startTurn();
                     break;
+                case "HANDCARDFLIPPEDRESPONSE":
+                    handCardFlippedResponse();
+                    break;
                 case "DRAWCARD":
                     drawCard();
                     break;
@@ -161,6 +165,18 @@ public class Client implements Runnable {
         }
         ping = true;
         sendMessage("PONG");
+    }
+
+    public void handCardFlippedResponse() {
+        try {
+            GameCard handCard = (GameCard) in.readObject();
+            int index = (int) in.readObject();
+            player.getHand().get(index).setFlip(handCard.isFlipped());
+            player.getHand().get(index).setPlaceable(handCard.isPlaceable());
+            mainGameController.handPlayerPreparation();
+        } catch (IOException | ClassNotFoundException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     /**

@@ -103,6 +103,9 @@ public class ClientHandler implements Runnable {
                 case "SECRETOBJECTIVESELECTED":
                     secretObjectiveCardSelected();
                     break;
+                case "HANDCARDFLIPPED":
+                    handCardFlipped();
+                    break;
                 case "CARDPLACED":
                     cardPlaced();
                     break;
@@ -157,6 +160,19 @@ public class ClientHandler implements Runnable {
                 }
             }
         }, 10000);
+    }
+
+    public void handCardFlipped() {
+        try {
+            GameCard handCard = (GameCard) in.readObject();
+            int index = (int) in.readObject();
+            server.getGameController().flipCard(handCard);
+            sendObject("HANDCARDFLIPPEDRESPONSE");
+            sendObject(handCard);
+            sendObject(index);
+        } catch (IOException | ClassNotFoundException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     public void cardDrawn(ArrayList<GameCard> deck) {
@@ -298,7 +314,6 @@ public class ClientHandler implements Runnable {
             player = updatePlayerFromLobby(user);
             server.getGameController().flipTerrain(isTerrainCardFlipped, player);
             server.broadcast("UPDATELOBBY", server.getGameController().getGame().getLobby());
-            System.out.println(user.getCodex().getTerrain().isFlipped());
             sendObject("UPDATEPLAYER");
             sendObject(user);
         } catch (IOException | ClassNotFoundException e) {
