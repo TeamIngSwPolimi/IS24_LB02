@@ -3,7 +3,9 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 public class StaticMissionTest {
-
+    /**
+     * Tests the deserialize method of the StaticMission class.
+     */
     @Test
      void deserialize() {
         String json = "{\"id\":\"mission1\",\"points\":10,\"requirements\":[1,2,3]}";

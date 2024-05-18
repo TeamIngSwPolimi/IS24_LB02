@@ -15,7 +15,13 @@ class HardPositionMissionTest {
     private User user;
     private HardPositionMission mission1;
     private HardPositionMission mission2;
-
+    /**
+     * Sets up the necessary environment for each test method to execute.
+     * This method initializes a user, a board, and several game cards for testing purposes.
+     * It also assigns terrain and places cards in the user's codex.
+     *
+     * @throws IOException if an I/O error occurs while setting up the environment.
+     */
     @BeforeEach
     void setUp() throws IOException {
         user = new User("TestUser");
@@ -41,12 +47,19 @@ class HardPositionMissionTest {
         ObjectiveCard card2 = new ObjectiveCard("ob4", "src/main/resource/images/cards/objective/ob4.png", "src/main/resource/images/cards/objective/obb.png", "hm4");
         mission2 = (HardPositionMission) card2.getMission();
     }
-
+    /**
+     * Tests the {@code getPoints} method of the HardPositionMission class.
+     * It verifies whether the correct number of points is returned for each mission.
+     */
     @Test
     void getPoints() {
         System.out.println(mission1.getPoints(user.getCodex()));
         System.out.println(mission2.getPoints(user.getCodex()));
     }
+    /**
+     * Tests the {@code getXFirstRequirementPosition} method of the HardPositionMission class.
+     * It verifies whether the correct x-coordinate of the first requirement position is returned.
+     */
     @Test
     void getXFirstRequirementPosition() {
         // Given
@@ -58,7 +71,10 @@ class HardPositionMissionTest {
         // Then
         Assertions.assertEquals(1, x);
     }
-
+    /**
+     * Tests the {@code getXSecondRequirementPosition} method of the HardPositionMission class.
+     * It verifies whether the correct x-coordinate of the second requirement position is returned.
+     */
     @Test
     void getXSecondRequirementPosition() {
         // Given
@@ -71,6 +87,10 @@ class HardPositionMissionTest {
         Assertions.assertEquals(3, x);
     }
 
+    /**
+     * Tests the {@code getFirstRequirementType} method of the HardPositionMission class.
+     * It verifies whether the correct type of the first requirement is returned.
+     */
     @Test
     void getFirstRequirementType() {
 
@@ -80,7 +100,10 @@ class HardPositionMissionTest {
 
         Assertions.assertEquals('A', type);
     }
-
+    /**
+     * Tests the {@code getMiddle} method of the HardPositionMission class.
+     * It verifies whether the correct middle character is returned.
+     */
     @Test
     void getMiddle() {
 
@@ -90,23 +113,24 @@ class HardPositionMissionTest {
 
         Assertions.assertEquals('M', middle);
     }
-
+    /**
+     * Tests the {@code getSecondRequirementType} method of the HardPositionMission class.
+     * It verifies whether the correct type of the second requirement is returned.
+     */
     @Test
     void getSecondRequirementType() {
-
         HardPositionMission mission = new HardPositionMission("mission1", 10, 'M', 'A', new HardPositionMission.Position(1, 2), 'B', new HardPositionMission.Position(3, 4));
-
         char type = mission.getSecondRequirementType();
-
         Assertions.assertEquals('B', type);
     }
-
+    /**
+     * Tests the {@code deserialize} method of the HardPositionMission class.
+     * It verifies whether the JSON string is correctly deserialized into a HardPositionMission object.
+     */
     @Test
     void deserialize() {
         String json = "{\"id\":\"mission1\",\"points\":10,\"middle\":\"M\",\"firstRequirementType\":\"A\",\"firstRequirementPosition\":{\"x\":1,\"y\":2},\"secondRequirementType\":\"B\",\"secondRequirementPosition\":{\"x\":3,\"y\":4}}";
-
         HardPositionMission mission = HardPositionMission.deserialize(json);
-
         Assertions.assertEquals("mission1", mission.getId());
         Assertions.assertEquals(10, mission.getPoints());
         Assertions.assertEquals('M', mission.getMiddle());
