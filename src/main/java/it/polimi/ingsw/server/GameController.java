@@ -33,7 +33,6 @@ public class GameController {
 
     public GameController(Lobby lobby) throws IOException {
         this.game = new Game(lobby);
-        this.game.getLobby().setPlayers(this.game.randomPlayers());
         endToken = false;
     }
 

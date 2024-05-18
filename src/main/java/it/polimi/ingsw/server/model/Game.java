@@ -7,6 +7,7 @@ import java.io.IOException;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Random;
+
 /**
  * Represents the actual game with its rules and state.
  */
@@ -15,11 +16,13 @@ public class Game implements Serializable {
     private boolean isEnding;
     private Board board;
     private Lobby lobby;
+
     public Game(Lobby lobby) throws IOException {
         this.isEnding = false;
         this.lobby = lobby;
         this.board = new Board();
     }
+
     /**
      * Deserializes a JSON string to a Game object.
      *
@@ -30,6 +33,7 @@ public class Game implements Serializable {
         Gson gson = new Gson();
         return gson.fromJson(json, Game.class);
     }
+
     /**
      * Retrieves the field (CodexNaturalis) for a specific player.
      *
@@ -39,26 +43,7 @@ public class Game implements Serializable {
     public CodexNaturalis getPlayerCodex(User player) {
         return this.lobby.getPlayers().stream().filter(p -> p.equals(player)).findFirst().map(User::getCodex).orElseThrow(() -> new RuntimeException("Player field not found for the specified player"));
     }
-    /**
-     * Randomizes the order of players.
-     *
-     * @return The randomized list of players.
-     */
-    public ArrayList<User> randomPlayers() {
-        ArrayList<User> order = new ArrayList<>(this.lobby.getNumOfPlayers());
-        Random rdn = new Random();
-        boolean[] checkedPlayers;
-        checkedPlayers = new boolean[]{false, false, false, false};
-        int position;
-        for (int i = 0; i < this.lobby.getNumOfPlayers(); i++) {
-            do
-                position = rdn.nextInt(this.lobby.getNumOfPlayers());
-             while (checkedPlayers[position]);
-            checkedPlayers[position] = true;
-            order.add(i, this.lobby.getPlayers().get(position));
-        }
-        return order;
-    }
+
     /**
      * Retrieves the game board.
      *
@@ -67,6 +52,7 @@ public class Game implements Serializable {
     public Board getBoard() {
         return this.board;
     }
+
     /**
      * Sets the game board.
      *
@@ -75,6 +61,7 @@ public class Game implements Serializable {
     public void setBoard(Board board) {
         this.board = board;
     }
+
     /**
      * Returns the Lobby object associated with this object.
      *
@@ -83,6 +70,7 @@ public class Game implements Serializable {
     public Lobby getLobby() {
         return this.lobby;
     }
+
     /**
      * Sets the Lobby object associated with this object.
      *
@@ -91,6 +79,7 @@ public class Game implements Serializable {
     public void setLobby(Lobby lobby) {
         this.lobby = lobby;
     }
+
     /**
      * Retrieves the list of players.
      *
@@ -99,6 +88,7 @@ public class Game implements Serializable {
     public ArrayList<User> getPlayers() {
         return this.lobby.getPlayers();
     }
+
     /**
      * Checks if the game is ending.
      *
@@ -107,6 +97,7 @@ public class Game implements Serializable {
     public boolean isEnding() {
         return this.isEnding;
     }
+
     /**
      * Sets the ending state of the game.
      *
