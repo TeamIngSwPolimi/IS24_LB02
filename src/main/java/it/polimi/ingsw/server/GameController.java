@@ -34,6 +34,10 @@ public class GameController {
     public GameController(Lobby lobby) throws IOException {
         this.game = new Game(lobby);
         endToken = false;
+
+    }
+
+    public GameController() {
     }
 
     //Lobby & Pregame

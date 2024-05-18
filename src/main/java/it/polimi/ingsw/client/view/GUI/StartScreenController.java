@@ -35,7 +35,6 @@ public class StartScreenController extends GUIController {
     public Button exitGameButton;
 
 
-
     /**
      * Sets the "Play game" button to DISABLED in the start screen, if username:
      * - is empty;
@@ -165,8 +164,6 @@ public class StartScreenController extends GUIController {
      */
 
 
-
-
     public void loadGame(@NotNull ActionEvent event) {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Select Game File");
@@ -176,20 +173,15 @@ public class StartScreenController extends GUIController {
         );
 
         File initialDirectory = new File(System.getProperty("user.dir"), "saves");
-        if (initialDirectory.exists() && initialDirectory.isDirectory()) {
-            fileChooser.setInitialDirectory(initialDirectory);
-        } else {
-            initialDirectory.mkdirs();
-            fileChooser.setInitialDirectory(initialDirectory);
-        }
+        fileChooser.setInitialDirectory(initialDirectory);
 
         Stage primaryStage = (Stage) loadGameButton.getScene().getWindow();
         File selectedFile = fileChooser.showOpenDialog(primaryStage);
 
-        if (selectedFile != null) {
-            System.out.println(" OK file aperto");
-            //qua dovresti inserire in teoria quello che dovrebbe fare dopo la selezione del file
-        }
+        client.sendMessage("LOADGAME");
+        if (selectedFile != null)
+            client.sendMessage(selectedFile.getName());
+        else
+            client.sendMessage("autosave.json");
     }
-
 }

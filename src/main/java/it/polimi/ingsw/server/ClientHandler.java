@@ -124,6 +124,15 @@ public class ClientHandler implements Runnable {
                 case "SAVEGAME":
                     server.getGameController().saveGame(true);
                     break;
+                case "LOADGAME":
+                    try {
+                        String fileName = (String) in.readObject();
+                        server.setGameController(new GameController());
+                        server.getGameController().loadGame(fileName);
+                    } catch (IOException | ClassNotFoundException e) {
+                        throw new RuntimeException(e);
+                    }
+                    break;
                 case "CLOSE":
                     close();
                     break;
@@ -188,7 +197,10 @@ public class ClientHandler implements Runnable {
             sendObject("UPDATEPLAYER");
             sendObject(player);
             server.broadcast("UPDATELOBBY", server.getGameController().getGame().getLobby());
-            server.broadcast("STARTTURN", server.getGameController().getCurrentPlayer().getUsername());
+            if (server.getGameController().isEnded())
+                server.broadcast("STARTTURN", server.getGameController().getCurrentPlayer().getUsername());
+            else
+                server.broadcast("ENDGAME", null);
         } catch (IOException | ClassNotFoundException e) {
             throw new RuntimeException(e);
         }
