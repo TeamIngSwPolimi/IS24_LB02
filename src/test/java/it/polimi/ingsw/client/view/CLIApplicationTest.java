@@ -560,7 +560,6 @@ class CLIApplicationTest {
     void drawEnd() throws IOException {
         // OK
         GameController g = new GameController(game.getLobby());
-        g.setOrderedPlayers(this.game.randomPlayers());
         g.reorderPlayersByScore();
         scores.add(g.getOrderedPlayers().getFirst().getScore());
         scores.add(g.getOrderedPlayers().get(1).getScore());
