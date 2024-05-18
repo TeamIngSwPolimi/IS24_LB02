@@ -138,6 +138,9 @@ public class Client implements Runnable {
                 case "DRAWCARD":
                     drawCard();
                     break;
+                case "ENDGAME":
+                    endGame();
+                    break;
                 case "CLOSE":
                     close();
                     break;
@@ -157,6 +160,15 @@ public class Client implements Runnable {
         }
         ping = true;
         sendMessage("PONG");
+    }
+
+    public void endGame() {
+        Platform.runLater(() -> {
+            mainGameController.guideLabel.setText("GAME ENDED");
+            mainGameController.confirmButton.setText("go to result screen");
+            mainGameController.confirmButton.setDisable(false);
+            mainGameController.confirmButton.setVisible(true);
+        });
     }
 
     public void handCardFlippedResponse() {
@@ -224,8 +236,9 @@ public class Client implements Runnable {
     public void startTurn() {
         try {
             String currentPlayerUsername = (String) in.readObject();
+            boolean isEnding = (boolean) in.readObject();
             if (Objects.equals(player.getUsername(), currentPlayerUsername))
-                mainGameController.myTurn();
+                mainGameController.myTurn(isEnding);
             else
                 mainGameController.waitYourTurn(currentPlayerUsername);
         } catch (IOException | ClassNotFoundException e) {
