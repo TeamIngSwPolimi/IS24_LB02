@@ -224,20 +224,20 @@ public class GameController {
     }
 
     public void handleFlippedCardDraw(@NotNull GameCard card, @NotNull ArrayList<GameCard> deck, @NotNull User player, Board board) {
-        System.out.println("Removing card:" + card);
 
-        System.out.println("Test flippedRemove before: "+deck);
         deck.remove(card);
-        System.out.println("Test flippedRemove after: "+deck);
         card.flip();
         player.drawCard(card);
-        GameCard newFlippedCard = card.getType() == 'g' ? board.getGoldDeck().getFirst() : board.getResourceDeck().getFirst();
-        System.out.println("Test flippedAdd before: "+deck);
-        deck.add(newFlippedCard);
-        System.out.println("Test flippedAdd after: "+deck);
+        GameCard addingCard;
         if (card.getType() == 'g') {
+            addingCard = board.getGoldDeck().getFirst();
+            addingCard.setFlip(true);
+            deck.add(addingCard);
             board.removeFirstGold();
         } else {
+            addingCard = board.getResourceDeck().getFirst();
+            addingCard.setFlip(true);
+            deck.add(addingCard);
             board.removeFirstResource();
         }
     }
