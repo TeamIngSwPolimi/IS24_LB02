@@ -125,13 +125,7 @@ public class ClientHandler implements Runnable {
                     server.getGameController().saveGame(true);
                     break;
                 case "LOADGAME":
-                    try {
-                        String fileName = (String) in.readObject();
-                        server.setGameController(new GameController());
-                        server.getGameController().loadGame(fileName);
-                    } catch (IOException | ClassNotFoundException e) {
-                        throw new RuntimeException(e);
-                    }
+                    loadGame();
                     break;
                 case "CLOSE":
                     close();
@@ -141,6 +135,7 @@ public class ClientHandler implements Runnable {
             }
         }
     }
+
 
     /**
      * start ping session
@@ -395,6 +390,16 @@ public class ClientHandler implements Runnable {
             server.getGameController().giveCardsToPlayers(board);
             server.getGameController().giveTerrainToPlayers(board);
             sendObject(player);
+        } catch (IOException | ClassNotFoundException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    private void loadGame() {
+        try {
+            String fileName = (String) in.readObject();
+            server.setGameController(new GameController());
+            server.getGameController().loadGame(fileName);
         } catch (IOException | ClassNotFoundException e) {
             throw new RuntimeException(e);
         }
