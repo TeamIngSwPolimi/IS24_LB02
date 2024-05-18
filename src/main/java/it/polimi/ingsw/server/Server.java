@@ -66,8 +66,22 @@ public class Server implements Runnable {
         }
     }
 
+    public void broadcast(String message, Object object, Object object2) {
+        for (ClientHandler client : clientList) {
+            client.sendObject(message);
+            if(object != null)
+                client.sendObject(object);
+            if(object2 != null)
+                client.sendObject(object2);
+        }
+    }
+
     public GameController getGameController() {
         return gameController;
+    }
+
+    public void setGameController(GameController gameController) {
+        this.gameController = gameController;
     }
 
     public boolean getGameAlreadyStarted() {

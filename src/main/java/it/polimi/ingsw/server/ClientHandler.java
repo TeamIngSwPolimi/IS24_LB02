@@ -169,6 +169,16 @@ public class ClientHandler implements Runnable {
         }, 10000);
     }
 
+    public void loadGame() {
+        try {
+            String fileName = (String) in.readObject();
+            server.setGameController(new GameController());
+            server.getGameController().loadGame(fileName);
+        } catch (IOException | ClassNotFoundException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
     public void handCardFlipped() {
         try {
             GameCard handCard = (GameCard) in.readObject();
@@ -192,8 +202,8 @@ public class ClientHandler implements Runnable {
             sendObject("UPDATEPLAYER");
             sendObject(player);
             server.broadcast("UPDATELOBBY", server.getGameController().getGame().getLobby());
-            if (server.getGameController().isEnded())
-                server.broadcast("STARTTURN", server.getGameController().getCurrentPlayer().getUsername());
+            if(!server.getGameController().isEnded())
+                server.broadcast("STARTTURN", server.getGameController().getCurrentPlayer().getUsername(), server.getGameController().getGame().isEnding());
             else
                 server.broadcast("ENDGAME", null);
         } catch (IOException | ClassNotFoundException e) {
@@ -227,7 +237,7 @@ public class ClientHandler implements Runnable {
             if (server.getPlayersReadyToStartTurn() == server.getLobby().getNumOfPlayers()) {
                 User currentPlayer = server.getGameController().getCurrentPlayer();
                 server.broadcast("SHOWBACKSECRETOBJECTIVE", null);
-                server.broadcast("STARTTURN", currentPlayer.getUsername());
+                server.broadcast("STARTTURN", currentPlayer.getUsername(), false);
             }
         } catch (IOException | ClassNotFoundException e) {
             throw new RuntimeException(e);

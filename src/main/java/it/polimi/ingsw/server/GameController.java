@@ -27,14 +27,14 @@ import java.util.*;
 public class GameController {
     private Game game;
     private int currentPlayer;
-
+    private boolean isEnded;
 
     private boolean endToken;
 
     public GameController(Lobby lobby) throws IOException {
         this.game = new Game(lobby);
         endToken = false;
-
+        isEnded = false;
     }
 
     public GameController() {
@@ -140,6 +140,8 @@ public class GameController {
             this.currentPlayer = Objects.requireNonNullElse(currentPlayerValue, 0);
             Boolean endTokenValue = gson.fromJson(jsonData.get("endToken"), booleanType); // Deserialize endToken
             this.endToken = Objects.requireNonNullElse(endTokenValue, false);
+            Boolean isEndedValue = gson.fromJson(jsonData.get("isEnded"), booleanType); // Deserialize isEnded
+            this.endToken = Objects.requireNonNullElse(isEndedValue, false);
         } catch (IOException | NullPointerException e) {
             System.err.println("Error: " + e);
         }
@@ -281,6 +283,7 @@ public class GameController {
      */
     // End Game
     public void endGame() {
+        this.isEnded = true;
         CodexNaturalis codex;
         for (User player : this.game.getPlayers()) {
             codex = player.getCodex();
@@ -314,9 +317,10 @@ public class GameController {
         Gson gson = new GsonBuilder().setPrettyPrinting().create();
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath, false))) { // Pass false to FileWriter to overwrite existing file
             JsonObject jsonData = new JsonObject();
-            jsonData.add("game", gson.toJsonTree(game));      // Serialize game
-            jsonData.addProperty("currentPlayer", currentPlayer); // Serialize currentPlayer
-            jsonData.addProperty("endToken", endToken); // Serialize endToken
+            jsonData.add("game", gson.toJsonTree(this.game));      // Serialize game
+            jsonData.addProperty("currentPlayer", this.currentPlayer); // Serialize currentPlayer
+            jsonData.addProperty("endToken", this.endToken); // Serialize endToken
+            jsonData.addProperty("isEnded", this.isEnded); // Serialize endToken
             writer.write(gson.toJson(jsonData));  // Write JSON data to file
         } catch (IOException e) {
             System.err.println("Error: " + e);
@@ -365,6 +369,6 @@ public class GameController {
     }
 
     public boolean isEnded() {
-        return this.endToken && this.game.isEnding() && this.currentPlayer == this.game.getLobby().getPlayers().size() - 1;
+        return this.isEnded;
     }
 }
