@@ -27,6 +27,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.shape.StrokeType;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
@@ -561,7 +562,27 @@ public class MainGameController extends GUIController implements View {
         if (result.isPresent())
             if (result.get() == buttonTypeYes) {
                 client.sendMessage("SAVEGAME");
-                // alert "Game saved" or update this with
+                showAlert("Game saved successfully !");
             }
     }
+
+
+    public void showPlateauScreen(@NotNull ActionEvent event) throws IOException {
+
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/PlateauScoreScreen.fxml"));
+        Parent root = loader.load();
+
+        Stage stage = new Stage();
+
+        Scene newScene = new Scene(root);
+        stage.setScene(newScene);
+
+        stage.setMinHeight(850);
+        stage.setMinWidth(400);
+        stage.setMaxHeight(850);
+        stage.setMaxWidth(400);
+
+        stage.show();
+    }
+
 }

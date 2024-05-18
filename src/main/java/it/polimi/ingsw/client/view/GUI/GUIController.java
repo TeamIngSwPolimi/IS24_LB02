@@ -40,6 +40,7 @@ public class GUIController extends GUIApplication {
     public Button backButton;
     @FXML
     public Button fullScreenButton;
+    public Button closeGameButton;
     @FXML
     protected TextField usernameField;
     public boolean isFullScreen;
@@ -119,6 +120,11 @@ public class GUIController extends GUIApplication {
         stage.setMinWidth(1100);
         stage.setFullScreen(isFullScreenBefore);
         stage.show();
+    }
+
+    public void closeWindow(@NotNull ActionEvent event) {
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        stage.close();
     }
 
     @FXML

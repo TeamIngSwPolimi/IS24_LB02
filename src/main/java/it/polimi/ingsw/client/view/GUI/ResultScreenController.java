@@ -12,7 +12,6 @@ import org.jetbrains.annotations.NotNull;
 
 public class ResultScreenController extends GUIController {
 
-    public Button closeGameButton;
     public Label firstPlaceLabel;
     public Label secondPlaceLabel;
     public Label thirdPlaceLabel;
@@ -26,11 +25,5 @@ public class ResultScreenController extends GUIController {
     public Label thirdPlaceScoreLabel;
     public Label fourthPlaceScoreLabel;
 
-
-    @FXML
-    public void closeResultWindow(@NotNull ActionEvent event) {
-        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-        stage.close();
-    }
 
 }
