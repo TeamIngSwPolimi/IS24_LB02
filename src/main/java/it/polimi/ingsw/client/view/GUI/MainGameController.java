@@ -334,10 +334,10 @@ public class MainGameController extends GUIController implements View {
 
 
     public void showBackSecretObjectives() {
-        for (PlayerGrid gridPlayer : playersGrid) {
-            gridPlayer.secretObjectiveBack.setVisible(true);
-            Image backSecretObjective = new Image(client.getPlayer().getCodex().getSecretObjective().getBackUrl());
-            gridPlayer.secretObjectiveBack.setImage(backSecretObjective);
+        for (int i=0; i<playersGrid.size(); i++) {
+            playersGrid.get(i).secretObjectiveBack.setVisible(true);
+            Image backSecretObjective = new Image(client.getLobby().getPlayers().get(i).getCodex().getSecretObjective().getBackUrl());
+            playersGrid.get(i).secretObjectiveBack.setImage(backSecretObjective);
         }
     }
 
@@ -346,15 +346,11 @@ public class MainGameController extends GUIController implements View {
         flippedResourceCards.add(randomResourceCard0);
         flippedResourceCards.add(randomResourceCard1);
         ArrayList<GameCard> flippedGameResourceCards = client.getBoard().getFlippedResourceCards();
-        //System.out.println("ImageViewResource: " + flippedResourceCards.size() + ", GameCardResource: " + flippedGameResourceCards.size());
-        //System.out.println(flippedResourceCards);
         addImagesToImageViewArraylist(flippedResourceCards, flippedGameResourceCards);
         flippedGoldCards = new ArrayList<>();
         flippedGoldCards.add(randomGoldCard0);
         flippedGoldCards.add(randomGoldCard1);
         ArrayList<GameCard> flippedGameGoldCards = client.getBoard().getFlippedGoldCards();
-        //System.out.println("ImageViewGold: " + flippedGoldCards.size() + ", GameCardGold: " + flippedGameGoldCards.size());
-        //System.out.println(flippedGoldCards);
         addImagesToImageViewArraylist(flippedGoldCards, flippedGameGoldCards);
     }
 

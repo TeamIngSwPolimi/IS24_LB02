@@ -105,8 +105,6 @@ public class Client implements Runnable {
                     try {
                         board = (Board) in.readObject();
                         if(mainGameController != null) {
-                            System.out.println(board.getFlippedResourceCards().getFirst().getId());
-                            System.out.println(board.getFlippedResourceCards().get(1).getId());
                             mainGameController.flippedCardsPreparation();
                             mainGameController.deckPreparation();
                         }
