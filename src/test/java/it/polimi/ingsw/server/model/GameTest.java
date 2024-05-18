@@ -19,7 +19,12 @@ class GameTest {
     private ObjectiveCard objectiveCard2;
     private ArrayList<User> players;
     private Board board;
-
+    /**
+     * Sets up the test environment before each test method is executed.
+     * Initializes users, a game board, objective cards, and a lobby with players.
+     *
+     * @throws IOException if an I/O error occurs during setup
+     */
     @BeforeEach
     public void setUp() throws IOException {
         user = new User("TestUser");
@@ -36,6 +41,10 @@ class GameTest {
         game = new Game(lobby);
     }
 
+    /**
+     * Tests the {@code randomPlayers} method.
+     * It verifies that the method shuffles the list of players.
+     */
     @Test
     void randomPlayers() {
         for (User u : players)
@@ -45,7 +54,10 @@ class GameTest {
         for (User u : randomPlayers)
             System.out.println(u.getUsername());
     }
-
+    /**
+     * Tests the {@code getBoard} method.
+     * It ensures that the game board is correctly retrieved.
+     */
     @Test
     void getBoard() {
         game.getBoard().setObjectives(new ObjectiveCard[]{objectiveCard1, objectiveCard2});
@@ -53,7 +65,11 @@ class GameTest {
         assertEquals(objectiveCard2, game.getBoard().getObjectiveCards()[1]);
 
     }
-
+    /**
+     * Tests the {@code setBoard} method.
+     * It verifies that the game board is correctly set.
+     * @throws IOException if an error occurs
+     */
     @Test
     void setBoard() throws IOException {
         Board board1 = new Board();
@@ -62,12 +78,18 @@ class GameTest {
         assertEquals(objectiveCard2, game.getBoard().getObjectiveCards()[0]);
         assertEquals(objectiveCard1, game.getBoard().getObjectiveCards()[1]);
     }
-
+    /**
+     * Tests the {@code getLobby} method.
+     * It checks if the lobby associated with the game is correctly retrieved.
+     */
     @Test
     void getLobby() {
         assertEquals(3, game.getLobby().getPlayers().size());
     }
-
+    /**
+     * Tests the {@code setLobby} method.
+     * It ensures that the lobby associated with the game is correctly set.
+     */
     @Test
     void setLobby() {
         players.remove(2);
@@ -75,23 +97,35 @@ class GameTest {
         game.setLobby(lobby1);
         assertEquals(lobby1, game.getLobby());
     }
-
+    /**
+     * Tests the {@code getPlayerField} method.
+     * It verifies that the field of a player's codex is correctly retrieved.
+     */
     @Test
     void getPlayerField() {
         user.getCodex().addCardTable(new GameCard("mr7", "src/main/resource/images/cards/resource/mr7.png", "src/main/resource/images/cards/resource/mrb", new String[]{" ", "M", " ", "N"}, "sm1"));
         assertEquals(user.getCodex().getField().getFirst().getId(), game.getPlayerCodex(user).getField().getFirst().getId());
     }
-
+    /**
+     * Tests the {@code getPlayers} method.
+     * It checks if the list of players in the game is correctly retrieved.
+     */
     @Test
     void getPlayers() {
         assertEquals(players, game.getPlayers());
     }
-
+    /**
+     * Tests the {@code isEnding} method.
+     * It ensures that the ending status of the game is correctly retrieved.
+     */
     @Test
     void isEnding() {
         assertFalse(game.isEnding());
     }
-
+    /**
+     * Tests the {@code setIsEnding} method.
+     * It verifies that the ending status of the game is correctly set.
+     */
     @Test
     void setIsEnding() {
         game.setIsEnding(true);

@@ -22,7 +22,12 @@ class CodexNaturalisTest {
     private ObjectiveCard objectiveCard2;
     private TerrainCard terrainCard;
     private Board board;
-
+    /**
+     * Sets up the test environment before each test method is executed.
+     * Initializes a user, game cards, objective cards, terrain cards, and a game board.
+     *
+     * @throws IOException if an I/O error occurs.
+     */
     @BeforeEach
     void setUp() throws IOException {
         user = new User("TestUser");
@@ -34,12 +39,16 @@ class CodexNaturalisTest {
         objectiveCard2 = board.getObjectiveDeck().getFirst();
         terrainCard = board.getTerrainDeck().getFirst();
     }
-
+    /**
+     * Tests whether the field of the CodexNaturalis is not null.
+     */
     @Test
     void fieldNotNull() {
         assertNotNull(user.getCodex());
     }
-
+    /**
+     * Tests the public objective points updater method.
+     */
     @Test
     void publicObjectivePointsUpdater() { // CHECK
         user.getCodex().setTerrain(terrainCard);
@@ -54,7 +63,9 @@ class CodexNaturalisTest {
         board.publicObjectivePointsUpdater(user.getCodex());
         assertEquals(4, user.getCodex().getObjectivePoints());
     }
-
+    /**
+     * Tests the secret objective points updater method.
+     */
     @Test
     void secretObjectivePointsUpdater() {
         user.getCodex().setTerrain(terrainCard);
@@ -71,7 +82,9 @@ class CodexNaturalisTest {
         user.getCodex().secretObjectivePointsUpdater();
         assertEquals(2, user.getCodex().getSecretObjectivePoints());
     }
-
+    /**
+     * Tests the resources updater method.
+     */
     @Test
     void resourcesUpdater() {
         //terrainCard.flip();
@@ -81,7 +94,9 @@ class CodexNaturalisTest {
         user.getCodex().resourcesUpdater();
         assertEquals(2, user.getCodex().getMushrooms());
     }
-
+    /**
+     * Tests the isValidPosition method.
+     */
     @Test
     void isValidPosition() {
         user.getCodex().setTerrain(terrainCard);
@@ -97,7 +112,9 @@ class CodexNaturalisTest {
         assertFalse(user.getCodex().isValidPosition(terrainCard, 0));
         assertTrue(user.getCodex().isValidPosition(testCard2, 1));
     }
-
+    /**
+     * Tests the countTouchedCards method.
+     */
     @Test
     void countTouchedCards() {
         user.getCodex().setTerrain(terrainCard);
@@ -107,7 +124,9 @@ class CodexNaturalisTest {
         user.placeCard(testCard2, "#2|2");
         assertEquals(2, user.getCodex().countTouchedCards("#1|1"));
     }
-
+    /**
+     * Tests the searchCardWithPosition method.
+     */
     @Test
     void searchCardWithPosition() {
         user.getCodex().setTerrain(terrainCard);
@@ -115,7 +134,9 @@ class CodexNaturalisTest {
         System.out.println(user.getCodex().searchCardWithPosition("#1|1"));
         System.out.println(user.getCodex().searchCardWithPosition("#0|0"));
     }
-
+    /**
+     * Tests the placeCard method.
+     */
     @Test
     void placeCard() {
         user.getCodex().setTerrain(terrainCard);
@@ -123,7 +144,9 @@ class CodexNaturalisTest {
         user.getCodex().placeCard(testCard1, "#1|1");
         assertEquals(testCard1.getId(), user.getCodex().searchCardWithPosition("#1|1").getId());
     }
-
+    /**
+     * Tests the getRequirementResources method.
+     */
     @Test
     void getRequirementResources() {
         user.getCodex().setResources(new int[]{4, 5, 6, 7, 5, 6, 7});
@@ -132,7 +155,9 @@ class CodexNaturalisTest {
         assertEquals(6, user.getCodex().getRequirementResources()[2]);
         assertEquals(7, user.getCodex().getRequirementResources()[3]);
     }
-
+    /**
+     * Tests the getResources method.
+     */
     @Test
     void getResources() {
         user.getCodex().setResources(new int[]{4, 5, 6, 7, 5, 6, 7});
@@ -144,7 +169,9 @@ class CodexNaturalisTest {
         assertEquals(6, user.getCodex().getParchments());
         assertEquals(7, user.getCodex().getInkwells());
     }
-
+    /**
+     * Tests the getObjectivePoints method.
+     */
     @Test
     void getObjectivePoints() {
         assertEquals(0, user.getCodex().getObjectivePoints());
