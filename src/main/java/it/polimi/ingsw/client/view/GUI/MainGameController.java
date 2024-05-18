@@ -135,8 +135,6 @@ public class MainGameController extends GUIController implements View {
     private ArrayList<ImageView> flippedGoldCards;
     private ArrayList<ImageView> commonObjectives;
     private ArrayList<ImageView> secretObjectiveCards;
-    private ArrayList<ImageView> randomResourceCards;
-    private ArrayList<ImageView> randomGoldCards;
     private GameCard cardHandSelected;
 
     @FXML
@@ -160,10 +158,6 @@ public class MainGameController extends GUIController implements View {
             secretObjectiveCards.get(i).setOnMouseClicked(event -> secretObjectiveCardSelected(secretObjectiveCards.get(finalI), finalI));
         }
 
-        randomGoldCards = new ArrayList<>();
-        setRandomCardsArrayList(randomGoldCards, randomGoldCard0, randomGoldCard1, "GOLDCARDDRAWN");
-        randomResourceCards = new ArrayList<>();
-        setRandomCardsArrayList(randomResourceCards, randomResourceCard0, randomResourceCard1, "RESOURCECARDDRAWN");
         goldDeck.setOnMouseClicked(event -> randomCardSelected("GOLDDECKCARDDRAWN", client.getBoard().getGoldDeck().getFirst()));
         resourceDeck.setOnMouseClicked(event -> randomCardSelected("RESOURCEDECKCARDDRAWN", client.getBoard().getResourceDeck().getFirst()));
 
@@ -213,6 +207,9 @@ public class MainGameController extends GUIController implements View {
 
         flippedCardsPreparation();
 
+        setRandomCardsArrayList(flippedResourceCards, "RESOURCECARDDRAWN");
+        setRandomCardsArrayList(flippedGoldCards, "GOLDCARDDRAWN");
+
         commonObjectiveCardsPreparation();
 
         secretObjectiveCardsPreparation();
@@ -237,17 +234,18 @@ public class MainGameController extends GUIController implements View {
         gameScrollPane.setHvalue(0.5);
     }
 
-    public void setRandomCardsArrayList(@NotNull ArrayList<ImageView> arrayList, ImageView img1, ImageView img2, String request) {
-        arrayList.add(img1);
-        arrayList.add(img2);
-        ArrayList<GameCard> gameCard;
-        if (Objects.equals(request, "GOLDCARDDRAWN"))
-            gameCard = client.getBoard().getFlippedGoldCards();
-        else
-            gameCard = client.getBoard().getFlippedResourceCards();
+    public void setRandomCardsArrayList(@NotNull ArrayList<ImageView> arrayList, String request) {
         for (int i = 0; i < 2; i++) {
             int finalI = i;
-            arrayList.get(i).setOnMouseClicked(event -> randomCardSelected(request, gameCard.get(finalI)));
+            arrayList.get(i).setOnMouseClicked(event -> {
+                System.out.println("dentro");
+                ArrayList<GameCard> gameCard;
+                if (Objects.equals(request, "GOLDCARDDRAWN"))
+                    gameCard = client.getBoard().getFlippedGoldCards();
+                else
+                    gameCard = client.getBoard().getFlippedResourceCards();
+                randomCardSelected(request, gameCard.get(finalI));
+            });
         }
     }
 
@@ -349,15 +347,15 @@ public class MainGameController extends GUIController implements View {
         flippedResourceCards.add(randomResourceCard0);
         flippedResourceCards.add(randomResourceCard1);
         ArrayList<GameCard> flippedGameResourceCards = client.getBoard().getFlippedResourceCards();
-        System.out.println("ImageViewResource: " + flippedResourceCards.size() + ", GameCardResource: " + flippedGameResourceCards.size());
-        System.out.println(flippedResourceCards);
+        //System.out.println("ImageViewResource: " + flippedResourceCards.size() + ", GameCardResource: " + flippedGameResourceCards.size());
+        //System.out.println(flippedResourceCards);
         addImagesToImageViewArraylist(flippedResourceCards, flippedGameResourceCards);
         flippedGoldCards = new ArrayList<>();
         flippedGoldCards.add(randomGoldCard0);
         flippedGoldCards.add(randomGoldCard1);
         ArrayList<GameCard> flippedGameGoldCards = client.getBoard().getFlippedGoldCards();
-        System.out.println("ImageViewGold: " + flippedGoldCards.size() + ", GameCardGold: " + flippedGameGoldCards.size());
-        System.out.println(flippedGoldCards);
+        //System.out.println("ImageViewGold: " + flippedGoldCards.size() + ", GameCardGold: " + flippedGameGoldCards.size());
+        //System.out.println(flippedGoldCards);
         addImagesToImageViewArraylist(flippedGoldCards, flippedGameGoldCards);
     }
 

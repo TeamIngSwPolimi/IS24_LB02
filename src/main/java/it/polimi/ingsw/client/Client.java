@@ -103,6 +103,7 @@ public class Client implements Runnable {
                     break;
                 case "UPDATEBOARD":
                     try {
+                        System.out.println("aggiornato");
                         board = (Board) in.readObject();
                         if(mainGameController != null) {
                             mainGameController.flippedCardsPreparation();
