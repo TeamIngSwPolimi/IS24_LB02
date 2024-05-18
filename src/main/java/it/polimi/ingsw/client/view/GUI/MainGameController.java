@@ -184,7 +184,7 @@ public class MainGameController extends GUIController implements View {
                     if (button == MouseButton.PRIMARY) {
                         if (cardHandSelected.isPlaceable())
                             drawAvailablePositions(client.getPlayer().getCodex().getAvailablePositions());
-                    } else if(button == MouseButton.SECONDARY) {
+                    } else if (button == MouseButton.SECONDARY) {
                         cardHandSelected.flip(); // need to use  GameController.flipCard(cardHandSelected)
                         handPlayerPreparation();
                     }
@@ -241,7 +241,7 @@ public class MainGameController extends GUIController implements View {
         arrayList.add(img1);
         arrayList.add(img2);
         ArrayList<GameCard> gameCard;
-        if(Objects.equals(request, "GOLDCARDDRAWN"))
+        if (Objects.equals(request, "GOLDCARDDRAWN"))
             gameCard = client.getBoard().getFlippedGoldCards();
         else
             gameCard = client.getBoard().getFlippedResourceCards();
@@ -337,7 +337,7 @@ public class MainGameController extends GUIController implements View {
 
 
     public void showBackSecretObjectives() {
-        for(PlayerGrid gridPlayer: playersGrid) {
+        for (PlayerGrid gridPlayer : playersGrid) {
             gridPlayer.secretObjectiveBack.setVisible(true);
             Image backSecretObjective = new Image(client.getPlayer().getCodex().getSecretObjective().getBackUrl());
             gridPlayer.secretObjectiveBack.setImage(backSecretObjective);
@@ -375,7 +375,7 @@ public class MainGameController extends GUIController implements View {
             hand.get(i).setVisible(true);
             hand.get(i).setImage(card);
         }
-        for(int i=client.getPlayer().getHand().size(); i<hand.size(); i++)
+        for (int i = client.getPlayer().getHand().size(); i < hand.size(); i++)
             hand.get(i).setVisible(false);
     }
 
@@ -500,8 +500,8 @@ public class MainGameController extends GUIController implements View {
         alert.setHeaderText("QUIT");
         alert.setTitle("Quit Game");
         alert.setContentText("Do you want to quit the game?");
-        ButtonType buttonTypeQuit = new ButtonType("Quit and end Game");
-        ButtonType buttonTypeStartScreen = new ButtonType("Go to Start screen");
+        ButtonType buttonTypeQuit = new ButtonType("Quit and close Game");
+        ButtonType buttonTypeStartScreen = new ButtonType("Quit and go to Start screen");
         ButtonType buttonTypeCancel = new ButtonType("Cancel");
         alert.getButtonTypes().setAll(buttonTypeQuit, buttonTypeStartScreen, buttonTypeCancel);
         Optional<ButtonType> result = alert.showAndWait();
@@ -525,17 +525,15 @@ public class MainGameController extends GUIController implements View {
 
     public void aboutGame() {
         try {
-            URL resource = getClass().getResource("/resources/rulebooks/CodexRulebookEN.pdf");
+            URL resource = getClass().getResource("/rulebooks/CodexRulebookEN.pdf");
             if (resource != null) {
                 File file = new File(resource.toURI());
-                if (file.exists()) {
+                if (file.exists())
                     Desktop.getDesktop().open(file);
-                } else {
+                else
                     throw new IOException("File not found");
-                }
-            } else {
+            } else
                 throw new IOException("Resource not found");
-            }
         } catch (IOException | URISyntaxException e) {
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setHeaderText("Error");
