@@ -120,14 +120,14 @@ public class StartScreenController extends GUIController {
                     client.sendMessage(numberOfPlayers.getValue());
 
                 } else {
-                    showAlert("this username is already been taken");
+                    showAlert("This username is already been taken");
                 }
 
             } else {
-                showAlert("the lobby is full");
+                showAlert("The lobby is full");
             }
         } else {
-            showAlert("game already started");
+            showAlert("Game already started");
         }
 
     }
@@ -144,7 +144,7 @@ public class StartScreenController extends GUIController {
         alert.setTitle("Exit Game");
         alert.setContentText("Are you sure you want to exit the game?");
 
-        ButtonType buttonTypeOK = new ButtonType("OK");
+        ButtonType buttonTypeOK = new ButtonType("Yes");
         ButtonType buttonTypeCancel = new ButtonType("Cancel");
 
         alert.getButtonTypes().setAll(buttonTypeOK, buttonTypeCancel);
