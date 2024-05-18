@@ -27,6 +27,8 @@ import java.util.*;
 public class GameController {
     private Game game;
     private int currentPlayer;
+
+
     private boolean endToken;
 
     public GameController(Lobby lobby) throws IOException {
@@ -359,5 +361,9 @@ public class GameController {
 
     public void setOrderedPlayers(ArrayList<User> users) {
         this.game.getLobby().setPlayers(users);
+    }
+
+    public boolean isEnded() {
+        return this.endToken && this.game.isEnding() && this.currentPlayer == this.game.getLobby().getPlayers().size() - 1;
     }
 }

@@ -334,7 +334,7 @@ public class MainGameController extends GUIController implements View {
 
 
     public void showBackSecretObjectives() {
-        for (int i=0; i<client.getLobby().getPlayers().size(); i++) {
+        for (int i = 0; i < client.getLobby().getPlayers().size(); i++) {
             playersGrid.get(i).secretObjectiveBack.setVisible(true);
             Image backSecretObjective = new Image(client.getLobby().getPlayers().get(i).getCodex().getSecretObjective().getBackUrl());
             playersGrid.get(i).secretObjectiveBack.setImage(backSecretObjective);
@@ -545,6 +545,7 @@ public class MainGameController extends GUIController implements View {
         stage.show();
     }
 
+
     public void saveGame(@NotNull ActionEvent event) throws IOException {
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
         alert.setHeaderText("SAVE");
@@ -555,8 +556,10 @@ public class MainGameController extends GUIController implements View {
         alert.getButtonTypes().setAll(buttonTypeYes, buttonTypeCancel);
         Optional<ButtonType> result = alert.showAndWait();
         if (result.isPresent())
-            if (result.get() == buttonTypeYes)
+            if (result.get() == buttonTypeYes) {
+                client.sendMessage("SAVEGAME");
+                // alert "Game saved" or update this with
                 returnToStartScreen(event);
-
+            }
     }
 }

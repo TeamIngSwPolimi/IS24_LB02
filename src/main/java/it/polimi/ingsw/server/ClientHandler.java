@@ -121,6 +121,9 @@ public class ClientHandler implements Runnable {
                 case "RESOURCEDECKCARDDRAWN":
                     cardDrawn(server.getGameController().getGame().getBoard().getResourceDeck());
                     break;
+                case "SAVEGAME":
+                    server.getGameController().saveGame(true);
+                    break;
                 case "CLOSE":
                     close();
                     break;
