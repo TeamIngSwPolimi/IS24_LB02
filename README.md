@@ -1,6 +1,6 @@
 # Prova finale Ingegneria del Software 2024
 
-![image](./src/main/resources/images/CodexNaturalisIcon.png)
+![image](./src/main/resources/images/CodexNaturalisLogo.png)
 
 # IS24-LB02
 

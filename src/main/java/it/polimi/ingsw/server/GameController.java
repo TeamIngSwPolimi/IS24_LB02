@@ -188,6 +188,7 @@ public class GameController {
         codex.getField().removeFirst();
         playerTerrain.flip();
         codex.setTerrain(playerTerrain);
+        codex.updateAvailablePositions();
         codex.resourcesUpdater();
     }
 
@@ -199,10 +200,8 @@ public class GameController {
     //// IF you flip a card in your hand card.isPlaceable = true
     public void flipCard(@NotNull GameCard card) {
         card.flip();
-        if (card.getType() != 't') { // remove ?
-            if (card.isFlipped()) card.setPlaceable(true);
-            else this.game.getLobby().getPlayers().get(currentPlayer).checkCardRequirements(card);
-        }
+        if (card.isFlipped()) card.setPlaceable(true);
+        else this.game.getLobby().getPlayers().get(currentPlayer).checkCardRequirements(card);
     }
 
     // DRAW CARD
@@ -225,21 +224,30 @@ public class GameController {
     }
 
     public void handleFlippedCardDraw(@NotNull GameCard card, @NotNull ArrayList<GameCard> deck, @NotNull User player, Board board) {
+        System.out.println("Removing card:" + card);
+
+        System.out.println("Test flippedRemove before: "+deck);
+        deck.remove(card);
+        System.out.println("Test flippedRemove after: "+deck);
         card.flip();
         player.drawCard(card);
-        deck.remove(card);
         GameCard newFlippedCard = card.getType() == 'g' ? board.getGoldDeck().getFirst() : board.getResourceDeck().getFirst();
+        System.out.println("Test flippedAdd before: "+deck);
         deck.add(newFlippedCard);
-        if (card.getType() == 'g')
+        System.out.println("Test flippedAdd after: "+deck);
+        if (card.getType() == 'g') {
             board.removeFirstGold();
-        else
+        } else {
             board.removeFirstResource();
+        }
     }
+
 
     private void handleRegularCardDraw(ArrayList<GameCard> deck, @NotNull User player) {
         player.drawCard(deck);
         deck.removeFirst();
     }
+
 
     // PLACE CARD
 
@@ -254,13 +262,15 @@ public class GameController {
         if (!player.getCodex().getAvailablePositions().contains(position))
             throw new RuntimeException("Position is not available: " + position);
         player.placeCard(card, position);
-        char missionId = card.getMission().getType();
-        int pointsToAdd = switch (missionId) {
-            case 's' -> card.getMission().getPoints();
-            case 'p' -> ((SimplePositionMission) card.getMission()).getPoints(player.getCodex(), position);
-            default -> card.getMission().getPoints(player.getCodex()); // 'o' and 'h'
-        };
-        player.setScore(player.getScore() + pointsToAdd);
+        if(!card.isFlipped()) {
+            char missionId = card.getMission().getType();
+            int pointsToAdd = switch (missionId) {
+                case 's' -> card.getMission().getPoints();
+                case 'p' -> ((SimplePositionMission) card.getMission()).getPoints(player.getCodex(), position);
+                default -> card.getMission().getPoints(player.getCodex()); // 'o' and 'h'
+            };
+            player.setScore(player.getScore() + pointsToAdd);
+        }
         saveGame(false);
         if (this.game.isEnding())
             turnManager();
@@ -328,6 +338,7 @@ public class GameController {
         if (this.endToken && this.currentPlayer == lastPlayerIndex)
             this.game.setIsEnding(true);
         this.currentPlayer = (this.currentPlayer + 1) % (lastPlayerIndex + 1);
+       startTurn();
     }
 
     /**

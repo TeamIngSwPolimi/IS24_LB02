@@ -3,6 +3,7 @@ package it.polimi.ingsw.server.model.utils.card;
 import com.google.gson.Gson;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.Objects;
 /**
  * Represents a Game Card (Gold Card and/or Resource Card) in the game.
  */
@@ -203,5 +204,12 @@ public class GameCard extends Card {
     public void setFlip(boolean flip) {
         this.isFlipped = flip;
     }
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        GameCard gameCard = (GameCard) o;
+        return Objects.equals(id, gameCard.id);
+    }
+
 }
 

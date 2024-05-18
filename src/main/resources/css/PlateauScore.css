@@ -1,0 +1,5 @@
+.root{
+    -fx-background-image: url("../images/plateau/PlateauScore.png");
+    -fx-background-size: cover;
+
+}

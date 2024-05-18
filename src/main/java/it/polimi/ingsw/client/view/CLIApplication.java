@@ -82,7 +82,7 @@ public class CLIApplication implements View {
     }
     /**
      * Launches the CLI application.
-     * Displays the starting page and handles user input for various commands like PLAY, QUIT, SAVE, and GUI.
+     * Displays the starting page and handles user input for various commands like PLAY, QUIT and SAVE.
      */
     public static void launch() {
         String[] startingPage = getStartingFile();
@@ -93,8 +93,6 @@ public class CLIApplication implements View {
         //// IF MASTER => QUIT/STOP will stop the game
 
         //// IF SAVE anytime => will create a JSON with the state of the game
-
-        //// IF GUI anytime => will open the GUI and load the game as it is now
 
         ////// IF this is the first User => send lobbyDraw creator message
 
@@ -109,8 +107,7 @@ public class CLIApplication implements View {
      */
     public static void printContent(String @NotNull [] content) {
         for (String line : content) {
-            // Apply coloring before printing
-            line = TextColorizer.colorizeString(line);
+            line = TextColorizer.colorizeString(line); // Apply coloring before printing
             System.out.println(line);
         }
     }
@@ -123,8 +120,7 @@ public class CLIApplication implements View {
      */
     public static void printContent(@NotNull ArrayList<StringBuilder> content) {
         for (StringBuilder line : content) {
-            // Apply coloring before printing
-            String coloredLine = TextColorizer.colorizeString(line.toString());
+            String coloredLine = TextColorizer.colorizeString(line.toString()); // Apply coloring before printing
             System.out.println(coloredLine);
         }
     }

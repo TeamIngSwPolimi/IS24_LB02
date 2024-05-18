@@ -103,8 +103,10 @@ public class Client implements Runnable {
                 case "UPDATEBOARD":
                     try {
                         board = (Board) in.readObject();
-                        if(mainGameController != null)
+                        if(mainGameController != null) {
                             mainGameController.flippedCardsPreparation();
+                            mainGameController.deckPreparation();
+                        }
                     } catch (IOException | ClassNotFoundException e) {
                         throw new RuntimeException(e);
                     }
@@ -113,13 +115,10 @@ public class Client implements Runnable {
                     updateLobby();
                     break;
                 case "UPDATEPLAYER":
-                    try {
-                        player = (User) in.readObject();
-                        if(mainGameController != null)
-                            mainGameController.handPlayerPreparation();
-                    } catch (IOException | ClassNotFoundException e) {
-                        throw new RuntimeException(e);
-                    }
+                    updatePlayer();
+                    break;
+                case "UPDATEPLAYERFROMLOBBY":
+                    updatePlayerFromLobby();
                     break;
                 case "SHOWALERT":
                     showAlert();
@@ -164,9 +163,39 @@ public class Client implements Runnable {
         sendMessage("PONG");
     }
 
+    /**
+     * gui updates after card drawn
+     */
     public void drawCard() {
         mainGameController.handPane.setDisable(true);
         mainGameController.drawDecksPane.setDisable(false);
+    }
+
+    /**
+     * update player with the relative player into lobby sent by client handler
+     */
+    public void updatePlayerFromLobby() {
+        try {
+            lobby = (Lobby) in.readObject();
+            for(User user: lobby.getPlayers())
+                if(Objects.equals(user.getUsername(), player.getUsername()))
+                    player = user;
+        } catch (IOException | ClassNotFoundException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    /**
+     * update player with the player sent by client handler
+     */
+    public void updatePlayer() {
+        try {
+            player = (User) in.readObject();
+            if(mainGameController != null)
+                mainGameController.handPlayerPreparation();
+        } catch (IOException | ClassNotFoundException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     public void startTurn() {

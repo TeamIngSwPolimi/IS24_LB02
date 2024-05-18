@@ -40,29 +40,29 @@
                             <children>
                                 <HBox prefHeight="30.0" prefWidth="933.0" spacing="5.0" AnchorPane.bottomAnchor="21.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                                     <children>
-                                        <Button fx:id="aboutGameButton" mnemonicParsing="false" style="-fx-background-color: black;" text="About" textFill="#cfc395">
+                                        <Button fx:id="aboutGameButton" mnemonicParsing="false" onAction="#aboutGame" style="-fx-background-color: black;" text="About" textFill="#cfc395">
                                             <font>
                                                 <Font name="Comfortaa Medium" size="15.0" />
                                             </font>
-                                 <cursor>
-                                    <Cursor fx:constant="CLOSED_HAND" />
-                                 </cursor>
+                                            <cursor>
+                                                <Cursor fx:constant="CLOSED_HAND" />
+                                            </cursor>
                                         </Button>
-                                        <Button fx:id="saveGameButton" mnemonicParsing="false" style="-fx-background-color: black;" text="Save" textFill="#cfc395">
+                                        <Button fx:id="saveGameButton" mnemonicParsing="false" onAction="#saveGame" style="-fx-background-color: black;" text="Save" textFill="#cfc395">
                                             <font>
                                                 <Font name="Comfortaa Medium" size="15.0" />
                                             </font>
-                                 <cursor>
-                                    <Cursor fx:constant="CLOSED_HAND" />
-                                 </cursor>
+                                            <cursor>
+                                                <Cursor fx:constant="CLOSED_HAND" />
+                                            </cursor>
                                         </Button>
                                         <Button fx:id="quitGameButton" mnemonicParsing="false" onAction="#quitGame" style="-fx-background-color: black;" text="Quit" textFill="#cfc395">
                                             <font>
                                                 <Font name="Comfortaa Medium" size="15.0" />
                                             </font>
-                                 <cursor>
-                                    <Cursor fx:constant="CLOSED_HAND" />
-                                 </cursor>
+                                            <cursor>
+                                                <Cursor fx:constant="CLOSED_HAND" />
+                                            </cursor>
                                         </Button>
                                         <Button fx:id="fullScreenButton" mnemonicParsing="false" onAction="#toggleFullScreen" style="-fx-background-color: black;" text="Full screen" textFill="#cfc395">
                                             <font>
@@ -98,22 +98,22 @@
                         <ScrollPane fx:id="gameScrollPane" pannable="true" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="35.0">
                             <content>
                                 <AnchorPane fx:id="gameScreenPane" minHeight="0.0" minWidth="0.0" prefHeight="3000.0" prefWidth="5000.0" style="-fx-background-color: #FDF5E6;">
-                           <children>
-                              <ImageView fx:id="terrainCard" fitHeight="100.0" fitWidth="150.0" layoutX="2425.0" layoutY="1450.0" pickOnBounds="true" preserveRatio="true" visible="false">
-                                 <image>
-                                    <Image url="@../images/cards/terrain/t0.png" />
-                                 </image>
-                                 <cursor>
-                                    <Cursor fx:constant="CLOSED_HAND" />
-                                 </cursor>
-                              </ImageView>
-                           </children>
+                                    <children>
+                                        <ImageView fx:id="terrainCard" fitHeight="100.0" fitWidth="150.0" layoutX="2425.0" layoutY="1450.0" pickOnBounds="true" preserveRatio="true" visible="false">
+                                            <image>
+                                                <Image url="@../images/cards/terrain/t0.png" />
+                                            </image>
+                                            <cursor>
+                                                <Cursor fx:constant="CLOSED_HAND" />
+                                            </cursor>
+                                        </ImageView>
+                                    </children>
                                 </AnchorPane>
                             </content>
                         </ScrollPane>
                     </children>
                 </AnchorPane>
-                <AnchorPane fx:id="handPane" prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #F0E68C;" visible="false" disable="true" GridPane.rowIndex="1">
+                <AnchorPane fx:id="handPane" disable="true" prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #F0E68C;" visible="false" GridPane.rowIndex="1">
                     <children>
                         <GridPane prefHeight="175.0" prefWidth="842.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                             <columnConstraints>
@@ -134,49 +134,49 @@
                                     <image>
                                         <Image url="@../images/cards/objective/ob5.png" />
                                     </image>
-                           <cursor>
-                              <Cursor fx:constant="CLOSED_HAND" />
-                           </cursor>
+                                    <cursor>
+                                        <Cursor fx:constant="CLOSED_HAND" />
+                                    </cursor>
                                 </ImageView>
                                 <ImageView fx:id="commonObjectiveTwo" fitHeight="115.0" fitWidth="135.0" layoutX="16.0" layoutY="54.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
                                     <image>
                                         <Image url="@../images/cards/objective/ob11.png" />
                                     </image>
-                           <cursor>
-                              <Cursor fx:constant="CLOSED_HAND" />
-                           </cursor>
+                                    <cursor>
+                                        <Cursor fx:constant="CLOSED_HAND" />
+                                    </cursor>
                                 </ImageView>
                                 <ImageView fx:id="handCard0" fitHeight="115.0" fitWidth="135.0" layoutX="162.0" layoutY="55.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
                                     <image>
                                         <Image url="@../images/cards/resource/rl3.png" />
                                     </image>
-                           <cursor>
-                              <Cursor fx:constant="CLOSED_HAND" />
-                           </cursor>
+                                    <cursor>
+                                        <Cursor fx:constant="CLOSED_HAND" />
+                                    </cursor>
                                 </ImageView>
                                 <ImageView fx:id="handCard1" fitHeight="115.0" fitWidth="135.0" layoutX="307.0" layoutY="55.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="4" GridPane.halignment="CENTER">
                                     <image>
                                         <Image url="@../images/cards/gold/gm0.png" />
                                     </image>
-                           <cursor>
-                              <Cursor fx:constant="CLOSED_HAND" />
-                           </cursor>
+                                    <cursor>
+                                        <Cursor fx:constant="CLOSED_HAND" />
+                                    </cursor>
                                 </ImageView>
                                 <ImageView fx:id="handCard2" fitHeight="115.0" fitWidth="135.0" layoutX="452.0" layoutY="55.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="5" GridPane.halignment="CENTER">
                                     <image>
                                         <Image url="@../images/cards/resource/rw5.png" />
                                     </image>
-                           <cursor>
-                              <Cursor fx:constant="CLOSED_HAND" />
-                           </cursor>
+                                    <cursor>
+                                        <Cursor fx:constant="CLOSED_HAND" />
+                                    </cursor>
                                 </ImageView>
                                 <ImageView fx:id="secretObjectiveCard" fitHeight="115.0" fitWidth="135.0" layoutX="597.0" layoutY="55.0" pickOnBounds="true" preserveRatio="true" visible="false" GridPane.columnIndex="7" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
                                     <image>
                                         <Image url="@../images/cards/objective/ob15.png" />
                                     </image>
-                           <cursor>
-                              <Cursor fx:constant="CLOSED_HAND" />
-                           </cursor>
+                                    <cursor>
+                                        <Cursor fx:constant="CLOSED_HAND" />
+                                    </cursor>
                                 </ImageView>
                                 <Label text="OBJECTIVE 1" GridPane.halignment="CENTER" GridPane.valignment="TOP">
                                     <font>
@@ -234,7 +234,7 @@
                 </AnchorPane>
                 <AnchorPane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #BDB76B;" GridPane.columnIndex="1">
                     <children>
-                        <GridPane fx:id="drawDecksPane" layoutY="246.0" prefHeight="625.0" prefWidth="200.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" disable="true">
+                        <GridPane fx:id="drawDecksPane" disable="true" layoutY="246.0" prefHeight="625.0" prefWidth="200.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                             <columnConstraints>
                                 <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
                             </columnConstraints>
@@ -263,25 +263,25 @@
                                             <image>
                                                 <Image url="@../images/cards/resource/rb8.png" />
                                             </image>
-                                 <cursor>
-                                    <Cursor fx:constant="CLOSED_HAND" />
-                                 </cursor>
+                                            <cursor>
+                                                <Cursor fx:constant="CLOSED_HAND" />
+                                            </cursor>
                                         </ImageView>
-                                        <ImageView fx:id="randomResourceCard1" fitHeight="121.0" fitWidth="116.0" layoutX="65.0" layoutY="74.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER">
+                                        <ImageView fx:id="randomResourceCard0" fitHeight="121.0" fitWidth="116.0" layoutX="65.0" layoutY="74.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER">
                                             <image>
                                                 <Image url="@../images/cards/resource/rl4.png" />
                                             </image>
-                                 <cursor>
-                                    <Cursor fx:constant="CLOSED_HAND" />
-                                 </cursor>
+                                            <cursor>
+                                                <Cursor fx:constant="CLOSED_HAND" />
+                                            </cursor>
                                         </ImageView>
-                                        <ImageView fx:id="randomResourceCard2" fitHeight="121.0" fitWidth="116.0" layoutX="65.0" layoutY="164.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="CENTER">
+                                        <ImageView fx:id="randomResourceCard1" fitHeight="121.0" fitWidth="116.0" layoutX="65.0" layoutY="164.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="CENTER">
                                             <image>
                                                 <Image url="@../images/cards/resource/rm7.png" />
                                             </image>
-                                 <cursor>
-                                    <Cursor fx:constant="CLOSED_HAND" />
-                                 </cursor>
+                                            <cursor>
+                                                <Cursor fx:constant="CLOSED_HAND" />
+                                            </cursor>
                                         </ImageView>
                                     </children>
                                 </GridPane>
@@ -305,25 +305,25 @@
                                             <image>
                                                 <Image url="@../images/cards/gold/gw5.png" />
                                             </image>
-                                 <cursor>
-                                    <Cursor fx:constant="CLOSED_HAND" />
-                                 </cursor>
+                                            <cursor>
+                                                <Cursor fx:constant="CLOSED_HAND" />
+                                            </cursor>
                                         </ImageView>
-                                        <ImageView fx:id="randomGoldCard1" fitHeight="121.0" fitWidth="116.0" layoutX="65.0" layoutY="74.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER">
+                                        <ImageView fx:id="randomGoldCard0" fitHeight="121.0" fitWidth="116.0" layoutX="65.0" layoutY="74.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER">
                                             <image>
                                                 <Image url="@../images/cards/gold/gbb.png" />
                                             </image>
-                                 <cursor>
-                                    <Cursor fx:constant="CLOSED_HAND" />
-                                 </cursor>
+                                            <cursor>
+                                                <Cursor fx:constant="CLOSED_HAND" />
+                                            </cursor>
                                         </ImageView>
-                                        <ImageView fx:id="randomGoldCard2" fitHeight="121.0" fitWidth="116.0" layoutX="65.0" layoutY="164.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="CENTER">
+                                        <ImageView fx:id="randomGoldCard1" fitHeight="121.0" fitWidth="116.0" layoutX="65.0" layoutY="164.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="CENTER">
                                             <image>
                                                 <Image url="@../images/cards/gold/gb7.png" />
                                             </image>
-                                 <cursor>
-                                    <Cursor fx:constant="CLOSED_HAND" />
-                                 </cursor>
+                                            <cursor>
+                                                <Cursor fx:constant="CLOSED_HAND" />
+                                            </cursor>
                                         </ImageView>
                                     </children>
                                 </GridPane>
@@ -366,74 +366,74 @@
                                                 <RowConstraints minHeight="10.0" prefHeight="40.0" vgrow="SOMETIMES" />
                                             </rowConstraints>
                                             <children>
-                                                <HBox prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.halignment="CENTER" GridPane.valignment="BOTTOM">
+                                                <HBox prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="BOTTOM">
                                                     <children>
                                                         <ImageView fitHeight="30.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
                                                             <image>
-                                                                <Image url="@../images/LeafSymbol.png" />
+                                                                <Image url="@../images/icons/LeafSymbol.png" />
                                                             </image>
                                                         </ImageView>
                                                         <Label fx:id="playerOneLeafPoints" text="0" />
                                                     </children>
                                                 </HBox>
-                                                <HBox prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+                                                <HBox prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
                                                     <children>
                                                         <ImageView fitHeight="30.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
                                                             <image>
-                                                                <Image url="@../images/MushroomSymbol.png" />
+                                                                <Image url="@../images/icons/MushroomSymbol.png" />
                                                             </image>
                                                         </ImageView>
-                                                        <Label fx:id= "playerOneMushroomPoints" text="0" />
+                                                        <Label fx:id="playerOneMushroomPoints" text="0" />
                                                     </children>
                                                 </HBox>
                                                 <HBox layoutX="10.0" layoutY="10.0" prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.columnIndex="2">
                                                     <children>
                                                         <ImageView fitHeight="30.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
                                                             <image>
-                                                                <Image url="@../images/WolfSymbol.png" />
+                                                                <Image url="@../images/icons/WolfSymbol.png" />
                                                             </image>
                                                         </ImageView>
-                                                        <Label fx:id= "playerOneWolfPoints" text="0" />
+                                                        <Label fx:id="playerOneWolfPoints" text="0" />
                                                     </children>
                                                 </HBox>
                                                 <HBox layoutX="98.0" layoutY="10.0" prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.columnIndex="3">
                                                     <children>
                                                         <ImageView fitHeight="30.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
                                                             <image>
-                                                                <Image url="@../images/ButterflySymbol.png" />
+                                                                <Image url="@../images/icons/ButterflySymbol.png" />
                                                             </image>
                                                         </ImageView>
-                                                        <Label fx:id= "playerOneButterflyPoints" text="0" />
+                                                        <Label fx:id="playerOneButterflyPoints" text="0" />
                                                     </children>
                                                 </HBox>
-                                                <HBox layoutX="98.0" layoutY="10.0" prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.rowIndex="1">
+                                                <HBox layoutX="98.0" layoutY="10.0" prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.columnIndex="2" GridPane.rowIndex="1">
                                                     <children>
                                                         <ImageView fitHeight="30.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
                                                             <image>
-                                                                <Image url="@../images/GoldenJarSymbol.png" />
+                                                                <Image url="@../images/icons/GoldenJarSymbol.png" />
                                                             </image>
                                                         </ImageView>
-                                                        <Label fx:id= "playerOneGoldenJarPoints" text="0" />
+                                                        <Label fx:id="playerOneGoldenJarPoints" text="0" />
                                                     </children>
                                                 </HBox>
                                                 <HBox layoutX="10.0" layoutY="54.0" prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
                                                     <children>
                                                         <ImageView fitHeight="30.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
                                                             <image>
-                                                                <Image url="@../images/GoldenPaperSymbol.png" />
+                                                                <Image url="@../images/icons/GoldenPaperSymbol.png" />
                                                             </image>
                                                         </ImageView>
-                                                        <Label fx:id= "playerOneGoldenPaperPoints" text="0" />
+                                                        <Label fx:id="playerOneGoldenPaperPoints" text="0" />
                                                     </children>
                                                 </HBox>
-                                                <HBox layoutX="54.0" layoutY="54.0" prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                                                <HBox layoutX="54.0" layoutY="54.0" prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.rowIndex="1">
                                                     <children>
                                                         <ImageView fitHeight="30.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
                                                             <image>
-                                                                <Image url="@../images/GoldenFeatherSymbol.png" />
+                                                                <Image url="@../images/icons/GoldenFeatherSymbol.png" />
                                                             </image>
                                                         </ImageView>
-                                                        <Label fx:id= "playerOneGoldenFeatherPoints" text="0" />
+                                                        <Label fx:id="playerOneGoldenFeatherPoints" text="0" />
                                                     </children>
                                                 </HBox>
                                                 <ImageView fx:id="handCard2BackPlayerOne" fitHeight="50.0" fitWidth="56.0" layoutX="12.0" layoutY="94.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER">
@@ -446,16 +446,16 @@
                                                         <Image url="@../images/cards/resource/rwb.png" />
                                                     </image>
                                                 </ImageView>
-                                    <ImageView fx:id="handCard0BackPlayerOne" fitHeight="54.0" fitWidth="55.0" layoutX="88.0" layoutY="99.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.rowIndex="2">
-                                       <image>
-                                          <Image url="@../images/cards/resource/rwb.png" />
-                                       </image>
-                                    </ImageView>
-                                    <ImageView fx:id="secretObjectiveCardBackPlayerOne" visible="false" fitHeight="50.0" fitWidth="56.0" layoutX="157.0" layoutY="99.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="2">
-                                       <image>
-                                          <Image url="@../images/cards/objective/aamt.png" />
-                                       </image>
-                                    </ImageView>
+                                                <ImageView fx:id="handCard0BackPlayerOne" fitHeight="54.0" fitWidth="55.0" layoutX="88.0" layoutY="99.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.rowIndex="2">
+                                                    <image>
+                                                        <Image url="@../images/cards/resource/rwb.png" />
+                                                    </image>
+                                                </ImageView>
+                                                <ImageView fx:id="secretObjectiveCardBackPlayerOne" fitHeight="50.0" fitWidth="56.0" layoutX="157.0" layoutY="99.0" pickOnBounds="true" preserveRatio="true" visible="false" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="2">
+                                                    <image>
+                                                        <Image url="@../images/cards/objective/aamt.png" />
+                                                    </image>
+                                                </ImageView>
                                             </children>
                                         </GridPane>
                                         <HBox prefHeight="100.0" prefWidth="200.0" spacing="15.0" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
@@ -465,7 +465,7 @@
                                                         <Insets left="10.0" />
                                                     </HBox.margin>
                                                 </Label>
-                                                <Label fx:id= "playerOneGameScore" text="Points : 0" />
+                                                <Label fx:id="playerOneGameScore" text="score: 0" />
                                             </children>
                                         </HBox>
                                     </children>
@@ -492,21 +492,21 @@
                                                 <RowConstraints minHeight="10.0" prefHeight="40.0" vgrow="SOMETIMES" />
                                             </rowConstraints>
                                             <children>
-                                                <HBox prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.halignment="CENTER" GridPane.valignment="BOTTOM">
+                                                <HBox prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="BOTTOM">
                                                     <children>
                                                         <ImageView fitHeight="30.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
                                                             <image>
-                                                                <Image url="@../images/LeafSymbol.png" />
+                                                                <Image url="@../images/icons/LeafSymbol.png" />
                                                             </image>
                                                         </ImageView>
                                                         <Label fx:id="playerTwoLeafPoints" text="0" />
                                                     </children>
                                                 </HBox>
-                                                <HBox prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+                                                <HBox prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
                                                     <children>
                                                         <ImageView fitHeight="30.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
                                                             <image>
-                                                                <Image url="@../images/MushroomSymbol.png" />
+                                                                <Image url="@../images/icons/MushroomSymbol.png" />
                                                             </image>
                                                         </ImageView>
                                                         <Label fx:id="playerTwoMushroomPoints" text="0" />
@@ -516,7 +516,7 @@
                                                     <children>
                                                         <ImageView fitHeight="30.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
                                                             <image>
-                                                                <Image url="@../images/WolfSymbol.png" />
+                                                                <Image url="@../images/icons/WolfSymbol.png" />
                                                             </image>
                                                         </ImageView>
                                                         <Label fx:id="playerTwoWolfPoints" text="0" />
@@ -526,17 +526,17 @@
                                                     <children>
                                                         <ImageView fitHeight="30.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
                                                             <image>
-                                                                <Image url="@../images/ButterflySymbol.png" />
+                                                                <Image url="@../images/icons/ButterflySymbol.png" />
                                                             </image>
                                                         </ImageView>
                                                         <Label fx:id="playerTwoButterflyPoints" text="0" />
                                                     </children>
                                                 </HBox>
-                                                <HBox layoutX="98.0" layoutY="10.0" prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.rowIndex="1">
+                                                <HBox layoutX="98.0" layoutY="10.0" prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.columnIndex="2" GridPane.rowIndex="1">
                                                     <children>
                                                         <ImageView fitHeight="30.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
                                                             <image>
-                                                                <Image url="@../images/GoldenJarSymbol.png" />
+                                                                <Image url="@../images/icons/GoldenJarSymbol.png" />
                                                             </image>
                                                         </ImageView>
                                                         <Label fx:id="playerTwoGoldenJarPoints" text="0" />
@@ -546,17 +546,17 @@
                                                     <children>
                                                         <ImageView fitHeight="30.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
                                                             <image>
-                                                                <Image url="@../images/GoldenPaperSymbol.png" />
+                                                                <Image url="@../images/icons/GoldenPaperSymbol.png" />
                                                             </image>
                                                         </ImageView>
                                                         <Label fx:id="playerTwoGoldenPaperPoints" text="0" />
                                                     </children>
                                                 </HBox>
-                                                <HBox layoutX="54.0" layoutY="54.0" prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                                                <HBox layoutX="54.0" layoutY="54.0" prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.rowIndex="1">
                                                     <children>
                                                         <ImageView fitHeight="30.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
                                                             <image>
-                                                                <Image url="@../images/GoldenFeatherSymbol.png" />
+                                                                <Image url="@../images/icons/GoldenFeatherSymbol.png" />
                                                             </image>
                                                         </ImageView>
                                                         <Label fx:id="playerTwoGoldenFeatherPoints" text="0" />
@@ -577,11 +577,11 @@
                                                         <Image url="@../images/cards/resource/rlb.png" />
                                                     </image>
                                                 </ImageView>
-                                    <ImageView fx:id="secretObjectiveCardBackPlayerTwo" visible="false" fitHeight="50.0" fitWidth="56.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="2">
-                                       <image>
-                                          <Image url="@../images/cards/objective/obb.png" />
-                                       </image>
-                                    </ImageView>
+                                                <ImageView fx:id="secretObjectiveCardBackPlayerTwo" fitHeight="50.0" fitWidth="56.0" pickOnBounds="true" preserveRatio="true" visible="false" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="2">
+                                                    <image>
+                                                        <Image url="@../images/cards/objective/obb.png" />
+                                                    </image>
+                                                </ImageView>
                                             </children>
                                         </GridPane>
                                         <HBox prefHeight="100.0" prefWidth="200.0" spacing="15.0" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
@@ -591,7 +591,7 @@
                                                         <Insets left="10.0" />
                                                     </padding>
                                                 </Label>
-                                                <Label fx:id="playerTwoGameScore" text="Points : 0" />
+                                                <Label fx:id="playerTwoGameScore" text="score: 0" />
                                             </children>
                                         </HBox>
                                     </children>
@@ -618,21 +618,21 @@
                                                 <RowConstraints minHeight="10.0" prefHeight="40.0" vgrow="SOMETIMES" />
                                             </rowConstraints>
                                             <children>
-                                                <HBox prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.halignment="CENTER" GridPane.valignment="BOTTOM">
+                                                <HBox prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="BOTTOM">
                                                     <children>
                                                         <ImageView fitHeight="30.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
                                                             <image>
-                                                                <Image url="@../images/LeafSymbol.png" />
+                                                                <Image url="@../images/icons/LeafSymbol.png" />
                                                             </image>
                                                         </ImageView>
                                                         <Label fx:id="playerThreeLeafPoints" text="0" />
                                                     </children>
                                                 </HBox>
-                                                <HBox prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+                                                <HBox prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
                                                     <children>
                                                         <ImageView fitHeight="30.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
                                                             <image>
-                                                                <Image url="@../images/MushroomSymbol.png" />
+                                                                <Image url="@../images/icons/MushroomSymbol.png" />
                                                             </image>
                                                         </ImageView>
                                                         <Label fx:id="playerThreeMushroomPoints" text="0" />
@@ -642,7 +642,7 @@
                                                     <children>
                                                         <ImageView fitHeight="30.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
                                                             <image>
-                                                                <Image url="@../images/WolfSymbol.png" />
+                                                                <Image url="@../images/icons/WolfSymbol.png" />
                                                             </image>
                                                         </ImageView>
                                                         <Label fx:id="playerThreeWolfPoints" text="0" />
@@ -652,17 +652,17 @@
                                                     <children>
                                                         <ImageView fitHeight="30.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
                                                             <image>
-                                                                <Image url="@../images/ButterflySymbol.png" />
+                                                                <Image url="@../images/icons/ButterflySymbol.png" />
                                                             </image>
                                                         </ImageView>
                                                         <Label fx:id="playerThreeButterflyPoints" text="0" />
                                                     </children>
                                                 </HBox>
-                                                <HBox layoutX="98.0" layoutY="10.0" prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.rowIndex="1">
+                                                <HBox layoutX="98.0" layoutY="10.0" prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.columnIndex="2" GridPane.rowIndex="1">
                                                     <children>
                                                         <ImageView fitHeight="30.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
                                                             <image>
-                                                                <Image url="@../images/GoldenJarSymbol.png" />
+                                                                <Image url="@../images/icons/GoldenJarSymbol.png" />
                                                             </image>
                                                         </ImageView>
                                                         <Label fx:id="playerThreeGoldenJarPoints" text="0" />
@@ -672,17 +672,17 @@
                                                     <children>
                                                         <ImageView fitHeight="30.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
                                                             <image>
-                                                                <Image url="@../images/GoldenPaperSymbol.png" />
+                                                                <Image url="@../images/icons/GoldenPaperSymbol.png" />
                                                             </image>
                                                         </ImageView>
                                                         <Label fx:id="playerThreeGoldenPaperPoints" text="0" />
                                                     </children>
                                                 </HBox>
-                                                <HBox layoutX="54.0" layoutY="54.0" prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                                                <HBox layoutX="54.0" layoutY="54.0" prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.rowIndex="1">
                                                     <children>
                                                         <ImageView fitHeight="30.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
                                                             <image>
-                                                                <Image url="@../images/GoldenFeatherSymbol.png" />
+                                                                <Image url="@../images/icons/GoldenFeatherSymbol.png" />
                                                             </image>
                                                         </ImageView>
                                                         <Label fx:id="playerThreeGoldenFeatherPoints" text="0" />
@@ -703,11 +703,11 @@
                                                         <Image url="@../images/cards/resource/rwb.png" />
                                                     </image>
                                                 </ImageView>
-                                    <ImageView fx:id="secretObjectiveCardBackPlayerThree" visible="false" fitHeight="50.0" fitWidth="56.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="2">
-                                       <image>
-                                          <Image url="@../images/cards/objective/obb.png" />
-                                       </image>
-                                    </ImageView>
+                                                <ImageView fx:id="secretObjectiveCardBackPlayerThree" fitHeight="50.0" fitWidth="56.0" pickOnBounds="true" preserveRatio="true" visible="false" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="2">
+                                                    <image>
+                                                        <Image url="@../images/cards/objective/obb.png" />
+                                                    </image>
+                                                </ImageView>
                                             </children>
                                         </GridPane>
                                         <HBox prefHeight="100.0" prefWidth="200.0" spacing="15.0" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
@@ -717,7 +717,7 @@
                                                         <Insets left="10.0" />
                                                     </padding>
                                                 </Label>
-                                                <Label fx:id="playerThreeGameScore" text="Points : 0" />
+                                                <Label fx:id="playerThreeGameScore" text="score: 0" />
                                             </children>
                                         </HBox>
                                     </children>
@@ -744,21 +744,21 @@
                                                 <RowConstraints minHeight="10.0" prefHeight="40.0" vgrow="SOMETIMES" />
                                             </rowConstraints>
                                             <children>
-                                                <HBox prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.halignment="CENTER" GridPane.valignment="BOTTOM">
+                                                <HBox prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="BOTTOM">
                                                     <children>
                                                         <ImageView fitHeight="30.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
                                                             <image>
-                                                                <Image url="@../images/LeafSymbol.png" />
+                                                                <Image url="@../images/icons/LeafSymbol.png" />
                                                             </image>
                                                         </ImageView>
                                                         <Label fx:id="playerFourLeafPoints" text="0" />
                                                     </children>
                                                 </HBox>
-                                                <HBox prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+                                                <HBox prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
                                                     <children>
                                                         <ImageView fitHeight="30.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
                                                             <image>
-                                                                <Image url="@../images/MushroomSymbol.png" />
+                                                                <Image url="@../images/icons/MushroomSymbol.png" />
                                                             </image>
                                                         </ImageView>
                                                         <Label fx:id="playerFourMushroomPoints" text="0" />
@@ -768,7 +768,7 @@
                                                     <children>
                                                         <ImageView fitHeight="30.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
                                                             <image>
-                                                                <Image url="@../images/WolfSymbol.png" />
+                                                                <Image url="@../images/icons/WolfSymbol.png" />
                                                             </image>
                                                         </ImageView>
                                                         <Label fx:id="playerFourWolfPoints" text="0" />
@@ -778,17 +778,17 @@
                                                     <children>
                                                         <ImageView fitHeight="30.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
                                                             <image>
-                                                                <Image url="@../images/ButterflySymbol.png" />
+                                                                <Image url="@../images/icons/ButterflySymbol.png" />
                                                             </image>
                                                         </ImageView>
                                                         <Label fx:id="playerFourButterflyPoints" text="0" />
                                                     </children>
                                                 </HBox>
-                                                <HBox layoutX="98.0" layoutY="10.0" prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.rowIndex="1">
+                                                <HBox layoutX="98.0" layoutY="10.0" prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.columnIndex="2" GridPane.rowIndex="1">
                                                     <children>
                                                         <ImageView fitHeight="30.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
                                                             <image>
-                                                                <Image url="@../images/GoldenJarSymbol.png" />
+                                                                <Image url="@../images/icons/GoldenJarSymbol.png" />
                                                             </image>
                                                         </ImageView>
                                                         <Label fx:id="playerFourGoldenJarPoints" text="0" />
@@ -798,17 +798,17 @@
                                                     <children>
                                                         <ImageView fitHeight="30.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
                                                             <image>
-                                                                <Image url="@../images/GoldenPaperSymbol.png" />
+                                                                <Image url="@../images/icons/GoldenPaperSymbol.png" />
                                                             </image>
                                                         </ImageView>
                                                         <Label fx:id="playerFourGoldenPaperPoints" text="0" />
                                                     </children>
                                                 </HBox>
-                                                <HBox layoutX="54.0" layoutY="54.0" prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                                                <HBox layoutX="54.0" layoutY="54.0" prefHeight="100.0" prefWidth="200.0" spacing="5.0" GridPane.rowIndex="1">
                                                     <children>
                                                         <ImageView fitHeight="30.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
                                                             <image>
-                                                                <Image url="@../images/GoldenFeatherSymbol.png" />
+                                                                <Image url="@../images/icons/GoldenFeatherSymbol.png" />
                                                             </image>
                                                         </ImageView>
                                                         <Label fx:id="playerFourGoldenFeatherPoints" text="0" />
@@ -829,11 +829,11 @@
                                                         <Image url="@../images/cards/resource/rwb.png" />
                                                     </image>
                                                 </ImageView>
-                                    <ImageView fx:id="secretObjectiveCardBackPlayerFour" visible="false" fitHeight="50.0" fitWidth="56.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="2">
-                                       <image>
-                                          <Image url="@../images/cards/objective/obb.png" />
-                                       </image>
-                                    </ImageView>
+                                                <ImageView fx:id="secretObjectiveCardBackPlayerFour" fitHeight="50.0" fitWidth="56.0" pickOnBounds="true" preserveRatio="true" visible="false" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="2">
+                                                    <image>
+                                                        <Image url="@../images/cards/objective/obb.png" />
+                                                    </image>
+                                                </ImageView>
                                             </children>
                                         </GridPane>
                                         <HBox prefHeight="100.0" prefWidth="200.0" spacing="15.0" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
@@ -843,7 +843,7 @@
                                                         <Insets left="10.0" />
                                                     </padding>
                                                 </Label>
-                                                <Label fx:id="playerFourGameScore" text="Points : 0" />
+                                                <Label fx:id="playerFourGameScore" text="score: 0" />
                                             </children>
                                         </HBox>
                                     </children>
@@ -876,17 +876,17 @@
                             <image>
                                 <Image url="@../images/cards/objective/ob13.png" />
                             </image>
-                     <cursor>
-                        <Cursor fx:constant="CLOSED_HAND" />
-                     </cursor>
+                            <cursor>
+                                <Cursor fx:constant="CLOSED_HAND" />
+                            </cursor>
                         </ImageView>
                         <ImageView fx:id="randomSecretObjectiveCard2" fitHeight="70.0" fitWidth="101.0" layoutX="10.0" layoutY="10.0" pickOnBounds="true" preserveRatio="true">
                             <image>
                                 <Image url="@../images/cards/objective/ob2.png" />
                             </image>
-                     <cursor>
-                        <Cursor fx:constant="CLOSED_HAND" />
-                     </cursor>
+                            <cursor>
+                                <Cursor fx:constant="CLOSED_HAND" />
+                            </cursor>
                         </ImageView>
                     </children>
                 </VBox>

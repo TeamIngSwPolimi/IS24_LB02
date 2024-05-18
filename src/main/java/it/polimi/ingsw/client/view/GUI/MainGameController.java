@@ -14,6 +14,9 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseButton;
@@ -28,11 +31,12 @@ import javafx.stage.Stage;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 
+import java.awt.*;
+import java.io.File;
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.Objects;
-import java.util.Optional;
-import java.util.Set;
+import java.net.URISyntaxException;
+import java.net.URL;
+import java.util.*;
 
 public class MainGameController extends GUIController implements View {
 
@@ -46,6 +50,7 @@ public class MainGameController extends GUIController implements View {
     public Label guideLabel;
     public Button confirmButton;
     public Button scorePlateauButton;
+    public Button aboutGameButton;
     public GridPane gridPlayerOne;
     public GridPane gridPlayerTwo;
     public GridPane gridPlayerThree;
@@ -68,11 +73,11 @@ public class MainGameController extends GUIController implements View {
     public ImageView randomSecretObjectiveCard1;
     public ImageView randomSecretObjectiveCard2;
     public ImageView resourceDeck;
+    public ImageView randomResourceCard0;
     public ImageView randomResourceCard1;
-    public ImageView randomResourceCard2;
     public ImageView goldDeck;
+    public ImageView randomGoldCard0;
     public ImageView randomGoldCard1;
-    public ImageView randomGoldCard2;
     public ImageView handCard0BackPlayerOne;
     public ImageView handCard1BackPlayerOne;
     public ImageView handCard2BackPlayerOne;
@@ -156,9 +161,9 @@ public class MainGameController extends GUIController implements View {
         }
 
         randomGoldCards = new ArrayList<>();
-        setRandomCardsArrayList(randomGoldCards, randomGoldCard1, randomGoldCard2, "GOLDCARDDRAWN");
+        setRandomCardsArrayList(randomGoldCards, randomGoldCard0, randomGoldCard1, "GOLDCARDDRAWN");
         randomResourceCards = new ArrayList<>();
-        setRandomCardsArrayList(randomResourceCards, randomResourceCard1, randomResourceCard2, "RESOURCECARDDRAWN");
+        setRandomCardsArrayList(randomResourceCards, randomResourceCard0, randomResourceCard1, "RESOURCECARDDRAWN");
         goldDeck.setOnMouseClicked(event -> randomCardSelected("GOLDDECKCARDDRAWN", client.getBoard().getGoldDeck().getFirst()));
         resourceDeck.setOnMouseClicked(event -> randomCardSelected("RESOURCEDECKCARDDRAWN", client.getBoard().getResourceDeck().getFirst()));
 
@@ -170,13 +175,19 @@ public class MainGameController extends GUIController implements View {
 
         for (ImageView handCard : hand)
             handCard.setOnMouseClicked(mouseEvent -> {
+                MouseButton button = mouseEvent.getButton();
                 gameScreenPane.getChildren().removeIf(node -> node instanceof Rectangle);
                 String id = handCard.getId();
                 int index = Character.getNumericValue(id.charAt(id.length() - 1));
                 if (index < client.getPlayer().getHand().size()) {
                     cardHandSelected = client.getPlayer().getHand().get(index);
-                    if (cardHandSelected.isPlaceable())
-                        drawAvailablePositions(client.getPlayer().getCodex().getAvailablePositions());
+                    if (button == MouseButton.PRIMARY) {
+                        if (cardHandSelected.isPlaceable())
+                            drawAvailablePositions(client.getPlayer().getCodex().getAvailablePositions());
+                    } else if(button == MouseButton.SECONDARY) {
+                        cardHandSelected.flip(); // need to use  GameController.flipCard(cardHandSelected)
+                        handPlayerPreparation();
+                    }
                 }
             });
 
@@ -207,28 +218,23 @@ public class MainGameController extends GUIController implements View {
 
         backCardsPreparation();
 
-        // USE USERNAME "TestUser" to TEST
-        User user1 = client.getPlayer();
+
+        User user1 = client.getPlayer(); // USE USERNAME "TestUser" to TEST
         if (Objects.equals(client.getPlayer().getUsername(), "TestUser")) {
             GameCard card1 = client.getBoard().getGoldDeck().get(1);
             card1.flip();
             GameCard card2 = client.getBoard().getResourceDeck().get(2);
             card2.flip();
-
             user1.getCodex().placeCard(card1, "#-1|-1");
             user1.getCodex().updateCorners("#-1|-1", card1);
             user1.getCodex().placeCard(card2, "#1|1");
             user1.getCodex().updateCorners("#1|1", card2);
-
             drawCodexNaturalis(user1.getCodex());
             drawAvailablePositions(user1.getCodex().getAvailablePositions());
-
             //System.out.println(user1.getCodex().getAvailablePositions());
         }
-
         gameScrollPane.setVvalue(0.5); // Terrain center
         gameScrollPane.setHvalue(0.5);
-
     }
 
     public void setRandomCardsArrayList(@NotNull ArrayList<ImageView> arrayList, ImageView img1, ImageView img2, String request) {
@@ -239,7 +245,6 @@ public class MainGameController extends GUIController implements View {
             gameCard = client.getBoard().getFlippedGoldCards();
         else
             gameCard = client.getBoard().getFlippedResourceCards();
-
         for (int i = 0; i < 2; i++) {
             int finalI = i;
             arrayList.get(i).setOnMouseClicked(event -> randomCardSelected(request, gameCard.get(finalI)));
@@ -274,14 +279,15 @@ public class MainGameController extends GUIController implements View {
         Platform.runLater(() -> {
             ArrayList<User> players = client.getLobby().getPlayers();
             for (int i = 0; i < players.size(); i++) {
+                CodexNaturalis codex = players.get(i).getCodex();
                 playersGrid.get(i).gameScore.setText("score: " + players.get(i).getScore());
-                playersGrid.get(i).mushroomPoints.setText(Integer.toString(players.get(i).getCodex().getMushrooms()));
-                playersGrid.get(i).leafPoints.setText(Integer.toString(players.get(i).getCodex().getLeaves()));
-                playersGrid.get(i).wolfPoints.setText(Integer.toString(players.get(i).getCodex().getWolves()));
-                playersGrid.get(i).butterflyPoints.setText(Integer.toString(players.get(i).getCodex().getButterflies()));
-                playersGrid.get(i).goldenJarPoints.setText(Integer.toString(players.get(i).getCodex().getInkwells()));
-                playersGrid.get(i).goldenPaperPoints.setText(Integer.toString(players.get(i).getCodex().getParchments()));
-                playersGrid.get(i).goldenFeatherPoints.setText(Integer.toString(players.get(i).getCodex().getQuills()));
+                playersGrid.get(i).mushroomPoints.setText(Integer.toString(codex.getMushrooms()));
+                playersGrid.get(i).leafPoints.setText(Integer.toString(codex.getLeaves()));
+                playersGrid.get(i).wolfPoints.setText(Integer.toString(codex.getWolves()));
+                playersGrid.get(i).butterflyPoints.setText(Integer.toString(codex.getButterflies()));
+                playersGrid.get(i).goldenJarPoints.setText(Integer.toString(codex.getInkwells()));
+                playersGrid.get(i).goldenPaperPoints.setText(Integer.toString(codex.getParchments()));
+                playersGrid.get(i).goldenFeatherPoints.setText(Integer.toString(codex.getQuills()));
             }
         });
     }
@@ -308,32 +314,27 @@ public class MainGameController extends GUIController implements View {
     private void confirmButtonClick(MouseEvent event) {
         confirmButton.setVisible(false);
         confirmButton.setDisable(true);
-
         handPane.setVisible(true);
-
         terrainCard.setOpacity(0.5);
-
         double cardWidth = CARD_FIT_WIDTH * 2;
         double cardHeight = CARD_FIT_HEIGHT * 2;
-
-        randomSecretObjectiveCard1.setFitWidth(cardWidth);
-        randomSecretObjectiveCard1.setFitHeight(cardHeight);
-        randomSecretObjectiveCard1.setLayoutX(2095);
-        randomSecretObjectiveCard1.setLayoutY(1395);
-        randomSecretObjectiveCard2.setFitWidth(cardWidth);
-        randomSecretObjectiveCard2.setFitHeight(cardHeight);
-        randomSecretObjectiveCard2.setLayoutX(2605);
-        randomSecretObjectiveCard2.setLayoutY(1395);
-
+        setCardProperties(randomSecretObjectiveCard1, cardWidth, cardHeight, 2095);
+        setCardProperties(randomSecretObjectiveCard2, cardWidth, cardHeight, 2605);
         gameScreenPane.getChildren().addAll(randomSecretObjectiveCard1, randomSecretObjectiveCard2);
-
-        randomSecretObjectiveCard1.setVisible(true);
-        randomSecretObjectiveCard2.setVisible(true);
         guideLabel.setText("CHOOSE YOUR SECRET OBJECTIVE");
         client.sendMessage("TERRAINCARDPLACED");
         client.sendMessage(client.getPlayer());
         client.sendMessage(client.getPlayer().getCodex().getTerrain().isFlipped());
     }
+
+    private void setCardProperties(@NotNull ImageView card, double width, double height, double layoutX) {
+        card.setFitWidth(width);
+        card.setFitHeight(height);
+        card.setLayoutX(layoutX);
+        card.setLayoutY(1395);
+        card.setVisible(true);
+    }
+
 
     public void showBackSecretObjectives() {
         for(PlayerGrid gridPlayer: playersGrid) {
@@ -345,15 +346,18 @@ public class MainGameController extends GUIController implements View {
 
     public void flippedCardsPreparation() {
         flippedResourceCards = new ArrayList<>();
+        flippedResourceCards.add(randomResourceCard0);
         flippedResourceCards.add(randomResourceCard1);
-        flippedResourceCards.add(randomResourceCard2);
         ArrayList<GameCard> flippedGameResourceCards = client.getBoard().getFlippedResourceCards();
+        System.out.println("ImageViewResource: " + flippedResourceCards.size() + ", GameCardResource: " + flippedGameResourceCards.size());
+        System.out.println(flippedResourceCards);
         addImagesToImageViewArraylist(flippedResourceCards, flippedGameResourceCards);
-
         flippedGoldCards = new ArrayList<>();
+        flippedGoldCards.add(randomGoldCard0);
         flippedGoldCards.add(randomGoldCard1);
-        flippedGoldCards.add(randomGoldCard2);
         ArrayList<GameCard> flippedGameGoldCards = client.getBoard().getFlippedGoldCards();
+        System.out.println("ImageViewGold: " + flippedGoldCards.size() + ", GameCardGold: " + flippedGameGoldCards.size());
+        System.out.println(flippedGoldCards);
         addImagesToImageViewArraylist(flippedGoldCards, flippedGameGoldCards);
     }
 
@@ -366,7 +370,8 @@ public class MainGameController extends GUIController implements View {
 
     public void handPlayerPreparation() {
         for (int i = 0; i < client.getPlayer().getHand().size(); i++) {
-            Image card = new Image(client.getPlayer().getHand().get(i).getFrontUrl());
+            GameCard handCard = client.getPlayer().getHand().get(i);
+            Image card = new Image(handCard.isFlipped() ? handCard.getBackUrl() : handCard.getFrontUrl());
             hand.get(i).setVisible(true);
             hand.get(i).setImage(card);
         }
@@ -375,24 +380,13 @@ public class MainGameController extends GUIController implements View {
     }
 
     public void gridPlayersPreparation() {
-        gridPlayers = new ArrayList<>();
-        gridPlayers.add(gridPlayerOne);
-        gridPlayers.add(gridPlayerTwo);
-        gridPlayers.add(gridPlayerThree);
-        gridPlayers.add(gridPlayerFour);
-
-        namePlayers = new ArrayList<>();
-        namePlayers.add(namePlayerOne);
-        namePlayers.add(namePlayerTwo);
-        namePlayers.add(namePlayerThree);
-        namePlayers.add(namePlayerFour);
-
+        gridPlayers = new ArrayList<>(Arrays.asList(gridPlayerOne, gridPlayerTwo, gridPlayerThree, gridPlayerFour));
+        namePlayers = new ArrayList<>(Arrays.asList(namePlayerOne, namePlayerTwo, namePlayerThree, namePlayerFour));
         for (int i = 0; i < client.getLobby().getNumOfPlayers(); i++) {
             namePlayers.get(i).setText(client.getLobby().getPlayers().get(i).getUsername());
             gridPlayers.get(i).setVisible(true);
         }
     }
-
 
     public void commonObjectiveCardsPreparation() {
         commonObjectives = new ArrayList<>();
@@ -430,10 +424,6 @@ public class MainGameController extends GUIController implements View {
         }
     }
 
-    public void backSecretObjectivePreparation() {
-
-    }
-
     public void myTurn() {
         Platform.runLater(() -> {
             guideLabel.setText("IT'S YOUR TURN!");
@@ -466,7 +456,7 @@ public class MainGameController extends GUIController implements View {
     }
 
     public void drawAvailablePositions(@NotNull Set<String> availablePositions) {
-        //System.out.println(availablePositions);
+        System.out.println(availablePositions);
         for (String position : availablePositions) {
             Rectangle rectangle = createRectangle(position);
             gameScreenPane.getChildren().add(rectangle);
@@ -523,28 +513,63 @@ public class MainGameController extends GUIController implements View {
     }
 
     private void endGame(@NotNull ActionEvent event) throws IOException {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/ResultScreen.fxml"));
-        Parent root = loader.load();
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         boolean isFullScreenBefore = stage.isFullScreen();
-        Scene newScene = new Scene(root);
-        stage.setScene(newScene);
+        Parent root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("/fxml/ResultScreen.fxml")));
+        stage.setScene(new Scene(root));
         stage.setMinHeight(720);
         stage.setMinWidth(1180);
         stage.setFullScreen(isFullScreenBefore);
         stage.show();
     }
 
+    public void aboutGame() {
+        try {
+            URL resource = getClass().getResource("/resources/rulebooks/CodexRulebookEN.pdf");
+            if (resource != null) {
+                File file = new File(resource.toURI());
+                if (file.exists()) {
+                    Desktop.getDesktop().open(file);
+                } else {
+                    throw new IOException("File not found");
+                }
+            } else {
+                throw new IOException("Resource not found");
+            }
+        } catch (IOException | URISyntaxException e) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setHeaderText("Error");
+            alert.setContentText("An error occurred while opening the file: " + e.getMessage());
+            alert.showAndWait();
+        }
+    }
+
     private void returnToStartScreen(@NotNull ActionEvent event) throws IOException {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/StartScreen.fxml"));
-        Parent root = loader.load();
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         boolean isFullScreenBefore = stage.isFullScreen();
-        Scene newScene = new Scene(root);
-        stage.setScene(newScene);
+        Parent root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("/fxml/StartScreen.fxml")));
+        stage.setScene(new Scene(root));
         stage.setMinHeight(710);
         stage.setMinWidth(1100);
         stage.setFullScreen(isFullScreenBefore);
         stage.show();
+    }
+
+    public void saveGame(@NotNull ActionEvent event) throws IOException {
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setHeaderText("SAVE");
+        alert.setTitle("Save Game");
+        alert.setContentText("Are you sure you want to save the game?");
+
+        ButtonType buttonTypeYes = new ButtonType("Yes");
+        ButtonType buttonTypeCancel = new ButtonType("Cancel");
+
+        alert.getButtonTypes().setAll(buttonTypeYes, buttonTypeCancel);
+
+        Optional<ButtonType> result = alert.showAndWait();
+        if (result.isPresent())
+            if (result.get() == buttonTypeYes)
+                returnToStartScreen(event);
+
     }
 }

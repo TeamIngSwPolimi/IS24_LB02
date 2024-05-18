@@ -340,10 +340,10 @@
     "frontUrl": "/images/cards/resource/rw8.png",
     "backUrl": "/images/cards/resource/rwb.png",
     "corners": [
+      " ",
       "N",
       " ",
-      "W",
-      " "
+      "W"
     ],
     "missionId": "sm1"
   },

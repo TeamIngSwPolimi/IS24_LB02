@@ -134,9 +134,11 @@ public class CodexNaturalis implements Serializable {
      */
     public void resourcesUpdater() {
         Arrays.fill(this.resources, 0);
-        for (GameCard card : field)
+        for (GameCard card : field) {
             for (String cornerValue : card.getCorners())
                 updateResourceCount(cornerValue);
+            if(card.isFlipped()) updateResourceCount(String.valueOf(card.getSeed()).toUpperCase());
+        }
         if (!this.terrainCard.isFlipped())
             for (int resourceIndex = 0; resourceIndex < 4; resourceIndex++)
                 this.resources[resourceIndex] += this.terrainCard.getTerrain()[resourceIndex];
@@ -223,10 +225,10 @@ public class CodexNaturalis implements Serializable {
         GameCard cardRight = getCardAtRelativePosition(card, 2, 0);
         String thisAngle = card.getCorners()[cornerNumber];
         return switch (cornerNumber) {
-            case 0 -> isValidCorner(card, cardTop, cardLeft, thisAngle, -1, 1);
-            case 1 -> isValidCorner(card, cardTop, cardRight, thisAngle, 1, 1);
-            case 2 -> isValidCorner(card, cardBottom, cardLeft, thisAngle, -1, -1);
-            case 3 -> isValidCorner(card, cardBottom, cardRight, thisAngle, 1, -1);
+            case 0 -> isValidCorner(card, cardTop, cardLeft, thisAngle,1,2,3, -1, 1);
+            case 1 -> isValidCorner(card, cardTop, cardRight, thisAngle, 0,3,2,1, 1);
+            case 2 -> isValidCorner(card, cardBottom, cardLeft, thisAngle, 3,0,1,-1, -1);
+            case 3 -> isValidCorner(card, cardBottom, cardRight, thisAngle, 2,1,0,1, -1);
             default -> false;
         };
     }
@@ -235,20 +237,20 @@ public class CodexNaturalis implements Serializable {
      * Checks if placing a card in the specified corner is valid.
      *
      * @param card          The card to be placed.
-     * @param adjacentCard1 The first adjacent card.
-     * @param adjacentCard2 The second adjacent card.
+     * @param cardY The first adjacent card.
+     * @param cardX The second adjacent card.
      * @param thisAngle     The angle of the current card.
      * @param offsetX       The x-offset for the corner.
      * @param offsetY       The y-offset for the corner.
      * @return True if placing the card in the specified corner is valid, false otherwise.
      */
-    private boolean isValidCorner(GameCard card, GameCard adjacentCard1, GameCard adjacentCard2, String thisAngle, int offsetX, int offsetY) {
+    private boolean isValidCorner(GameCard card, GameCard cardY, GameCard cardX, String thisAngle,int cornerIndexX, int cornerIndexY,int cornerIndexAngle, int offsetX, int offsetY) {
         if (getCardAtRelativePosition(card, offsetX, offsetY) != null) return false;
-        if (adjacentCard1 != null && adjacentCard1.getCorners().length > (3 - offsetX)) return false;
-        if (adjacentCard2 != null && adjacentCard2.getCorners().length > (2 + offsetY)) return false;
-        String adjacentCorner1 = (adjacentCard1 != null) ? adjacentCard1.getCorners()[3 - Math.abs(offsetX)] : " ";
-        String adjacentCorner2 = (adjacentCard2 != null) ? adjacentCard2.getCorners()[2 + offsetY] : " ";
-        return !adjacentCorner1.equals("N") && !adjacentCorner2.equals("N") && !thisAngle.equals("N") && adjacentCorner1.length() == 1 && adjacentCorner2.length() == 1 && thisAngle.length() == 1;
+        GameCard cardAngle = getCardAtRelativePosition(card, offsetX*2, offsetY*2);
+        String cornerAngle = (cardAngle != null) ? cardAngle.getCorners()[cornerIndexAngle] : " ";
+        String cornerY = (cardY != null) ? cardY.getCorners()[cornerIndexY] : " ";
+        String cornerX = (cardX != null) ? cardX.getCorners()[cornerIndexX] : " ";
+        return !cornerY.equals("N") && !cornerX.equals("N") && !thisAngle.equals("N") && !cornerAngle.equals("N") && cornerY.length() == 1 && cornerX.length() == 1 && thisAngle.length() == 1 && cornerAngle.length() == 1;
     }
 
     /**

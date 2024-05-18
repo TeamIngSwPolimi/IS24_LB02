@@ -9,6 +9,7 @@ import it.polimi.ingsw.server.model.utils.card.TerrainCard;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Arrays;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -18,6 +19,8 @@ class CodexNaturalisTest {
     private GameCard testCard1;
     private GameCard testCard2;
     private GameCard testCard3;
+    private GameCard testCard4;
+    private GameCard testCard5;
     private ObjectiveCard objectiveCard1;
     private ObjectiveCard objectiveCard2;
     private TerrainCard terrainCard;
@@ -35,6 +38,8 @@ class CodexNaturalisTest {
         testCard1 = board.getResourceDeck().getFirst();
         testCard2 = board.getResourceDeck().get(1);
         testCard3 = board.getGoldDeck().get(7);
+        testCard4 = board.getResourceDeck().get(11);
+        testCard5 = board.getResourceDeck().get(20);
         objectiveCard1 = board.getObjectiveDeck().get(8);
         objectiveCard2 = board.getObjectiveDeck().getFirst();
         terrainCard = board.getTerrainDeck().getFirst();
@@ -98,7 +103,7 @@ class CodexNaturalisTest {
      * Tests the isValidPosition method.
      */
     @Test
-    void isValidPosition() {
+    void isValidPosition1() {
         user.getCodex().setTerrain(terrainCard);
         user.drawCard(testCard1);
         user.drawCard(testCard2);
@@ -112,7 +117,22 @@ class CodexNaturalisTest {
         assertFalse(user.getCodex().isValidPosition(terrainCard, 0));
         assertTrue(user.getCodex().isValidPosition(testCard2, 1));
     }
-    /**
+    @Test
+    void isValidPosition2() {
+        user.getCodex().setTerrain(terrainCard);
+        user.drawCard(testCard4);
+        user.drawCard(testCard5);
+        user.placeCard(testCard4, "#-1|1");
+        user.placeCard(testCard5, "#1|1");
+        System.out.println(user.getCodex().isValidPosition(testCard4, 1));
+        System.out.println(user.getCodex().isValidPosition(testCard5, 0));
+        System.out.println(Arrays.toString(terrainCard.getCorners()));
+        System.out.println(Arrays.toString(testCard4.getCorners()));
+        System.out.println(Arrays.toString(testCard5.getCorners()));
+        assertTrue(user.getCodex().isValidPosition(testCard4, 1));
+        assertTrue(user.getCodex().isValidPosition(testCard5, 0));
+    }
+      /**
      * Tests the countTouchedCards method.
      */
     @Test
