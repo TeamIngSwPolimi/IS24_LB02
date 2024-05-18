@@ -1,5 +1,6 @@
 package it.polimi.ingsw.client.view.GUI;
 
+import com.sun.tools.javac.Main;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -8,6 +9,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.input.KeyCode;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.stage.Stage;
@@ -56,19 +58,8 @@ public class WaitingRoomController extends GUIController {
             try {
                 FXMLLoader loader = new FXMLLoader(GUIApplication.class.getResource(fxmlFileName));
                 Parent root = loader.load();
-
                 boolean isFullScreenBefore = newStage.isFullScreen();
-
-                GUIController guiController = loader.getController();
-
-                if (isFullScreenBefore)
-                    guiController.setFullScreenButtonText("Exit Full Screen");
-                else
-                    guiController.setFullScreenButtonText("Full Screen");
-
-
                 Scene scene = new Scene(root);
-
                 newStage.setScene(scene);
                 newStage.setFullScreen(isFullScreenBefore);
                 newStage.setMinWidth(1300);

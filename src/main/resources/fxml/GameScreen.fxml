@@ -25,12 +25,12 @@
     <children>
         <GridPane layoutX="447.0" layoutY="255.0" prefHeight="2000.0" prefWidth="1500.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
             <columnConstraints>
-                <ColumnConstraints hgrow="ALWAYS" maxWidth="2500.0" minWidth="10.0" prefWidth="862.0" />
+                <ColumnConstraints hgrow="ALWAYS" minWidth="10.0" prefWidth="862.0" />
                 <ColumnConstraints halignment="CENTER" hgrow="ALWAYS" maxWidth="220.0" minWidth="0.0" prefWidth="171.0" />
                 <ColumnConstraints halignment="CENTER" hgrow="ALWAYS" maxWidth="300.0" minWidth="10.0" />
             </columnConstraints>
             <rowConstraints>
-                <RowConstraints maxHeight="1500.0" minHeight="10.0" prefHeight="658.0" vgrow="ALWAYS" />
+                <RowConstraints minHeight="10.0" prefHeight="658.0" vgrow="ALWAYS" />
                 <RowConstraints maxHeight="230.0" minHeight="183.0" prefHeight="183.0" valignment="CENTER" vgrow="ALWAYS" />
             </rowConstraints>
             <children>
@@ -855,13 +855,13 @@
                         </GridPane>
                     </children>
                 </AnchorPane>
-                <AnchorPane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #FDF5E6;" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                <AnchorPane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #F0E68C;" GridPane.columnIndex="2" GridPane.rowIndex="1">
                     <children>
                         <VBox alignment="CENTER" prefHeight="200.0" prefWidth="239.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                             <children>
-                                <Button fx:id="scorePlateauButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#showPlateauScreen" prefHeight="100.0" prefWidth="200.0" style="-fx-background-color: #808000;" text="Score Plateau" textFill="WHITE">
+                                <Button fx:id="scorePlateauButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#showPlateauScreen" prefHeight="69.0" prefWidth="217.0" style="-fx-background-color: #CFC395;" text="Score Plateau">
                                     <font>
-                                        <Font name="Comfortaa SemiBold" size="22.0" />
+                                        <Font name="Comfortaa SemiBold" size="23.0" />
                                     </font>
                                     <cursor>
                                         <Cursor fx:constant="CLOSED_HAND" />
@@ -870,9 +870,9 @@
                             </children></VBox>
                     </children>
                 </AnchorPane>
-                <VBox fx:id="secretObjectivesVBox" alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="10.0" style="-fx-background-color: #BDB76B;" visible="false" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                <VBox fx:id="secretObjectivesVBox" alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="10.0" style="-fx-background-color: #BDB76B;" GridPane.columnIndex="1" GridPane.rowIndex="1">
                     <children>
-                        <ImageView fx:id="randomSecretObjectiveCard1" fitHeight="70.0" fitWidth="101.0" pickOnBounds="true" preserveRatio="true">
+                        <ImageView fx:id="randomSecretObjectiveCard1" fitHeight="70.0" fitWidth="101.0" pickOnBounds="true" preserveRatio="true" visible="false">
                             <image>
                                 <Image url="@../images/cards/objective/ob13.png" />
                             </image>
@@ -880,7 +880,7 @@
                                 <Cursor fx:constant="CLOSED_HAND" />
                             </cursor>
                         </ImageView>
-                        <ImageView fx:id="randomSecretObjectiveCard2" fitHeight="70.0" fitWidth="101.0" layoutX="10.0" layoutY="10.0" pickOnBounds="true" preserveRatio="true">
+                        <ImageView fx:id="randomSecretObjectiveCard2" fitHeight="70.0" fitWidth="101.0" layoutX="10.0" layoutY="10.0" pickOnBounds="true" preserveRatio="true" visible="false">
                             <image>
                                 <Image url="@../images/cards/objective/ob2.png" />
                             </image>
