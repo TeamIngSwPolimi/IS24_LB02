@@ -224,22 +224,19 @@ public class GameController {
     }
 
     public void handleFlippedCardDraw(@NotNull GameCard card, @NotNull ArrayList<GameCard> deck, @NotNull User player, Board board) {
-
         deck.remove(card);
         card.flip();
         player.drawCard(card);
         GameCard addingCard;
         if (card.getType() == 'g') {
             addingCard = board.getGoldDeck().getFirst();
-            addingCard.setFlip(true);
-            deck.add(addingCard);
             board.removeFirstGold();
         } else {
             addingCard = board.getResourceDeck().getFirst();
-            addingCard.setFlip(true);
-            deck.add(addingCard);
             board.removeFirstResource();
         }
+        addingCard.setFlip(true);
+        deck.add(addingCard);
     }
 
 
@@ -262,7 +259,7 @@ public class GameController {
         if (!player.getCodex().getAvailablePositions().contains(position))
             throw new RuntimeException("Position is not available: " + position);
         player.placeCard(card, position);
-        if(!card.isFlipped()) {
+        if (!card.isFlipped()) {
             char missionId = card.getMission().getType();
             int pointsToAdd = switch (missionId) {
                 case 's' -> card.getMission().getPoints();
@@ -338,7 +335,7 @@ public class GameController {
         if (this.endToken && this.currentPlayer == lastPlayerIndex)
             this.game.setIsEnding(true);
         this.currentPlayer = (this.currentPlayer + 1) % (lastPlayerIndex + 1);
-       startTurn();
+        startTurn();
     }
 
     /**
