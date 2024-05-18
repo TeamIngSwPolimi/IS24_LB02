@@ -178,7 +178,6 @@ public class ClientHandler implements Runnable {
     public void cardDrawn(ArrayList<GameCard> deck) {
         try {
             GameCard cardDrawn = (GameCard) in.readObject(); // cardDrawn needs to be fixed
-            //System.out.println(cardDrawn.getId());
             server.getGameController().drawCard(cardDrawn, deck);
             server.broadcast("UPDATEBOARD", server.getGameController().getGame().getBoard());
             updatePlayerFromLobby(player);

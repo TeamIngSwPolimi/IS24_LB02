@@ -238,7 +238,6 @@ public class MainGameController extends GUIController implements View {
         for (int i = 0; i < 2; i++) {
             int finalI = i;
             arrayList.get(i).setOnMouseClicked(event -> {
-                System.out.println("dentro");
                 ArrayList<GameCard> gameCard;
                 if (Objects.equals(request, "GOLDCARDDRAWN"))
                     gameCard = client.getBoard().getFlippedGoldCards();
