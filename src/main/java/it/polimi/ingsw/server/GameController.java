@@ -274,8 +274,6 @@ public class GameController {
             player.setScore(player.getScore() + pointsToAdd);
         }
         saveGame(false);
-        if (this.game.isEnding())
-            turnManager();
     }
 
     /**
