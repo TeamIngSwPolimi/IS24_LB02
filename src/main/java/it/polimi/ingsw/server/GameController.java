@@ -283,7 +283,6 @@ public class GameController {
      */
     // End Game
     public void endGame() {
-        this.isEnded = true;
         CodexNaturalis codex;
         for (User player : this.game.getPlayers()) {
             codex = player.getCodex();
@@ -336,7 +335,7 @@ public class GameController {
         currentPlayer.setStartTurnToken(false);
         currentPlayer.setTurnToken(false);
         if (this.endToken && this.game.isEnding() && this.currentPlayer == lastPlayerIndex)
-            endGame();
+            this.isEnded = true;
         if (currentPlayer.getScore() >= 20)
             this.endToken = true;
         if (this.endToken && this.currentPlayer == lastPlayerIndex)
