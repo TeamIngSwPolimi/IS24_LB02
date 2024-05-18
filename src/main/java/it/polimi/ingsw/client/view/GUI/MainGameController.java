@@ -559,7 +559,6 @@ public class MainGameController extends GUIController implements View {
             if (result.get() == buttonTypeYes) {
                 client.sendMessage("SAVEGAME");
                 // alert "Game saved" or update this with
-                returnToStartScreen(event);
             }
     }
 }
