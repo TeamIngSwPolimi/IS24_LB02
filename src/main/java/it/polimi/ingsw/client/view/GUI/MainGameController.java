@@ -185,8 +185,9 @@ public class MainGameController extends GUIController implements View {
                         if (cardHandSelected.isPlaceable())
                             drawAvailablePositions(client.getPlayer().getCodex().getAvailablePositions());
                     } else if (button == MouseButton.SECONDARY) {
-                        cardHandSelected.flip(); // need to use  GameController.flipCard(cardHandSelected)
-                        handPlayerPreparation();
+                        client.sendMessage("HANDCARDFLIPPED");
+                        client.sendMessage(cardHandSelected);
+                        client.sendMessage(index);
                     }
                 }
             });
@@ -231,7 +232,6 @@ public class MainGameController extends GUIController implements View {
             user1.getCodex().updateCorners("#1|1", card2);
             drawCodexNaturalis(user1.getCodex());
             drawAvailablePositions(user1.getCodex().getAvailablePositions());
-            //System.out.println(user1.getCodex().getAvailablePositions());
         }
         gameScrollPane.setVvalue(0.5); // Terrain center
         gameScrollPane.setHvalue(0.5);
@@ -456,7 +456,6 @@ public class MainGameController extends GUIController implements View {
     }
 
     public void drawAvailablePositions(@NotNull Set<String> availablePositions) {
-        System.out.println(availablePositions);
         for (String position : availablePositions) {
             Rectangle rectangle = createRectangle(position);
             gameScreenPane.getChildren().add(rectangle);
