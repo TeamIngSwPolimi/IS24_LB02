@@ -306,7 +306,7 @@ public class MainGameController extends GUIController implements View {
                 else
                     terrainGameCard = new Image(urlFrontTerrainCard);
                 terrainCard.setImage(terrainGameCard);
-                terrainPlayerCard.flip(); // update terrain card needed
+                terrainPlayerCard.flip();
             }
         }
     }
@@ -558,12 +558,9 @@ public class MainGameController extends GUIController implements View {
         alert.setHeaderText("SAVE");
         alert.setTitle("Save Game");
         alert.setContentText("Are you sure you want to save the game?");
-
         ButtonType buttonTypeYes = new ButtonType("Yes");
         ButtonType buttonTypeCancel = new ButtonType("Cancel");
-
         alert.getButtonTypes().setAll(buttonTypeYes, buttonTypeCancel);
-
         Optional<ButtonType> result = alert.showAndWait();
         if (result.isPresent())
             if (result.get() == buttonTypeYes)
