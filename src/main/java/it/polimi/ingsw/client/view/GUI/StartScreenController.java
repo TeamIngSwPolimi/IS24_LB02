@@ -11,10 +11,12 @@ import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.GridPane;
+import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import it.polimi.ingsw.server.model.User;
 import org.jetbrains.annotations.NotNull;
 
+import java.io.File;
 import java.io.IOException;
 import java.util.Optional;
 
@@ -31,6 +33,8 @@ public class StartScreenController extends GUIController {
     public Label usernameWarning;
     public Button joinGameButton;
     public Button exitGameButton;
+
+
 
     /**
      * Sets the "Play game" button to DISABLED in the start screen, if username:
@@ -60,6 +64,7 @@ public class StartScreenController extends GUIController {
             } else {
                 boolean isValid = newValue.matches("^[a-zA-Z0-9_-]{3,12}$");
                 newGameButton.setDisable(newValue.isEmpty() || !isValid);
+                loadGameButton.setDisable(newValue.isEmpty() || !isValid);
                 joinGameButton.setDisable(newValue.isEmpty() || !isValid);
                 usernameWarning.setVisible(!isValid);
             }
@@ -148,6 +153,42 @@ public class StartScreenController extends GUIController {
         if (result.isPresent() && result.get() == buttonTypeOK) {
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             stage.close();
+        }
+    }
+
+
+    /**
+     * Method triggered when "Load Game" button is clicked.
+     * Opens a file chooser to select a game file.
+     *
+     * @param event the event that triggers this method is the "Load Game" button
+     */
+
+
+
+
+    public void loadGame(@NotNull ActionEvent event) {
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Select Game File");
+        fileChooser.getExtensionFilters().addAll(
+                new FileChooser.ExtensionFilter("JSON Files", "*.json"),
+                new FileChooser.ExtensionFilter("All Files", "*.*")
+        );
+
+        File initialDirectory = new File(System.getProperty("user.dir"), "saves");
+        if (initialDirectory.exists() && initialDirectory.isDirectory()) {
+            fileChooser.setInitialDirectory(initialDirectory);
+        } else {
+            initialDirectory.mkdirs();
+            fileChooser.setInitialDirectory(initialDirectory);
+        }
+
+        Stage primaryStage = (Stage) loadGameButton.getScene().getWindow();
+        File selectedFile = fileChooser.showOpenDialog(primaryStage);
+
+        if (selectedFile != null) {
+            System.out.println(" OK file aperto");
+            //qua dovresti inserire in teoria quello che dovrebbe fare dopo la selezione del file
         }
     }
 
