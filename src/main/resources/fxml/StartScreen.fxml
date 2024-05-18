@@ -98,7 +98,7 @@
                         <Cursor fx:constant="CLOSED_HAND" />
                      </cursor>
                   </Button>
-                  <Button fx:id="loadGameButton" alignment="CENTER" disable="true" layoutX="10.0" layoutY="10.0" maxHeight="60.0" maxWidth="170.0" mnemonicParsing="false" style="-fx-background-color: black;" text="Load Game" textAlignment="CENTER" textFill="#cfc395">
+                  <Button fx:id="loadGameButton" alignment="CENTER" disable="true" layoutX="10.0" layoutY="10.0" maxHeight="60.0" maxWidth="170.0" mnemonicParsing="false" onAction="#loadGame" style="-fx-background-color: black;" text="Load Game" textAlignment="CENTER" textFill="#cfc395">
                      <font>
                         <Font name="Comfortaa Medium" size="20.0" />
                      </font>
