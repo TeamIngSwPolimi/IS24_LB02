@@ -102,15 +102,7 @@ public class Client implements Runnable {
                     setGameAlreadyStarted();
                     break;
                 case "UPDATEBOARD":
-                    try {
-                        board = (Board) in.readObject();
-                        if(mainGameController != null) {
-                            mainGameController.flippedCardsPreparation();
-                            mainGameController.deckPreparation();
-                        }
-                    } catch (IOException | ClassNotFoundException e) {
-                        throw new RuntimeException(e);
-                    }
+                    updateBoard();
                     break;
                 case "UPDATELOBBY":
                     updateLobby();
@@ -196,6 +188,21 @@ public class Client implements Runnable {
             for(User user: lobby.getPlayers())
                 if(Objects.equals(user.getUsername(), player.getUsername()))
                     player = user;
+        } catch (IOException | ClassNotFoundException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    /**
+     * update board with the board sent by the client handler
+     */
+    public void updateBoard() {
+        try {
+            board = (Board) in.readObject();
+            if(mainGameController != null) {
+                mainGameController.flippedCardsPreparation();
+                mainGameController.deckPreparation();
+            }
         } catch (IOException | ClassNotFoundException e) {
             throw new RuntimeException(e);
         }

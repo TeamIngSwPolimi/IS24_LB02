@@ -334,7 +334,7 @@ public class MainGameController extends GUIController implements View {
 
 
     public void showBackSecretObjectives() {
-        for (int i=0; i<playersGrid.size(); i++) {
+        for (int i=0; i<client.getLobby().getPlayers().size(); i++) {
             playersGrid.get(i).secretObjectiveBack.setVisible(true);
             Image backSecretObjective = new Image(client.getLobby().getPlayers().get(i).getCodex().getSecretObjective().getBackUrl());
             playersGrid.get(i).secretObjectiveBack.setImage(backSecretObjective);
