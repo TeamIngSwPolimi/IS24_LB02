@@ -162,21 +162,11 @@ public class ClientHandler implements Runnable {
                     pong = false;
                     sendObject("PING");
                 } else {
-                    System.out.println("terzo: it.polimi.ingsw.client disconnected");
+                    System.out.println("alert: client disconnected");
                     disconnection = true;
                 }
             }
         }, 10000);
-    }
-
-    public void loadGame() {
-        try {
-            String fileName = (String) in.readObject();
-            server.setGameController(new GameController());
-            server.getGameController().loadGame(fileName);
-        } catch (IOException | ClassNotFoundException e) {
-            throw new RuntimeException(e);
-        }
     }
 
     public void handCardFlipped() {
@@ -202,10 +192,10 @@ public class ClientHandler implements Runnable {
             sendObject("UPDATEPLAYER");
             sendObject(player);
             server.broadcast("UPDATELOBBY", server.getGameController().getGame().getLobby());
-            if(!server.getGameController().isEnded())
-                server.broadcast("STARTTURN", server.getGameController().getCurrentPlayer().getUsername(), server.getGameController().getGame().isEnding());
-            else
+            if (server.getGameController().isEnded())
                 server.broadcast("ENDGAME", null);
+            else
+                server.broadcast("STARTTURN", server.getGameController().getCurrentPlayer().getUsername(), server.getGameController().getGame().isEnding());
         } catch (IOException | ClassNotFoundException e) {
             throw new RuntimeException(e);
         }
@@ -253,14 +243,12 @@ public class ClientHandler implements Runnable {
         if (this.player.getMaster()) {
             server.getLobby().removeAllPlayers();
             server.broadcast("LOBBYCLOSED", null);
-        } else {
+        } else
             try {
                 server.getLobby().removePlayerFromLobby(this.player);
             } catch (EmptyLobbyException e) {
                 throw new RuntimeException(e);
             }
-        }
-
         server.broadcast("UPDATELOBBY", server.getLobby());
         player.setMaster(false);
         if (server.getClientList().contains(this)) {

@@ -419,10 +419,10 @@ public class MainGameController extends GUIController implements View {
 
     public void myTurn(boolean isEnding) {
         Platform.runLater(() -> {
-            if(!isEnding)
-                guideLabel.setText("IT'S YOUR TURN!");
-            else
+            if (isEnding)
                 guideLabel.setText("IT'S YOUR TURN! (LAST TURN)");
+            else
+                guideLabel.setText("IT'S YOUR TURN!");
             handPane.setDisable(false);
         });
     }
