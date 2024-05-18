@@ -20,7 +20,11 @@ class UserTest {
     private GameCard testCard3;
     private Board board;
     private TerrainCard terrainCard;
-
+    /**
+     * Sets up the necessary objects and variables before each test.
+     *
+     * @throws IOException if an I/O error occurs
+     */
     @BeforeEach
     void setUp() throws IOException {
         user = new User("TestUser");
@@ -31,7 +35,10 @@ class UserTest {
         testCard3 = board.getGoldDeck().getFirst();
         terrainCard = board.getTerrainDeck().getFirst();
     }
-
+    /**
+     * Tests the {@code removeCardFromHand} method.
+     * It ensures that cards are correctly removed from the user's hand.
+     */
     @Test
     void removeCardFromHand() {
         user.addCardToHand(testCard1);
@@ -46,33 +53,48 @@ class UserTest {
         assertEquals(0, user.getHand().size());
         assertFalse(user.getHand().contains(testCard2));
     }
-
+    /**
+     * Tests the {@code addCardToHand} method.
+     * It verifies that cards are correctly added to the user's hand.
+     */
     @Test
     void addCardToHand() {
         user.addCardToHand(testCard1);
         assertEquals(1, user.getHand().size());
         assertTrue(user.getHand().contains(testCard1));
     }
-
+    /**
+     * Tests the {@code drawCard} method.
+     * It checks if a card is successfully drawn and added to the user's hand.
+     */
     @Test
     void drawCard() {
         user.drawCard(testCard1);
         assertEquals(1, user.getHand().size());
     }
-
+    /**
+     * Tests the {@code drawCardFromDeck} method.
+     * It verifies that a card is successfully drawn from the deck and added to the user's hand.
+     */
     @Test
     void drawCardFromDeck() {
         user.drawCard(board.getResourceDeck());
         assertEquals(1, user.getHand().size());
         assertTrue(user.getHand().contains(testCard1));
     }
-
+    /**
+     * Tests the {@code firstDraw} method.
+     * It verifies that the user's hand is correctly initialized with cards from the resource and gold decks.
+     */
     @Test
     public void firstDraw() {
         user.firstDraw(board.getResourceDeck(), board.getGoldDeck());
         assertEquals(3, user.getHand().size());
     }
-
+    /**
+     * Tests the {@code checkHandRequirements} method.
+     * It checks if the requirements for placing cards in the user's hand are correctly evaluated.
+     */
     @Test
     void checkHandRequirements() {
         user.addCardToHand(testCard1);
@@ -83,7 +105,10 @@ class UserTest {
         assertTrue(testCard2.isPlaceable());
         assertFalse(testCard3.isPlaceable());
     }
-
+    /**
+     * Tests the {@code placeCard} method.
+     * It ensures that cards are correctly placed on the board by the user.
+     */
     @Test
     void placeCard() {
         user.getCodex().setTerrain(terrainCard);
@@ -99,7 +124,10 @@ class UserTest {
         user.placeCard(testCard3, "#1|-1");
         assertEquals(terrainCard.getBRCorner(), testCard3.getId());
     }
-
+    /**
+     * Tests the {@code selectSecreteObjectiveCard} method.
+     * It verifies that a secret objective card is correctly selected by the user.
+     */
     @Test
     void selectSecreteObjectiveCard() {
         ArrayList<ObjectiveCard> secretObjectiveCards = new ArrayList<>();
@@ -109,7 +137,10 @@ class UserTest {
         user.selectSecretObjectiveCard(1);
         assertEquals(secretObjectiveCards, user.getCodex().getSecretObjectiveCards());
     }
-
+    /**
+     * Tests the {@code getHand} method.
+     * It checks if the user's hand is correctly retrieved.
+     */
     @Test
     void getHand() {
         user.addCardToHand(testCard1);
@@ -120,13 +151,19 @@ class UserTest {
         assertEquals(testCard2, user.getHand().get(1));
         assertEquals(testCard3, user.getHand().get(2));
     }
-
+    /**
+     * Tests the {@code getGame} method.
+     * It verifies that the game associated with the user is correctly retrieved.
+     */
     @Test
     void getGame() {
         Game game = user.getGame();
         assertEquals(game, user.getGame());
     }
-
+    /**
+     * Tests the {@code getInGame} method.
+     * It checks if the user's in-game status is correctly retrieved.
+     */
     @Test
     void getInGame() {
         Game game = user.getGame();
@@ -134,106 +171,158 @@ class UserTest {
         boolean inGame = user.getInGame();
         assertTrue(inGame);
     }
-
+    /**
+     * Tests the {@code setInGame} method.
+     * It verifies that the user's in-game status is correctly set.
+     */
     @Test
     void setInGame() {
         boolean inGame = false;
         user.setInGame(inGame);
         assertEquals(inGame, user.getInGame());
     }
-
+    /**
+     * Tests the {@code getUsername} method.
+     * It ensures that the username of the user is correctly retrieved.
+     */
     @Test
     void getUsername() {
         assertEquals("TestUser", user.getUsername());
     }
-
+    /**
+     * Tests the {@code setUsername} method.
+     * It verifies that the username of the user is correctly set.
+     */
     @Test
     void setUsername() {
         user.setUsername("betaUser");
         assertEquals("betaUser", user.getUsername());
     }
-
+    /**
+     * Tests the {@code getScore} method.
+     * It checks if the score of the user is correctly retrieved.
+     */
     @Test
     void getScore() {
         assertEquals(0, user.getScore());
     }
-
+    /**
+     * Tests the {@code setScore} method.
+     * It ensures that the score of the user is correctly set.
+     */
     @Test
     void setScore() {
         user.setScore(10);
         assertEquals(10, user.getScore());
     }
-
+    /**
+     * Tests the {@code getMaster} method.
+     * It verifies that the master status of the user is correctly retrieved.
+     */
     @Test
     void getMaster() {
         assertFalse(user.getMaster());
         user.setMaster(true);
         assertTrue(user.getMaster());
     }
-
+    /**
+     * Tests the {@code setMaster} method.
+     * It ensures that the master status of the user is correctly set.
+     */
     @Test
     void setMaster() {
         user.setMaster(true);
         assertTrue(user.getMaster());
     }
-
+    /**
+     * Tests the {@code getTurnStartToken} method.
+     * It checks if the turn start token of the user is correctly retrieved.
+     */
     @Test
     void getTurnStartToken() {
         assertFalse(user.getTurnStartToken());
         user.setStartTurnToken(true);
         assertTrue(user.getTurnStartToken());
     }
-
+    /**
+     * Tests the {@code setStartTurnToken} method.
+     * It verifies that the turn start token of the user is correctly set.
+     */
     @Test
     void setStartTurnToken() {
         user.setStartTurnToken(true);
         assertTrue(user.getTurnStartToken());
     }
-
+    /**
+     * Tests the {@code getTurnToken} method.
+     * It ensures that the turn token of the user is correctly retrieved.
+     */
     @Test
     void getTurnToken() {
         assertFalse(user.getTurnToken());
         user.setTurnToken(true);
         assertTrue(user.getTurnToken());
     }
-
+    /**
+     * Tests the {@code setTurnToken} method.
+     * It checks if the turn token of the user is correctly set.
+     */
     @Test
     void setTurnToken() {
         user.setTurnToken(true);
         assertTrue(user.getTurnToken());
     }
-
+    /**
+     * Tests the {@code equals} method when comparing the user with itself.
+     * It verifies that the user is considered equal to itself.
+     */
     @Test
     void equalsSameObject() {
         User user = new User("testUser");
         boolean equals = user.equals(user);
         assertTrue(equals);
     }
-
+    /**
+     * Tests the {@code equals} method when comparing the user with a null object.
+     * It ensures that the user is not considered equal to a null object.
+     */
     @Test
     void equalsNullObject() {
         boolean equals = user.equals(null);
         assertFalse(equals);
     }
 
+    /**
+     * Tests the {@code equals} method when comparing the user with an object of a different class.
+     * It checks that the user is not considered equal to an object of a different class.
+     */
     @Test
     void equalsDifferentClass() {
         boolean equals = user.equals(user2);
         assertFalse(equals);
     }
-
+    /**
+     * Tests the {@code equals} method when comparing the user with another user having the same username.
+     * It verifies that the user is considered equal to another user with the same username.
+     */
     @Test
     void equalsSameUsername() {
         user2.setUsername(user.getUsername());
         boolean equals = user.equals(user2);
         assertTrue(equals);
     }
-
+    /**
+     * Tests the {@code equals} method when comparing the user with another user having a different username.
+     * It ensures that the user is not considered equal to another user with a different username.
+     */
     @Test
     void equalsDifferentUsername() {
         assertNotEquals(user, user2);
     }
-
+    /**
+     * Tests the {@code deserialize} method with valid JSON input.
+     * It checks if a valid JSON string representing a user can be deserialized correctly.
+     */
     @Test
     void deserializeValidJson() {
         String json = "{\"username\":\"testUser1\"}";

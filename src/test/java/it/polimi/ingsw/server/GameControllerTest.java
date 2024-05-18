@@ -23,7 +23,12 @@ public class GameControllerTest {
     private User player1;
     private User player2;
     private Board board;
-
+    /**
+     * Sets up the test environment before each test case.
+     * It initializes necessary objects and dependencies.
+     *
+     * @throws IOException if an I/O error occurs during setup
+     */
     @BeforeEach
     void setUp() throws IOException {
         players = new ArrayList<>();
@@ -36,15 +41,18 @@ public class GameControllerTest {
         card1 = board.getResourceDeck().getFirst();
         Lobby lobby = new Lobby(players, player1, 2);
         gameController = new GameController(lobby);
-
     }
-
+    /**
+     * Tests the {@code flipCard} method, which flips a game card.
+     */
     @Test
     void flipCard() {
         gameController.flipCard(card);
         assertTrue(card.isFlipped());
     }
-
+    /**
+     * Tests the {@code drawCardFromDeck} method, which draws a card from the deck.
+     */
     @Test
     void drawCardFromDeck() {
         gameController.newGame();
@@ -55,7 +63,9 @@ public class GameControllerTest {
         assertEquals(3, user.getHand().size());
         assertTrue(user.getHand().contains(card));
     }
-
+    /**
+     * Tests the {@code drawCardFromTerrain} method, which draws a card from the terrain.
+     */
     @Test
     void drawCardFromTerrain() {
         gameController.newGame();
@@ -67,20 +77,26 @@ public class GameControllerTest {
         assertEquals(3, user.getHand().size());
         assertTrue(user.getHand().contains(card1));
     }
-
+    /**
+     * Tests the {@code loadGame} method, which loads a game state from a file.
+     */
     @Test
     void loadGame() {
         gameController.loadGame("autosave.json");
         assertEquals("testPlayer1", gameController.getGame().getLobby().getMaster().getUsername());
     }
-
+    /**
+     * Tests the {@code saveGame} method, which saves the current game state to a file.
+     */
     @Test
     void saveGame() {
         gameController.newGame();
         gameController.saveGame(true);
         assertEquals("testPlayer1", gameController.getGame().getLobby().getMaster().getUsername());
     }
-
+    /**
+     * Tests the {@code newGame} method, which starts a new game.
+     */
     @Test
     void newGame() {
         assertNotNull(gameController.getGame());
@@ -91,25 +107,37 @@ public class GameControllerTest {
         assertNotNull(gameController.getCurrentPlayer());
     }
 
-
+    /**
+     * Tests the {@code getGame} method, which retrieves the current game state.
+     * It verifies that the game is not ending and checks the lobby size.
+     */
     @Test
     void getGame() {
         assertFalse(gameController.getGame().isEnding());
         assertEquals(2, gameController.getGame().getLobby().getLobbySize());
     }
-
+    /**
+     * Tests the {@code getOrderedPlayers} method, which retrieves the ordered list of players.
+     * It verifies that both players are contained in the list.
+     */
     @Test
     void getOrderedPlayers() {
         assertTrue(gameController.getOrderedPlayers().contains(player1));
         assertTrue(gameController.getOrderedPlayers().contains(player2));
     }
-
+    /**
+     * Tests the {@code setOrderedPlayers} method, which sets the ordered list of players.
+     * It verifies that the set list matches the expected list of players.
+     */
     @Test
     void setOrderedPlayers() {
         gameController.setOrderedPlayers(players);
         assertEquals(players, gameController.getOrderedPlayers());
     }
-
+    /**
+     * Tests the {@code endGame} method, which concludes the current game.
+     * It simulates the end game scenario and ensures that the correct player is at the top of the player list.
+     */
     @Test
     void endGame() {
         gameController.newGame();
@@ -117,7 +145,10 @@ public class GameControllerTest {
         gameController.endGame();
         assertEquals(player1, gameController.getOrderedPlayers().getFirst());
     }
-
+    /**
+     * Tests the {@code flipTerrain} method, which flips a terrain card.
+     * It verifies that the terrain card is successfully flipped and retains its state after flipping.
+     */
     @Test
     void flipTerrain() {
         gameController.newGame();
@@ -127,7 +158,10 @@ public class GameControllerTest {
         gameController.flipTerrain(test.isFlipped(), player1);
         assertEquals(test, gameController.getCurrentPlayer().getCodex().getTerrain());
     }
-
+    /**
+     * Tests the {@code secretObjectiveSelection} method, which selects a secret objective for a player.
+     * It verifies that the selected secret objective matches the expected one for the player.
+     */
     @Test
     void secretObjectiveSelection() {
         gameController.newGame();
@@ -135,7 +169,10 @@ public class GameControllerTest {
         gameController.secretObjectiveSelection(gameController.getCurrentPlayer(), 1);
         assertEquals(test, gameController.getCurrentPlayer().getCodex().getSecretObjective());
     }
-
+    /**
+     * Tests the {@code handleFlippedCardDraw} method, which handles drawing a card from a flipped deck.
+     * It verifies that the drawn card is added to the player's hand.
+     */
     @Test
     void handleFlippedCardDraw() {
         gameController.newGame();

@@ -15,7 +15,10 @@ import static org.junit.jupiter.api.Assertions.*;
 class SimplePositionMissionTest {
     private User user;
     SimplePositionMission mission;
-
+    /**
+     * Sets up the test environment before each test method.
+     * @throws IOException If an I/O error occurs.
+     */
     @BeforeEach
     public void setUp() throws IOException {
         user = new User("TestUser");
@@ -33,6 +36,9 @@ class SimplePositionMissionTest {
         user.getCodex().placeCard(testCard2, "#-2|0");
         mission = (SimplePositionMission) testMissionCard.getMission();
     }
+    /**
+     * Tests the deserialize method of the SimplePositionMission class.
+     */
     @Test
     void deserialize() {
 
@@ -45,6 +51,9 @@ class SimplePositionMissionTest {
         Assertions.assertEquals(10, mission.getPoints());
         Assertions.assertArrayEquals(new int[]{1, 2, 3}, mission.getRequirements());
     }
+    /**
+     * Tests the getPoints method of the SimplePositionMission class.
+     */
     @Test
     void getPoints() {
         assertEquals(6, mission.getPoints(user.getCodex(), "#-1|1"));
