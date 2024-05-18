@@ -19,6 +19,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.KeyCode;
 import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
@@ -27,6 +28,8 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.shape.StrokeType;
+import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import org.jetbrains.annotations.Contract;
@@ -140,6 +143,16 @@ public class MainGameController extends GUIController implements View {
 
     @FXML
     public void initialize() {
+
+        if (stage != null) {
+            stage.fullScreenProperty().addListener((observable, oldValue, newValue) -> {
+                isFullScreen = newValue;
+                if (isFullScreen) {
+                    setFullScreenButtonText("Exit full Screen");
+                }else setFullScreenButtonText("Full screen");
+            });
+        }
+
         client.setMainGameController(this);
 
         guideLabel.setVisible(true);
@@ -233,6 +246,7 @@ public class MainGameController extends GUIController implements View {
         }
         gameScrollPane.setVvalue(0.5); // Terrain center
         gameScrollPane.setHvalue(0.5);
+
     }
 
     public void setRandomCardsArrayList(@NotNull ArrayList<ImageView> arrayList, String request) {
@@ -584,5 +598,6 @@ public class MainGameController extends GUIController implements View {
 
         stage.show();
     }
+
 
 }
