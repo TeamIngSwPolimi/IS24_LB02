@@ -136,6 +136,7 @@ public class ClientHandler implements Runnable {
         }
     }
 
+
     /**
      * start ping session
      * send game status updated to all clients
@@ -399,6 +400,16 @@ public class ClientHandler implements Runnable {
             server.getGameController().giveCardsToPlayers(board);
             server.getGameController().giveTerrainToPlayers(board);
             sendObject(player);
+        } catch (IOException | ClassNotFoundException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    private void loadGame() {
+        try {
+            String fileName = (String) in.readObject();
+            server.setGameController(new GameController());
+            server.getGameController().loadGame(fileName);
         } catch (IOException | ClassNotFoundException e) {
             throw new RuntimeException(e);
         }

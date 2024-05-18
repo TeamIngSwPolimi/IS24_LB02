@@ -30,7 +30,7 @@ public class Server implements Runnable {
         try {
             serverSocket = new ServerSocket(conn.port);
             System.out.println("Listening on port " + conn.port + "...");
-            while(true) {
+            while (true) {
                 Socket clientSocket = serverSocket.accept();
                 ClientHandler client = new ClientHandler(this, clientSocket);
                 clientList.add(client);
@@ -61,7 +61,7 @@ public class Server implements Runnable {
     public void broadcast(String message, Object object) {
         for (ClientHandler client : clientList) {
             client.sendObject(message);
-            if(object != null)
+            if (object != null)
                 client.sendObject(object);
         }
     }
@@ -132,4 +132,7 @@ public class Server implements Runnable {
         lobby = lobbyParam;
     }
 
+    public void setGameController(GameController gameController) {
+        this.gameController = gameController;
+    }
 }

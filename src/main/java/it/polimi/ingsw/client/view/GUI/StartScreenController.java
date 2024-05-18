@@ -35,7 +35,6 @@ public class StartScreenController extends GUIController {
     public Button exitGameButton;
 
 
-
     /**
      * Sets the "Play game" button to DISABLED in the start screen, if username:
      * - is empty;
@@ -120,14 +119,14 @@ public class StartScreenController extends GUIController {
                     client.sendMessage(numberOfPlayers.getValue());
 
                 } else {
-                    showAlert("this username is already been taken");
+                    showAlert("This username is already been taken");
                 }
 
             } else {
-                showAlert("the lobby is full");
+                showAlert("The lobby is full");
             }
         } else {
-            showAlert("game already started");
+            showAlert("Game already started");
         }
 
     }
@@ -144,7 +143,7 @@ public class StartScreenController extends GUIController {
         alert.setTitle("Exit Game");
         alert.setContentText("Are you sure you want to exit the game?");
 
-        ButtonType buttonTypeOK = new ButtonType("OK");
+        ButtonType buttonTypeOK = new ButtonType("Yes");
         ButtonType buttonTypeCancel = new ButtonType("Cancel");
 
         alert.getButtonTypes().setAll(buttonTypeOK, buttonTypeCancel);
@@ -165,8 +164,6 @@ public class StartScreenController extends GUIController {
      */
 
 
-
-
     public void loadGame(@NotNull ActionEvent event) {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Select Game File");
@@ -176,20 +173,15 @@ public class StartScreenController extends GUIController {
         );
 
         File initialDirectory = new File(System.getProperty("user.dir"), "saves");
-        if (initialDirectory.exists() && initialDirectory.isDirectory()) {
-            fileChooser.setInitialDirectory(initialDirectory);
-        } else {
-            initialDirectory.mkdirs();
-            fileChooser.setInitialDirectory(initialDirectory);
-        }
+        fileChooser.setInitialDirectory(initialDirectory);
 
         Stage primaryStage = (Stage) loadGameButton.getScene().getWindow();
         File selectedFile = fileChooser.showOpenDialog(primaryStage);
 
-        if (selectedFile != null) {
-            System.out.println(" OK file aperto");
-            //qua dovresti inserire in teoria quello che dovrebbe fare dopo la selezione del file
-        }
+        client.sendMessage("LOADGAME");
+        if (selectedFile != null)
+            client.sendMessage(selectedFile.getName());
+        else
+            client.sendMessage("autosave.json");
     }
-
 }
