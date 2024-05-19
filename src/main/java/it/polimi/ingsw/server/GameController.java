@@ -175,8 +175,7 @@ public class GameController {
 
     public void secretObjectiveSelection(@NotNull User player, int position) { // Player chooses one secretObjective out of the two
         player.selectSecretObjectiveCard(position);
-        Lobby lobby = this.game.getLobby();
-        lobby.preGameEnded();
+        this.game.getLobby().preGameEnded();
     }
 
     //// FLIP A CARD
