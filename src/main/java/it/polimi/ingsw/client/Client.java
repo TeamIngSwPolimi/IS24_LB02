@@ -52,7 +52,7 @@ public class Client implements Runnable {
         ping = false;
     }
 
-    public static void launch(String mode, String[] args) {
+    public static void launch(String[] args) {
         conn = new ConnectionUtil();
         Client client;
         try {
@@ -61,15 +61,10 @@ public class Client implements Runnable {
             player.setMaster(false);
             Thread thread = new Thread(client);
             thread.start();
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-
-        if (Objects.equals(mode, "GUI")) {
             GUIApplication.setClient(client);
             GUIApplication.main(args);
-        } else {
-            CLIApplication.launch();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
     }
 
