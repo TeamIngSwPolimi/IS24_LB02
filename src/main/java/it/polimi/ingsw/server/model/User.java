@@ -21,7 +21,11 @@ public class User implements Serializable {
     private String username;
     private int score;
     private Game game;
-    private boolean turnToken, turnStartToken, isInGame, isMaster;
+    private boolean preGameToken;
+    private boolean turnToken;
+    private boolean turnStartToken;
+    private boolean isInGame;
+    private boolean isMaster;
 
     /**
      * Constructs a User object with default settings.
@@ -29,6 +33,7 @@ public class User implements Serializable {
      */
     public User() {
         this.score = 0;
+        this.preGameToken = false;
         this.isInGame = false;
         this.hand = new ArrayList<>();
         this.codex = new CodexNaturalis();
@@ -42,6 +47,7 @@ public class User implements Serializable {
     public User(String username) {
         this.username = username;
         this.score = 0;
+        this.preGameToken = false;
         this.isInGame = false;
         this.hand = new ArrayList<>();
         this.codex = new CodexNaturalis();
@@ -327,5 +333,14 @@ public class User implements Serializable {
      */
     public void setStartTurnToken(boolean tokenValue) {
         this.turnStartToken = tokenValue;
+    }
+
+
+    public boolean getPreGameToken() {
+        return this.preGameToken;
+    }
+
+    public void preGameFinished() {
+        this.preGameToken = true;
     }
 }

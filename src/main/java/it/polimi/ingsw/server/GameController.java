@@ -28,13 +28,15 @@ public class GameController {
     private Game game;
     private int currentPlayer;
     private boolean isEnded;
-
+    private boolean isPreGameEnded;
     private boolean endToken;
 
     public GameController(Lobby lobby) throws IOException {
         this.game = new Game(lobby);
         endToken = false;
+        isPreGameEnded = false;
         isEnded = false;
+        currentPlayer = 0;
     }
 
     public GameController() {
@@ -56,7 +58,7 @@ public class GameController {
         giveObjectivesToGame(board);
         giveSecretObjectivesToPlayers(board);
         giveTerrainToPlayers(board);
-        setFirstPlayer();
+        this.game.getLobby().getPlayers().get(currentPlayer).setTurnToken(true);
         startTurn();
     }
 
@@ -101,11 +103,6 @@ public class GameController {
         }
     }
 
-    private void setFirstPlayer() {
-        currentPlayer = 0;
-        this.game.getLobby().getPlayers().get(currentPlayer).setTurnToken(true);
-    }
-
     // LOAD GAME
 
     /**
@@ -143,7 +140,7 @@ public class GameController {
             Boolean isEndedValue = gson.fromJson(jsonData.get("isEnded"), booleanType); // Deserialize isEnded
             this.endToken = Objects.requireNonNullElse(isEndedValue, false);
         } catch (IOException | NullPointerException e) {
-            System.err.println("Error: " + e);
+            System.err.println("Error: " + e); // change
         }
     }
 
@@ -187,15 +184,14 @@ public class GameController {
     public void flipTerrain(boolean isFlipped, @NotNull User player) {
         CodexNaturalis codex = player.getCodex();
         if (codex.getField().size() > 1) return;
-        if (!isFlipped) {
-            codex.resourcesUpdater();
-            return;
+        player.preGameFinished();
+        if (isFlipped) {
+            TerrainCard playerTerrain = codex.getTerrain();
+            codex.getField().removeFirst();
+            playerTerrain.flip();
+            codex.setTerrain(playerTerrain);
+            codex.updateAvailablePositions();
         }
-        TerrainCard playerTerrain = codex.getTerrain();
-        codex.getField().removeFirst();
-        playerTerrain.flip();
-        codex.setTerrain(playerTerrain);
-        codex.updateAvailablePositions();
         codex.resourcesUpdater();
     }
 
@@ -264,7 +260,7 @@ public class GameController {
     public void placeCard(@NotNull GameCard card, String position) {
         User player = this.game.getLobby().getPlayers().get(currentPlayer);
         if (!player.getCodex().getAvailablePositions().contains(position))
-            throw new RuntimeException("Position is not available: " + position);
+            throw new RuntimeException("Position is not available: " + position); // change
         player.placeCard(card, position);
         if (!card.isFlipped()) {
             char missionId = card.getMission().getType();
@@ -331,15 +327,17 @@ public class GameController {
      */
     private void turnManager() {
         int lastPlayerIndex = this.game.getLobby().getPlayers().size() - 1;
+        boolean isLastPlayer = this.currentPlayer == lastPlayerIndex;
         User currentPlayer = this.game.getLobby().getPlayers().get(this.currentPlayer);
         currentPlayer.setStartTurnToken(false);
         currentPlayer.setTurnToken(false);
-        if (this.endToken && this.game.isEnding() && this.currentPlayer == lastPlayerIndex)
+        if (!this.isEnded && this.endToken && this.game.isEnding() && isLastPlayer)
             this.isEnded = true;
-        if (currentPlayer.getScore() >= 20)
+        if (!this.endToken && currentPlayer.getScore() >= 20)
             this.endToken = true;
-        if (this.endToken && this.currentPlayer == lastPlayerIndex)
+        if (!this.game.isEnding() && this.endToken && isLastPlayer)
             this.game.setIsEnding(true);
+        if (!this.isPreGameEnded && currentPlayer.getPreGameToken() && isLastPlayer) isPreGameEnded = true;
         this.currentPlayer = (this.currentPlayer + 1) % (lastPlayerIndex + 1);
         startTurn();
     }
