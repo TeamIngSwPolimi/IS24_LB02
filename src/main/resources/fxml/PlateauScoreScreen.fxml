@@ -15,22 +15,22 @@
          <Image url="@../images/plateau/PlateauScore.png" />
       </image>
    </ImageView>
-   <ImageView fx:id="redPawn" fitHeight="59.0" fitWidth="42.0" layoutX="115.0" layoutY="663.0" pickOnBounds="true" preserveRatio="true">
+   <ImageView fx:id="redPawn" fitHeight="59.0" fitWidth="42.0" layoutX="115.0" layoutY="663.0" pickOnBounds="true" preserveRatio="true" visible="false">
       <image>
          <Image url="@../images/plateau/PionRouge.png" />
       </image>
    </ImageView>
-   <ImageView fx:id="greenPawn" fitHeight="59.0" fitWidth="42.0" layoutX="115.0" layoutY="642.0" pickOnBounds="true" preserveRatio="true">
+   <ImageView fx:id="greenPawn" fitHeight="59.0" fitWidth="42.0" layoutX="115.0" layoutY="642.0" pickOnBounds="true" preserveRatio="true" visible="false">
       <image>
          <Image url="@../images/plateau/PionVert.png" />
       </image>
    </ImageView>
-   <ImageView fx:id="yellowPawn" fitHeight="59.0" fitWidth="42.0" layoutX="94.0" layoutY="635.0" pickOnBounds="true" preserveRatio="true">
+   <ImageView fx:id="yellowPawn" fitHeight="59.0" fitWidth="42.0" layoutX="94.0" layoutY="635.0" pickOnBounds="true" preserveRatio="true" visible="false">
       <image>
          <Image url="@../images/plateau/PionJaune.png" />
       </image>
    </ImageView>
-   <ImageView fx:id="bluePawn" fitHeight="59.0" fitWidth="42.0" layoutX="94.0" layoutY="663.0" pickOnBounds="true" preserveRatio="true">
+   <ImageView fx:id="bluePawn" fitHeight="59.0" fitWidth="42.0" layoutX="94.0" layoutY="663.0" pickOnBounds="true" preserveRatio="true" visible="false">
       <image>
          <Image url="@../images/plateau/PionBleu.png" />
       </image>
