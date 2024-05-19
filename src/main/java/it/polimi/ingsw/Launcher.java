@@ -1,6 +1,7 @@
 package it.polimi.ingsw;
 
 import it.polimi.ingsw.client.Client;
+import it.polimi.ingsw.client.ClientCLI;
 import it.polimi.ingsw.server.Server;
 import org.jetbrains.annotations.NotNull;
 
@@ -14,11 +15,11 @@ public class Launcher {
             }
 
             if (isPartialMatch(mode, "gui") || mode.isEmpty()) {
-                Client.launch("GUI", args);
+                Client.launch(args);
             } else if (isPartialMatch(mode, "server")) {
                 Server.launch();
             } else if (isPartialMatch(mode, "cli")) {
-                Client.launch("CLI", args);
+                ClientCLI.launch(args);
             } else {
                 System.out.println("Invalid input. Please enter a valid mode.");
             }
