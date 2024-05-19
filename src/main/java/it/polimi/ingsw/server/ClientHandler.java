@@ -215,11 +215,10 @@ public class ClientHandler implements Runnable {
         try {
             int secretObjectiveCardIndex = (int) in.readObject();
             server.getGameController().secretObjectiveSelection(player, secretObjectiveCardIndex);
-            server.broadcast("UPDATELOBBY", server.getGameController().getGame().getLobby());
             sendObject("UPDATEPLAYER");
             sendObject(player);
-            server.incrementPlayersReadyToStartTurn();
-            if (server.getPlayersReadyToStartTurn() == server.getLobby().getNumOfPlayers()) {
+            server.broadcast("UPDATELOBBY", server.getGameController().getGame().getLobby());
+            if (server.getGameController().getGame().getLobby().isPreGameEnded()) {
                 User currentPlayer = server.getGameController().getCurrentPlayer();
                 server.broadcast("SHOWBACKSECRETOBJECTIVE", null);
                 server.broadcast("STARTTURN", currentPlayer.getUsername(), false);

@@ -28,13 +28,11 @@ public class GameController {
     private Game game;
     private int currentPlayer;
     private boolean isEnded;
-    private boolean isPreGameEnded;
     private boolean endToken;
 
     public GameController(Lobby lobby) throws IOException {
         this.game = new Game(lobby);
         endToken = false;
-        isPreGameEnded = false;
         isEnded = false;
         currentPlayer = 0;
     }
@@ -174,9 +172,11 @@ public class GameController {
      * @param player   Player selecting the objective.
      * @param position position of the selected card.
      */
-    // Player chooses one secretObjective out of the two
-    public void secretObjectiveSelection(@NotNull User player, int position) {
+
+    public void secretObjectiveSelection(@NotNull User player, int position) { // Player chooses one secretObjective out of the two
         player.selectSecretObjectiveCard(position);
+        Lobby lobby = this.game.getLobby();
+        lobby.preGameEnded();
     }
 
     //// FLIP A CARD
@@ -184,7 +184,6 @@ public class GameController {
     public void flipTerrain(boolean isFlipped, @NotNull User player) {
         CodexNaturalis codex = player.getCodex();
         if (codex.getField().size() > 1) return;
-        player.preGameFinished();
         if (isFlipped) {
             TerrainCard playerTerrain = codex.getTerrain();
             codex.getField().removeFirst();
@@ -315,7 +314,7 @@ public class GameController {
             jsonData.add("game", gson.toJsonTree(this.game));      // Serialize game
             jsonData.addProperty("currentPlayer", this.currentPlayer); // Serialize currentPlayer
             jsonData.addProperty("endToken", this.endToken); // Serialize endToken
-            jsonData.addProperty("isEnded", this.isEnded); // Serialize endToken
+            jsonData.addProperty("isEnded", this.isEnded); // Serialize isEnded
             writer.write(gson.toJson(jsonData));  // Write JSON data to file
         } catch (IOException e) {
             System.err.println("Error: " + e);
@@ -337,7 +336,6 @@ public class GameController {
             this.endToken = true;
         if (!this.game.isEnding() && this.endToken && isLastPlayer)
             this.game.setIsEnding(true);
-        if (!this.isPreGameEnded && currentPlayer.getPreGameToken() && isLastPlayer) isPreGameEnded = true;
         this.currentPlayer = (this.currentPlayer + 1) % (lastPlayerIndex + 1);
         startTurn();
     }
@@ -368,4 +366,6 @@ public class GameController {
     public boolean isEnded() {
         return this.isEnded;
     }
+
+
 }

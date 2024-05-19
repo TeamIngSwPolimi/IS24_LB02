@@ -18,14 +18,18 @@ public class Lobby implements Serializable {
     private ArrayList<User> players;
     private User master;
     private int lobbySize;
+    private int isPreGameEnded;
+
     /**
      * Constructs a lobby object with default settings.
      * Initializes an empty list of players and sets the lobby size to 1.
      */
     public Lobby() {
         this.players = new ArrayList<>();
+        this.isPreGameEnded = 0;
         this.lobbySize = 1;
     }
+
     /**
      * Constructs a lobby object with specified parameters.
      *
@@ -35,6 +39,7 @@ public class Lobby implements Serializable {
      */
     public Lobby(ArrayList<User> players, User master, int lobbySize) {
         this.players = players;
+        this.isPreGameEnded = 0;
         this.master = master;
         this.lobbySize = lobbySize;
     }
@@ -65,6 +70,7 @@ public class Lobby implements Serializable {
             throw new EmptyLobbyException("Empty lobby");
         }
     }
+
     /**
      * Removes all players from the lobby.
      */
@@ -81,6 +87,7 @@ public class Lobby implements Serializable {
     }
   // old version
      */
+
     /**
      * Deserializes a lobby object from a JSON file.
      *
@@ -142,6 +149,7 @@ public class Lobby implements Serializable {
     public ArrayList<User> getPlayers() {
         return this.players;
     }
+
     /**
      * Sets the list of players in the lobby.
      *
@@ -150,6 +158,7 @@ public class Lobby implements Serializable {
     public void setPlayers(ArrayList<User> players) {
         this.players = players;
     }
+
     /**
      * Retrieves the usernames of all players in the lobby.
      *
@@ -159,5 +168,13 @@ public class Lobby implements Serializable {
         return players.stream()
                 .map(User::getUsername)
                 .collect(Collectors.toCollection(ArrayList::new));
+    }
+
+    public boolean isPreGameEnded() {
+        return this.isPreGameEnded == this.players.size();
+    }
+
+    public void preGameEnded() {
+        this.isPreGameEnded++;
     }
 }
