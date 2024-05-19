@@ -274,13 +274,11 @@ public class ClientHandler implements Runnable {
         int lobbySize = Integer.parseInt((String) in.readObject());
         if (server.getLobby().getNumOfPlayers() == 0) {
             player.setMaster(true);
-            server.getLobby().setMaster(0);
+            server.getLobby().setMaster(server.getLobby().getPlayers().indexOf(player));
             server.getLobby().setLobbySize(lobbySize);
             server.broadcast("RESPONSELOBBYEMPTY", true);
             sendObject("UPDATEPLAYER");
             sendObject(player);
-        } else {
-            player.setMaster(false);
         }
         if (server.getLobby().getNumOfPlayers() > 0) {
             sendObject("UPDATEPLAYER");

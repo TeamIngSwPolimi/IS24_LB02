@@ -34,6 +34,7 @@ public class User implements Serializable {
         this.isInGame = false;
         this.hand = new ArrayList<>();
         this.codex = new CodexNaturalis();
+        this.isMaster = false;
     }
 
     /**
@@ -47,6 +48,7 @@ public class User implements Serializable {
         this.isInGame = false;
         this.hand = new ArrayList<>();
         this.codex = new CodexNaturalis();
+        this.isMaster = false;
     }
 
     /**
