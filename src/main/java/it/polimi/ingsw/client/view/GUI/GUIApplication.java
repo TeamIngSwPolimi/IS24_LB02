@@ -1,9 +1,6 @@
 package it.polimi.ingsw.client.view.GUI;
 
-import it.polimi.ingsw.client.Client;
-import it.polimi.ingsw.server.exceptions.NegativeOrNullSizeLobbyException;
-import it.polimi.ingsw.server.exceptions.TooSpaciousLobbyException;
-import it.polimi.ingsw.server.model.utils.Board;
+import it.polimi.ingsw.client.ClientGUI;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
@@ -12,14 +9,12 @@ import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.stage.Stage;
 import it.polimi.ingsw.server.model.Lobby;
-import it.polimi.ingsw.server.model.User;
 import org.jetbrains.annotations.NotNull;
 
 import java.io.IOException;
-import java.util.Objects;
 
 public class GUIApplication extends Application {
-    protected static Client client;
+    protected static ClientGUI client;
 
     @Override
     public void start(@NotNull Stage stage) {
@@ -57,7 +52,7 @@ public class GUIApplication extends Application {
     /**
      * Set the it.polimi.ingsw.client
      */
-    public static void setClient(Client clientParam) {
+    public static void setClient(ClientGUI clientParam) {
         client = clientParam;
     }
 

@@ -1,6 +1,6 @@
 package it.polimi.ingsw;
 
-import it.polimi.ingsw.client.Client;
+import it.polimi.ingsw.client.ClientGUI;
 import it.polimi.ingsw.client.ClientCLI;
 import it.polimi.ingsw.server.Server;
 import org.jetbrains.annotations.NotNull;
@@ -15,7 +15,7 @@ public class Launcher {
             }
 
             if (isPartialMatch(mode, "gui") || mode.isEmpty()) {
-                Client.launch(args);
+                ClientGUI.launch(args);
             } else if (isPartialMatch(mode, "server")) {
                 Server.launch();
             } else if (isPartialMatch(mode, "cli")) {

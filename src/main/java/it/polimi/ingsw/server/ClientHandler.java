@@ -1,15 +1,10 @@
 package it.polimi.ingsw.server;
 
 
-import it.polimi.ingsw.client.Client;
-import it.polimi.ingsw.server.model.Game;
-import it.polimi.ingsw.server.model.Lobby;
 import it.polimi.ingsw.server.model.User;
 import it.polimi.ingsw.server.exceptions.EmptyLobbyException;
 import it.polimi.ingsw.server.model.utils.Board;
 import it.polimi.ingsw.server.model.utils.card.GameCard;
-import it.polimi.ingsw.server.model.utils.card.ObjectiveCard;
-import javafx.stage.Stage;
 import org.jetbrains.annotations.NotNull;
 
 import java.io.*;
