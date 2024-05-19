@@ -10,7 +10,7 @@ import java.util.Scanner;
 import java.util.Timer;
 import java.util.TimerTask;
 
-public class ClientCLI implements Runnable {
+public class ClientCLI implements Runnable, Client {
     private static ObjectOutputStream out;
     private static ObjectInputStream in;
     private static ConnectionUtil conn;
