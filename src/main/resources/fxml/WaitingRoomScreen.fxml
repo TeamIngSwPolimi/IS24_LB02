@@ -7,152 +7,124 @@
 <?import javafx.scene.effect.ColorAdjust?>
 <?import javafx.scene.effect.DropShadow?>
 <?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
-<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane xmlns:fx="http://javafx.com/fxml/1" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity"
-            minWidth="-Infinity"
-            prefHeight="697.0" prefWidth="1227.0" stylesheets="@../css/WaitingRoom.css"
-            xmlns="http://javafx.com/javafx/21.0.1"
-            fx:controller="it.polimi.ingsw.client.view.GUI.WaitingRoomController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="697.0" prefWidth="1227.0" stylesheets="@../css/WaitingRoom.css" xmlns="http://javafx.com/javafx/21.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.polimi.ingsw.client.view.GUI.WaitingRoomController">
     <children>
-        <Pane opacity="0.74" prefHeight="697.0" prefWidth="1227.0" style="-fx-background-color: grey;"
-              AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0"
-              AnchorPane.topAnchor="0.0">
+        <Pane opacity="0.74" prefHeight="697.0" prefWidth="1227.0" style="-fx-background-color: grey;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
             <effect>
-                <ColorAdjust brightness="-0.26" contrast="-0.75" hue="-0.12" saturation="-0.57"/>
+                <ColorAdjust brightness="-0.26" contrast="-0.75" hue="-0.12" saturation="-0.57" />
             </effect>
         </Pane>
-        <GridPane layoutX="433.0" layoutY="302.0" prefHeight="697.0" prefWidth="1227.0" AnchorPane.bottomAnchor="0.0"
-                  AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+        <GridPane layoutX="433.0" layoutY="302.0" prefHeight="697.0" prefWidth="1227.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
             <columnConstraints>
-                <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" minWidth="10.0" prefWidth="150.0"/>
-                <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" minWidth="10.0" prefWidth="685.0"/>
-                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="150.0"/>
+                <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" minWidth="10.0" prefWidth="150.0" />
+                <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" minWidth="10.0" prefWidth="685.0" />
+                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="150.0" />
             </columnConstraints>
             <rowConstraints>
-                <RowConstraints maxHeight="201.0" minHeight="10.0" prefHeight="186.0" vgrow="SOMETIMES"/>
-                <RowConstraints maxHeight="390.0" minHeight="10.0" prefHeight="390.0" vgrow="SOMETIMES"/>
-                <RowConstraints maxHeight="205.0" minHeight="10.0" prefHeight="57.0" vgrow="SOMETIMES"/>
+                <RowConstraints maxHeight="201.0" minHeight="10.0" prefHeight="186.0" vgrow="SOMETIMES" />
+            <RowConstraints maxHeight="110.0" minHeight="10.0" prefHeight="90.0" vgrow="SOMETIMES" />
+                <RowConstraints maxHeight="435.0" minHeight="10.0" prefHeight="430.0" vgrow="SOMETIMES" />
+                <RowConstraints maxHeight="205.0" minHeight="10.0" prefHeight="57.0" vgrow="SOMETIMES" />
             </rowConstraints>
             <children>
-                <Label fx:id="waitingRoomLabel" alignment="CENTER" prefWidth="350.0"
-                       style="-fx-background-color: cornsilk;" text="WAITING ROOM" textFill="#141003"
-                       GridPane.columnIndex="1" GridPane.halignment="CENTER">
+                <Label fx:id="waitingRoomLabel" alignment="CENTER" prefWidth="350.0" style="-fx-background-color: cornsilk;" text="WAITING ROOM" textFill="#141003" GridPane.columnIndex="1" GridPane.halignment="CENTER">
                     <font>
-                        <Font name="Comfortaa Medium" size="28.0"/>
+                        <Font name="Comfortaa Medium" size="28.0" />
                     </font>
                     <effect>
-                        <DropShadow/>
+                        <DropShadow />
                     </effect>
                     <cursor>
-                        <Cursor fx:constant="TEXT"/>
+                        <Cursor fx:constant="TEXT" />
                     </cursor>
                 </Label>
-                <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="40.0" GridPane.columnIndex="1"
-                      GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER">
+                <VBox fx:id="waitingRoomVBox" alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="40.0" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER">
                     <children>
-                        <Label fx:id="lobbyClosedLabel" alignment="CENTER" contentDisplay="CENTER" layoutX="225.0"
-                               layoutY="147.0" maxWidth="1000.0" text="Lobby has been closed by the host!"
-                               textFill="WHITE" visible="false">
+                        <Label fx:id="playerOneNameLabel" prefHeight="38.0" prefWidth="395.0" text="Waiting player 1..." textFill="WHITE" visible="false">
                             <font>
-                                <Font name="Comfortaa SemiBold" size="30.0"/>
-                            </font>
-                            <cursor>
-                                <Cursor fx:constant="TEXT"/>
-                            </cursor>
-                        </Label>
-                        <Label fx:id="playerOneNameLabel" prefHeight="38.0" prefWidth="395.0" text="Waiting player 1..."
-                               textFill="WHITE">
-                            <font>
-                                <Font name="Comfortaa SemiBold" size="30.0"/>
+                                <Font name="Comfortaa SemiBold" size="30.0" />
                             </font>
                             <VBox.margin>
-                                <Insets left="100.0"/>
+                                <Insets left="100.0" />
                             </VBox.margin>
                         </Label>
-                        <Label fx:id="playerTwoNameLabel" layoutX="10.0" layoutY="86.0" prefHeight="38.0"
-                               prefWidth="395.0" text="Waiting player 2..." textFill="WHITE">
+                        <Label fx:id="playerTwoNameLabel" layoutX="10.0" layoutY="86.0" prefHeight="38.0" prefWidth="395.0" text="Waiting player 2..." textFill="WHITE" visible="false">
                             <font>
-                                <Font name="Comfortaa SemiBold" size="30.0"/>
+                                <Font name="Comfortaa SemiBold" size="30.0" />
                             </font>
                             <VBox.margin>
-                                <Insets left="100.0"/>
+                                <Insets left="100.0" />
                             </VBox.margin>
                             <cursor>
-                                <Cursor fx:constant="TEXT"/>
+                                <Cursor fx:constant="TEXT" />
                             </cursor>
                         </Label>
-                        <Label fx:id="playerThreeNameLabel" maxHeight="80.0" prefHeight="38.0" prefWidth="395.0"
-                               text="Waiting player 3..." textFill="WHITE">
+                        <Label fx:id="playerThreeNameLabel" maxHeight="80.0" prefHeight="38.0" prefWidth="395.0" text="Waiting player 3..." textFill="WHITE" visible="false">
                             <font>
-                                <Font name="Comfortaa SemiBold" size="30.0"/>
+                                <Font name="Comfortaa SemiBold" size="30.0" />
                             </font>
                             <VBox.margin>
-                                <Insets left="100.0"/>
+                                <Insets left="100.0" />
                             </VBox.margin>
                         </Label>
-                        <Label fx:id="playerFourNameLabel" prefHeight="38.0" prefWidth="395.0"
-                               text="Waiting player 4..." textFill="WHITE">
+                        <Label fx:id="playerFourNameLabel" prefHeight="38.0" prefWidth="395.0" text="Waiting player 4..." textFill="WHITE" visible="false">
                             <font>
-                                <Font name="Comfortaa SemiBold" size="30.0"/>
+                                <Font name="Comfortaa SemiBold" size="30.0" />
                             </font>
                             <VBox.margin>
-                                <Insets left="100.0"/>
+                                <Insets left="100.0" />
                             </VBox.margin>
                         </Label>
                     </children>
                     <GridPane.margin>
-                        <Insets/>
+                        <Insets />
                     </GridPane.margin>
                 </VBox>
-                <Button fx:id="fullScreenButton" alignment="CENTER" minHeight="20.0" minWidth="100.0"
-                        mnemonicParsing="false" onAction="#toggleFullScreen" prefHeight="35.0" prefWidth="180.0"
-                        style="-fx-background-color: black;" text="Full Screen" textAlignment="CENTER"
-                        textFill="#cfc395" GridPane.columnIndex="2" GridPane.halignment="RIGHT"
-                        GridPane.valignment="TOP">
+                <Button fx:id="fullScreenButton" alignment="CENTER" minHeight="20.0" minWidth="100.0" mnemonicParsing="false" onAction="#toggleFullScreen" prefHeight="35.0" prefWidth="180.0" style="-fx-background-color: black;" text="Full Screen" textAlignment="CENTER" textFill="#cfc395" GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.valignment="TOP">
                     <font>
-                        <Font name="Comfortaa Medium" size="16.0"/>
+                        <Font name="Comfortaa Medium" size="16.0" />
                     </font>
                     <cursor>
-                        <Cursor fx:constant="CLOSED_HAND"/>
+                        <Cursor fx:constant="CLOSED_HAND" />
                     </cursor>
                 </Button>
-                <Button fx:id="backButton" mnemonicParsing="false" onAction="#switchBackToStartScreen"
-                        style="-fx-background-color: Black;" text="&lt; Back" textFill="#cfc395"
-                        GridPane.halignment="CENTER" GridPane.hgrow="ALWAYS" GridPane.rowIndex="2"
-                        GridPane.valignment="BOTTOM" GridPane.vgrow="ALWAYS">
+                <Button fx:id="backButton" mnemonicParsing="false" onAction="#switchBackToStartScreen" style="-fx-background-color: Black;" text="&lt; Back" textFill="#cfc395" GridPane.halignment="CENTER" GridPane.hgrow="ALWAYS" GridPane.rowIndex="3" GridPane.valignment="BOTTOM" GridPane.vgrow="ALWAYS">
                     <font>
-                        <Font name="Comfortaa Medium" size="20.0"/>
+                        <Font name="Comfortaa Medium" size="20.0" />
                     </font>
                     <cursor>
-                        <Cursor fx:constant="CLOSED_HAND"/>
+                        <Cursor fx:constant="CLOSED_HAND" />
                     </cursor>
                     <GridPane.margin>
-                        <Insets bottom="1.0"/>
+                        <Insets bottom="1.0" />
                     </GridPane.margin>
                 </Button>
-                <Button fx:id="startGameButton" onAction="#startGame" alignment="CENTER" contentDisplay="CENTER"
-                        layoutX="99.0" layoutY="666.0" mnemonicParsing="false" style="-fx-background-color: Black;"
-                        text="Start game &gt;" textFill="#cfc395" GridPane.columnIndex="2" GridPane.halignment="CENTER"
-                        GridPane.hgrow="ALWAYS" GridPane.rowIndex="2" GridPane.valignment="BOTTOM"
-                        GridPane.vgrow="ALWAYS">
+                <Button fx:id="startGameButton" alignment="CENTER" contentDisplay="CENTER" layoutX="99.0" layoutY="666.0" mnemonicParsing="false" onAction="#startGame" style="-fx-background-color: Black;" text="Start game &gt;" textFill="#cfc395" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.hgrow="ALWAYS" GridPane.rowIndex="3" GridPane.valignment="BOTTOM" GridPane.vgrow="ALWAYS">
                     <font>
-                        <Font name="Comfortaa Medium" size="20.0"/>
+                        <Font name="Comfortaa Medium" size="20.0" />
                     </font>
                     <cursor>
-                        <Cursor fx:constant="CLOSED_HAND"/>
+                        <Cursor fx:constant="CLOSED_HAND" />
                     </cursor>
                     <GridPane.margin>
-                        <Insets bottom="1.0"/>
+                        <Insets bottom="1.0" />
                     </GridPane.margin>
                 </Button>
+                  <Label fx:id="lobbyClosedLabel" alignment="CENTER" contentDisplay="CENTER" maxWidth="1000.0" text="Lobby has been closed by the host!" textFill="WHITE" visible="false" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                      <font>
+                          <Font name="Comfortaa SemiBold" size="30.0" />
+                      </font>
+                      <cursor>
+                          <Cursor fx:constant="TEXT" />
+                      </cursor>
+                  </Label>
             </children>
         </GridPane>
     </children>

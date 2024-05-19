@@ -405,10 +405,7 @@ public class Client implements Runnable {
         if (waitingRoomController != null) {
             if (waitingRoomController.lobbyClosedLabel != null) {
                 waitingRoomController.lobbyClosedLabel.setVisible(true);
-                waitingRoomController.playerOneNameLabel.setVisible(false);
-                waitingRoomController.playerTwoNameLabel.setVisible(false);
-                waitingRoomController.playerThreeNameLabel.setVisible(false);
-                waitingRoomController.playerFourNameLabel.setVisible(false);
+                waitingRoomController.waitingRoomVBox.setVisible(false);
             }
         }
     }

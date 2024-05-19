@@ -10,6 +10,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.input.KeyCode;
+import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.stage.Stage;
@@ -32,6 +33,7 @@ public class WaitingRoomController extends GUIController {
     public Label playerThreeNameLabel;
     public Label playerFourNameLabel;
     public Label waitingRoomLabel;
+    public VBox waitingRoomVBox;
     private double originalBackButtonWidth;
     private double originalBackButtonHeight;
     private double originalStartButtonWidth;
@@ -161,10 +163,26 @@ public class WaitingRoomController extends GUIController {
             setTextLabel(i + 1, "Waiting Player " + (i + 1) + "...");
         }
 
-        if (client.getLobby().getLobbySize() < 4) {
-            playerFourNameLabel.setVisible(false);
-            if (client.getLobby().getLobbySize() == 2)
-                playerThreeNameLabel.setVisible(false);
+        int lobbySize = client.getLobby().getLobbySize();
+        switch (lobbySize) {
+            case 2:
+                playerOneNameLabel.setVisible(true);
+                playerTwoNameLabel.setVisible(true);
+                break;
+            case 3:
+                playerOneNameLabel.setVisible(true);
+                playerTwoNameLabel.setVisible(true);
+                playerThreeNameLabel.setVisible(true);
+                break;
+            case 4:
+                playerOneNameLabel.setVisible(true);
+                playerTwoNameLabel.setVisible(true);
+                playerThreeNameLabel.setVisible(true);
+                playerFourNameLabel.setVisible(true);
+                break;
+            default:
+                System.err.println("error");
+                break;
         }
 
     }
