@@ -16,7 +16,7 @@ import java.util.stream.Collectors;
 
 public class Lobby implements Serializable {
     private ArrayList<User> players;
-    private User master;
+    private int master;
     private int lobbySize;
     private int isPreGameEnded;
 
@@ -37,7 +37,7 @@ public class Lobby implements Serializable {
      * @param master    The master user who created the lobby.
      * @param lobbySize The size of the lobby.
      */
-    public Lobby(ArrayList<User> players, User master, int lobbySize) {
+    public Lobby(ArrayList<User> players, int master, int lobbySize) {
         this.players = players;
         this.isPreGameEnded = 0;
         this.master = master;
@@ -52,7 +52,7 @@ public class Lobby implements Serializable {
     public void addPlayerToLobby(User player) throws TooManyPlayerException {
         if (players.size() < this.lobbySize) {
             if (players.isEmpty())
-                this.master = player;
+                this.master = 0;
             players.add(player);
         } else
             throw new TooManyPlayerException("Too many players: numPlayers=" + (players.size() + 1) + ", lobbySize=" + this.lobbySize);
@@ -116,13 +116,13 @@ public class Lobby implements Serializable {
      * return the lobby master
      */
     public User getMaster() {
-        return this.master;
+        return this.players.get(this.master);
     }
 
     /**
      * set the lobby master
      */
-    public void setMaster(User master) {
+    public void setMaster(int master) {
         this.master = master;
     }
 

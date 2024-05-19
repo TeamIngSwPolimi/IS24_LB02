@@ -61,7 +61,7 @@ class CLIApplicationTest {
         user3.setScore(25);
         user4.setScore(12);
         scores = new ArrayList<>();
-        Lobby lobby = new Lobby(players, user1, 4);
+        Lobby lobby = new Lobby(players, 0, 4);
         game = new Game(lobby);
         board = game.getBoard();
         codex = user1.getCodex();
@@ -97,7 +97,7 @@ class CLIApplicationTest {
         players.add(user2);
         players.add(user3);
         players.add(user4);
-        Lobby lobby = new Lobby(players, user1, 4);
+        Lobby lobby = new Lobby(players, 0, 4);
         GameController controller = new GameController(lobby);
         controller.newGame();
         for (int playerIndex = 0; playerIndex < controller.getGame().getLobby().getLobbySize(); playerIndex++)
@@ -524,7 +524,7 @@ class CLIApplicationTest {
         players.add(user2);
         players.add(user3);
         players.add(user4);
-        Lobby lobby = new Lobby(players, user1, 4);
+        Lobby lobby = new Lobby(players, 0, 4);
         GameController controller = new GameController(lobby);
         controller.newGame();
         for (int playerIndex = 0; playerIndex < controller.getGame().getLobby().getLobbySize(); playerIndex++) {

@@ -6,228 +6,32 @@
         {
           "isFlipped": false,
           "isPlaceable": false,
-          "id": "ob9",
-          "frontUrl": "/images/cards/objective/ob9.png",
+          "id": "ob11",
+          "frontUrl": "/images/cards/objective/ob11.png",
           "backUrl": "/images/cards/objective/obb.png",
-          "missionId": "om13"
+          "missionId": "om15"
         },
         {
           "isFlipped": false,
           "isPlaceable": false,
-          "id": "ob6",
-          "frontUrl": "/images/cards/objective/ob6.png",
+          "id": "ob2",
+          "frontUrl": "/images/cards/objective/ob2.png",
           "backUrl": "/images/cards/objective/obb.png",
-          "missionId": "hm6"
+          "missionId": "hm2"
         }
       ],
       "resourceDeck": [
         {
           "corners": [
-            "N",
-            "B",
-            "I",
-            "W"
-          ],
-          "isFlipped": false,
-          "isPlaceable": false,
-          "id": "rw4",
-          "frontUrl": "/images/cards/resource/rw4.png",
-          "backUrl": "/images/cards/resource/rwb.png",
-          "missionId": "sm0"
-        },
-        {
-          "corners": [
-            " ",
-            " ",
-            "N",
-            "B"
-          ],
-          "isFlipped": false,
-          "isPlaceable": false,
-          "id": "rb8",
-          "frontUrl": "/images/cards/resource/rb8.png",
-          "backUrl": "/images/cards/resource/rbb.png",
-          "missionId": "sm1"
-        },
-        {
-          "corners": [
             "M",
-            "M",
-            "N",
-            " "
-          ],
-          "isFlipped": false,
-          "isPlaceable": false,
-          "id": "rm1",
-          "frontUrl": "/images/cards/resource/rm1.png",
-          "backUrl": "/images/cards/resource/rmb.png",
-          "missionId": "sm0"
-        },
-        {
-          "corners": [
-            "Q",
-            "N",
-            "W",
-            "M"
-          ],
-          "isFlipped": false,
-          "isPlaceable": false,
-          "id": "rw6",
-          "frontUrl": "/images/cards/resource/rw6.png",
-          "backUrl": "/images/cards/resource/rwb.png",
-          "missionId": "sm0"
-        },
-        {
-          "corners": [
-            "P",
-            "N",
             "L",
-            "W"
-          ],
-          "isFlipped": false,
-          "isPlaceable": false,
-          "id": "rl6",
-          "frontUrl": "/images/cards/resource/rl6.png",
-          "backUrl": "/images/cards/resource/rlb.png",
-          "missionId": "sm0"
-        },
-        {
-          "corners": [
-            " ",
             "N",
-            " ",
-            "W"
+            "I"
           ],
           "isFlipped": false,
           "isPlaceable": false,
-          "id": "rw8",
-          "frontUrl": "/images/cards/resource/rw8.png",
-          "backUrl": "/images/cards/resource/rwb.png",
-          "missionId": "sm1"
-        },
-        {
-          "corners": [
-            "N",
-            "M",
-            " ",
-            "M"
-          ],
-          "isFlipped": false,
-          "isPlaceable": false,
-          "id": "rm3",
-          "frontUrl": "/images/cards/resource/rm3.png",
-          "backUrl": "/images/cards/resource/rmb.png",
-          "missionId": "sm0"
-        },
-        {
-          "corners": [
-            "N",
-            "Q",
-            "W",
-            "B"
-          ],
-          "isFlipped": false,
-          "isPlaceable": false,
-          "id": "rb4",
-          "frontUrl": "/images/cards/resource/rb4.png",
-          "backUrl": "/images/cards/resource/rbb.png",
-          "missionId": "sm0"
-        },
-        {
-          "corners": [
-            "M",
-            "N",
-            " ",
-            " "
-          ],
-          "isFlipped": false,
-          "isPlaceable": false,
-          "id": "rm8",
-          "frontUrl": "/images/cards/resource/rm8.png",
-          "backUrl": "/images/cards/resource/rmb.png",
-          "missionId": "sm1"
-        },
-        {
-          "corners": [
-            "N",
-            "L",
-            " ",
-            "L"
-          ],
-          "isFlipped": false,
-          "isPlaceable": false,
-          "id": "rl3",
-          "frontUrl": "/images/cards/resource/rl3.png",
-          "backUrl": "/images/cards/resource/rlb.png",
-          "missionId": "sm0"
-        },
-        {
-          "corners": [
-            "B",
-            "N",
-            "B",
-            " "
-          ],
-          "isFlipped": false,
-          "isPlaceable": false,
-          "id": "rb2",
-          "frontUrl": "/images/cards/resource/rb2.png",
-          "backUrl": "/images/cards/resource/rbb.png",
-          "missionId": "sm0"
-        },
-        {
-          "corners": [
-            "N",
-            " ",
-            "M",
-            " "
-          ],
-          "isFlipped": false,
-          "isPlaceable": false,
-          "id": "rm9",
-          "frontUrl": "/images/cards/resource/rm9.png",
-          "backUrl": "/images/cards/resource/rmb.png",
-          "missionId": "sm1"
-        },
-        {
-          "corners": [
-            " ",
-            "B",
-            "N",
-            "B"
-          ],
-          "isFlipped": false,
-          "isPlaceable": false,
-          "id": "rb3",
-          "frontUrl": "/images/cards/resource/rb3.png",
-          "backUrl": "/images/cards/resource/rbb.png",
-          "missionId": "sm0"
-        },
-        {
-          "corners": [
-            " ",
-            "M",
-            " ",
-            "N"
-          ],
-          "isFlipped": false,
-          "isPlaceable": false,
-          "id": "rm7",
-          "frontUrl": "/images/cards/resource/rm7.png",
-          "backUrl": "/images/cards/resource/rmb.png",
-          "missionId": "sm1"
-        },
-        {
-          "corners": [
-            "L",
-            " ",
-            "L",
-            "N"
-          ],
-          "isFlipped": false,
-          "isPlaceable": false,
-          "id": "rl0",
-          "frontUrl": "/images/cards/resource/rl0.png",
+          "id": "rl5",
+          "frontUrl": "/images/cards/resource/rl5.png",
           "backUrl": "/images/cards/resource/rlb.png",
           "missionId": "sm0"
         },
@@ -248,29 +52,29 @@
         {
           "corners": [
             "N",
-            " ",
-            "B",
+            "Q",
+            "W",
             "B"
           ],
           "isFlipped": false,
           "isPlaceable": false,
-          "id": "rb1",
-          "frontUrl": "/images/cards/resource/rb1.png",
+          "id": "rb4",
+          "frontUrl": "/images/cards/resource/rb4.png",
           "backUrl": "/images/cards/resource/rbb.png",
           "missionId": "sm0"
         },
         {
           "corners": [
-            "M",
             " ",
-            "M",
-            "N"
+            "B",
+            "N",
+            "B"
           ],
           "isFlipped": false,
           "isPlaceable": false,
-          "id": "rm0",
-          "frontUrl": "/images/cards/resource/rm0.png",
-          "backUrl": "/images/cards/resource/rmb.png",
+          "id": "rb3",
+          "frontUrl": "/images/cards/resource/rb3.png",
+          "backUrl": "/images/cards/resource/rbb.png",
           "missionId": "sm0"
         },
         {
@@ -289,6 +93,132 @@
         },
         {
           "corners": [
+            "L",
+            "W",
+            "N",
+            "P"
+          ],
+          "isFlipped": false,
+          "isPlaceable": false,
+          "id": "rw5",
+          "frontUrl": "/images/cards/resource/rw5.png",
+          "backUrl": "/images/cards/resource/rwb.png",
+          "missionId": "sm0"
+        },
+        {
+          "corners": [
+            "P",
+            "B",
+            "N",
+            "M"
+          ],
+          "isFlipped": false,
+          "isPlaceable": false,
+          "id": "rb5",
+          "frontUrl": "/images/cards/resource/rb5.png",
+          "backUrl": "/images/cards/resource/rbb.png",
+          "missionId": "sm0"
+        },
+        {
+          "corners": [
+            "N",
+            "M",
+            " ",
+            "M"
+          ],
+          "isFlipped": false,
+          "isPlaceable": false,
+          "id": "rm3",
+          "frontUrl": "/images/cards/resource/rm3.png",
+          "backUrl": "/images/cards/resource/rmb.png",
+          "missionId": "sm0"
+        },
+        {
+          "corners": [
+            "P",
+            "N",
+            "L",
+            "W"
+          ],
+          "isFlipped": false,
+          "isPlaceable": false,
+          "id": "rl6",
+          "frontUrl": "/images/cards/resource/rl6.png",
+          "backUrl": "/images/cards/resource/rlb.png",
+          "missionId": "sm0"
+        },
+        {
+          "corners": [
+            "N",
+            " ",
+            "B",
+            "B"
+          ],
+          "isFlipped": false,
+          "isPlaceable": false,
+          "id": "rb1",
+          "frontUrl": "/images/cards/resource/rb1.png",
+          "backUrl": "/images/cards/resource/rbb.png",
+          "missionId": "sm0"
+        },
+        {
+          "corners": [
+            "N",
+            " ",
+            "W",
+            " "
+          ],
+          "isFlipped": false,
+          "isPlaceable": false,
+          "id": "rw7",
+          "frontUrl": "/images/cards/resource/rw7.png",
+          "backUrl": "/images/cards/resource/rwb.png",
+          "missionId": "sm1"
+        },
+        {
+          "corners": [
+            "L",
+            " ",
+            "L",
+            "N"
+          ],
+          "isFlipped": false,
+          "isPlaceable": false,
+          "id": "rl0",
+          "frontUrl": "/images/cards/resource/rl0.png",
+          "backUrl": "/images/cards/resource/rlb.png",
+          "missionId": "sm0"
+        },
+        {
+          "corners": [
+            "N",
+            "L",
+            " ",
+            " "
+          ],
+          "isFlipped": false,
+          "isPlaceable": false,
+          "id": "rl9",
+          "frontUrl": "/images/cards/resource/rl9.png",
+          "backUrl": "/images/cards/resource/rlb.png",
+          "missionId": "sm1"
+        },
+        {
+          "corners": [
+            " ",
+            "N",
+            "M",
+            "M"
+          ],
+          "isFlipped": false,
+          "isPlaceable": false,
+          "id": "rm2",
+          "frontUrl": "/images/cards/resource/rm2.png",
+          "backUrl": "/images/cards/resource/rmb.png",
+          "missionId": "sm0"
+        },
+        {
+          "corners": [
             " ",
             " ",
             "N",
@@ -303,6 +233,34 @@
         },
         {
           "corners": [
+            " ",
+            "N",
+            "L",
+            "L"
+          ],
+          "isFlipped": false,
+          "isPlaceable": false,
+          "id": "rl2",
+          "frontUrl": "/images/cards/resource/rl2.png",
+          "backUrl": "/images/cards/resource/rlb.png",
+          "missionId": "sm0"
+        },
+        {
+          "corners": [
+            "W",
+            "W",
+            " ",
+            "N"
+          ],
+          "isFlipped": false,
+          "isPlaceable": false,
+          "id": "rw0",
+          "frontUrl": "/images/cards/resource/rw0.png",
+          "backUrl": "/images/cards/resource/rwb.png",
+          "missionId": "sm0"
+        },
+        {
+          "corners": [
             "I",
             "M",
             "N",
@@ -313,6 +271,104 @@
           "id": "rm5",
           "frontUrl": "/images/cards/resource/rm5.png",
           "backUrl": "/images/cards/resource/rmb.png",
+          "missionId": "sm0"
+        },
+        {
+          "corners": [
+            "M",
+            "N",
+            " ",
+            " "
+          ],
+          "isFlipped": false,
+          "isPlaceable": false,
+          "id": "rm8",
+          "frontUrl": "/images/cards/resource/rm8.png",
+          "backUrl": "/images/cards/resource/rmb.png",
+          "missionId": "sm1"
+        },
+        {
+          "corners": [
+            "B",
+            "B",
+            " ",
+            "N"
+          ],
+          "isFlipped": false,
+          "isPlaceable": false,
+          "id": "rb0",
+          "frontUrl": "/images/cards/resource/rb0.png",
+          "backUrl": "/images/cards/resource/rbb.png",
+          "missionId": "sm0"
+        },
+        {
+          "corners": [
+            "N",
+            "L",
+            " ",
+            "L"
+          ],
+          "isFlipped": false,
+          "isPlaceable": false,
+          "id": "rl3",
+          "frontUrl": "/images/cards/resource/rl3.png",
+          "backUrl": "/images/cards/resource/rlb.png",
+          "missionId": "sm0"
+        },
+        {
+          "corners": [
+            " ",
+            "M",
+            " ",
+            "N"
+          ],
+          "isFlipped": false,
+          "isPlaceable": false,
+          "id": "rm7",
+          "frontUrl": "/images/cards/resource/rm7.png",
+          "backUrl": "/images/cards/resource/rmb.png",
+          "missionId": "sm1"
+        },
+        {
+          "corners": [
+            "M",
+            "M",
+            "N",
+            " "
+          ],
+          "isFlipped": false,
+          "isPlaceable": false,
+          "id": "rm1",
+          "frontUrl": "/images/cards/resource/rm1.png",
+          "backUrl": "/images/cards/resource/rmb.png",
+          "missionId": "sm0"
+        },
+        {
+          "corners": [
+            "M",
+            "B",
+            "P",
+            " "
+          ],
+          "isFlipped": false,
+          "isPlaceable": false,
+          "id": "rm6",
+          "frontUrl": "/images/cards/resource/rm6.png",
+          "backUrl": "/images/cards/resource/rmb.png",
+          "missionId": "sm0"
+        },
+        {
+          "corners": [
+            "N",
+            "B",
+            "Q",
+            "L"
+          ],
+          "isFlipped": false,
+          "isPlaceable": false,
+          "id": "rl4",
+          "frontUrl": "/images/cards/resource/rl4.png",
+          "backUrl": "/images/cards/resource/rlb.png",
           "missionId": "sm0"
         },
         {
@@ -331,113 +387,29 @@
         },
         {
           "corners": [
+            " ",
             "N",
             " ",
-            "W",
-            " "
-          ],
-          "isFlipped": false,
-          "isPlaceable": false,
-          "id": "rw7",
-          "frontUrl": "/images/cards/resource/rw7.png",
-          "backUrl": "/images/cards/resource/rwb.png",
-          "missionId": "sm1"
-        },
-        {
-          "corners": [
-            " ",
-            "W",
-            " ",
-            "N"
-          ],
-          "isFlipped": false,
-          "isPlaceable": false,
-          "id": "rw9",
-          "frontUrl": "/images/cards/resource/rw9.png",
-          "backUrl": "/images/cards/resource/rwb.png",
-          "missionId": "sm1"
-        },
-        {
-          "corners": [
-            "P",
-            "B",
-            "N",
-            "M"
-          ],
-          "isFlipped": false,
-          "isPlaceable": false,
-          "id": "rb5",
-          "frontUrl": "/images/cards/resource/rb5.png",
-          "backUrl": "/images/cards/resource/rbb.png",
-          "missionId": "sm0"
-        },
-        {
-          "corners": [
-            "L",
-            "L",
-            "N",
-            " "
-          ],
-          "isFlipped": false,
-          "isPlaceable": false,
-          "id": "rl1",
-          "frontUrl": "/images/cards/resource/rl1.png",
-          "backUrl": "/images/cards/resource/rlb.png",
-          "missionId": "sm0"
-        },
-        {
-          "corners": [
-            "N",
-            " ",
-            "W",
             "W"
           ],
           "isFlipped": false,
           "isPlaceable": false,
-          "id": "rw1",
-          "frontUrl": "/images/cards/resource/rw1.png",
+          "id": "rw8",
+          "frontUrl": "/images/cards/resource/rw8.png",
           "backUrl": "/images/cards/resource/rwb.png",
-          "missionId": "sm0"
-        },
-        {
-          "corners": [
-            "W",
-            "N",
-            "W",
-            " "
-          ],
-          "isFlipped": false,
-          "isPlaceable": false,
-          "id": "rw2",
-          "frontUrl": "/images/cards/resource/rw2.png",
-          "backUrl": "/images/cards/resource/rwb.png",
-          "missionId": "sm0"
-        },
-        {
-          "corners": [
-            "B",
-            "N",
-            " ",
-            " "
-          ],
-          "isFlipped": false,
-          "isPlaceable": false,
-          "id": "rb7",
-          "frontUrl": "/images/cards/resource/rb7.png",
-          "backUrl": "/images/cards/resource/rbb.png",
           "missionId": "sm1"
         },
         {
           "corners": [
             "B",
-            "B",
-            " ",
+            "L",
+            "I",
             "N"
           ],
           "isFlipped": false,
           "isPlaceable": false,
-          "id": "rb0",
-          "frontUrl": "/images/cards/resource/rb0.png",
+          "id": "rb6",
+          "frontUrl": "/images/cards/resource/rb6.png",
           "backUrl": "/images/cards/resource/rbb.png",
           "missionId": "sm0"
         },
@@ -458,49 +430,301 @@
         {
           "corners": [
             "M",
-            "B",
-            "P",
+            " ",
+            "M",
+            "N"
+          ],
+          "isFlipped": false,
+          "isPlaceable": false,
+          "id": "rm0",
+          "frontUrl": "/images/cards/resource/rm0.png",
+          "backUrl": "/images/cards/resource/rmb.png",
+          "missionId": "sm0"
+        },
+        {
+          "corners": [
+            "W",
+            "N",
+            "W",
             " "
           ],
           "isFlipped": false,
           "isPlaceable": false,
-          "id": "rm6",
-          "frontUrl": "/images/cards/resource/rm6.png",
-          "backUrl": "/images/cards/resource/rmb.png",
+          "id": "rw2",
+          "frontUrl": "/images/cards/resource/rw2.png",
+          "backUrl": "/images/cards/resource/rwb.png",
+          "missionId": "sm0"
+        },
+        {
+          "corners": [
+            "N",
+            "B",
+            "I",
+            "W"
+          ],
+          "isFlipped": false,
+          "isPlaceable": false,
+          "id": "rw4",
+          "frontUrl": "/images/cards/resource/rw4.png",
+          "backUrl": "/images/cards/resource/rwb.png",
+          "missionId": "sm0"
+        },
+        {
+          "corners": [
+            "Q",
+            "N",
+            "W",
+            "M"
+          ],
+          "isFlipped": false,
+          "isPlaceable": false,
+          "id": "rw6",
+          "frontUrl": "/images/cards/resource/rw6.png",
+          "backUrl": "/images/cards/resource/rwb.png",
+          "missionId": "sm0"
+        },
+        {
+          "corners": [
+            "B",
+            "N",
+            "B",
+            " "
+          ],
+          "isFlipped": false,
+          "isPlaceable": false,
+          "id": "rb2",
+          "frontUrl": "/images/cards/resource/rb2.png",
+          "backUrl": "/images/cards/resource/rbb.png",
           "missionId": "sm0"
         }
       ],
       "flippedResources": [
         {
           "corners": [
-            " ",
             "N",
-            "L",
-            "L"
-          ],
-          "isFlipped": true,
-          "isPlaceable": false,
-          "id": "rl2",
-          "frontUrl": "/images/cards/resource/rl2.png",
-          "backUrl": "/images/cards/resource/rlb.png",
-          "missionId": "sm0"
-        },
-        {
-          "corners": [
-            "N",
-            "L",
             " ",
+            "M",
             " "
           ],
           "isFlipped": true,
           "isPlaceable": false,
-          "id": "rl9",
-          "frontUrl": "/images/cards/resource/rl9.png",
-          "backUrl": "/images/cards/resource/rlb.png",
+          "id": "rm9",
+          "frontUrl": "/images/cards/resource/rm9.png",
+          "backUrl": "/images/cards/resource/rmb.png",
           "missionId": "sm1"
+        },
+        {
+          "corners": [
+            "L",
+            "L",
+            "N",
+            " "
+          ],
+          "isFlipped": true,
+          "isPlaceable": false,
+          "id": "rl1",
+          "frontUrl": "/images/cards/resource/rl1.png",
+          "backUrl": "/images/cards/resource/rlb.png",
+          "missionId": "sm0"
         }
       ],
       "goldDeck": [
+        {
+          "corners": [
+            "N",
+            " ",
+            "N",
+            "Q"
+          ],
+          "isFlipped": false,
+          "isPlaceable": false,
+          "id": "gw8",
+          "frontUrl": "/images/cards/gold/gw8.png",
+          "backUrl": "/images/cards/gold/gwb.png",
+          "missionId": "sm6"
+        },
+        {
+          "corners": [
+            " ",
+            "P",
+            "N",
+            " "
+          ],
+          "isFlipped": false,
+          "isPlaceable": false,
+          "id": "gl1",
+          "frontUrl": "/images/cards/gold/gl1.png",
+          "backUrl": "/images/cards/gold/glb.png",
+          "missionId": "om4"
+        },
+        {
+          "corners": [
+            " ",
+            "N",
+            "I",
+            " "
+          ],
+          "isFlipped": false,
+          "isPlaceable": false,
+          "id": "gl2",
+          "frontUrl": "/images/cards/gold/gl2.png",
+          "backUrl": "/images/cards/gold/glb.png",
+          "missionId": "om5"
+        },
+        {
+          "corners": [
+            "N",
+            " ",
+            " ",
+            "P"
+          ],
+          "isFlipped": false,
+          "isPlaceable": false,
+          "id": "gw1",
+          "frontUrl": "/images/cards/gold/gw1.png",
+          "backUrl": "/images/cards/gold/gwb.png",
+          "missionId": "om7"
+        },
+        {
+          "corners": [
+            "N",
+            " ",
+            " ",
+            "Q"
+          ],
+          "isFlipped": false,
+          "isPlaceable": false,
+          "id": "gm0",
+          "frontUrl": "/images/cards/gold/gm0.png",
+          "backUrl": "/images/cards/gold/gmb.png",
+          "missionId": "om0"
+        },
+        {
+          "corners": [
+            " ",
+            "I",
+            "N",
+            " "
+          ],
+          "isFlipped": false,
+          "isPlaceable": false,
+          "id": "gm1",
+          "frontUrl": "/images/cards/gold/gm1.png",
+          "backUrl": "/images/cards/gold/gmb.png",
+          "missionId": "om1"
+        },
+        {
+          "corners": [
+            "N",
+            " ",
+            "N",
+            " "
+          ],
+          "isFlipped": false,
+          "isPlaceable": false,
+          "id": "gw9",
+          "frontUrl": "/images/cards/gold/gw9.png",
+          "backUrl": "/images/cards/gold/gwb.png",
+          "missionId": "sm7"
+        },
+        {
+          "corners": [
+            "P",
+            " ",
+            "N",
+            "N"
+          ],
+          "isFlipped": false,
+          "isPlaceable": false,
+          "id": "gl7",
+          "frontUrl": "/images/cards/gold/gl7.png",
+          "backUrl": "/images/cards/gold/glb.png",
+          "missionId": "sm2"
+        },
+        {
+          "corners": [
+            " ",
+            "N",
+            " ",
+            " "
+          ],
+          "isFlipped": false,
+          "isPlaceable": false,
+          "id": "gl5",
+          "frontUrl": "/images/cards/gold/gl5.png",
+          "backUrl": "/images/cards/gold/glb.png",
+          "missionId": "pm8"
+        },
+        {
+          "corners": [
+            "I",
+            " ",
+            " ",
+            "N"
+          ],
+          "isFlipped": false,
+          "isPlaceable": false,
+          "id": "gw0",
+          "frontUrl": "/images/cards/gold/gw0.png",
+          "backUrl": "/images/cards/gold/gwb.png",
+          "missionId": "om6"
+        },
+        {
+          "corners": [
+            " ",
+            " ",
+            " ",
+            "N"
+          ],
+          "isFlipped": false,
+          "isPlaceable": false,
+          "id": "gb4",
+          "frontUrl": "/images/cards/gold/gb4.png",
+          "backUrl": "/images/cards/gold/gbb.png",
+          "missionId": "pm1"
+        },
+        {
+          "corners": [
+            " ",
+            "P",
+            "N",
+            "N"
+          ],
+          "isFlipped": false,
+          "isPlaceable": false,
+          "id": "gb7",
+          "frontUrl": "/images/cards/gold/gb7.png",
+          "backUrl": "/images/cards/gold/gbb.png",
+          "missionId": "sm8"
+        },
+        {
+          "corners": [
+            "I",
+            "N",
+            " ",
+            "N"
+          ],
+          "isFlipped": false,
+          "isPlaceable": false,
+          "id": "gb6",
+          "frontUrl": "/images/cards/gold/gb6.png",
+          "backUrl": "/images/cards/gold/gbb.png",
+          "missionId": "sm8"
+        },
+        {
+          "corners": [
+            "N",
+            "N",
+            "Q",
+            " "
+          ],
+          "isFlipped": false,
+          "isPlaceable": false,
+          "id": "gb8",
+          "frontUrl": "/images/cards/gold/gb8.png",
+          "backUrl": "/images/cards/gold/gbb.png",
+          "missionId": "sm8"
+        },
         {
           "corners": [
             " ",
@@ -514,6 +738,118 @@
           "frontUrl": "/images/cards/gold/gm6.png",
           "backUrl": "/images/cards/gold/gmb.png",
           "missionId": "sm2"
+        },
+        {
+          "corners": [
+            " ",
+            " ",
+            " ",
+            "N"
+          ],
+          "isFlipped": false,
+          "isPlaceable": false,
+          "id": "gl4",
+          "frontUrl": "/images/cards/gold/gl4.png",
+          "backUrl": "/images/cards/gold/glb.png",
+          "missionId": "pm7"
+        },
+        {
+          "corners": [
+            " ",
+            " ",
+            "N",
+            " "
+          ],
+          "isFlipped": false,
+          "isPlaceable": false,
+          "id": "gm3",
+          "frontUrl": "/images/cards/gold/gm3.png",
+          "backUrl": "/images/cards/gold/gmb.png",
+          "missionId": "pm9"
+        },
+        {
+          "corners": [
+            " ",
+            " ",
+            " ",
+            "N"
+          ],
+          "isFlipped": false,
+          "isPlaceable": false,
+          "id": "gm4",
+          "frontUrl": "/images/cards/gold/gm4.png",
+          "backUrl": "/images/cards/gold/gmb.png",
+          "missionId": "pm10"
+        },
+        {
+          "corners": [
+            "N",
+            "I",
+            "N",
+            " "
+          ],
+          "isFlipped": false,
+          "isPlaceable": false,
+          "id": "gl8",
+          "frontUrl": "/images/cards/gold/gl8.png",
+          "backUrl": "/images/cards/gold/glb.png",
+          "missionId": "sm2"
+        },
+        {
+          "corners": [
+            " ",
+            "N",
+            " ",
+            " "
+          ],
+          "isFlipped": false,
+          "isPlaceable": false,
+          "id": "gb5",
+          "frontUrl": "/images/cards/gold/gb5.png",
+          "backUrl": "/images/cards/gold/gbb.png",
+          "missionId": "pm2"
+        },
+        {
+          "corners": [
+            " ",
+            "N",
+            " ",
+            " "
+          ],
+          "isFlipped": false,
+          "isPlaceable": false,
+          "id": "gw4",
+          "frontUrl": "/images/cards/gold/gw4.png",
+          "backUrl": "/images/cards/gold/gwb.png",
+          "missionId": "pm4"
+        },
+        {
+          "corners": [
+            "N",
+            " ",
+            " ",
+            " "
+          ],
+          "isFlipped": false,
+          "isPlaceable": false,
+          "id": "gw5",
+          "frontUrl": "/images/cards/gold/gw5.png",
+          "backUrl": "/images/cards/gold/gwb.png",
+          "missionId": "pm5"
+        },
+        {
+          "corners": [
+            " ",
+            "N",
+            " ",
+            "N"
+          ],
+          "isFlipped": false,
+          "isPlaceable": false,
+          "id": "gm9",
+          "frontUrl": "/images/cards/gold/gm9.png",
+          "backUrl": "/images/cards/gold/gmb.png",
+          "missionId": "sm3"
         },
         {
           "corners": [
@@ -534,322 +870,14 @@
             " ",
             " ",
             "N",
-            "N"
-          ],
-          "isFlipped": false,
-          "isPlaceable": false,
-          "id": "gb9",
-          "frontUrl": "/images/cards/gold/gb9.png",
-          "backUrl": "/images/cards/gold/gbb.png",
-          "missionId": "sm9"
-        },
-        {
-          "corners": [
-            " ",
-            "N",
-            " ",
             " "
           ],
           "isFlipped": false,
           "isPlaceable": false,
-          "id": "gw4",
-          "frontUrl": "/images/cards/gold/gw4.png",
+          "id": "gw3",
+          "frontUrl": "/images/cards/gold/gw3.png",
           "backUrl": "/images/cards/gold/gwb.png",
-          "missionId": "pm4"
-        },
-        {
-          "corners": [
-            "N",
-            "I",
-            "N",
-            " "
-          ],
-          "isFlipped": false,
-          "isPlaceable": false,
-          "id": "gl8",
-          "frontUrl": "/images/cards/gold/gl8.png",
-          "backUrl": "/images/cards/gold/glb.png",
-          "missionId": "sm2"
-        },
-        {
-          "corners": [
-            " ",
-            " ",
-            "N",
-            "N"
-          ],
-          "isFlipped": false,
-          "isPlaceable": false,
-          "id": "gl9",
-          "frontUrl": "/images/cards/gold/gl9.png",
-          "backUrl": "/images/cards/gold/glb.png",
-          "missionId": "sm3"
-        },
-        {
-          "corners": [
-            " ",
-            "N",
-            "Q",
-            "N"
-          ],
-          "isFlipped": false,
-          "isPlaceable": false,
-          "id": "gl6",
-          "frontUrl": "/images/cards/gold/gl6.png",
-          "backUrl": "/images/cards/gold/glb.png",
-          "missionId": "sm2"
-        },
-        {
-          "corners": [
-            " ",
-            "N",
-            "Q",
-            " "
-          ],
-          "isFlipped": false,
-          "isPlaceable": false,
-          "id": "gw2",
-          "frontUrl": "/images/cards/gold/gw2.png",
-          "backUrl": "/images/cards/gold/gwb.png",
-          "missionId": "om8"
-        },
-        {
-          "corners": [
-            "Q",
-            " ",
-            "N",
-            "N"
-          ],
-          "isFlipped": false,
-          "isPlaceable": false,
-          "id": "gm7",
-          "frontUrl": "/images/cards/gold/gm7.png",
-          "backUrl": "/images/cards/gold/gmb.png",
-          "missionId": "sm2"
-        },
-        {
-          "corners": [
-            "N",
-            " ",
-            "N",
-            "Q"
-          ],
-          "isFlipped": false,
-          "isPlaceable": false,
-          "id": "gw8",
-          "frontUrl": "/images/cards/gold/gw8.png",
-          "backUrl": "/images/cards/gold/gwb.png",
-          "missionId": "sm6"
-        },
-        {
-          "corners": [
-            "N",
-            "N",
-            "Q",
-            " "
-          ],
-          "isFlipped": false,
-          "isPlaceable": false,
-          "id": "gb8",
-          "frontUrl": "/images/cards/gold/gb8.png",
-          "backUrl": "/images/cards/gold/gbb.png",
-          "missionId": "sm8"
-        },
-        {
-          "corners": [
-            "N",
-            " ",
-            " ",
-            "I"
-          ],
-          "isFlipped": false,
-          "isPlaceable": false,
-          "id": "gb2",
-          "frontUrl": "/images/cards/gold/gb2.png",
-          "backUrl": "/images/cards/gold/gbb.png",
-          "missionId": "om11"
-        },
-        {
-          "corners": [
-            "N",
-            " ",
-            " ",
-            "Q"
-          ],
-          "isFlipped": false,
-          "isPlaceable": false,
-          "id": "gm0",
-          "frontUrl": "/images/cards/gold/gm0.png",
-          "backUrl": "/images/cards/gold/gmb.png",
-          "missionId": "om0"
-        },
-        {
-          "corners": [
-            "N",
-            " ",
-            "N",
-            " "
-          ],
-          "isFlipped": false,
-          "isPlaceable": false,
-          "id": "gw9",
-          "frontUrl": "/images/cards/gold/gw9.png",
-          "backUrl": "/images/cards/gold/gwb.png",
-          "missionId": "sm7"
-        },
-        {
-          "corners": [
-            " ",
-            " ",
-            " ",
-            "N"
-          ],
-          "isFlipped": false,
-          "isPlaceable": false,
-          "id": "gl4",
-          "frontUrl": "/images/cards/gold/gl4.png",
-          "backUrl": "/images/cards/gold/glb.png",
-          "missionId": "pm7"
-        },
-        {
-          "corners": [
-            " ",
-            "N",
-            "P",
-            "N"
-          ],
-          "isFlipped": false,
-          "isPlaceable": false,
-          "id": "gw6",
-          "frontUrl": "/images/cards/gold/gw6.png",
-          "backUrl": "/images/cards/gold/gwb.png",
-          "missionId": "sm6"
-        },
-        {
-          "corners": [
-            "P",
-            " ",
-            "N",
-            "N"
-          ],
-          "isFlipped": false,
-          "isPlaceable": false,
-          "id": "gl7",
-          "frontUrl": "/images/cards/gold/gl7.png",
-          "backUrl": "/images/cards/gold/glb.png",
-          "missionId": "sm2"
-        },
-        {
-          "corners": [
-            " ",
-            "Q",
-            "N",
-            " "
-          ],
-          "isFlipped": false,
-          "isPlaceable": false,
-          "id": "gb0",
-          "frontUrl": "/images/cards/gold/gb0.png",
-          "backUrl": "/images/cards/gold/gbb.png",
-          "missionId": "om9"
-        },
-        {
-          "corners": [
-            " ",
-            " ",
-            "N",
-            " "
-          ],
-          "isFlipped": false,
-          "isPlaceable": false,
-          "id": "gm3",
-          "frontUrl": "/images/cards/gold/gm3.png",
-          "backUrl": "/images/cards/gold/gmb.png",
-          "missionId": "pm9"
-        },
-        {
-          "corners": [
-            " ",
-            "I",
-            "N",
-            "N"
-          ],
-          "isFlipped": false,
-          "isPlaceable": false,
-          "id": "gw7",
-          "frontUrl": "/images/cards/gold/gw7.png",
-          "backUrl": "/images/cards/gold/gwb.png",
-          "missionId": "sm6"
-        },
-        {
-          "corners": [
-            " ",
-            "P",
-            "N",
-            "N"
-          ],
-          "isFlipped": false,
-          "isPlaceable": false,
-          "id": "gb7",
-          "frontUrl": "/images/cards/gold/gb7.png",
-          "backUrl": "/images/cards/gold/gbb.png",
-          "missionId": "sm8"
-        },
-        {
-          "corners": [
-            " ",
-            "N",
-            " ",
-            " "
-          ],
-          "isFlipped": false,
-          "isPlaceable": false,
-          "id": "gm5",
-          "frontUrl": "/images/cards/gold/gm5.png",
-          "backUrl": "/images/cards/gold/gmb.png",
-          "missionId": "pm11"
-        },
-        {
-          "corners": [
-            "I",
-            "N",
-            " ",
-            "N"
-          ],
-          "isFlipped": false,
-          "isPlaceable": false,
-          "id": "gb6",
-          "frontUrl": "/images/cards/gold/gb6.png",
-          "backUrl": "/images/cards/gold/gbb.png",
-          "missionId": "sm8"
-        },
-        {
-          "corners": [
-            "N",
-            " ",
-            " ",
-            " "
-          ],
-          "isFlipped": false,
-          "isPlaceable": false,
-          "id": "gw5",
-          "frontUrl": "/images/cards/gold/gw5.png",
-          "backUrl": "/images/cards/gold/gwb.png",
-          "missionId": "pm5"
-        },
-        {
-          "corners": [
-            "P",
-            " ",
-            " ",
-            "N"
-          ],
-          "isFlipped": false,
-          "isPlaceable": false,
-          "id": "gm2",
-          "frontUrl": "/images/cards/gold/gm2.png",
-          "backUrl": "/images/cards/gold/gmb.png",
-          "missionId": "om2"
+          "missionId": "pm3"
         },
         {
           "corners": [
@@ -867,31 +895,17 @@
         },
         {
           "corners": [
-            " ",
+            "P",
             " ",
             " ",
             "N"
           ],
           "isFlipped": false,
           "isPlaceable": false,
-          "id": "gm4",
-          "frontUrl": "/images/cards/gold/gm4.png",
+          "id": "gm2",
+          "frontUrl": "/images/cards/gold/gm2.png",
           "backUrl": "/images/cards/gold/gmb.png",
-          "missionId": "pm10"
-        },
-        {
-          "corners": [
-            " ",
-            "P",
-            "N",
-            " "
-          ],
-          "isFlipped": false,
-          "isPlaceable": false,
-          "id": "gl1",
-          "frontUrl": "/images/cards/gold/gl1.png",
-          "backUrl": "/images/cards/gold/glb.png",
-          "missionId": "om4"
+          "missionId": "om2"
         },
         {
           "corners": [
@@ -910,6 +924,34 @@
         {
           "corners": [
             "N",
+            " ",
+            " ",
+            "I"
+          ],
+          "isFlipped": false,
+          "isPlaceable": false,
+          "id": "gb2",
+          "frontUrl": "/images/cards/gold/gb2.png",
+          "backUrl": "/images/cards/gold/gbb.png",
+          "missionId": "om11"
+        },
+        {
+          "corners": [
+            " ",
+            "N",
+            "Q",
+            " "
+          ],
+          "isFlipped": false,
+          "isPlaceable": false,
+          "id": "gw2",
+          "frontUrl": "/images/cards/gold/gw2.png",
+          "backUrl": "/images/cards/gold/gwb.png",
+          "missionId": "om8"
+        },
+        {
+          "corners": [
+            "N",
             "P",
             "N",
             " "
@@ -924,86 +966,72 @@
         {
           "corners": [
             " ",
-            " ",
-            " ",
+            "N",
+            "Q",
             "N"
           ],
           "isFlipped": false,
           "isPlaceable": false,
-          "id": "gb4",
-          "frontUrl": "/images/cards/gold/gb4.png",
-          "backUrl": "/images/cards/gold/gbb.png",
-          "missionId": "pm1"
-        },
-        {
-          "corners": [
-            " ",
-            "N",
-            " ",
-            " "
-          ],
-          "isFlipped": false,
-          "isPlaceable": false,
-          "id": "gb5",
-          "frontUrl": "/images/cards/gold/gb5.png",
-          "backUrl": "/images/cards/gold/gbb.png",
-          "missionId": "pm2"
-        },
-        {
-          "corners": [
-            " ",
-            " ",
-            "N",
-            " "
-          ],
-          "isFlipped": false,
-          "isPlaceable": false,
-          "id": "gw3",
-          "frontUrl": "/images/cards/gold/gw3.png",
-          "backUrl": "/images/cards/gold/gwb.png",
-          "missionId": "pm3"
-        },
-        {
-          "corners": [
-            "I",
-            " ",
-            " ",
-            "N"
-          ],
-          "isFlipped": false,
-          "isPlaceable": false,
-          "id": "gw0",
-          "frontUrl": "/images/cards/gold/gw0.png",
-          "backUrl": "/images/cards/gold/gwb.png",
-          "missionId": "om6"
-        },
-        {
-          "corners": [
-            "N",
-            " ",
-            " ",
-            "P"
-          ],
-          "isFlipped": false,
-          "isPlaceable": false,
-          "id": "gw1",
-          "frontUrl": "/images/cards/gold/gw1.png",
-          "backUrl": "/images/cards/gold/gwb.png",
-          "missionId": "om7"
-        },
-        {
-          "corners": [
-            " ",
-            "N",
-            " ",
-            " "
-          ],
-          "isFlipped": false,
-          "isPlaceable": false,
-          "id": "gl5",
-          "frontUrl": "/images/cards/gold/gl5.png",
+          "id": "gl6",
+          "frontUrl": "/images/cards/gold/gl6.png",
           "backUrl": "/images/cards/gold/glb.png",
-          "missionId": "pm8"
+          "missionId": "sm2"
+        },
+        {
+          "corners": [
+            " ",
+            "I",
+            "N",
+            "N"
+          ],
+          "isFlipped": false,
+          "isPlaceable": false,
+          "id": "gw7",
+          "frontUrl": "/images/cards/gold/gw7.png",
+          "backUrl": "/images/cards/gold/gwb.png",
+          "missionId": "sm6"
+        },
+        {
+          "corners": [
+            " ",
+            " ",
+            "N",
+            "N"
+          ],
+          "isFlipped": false,
+          "isPlaceable": false,
+          "id": "gb9",
+          "frontUrl": "/images/cards/gold/gb9.png",
+          "backUrl": "/images/cards/gold/gbb.png",
+          "missionId": "sm9"
+        },
+        {
+          "corners": [
+            " ",
+            "N",
+            "P",
+            " "
+          ],
+          "isFlipped": false,
+          "isPlaceable": false,
+          "id": "gb1",
+          "frontUrl": "/images/cards/gold/gb1.png",
+          "backUrl": "/images/cards/gold/gbb.png",
+          "missionId": "om10"
+        },
+        {
+          "corners": [
+            " ",
+            "Q",
+            "N",
+            " "
+          ],
+          "isFlipped": false,
+          "isPlaceable": false,
+          "id": "gb0",
+          "frontUrl": "/images/cards/gold/gb0.png",
+          "backUrl": "/images/cards/gold/gbb.png",
+          "missionId": "om9"
         }
       ],
       "flippedGolds": [
@@ -1011,63 +1039,55 @@
           "corners": [
             " ",
             "N",
-            "I",
+            " ",
             " "
           ],
           "isFlipped": true,
           "isPlaceable": false,
-          "id": "gl2",
-          "frontUrl": "/images/cards/gold/gl2.png",
-          "backUrl": "/images/cards/gold/glb.png",
-          "missionId": "om5"
+          "id": "gm5",
+          "frontUrl": "/images/cards/gold/gm5.png",
+          "backUrl": "/images/cards/gold/gmb.png",
+          "missionId": "pm11"
         },
         {
           "corners": [
             " ",
             "N",
-            " ",
+            "P",
             "N"
           ],
           "isFlipped": true,
           "isPlaceable": false,
-          "id": "gm9",
-          "frontUrl": "/images/cards/gold/gm9.png",
-          "backUrl": "/images/cards/gold/gmb.png",
-          "missionId": "sm3"
+          "id": "gw6",
+          "frontUrl": "/images/cards/gold/gw6.png",
+          "backUrl": "/images/cards/gold/gwb.png",
+          "missionId": "sm6"
         }
       ],
       "objectiveDeck": [
         {
           "isFlipped": false,
           "isPlaceable": false,
-          "id": "ob11",
-          "frontUrl": "/images/cards/objective/ob11.png",
+          "id": "ob4",
+          "frontUrl": "/images/cards/objective/ob4.png",
           "backUrl": "/images/cards/objective/obb.png",
-          "missionId": "om15"
+          "missionId": "hm4"
         },
         {
           "isFlipped": false,
           "isPlaceable": false,
-          "id": "ob12",
-          "frontUrl": "/images/cards/objective/ob12.png",
+          "id": "ob10",
+          "frontUrl": "/images/cards/objective/ob10.png",
           "backUrl": "/images/cards/objective/obb.png",
-          "missionId": "om16"
+          "missionId": "om14"
         },
         {
           "isFlipped": false,
           "isPlaceable": false,
-          "id": "ob14",
-          "frontUrl": "/images/cards/objective/ob14.png",
+          "id": "ob5",
+          "frontUrl": "/images/cards/objective/ob5.png",
           "backUrl": "/images/cards/objective/obb.png",
-          "missionId": "om18"
-        },
-        {
-          "isFlipped": false,
-          "isPlaceable": false,
-          "id": "ob2",
-          "frontUrl": "/images/cards/objective/ob2.png",
-          "backUrl": "/images/cards/objective/obb.png",
-          "missionId": "hm2"
+          "missionId": "hm5"
         },
         {
           "isFlipped": false,
@@ -1080,14 +1100,6 @@
         {
           "isFlipped": false,
           "isPlaceable": false,
-          "id": "ob7",
-          "frontUrl": "/images/cards/objective/ob7.png",
-          "backUrl": "/images/cards/objective/obb.png",
-          "missionId": "hm7"
-        },
-        {
-          "isFlipped": false,
-          "isPlaceable": false,
           "id": "ob3",
           "frontUrl": "/images/cards/objective/ob3.png",
           "backUrl": "/images/cards/objective/obb.png",
@@ -1096,10 +1108,10 @@
         {
           "isFlipped": false,
           "isPlaceable": false,
-          "id": "ob1",
-          "frontUrl": "/images/cards/objective/ob1.png",
+          "id": "ob6",
+          "frontUrl": "/images/cards/objective/ob6.png",
           "backUrl": "/images/cards/objective/obb.png",
-          "missionId": "hm1"
+          "missionId": "hm6"
         },
         {
           "isFlipped": false,
@@ -1112,13 +1124,81 @@
         {
           "isFlipped": false,
           "isPlaceable": false,
-          "id": "ob10",
-          "frontUrl": "/images/cards/objective/ob10.png",
+          "id": "ob7",
+          "frontUrl": "/images/cards/objective/ob7.png",
           "backUrl": "/images/cards/objective/obb.png",
-          "missionId": "om14"
+          "missionId": "hm7"
+        },
+        {
+          "isFlipped": false,
+          "isPlaceable": false,
+          "id": "ob12",
+          "frontUrl": "/images/cards/objective/ob12.png",
+          "backUrl": "/images/cards/objective/obb.png",
+          "missionId": "om16"
+        },
+        {
+          "isFlipped": false,
+          "isPlaceable": false,
+          "id": "ob1",
+          "frontUrl": "/images/cards/objective/ob1.png",
+          "backUrl": "/images/cards/objective/obb.png",
+          "missionId": "hm1"
         }
       ],
       "terrainDeck": [
+        {
+          "terrain": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "back": [
+            "B",
+            "M",
+            "L",
+            "W"
+          ],
+          "corners": [
+            " ",
+            " ",
+            "N",
+            "N"
+          ],
+          "isFlipped": false,
+          "isPlaceable": false,
+          "id": "t4",
+          "frontUrl": "/images/cards/terrain/t4.png",
+          "backUrl": "/images/cards/terrain/t4b.png",
+          "missionId": "sm0"
+        },
+        {
+          "terrain": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "back": [
+            "M",
+            "W",
+            "L",
+            "B"
+          ],
+          "corners": [
+            " ",
+            " ",
+            "N",
+            "N"
+          ],
+          "isFlipped": false,
+          "isPlaceable": false,
+          "id": "t5",
+          "frontUrl": "/images/cards/terrain/t5.png",
+          "backUrl": "/images/cards/terrain/t5b.png",
+          "missionId": "sm0"
+        },
         {
           "terrain": [
             1,
@@ -1143,58 +1223,6 @@
           "id": "t2",
           "frontUrl": "/images/cards/terrain/t2.png",
           "backUrl": "/images/cards/terrain/t2b.png",
-          "missionId": "sm0"
-        },
-        {
-          "terrain": [
-            1,
-            0,
-            0,
-            0
-          ],
-          "back": [
-            "L",
-            "W",
-            "M",
-            "B"
-          ],
-          "corners": [
-            "W",
-            " ",
-            " ",
-            "M"
-          ],
-          "isFlipped": false,
-          "isPlaceable": false,
-          "id": "t1",
-          "frontUrl": "/images/cards/terrain/t1.png",
-          "backUrl": "/images/cards/terrain/t1b.png",
-          "missionId": "sm0"
-        },
-        {
-          "terrain": [
-            0,
-            0,
-            0,
-            1
-          ],
-          "back": [
-            "M",
-            "L",
-            "B",
-            "W"
-          ],
-          "corners": [
-            " ",
-            "L",
-            "B",
-            " "
-          ],
-          "isFlipped": false,
-          "isPlaceable": false,
-          "id": "t0",
-          "frontUrl": "/images/cards/terrain/t0.png",
-          "backUrl": "/images/cards/terrain/t0b.png",
           "missionId": "sm0"
         },
         {
@@ -1231,71 +1259,62 @@
           "hand": [
             {
               "corners": [
-                "W",
+                "B",
+                "N",
+                " ",
+                " "
+              ],
+              "isFlipped": false,
+              "isPlaceable": true,
+              "id": "rb7",
+              "frontUrl": "/images/cards/resource/rb7.png",
+              "backUrl": "/images/cards/resource/rbb.png",
+              "missionId": "sm1",
+              "mission": {
+                "points": 1,
+                "id": "sm1"
+              }
+            },
+            {
+              "corners": [
+                " ",
                 "W",
                 " ",
                 "N"
               ],
               "isFlipped": false,
               "isPlaceable": true,
-              "id": "rw0",
-              "frontUrl": "/images/cards/resource/rw0.png",
+              "id": "rw9",
+              "frontUrl": "/images/cards/resource/rw9.png",
               "backUrl": "/images/cards/resource/rwb.png",
-              "missionId": "sm0",
+              "missionId": "sm1",
               "mission": {
-                "points": 0,
-                "id": "sm0"
+                "points": 1,
+                "id": "sm1"
               }
             },
             {
               "corners": [
+                "Q",
                 " ",
                 "N",
-                "P",
-                " "
+                "N"
               ],
               "isFlipped": false,
               "isPlaceable": false,
-              "id": "gb1",
-              "frontUrl": "/images/cards/gold/gb1.png",
-              "backUrl": "/images/cards/gold/gbb.png",
-              "missionId": "om10",
+              "id": "gm7",
+              "frontUrl": "/images/cards/gold/gm7.png",
+              "backUrl": "/images/cards/gold/gmb.png",
+              "missionId": "sm2",
               "mission": {
-                "seed": [
-                  0,
-                  0,
-                  0,
-                  0,
-                  0,
-                  1,
-                  0
-                ],
-                "points": 1,
-                "id": "om10",
+                "points": 3,
+                "id": "sm2",
                 "requirements": [
+                  3,
                   0,
                   0,
-                  1,
-                  2
+                  0
                 ]
-              }
-            },
-            {
-              "corners": [
-                "N",
-                "B",
-                "Q",
-                "L"
-              ],
-              "isFlipped": false,
-              "isPlaceable": true,
-              "id": "rl4",
-              "frontUrl": "/images/cards/resource/rl4.png",
-              "backUrl": "/images/cards/resource/rlb.png",
-              "missionId": "sm0",
-              "mission": {
-                "points": 0,
-                "id": "sm0"
               }
             }
           ],
@@ -1304,48 +1323,29 @@
               {
                 "terrain": [
                   0,
-                  1,
-                  1,
+                  0,
+                  0,
                   1
                 ],
                 "back": [
-                  "B",
                   "M",
                   "L",
+                  "B",
                   "W"
                 ],
                 "corners": [
                   " ",
-                  "rm2",
-                  "N",
-                  "N"
+                  "L",
+                  "B",
+                  " "
                 ],
                 "isFlipped": false,
                 "isPlaceable": false,
-                "id": "t4",
-                "frontUrl": "/images/cards/terrain/t4.png",
-                "backUrl": "/images/cards/terrain/t4b.png",
+                "id": "t0",
+                "frontUrl": "/images/cards/terrain/t0.png",
+                "backUrl": "/images/cards/terrain/t0b.png",
                 "missionId": "sm0",
                 "position": "#0|0"
-              },
-              {
-                "corners": [
-                  " ",
-                  "N",
-                  "M",
-                  "M"
-                ],
-                "isFlipped": false,
-                "isPlaceable": true,
-                "id": "rm2",
-                "frontUrl": "/images/cards/resource/rm2.png",
-                "backUrl": "/images/cards/resource/rmb.png",
-                "missionId": "sm0",
-                "position": "#1|1",
-                "mission": {
-                  "points": 0,
-                  "id": "sm0"
-                }
               }
             ],
             "objectivePoints": 0,
@@ -1358,18 +1358,27 @@
                 "frontUrl": "/images/cards/objective/ob13.png",
                 "backUrl": "/images/cards/objective/obb.png",
                 "missionId": "om17"
+              },
+              {
+                "isFlipped": false,
+                "isPlaceable": false,
+                "id": "ob9",
+                "frontUrl": "/images/cards/objective/ob9.png",
+                "backUrl": "/images/cards/objective/obb.png",
+                "missionId": "om13"
               }
             ],
             "availablePositions": [
               "#-1|1",
-              "#0|2",
-              "#2|0"
+              "#1|1",
+              "#-1|-1",
+              "#1|-1"
             ],
             "resources": [
-              2,
-              1,
-              1,
-              1,
+              0,
+              0,
+              0,
+              0,
               0,
               0,
               0
@@ -1377,104 +1386,81 @@
             "terrainCard": {
               "terrain": [
                 0,
-                1,
-                1,
+                0,
+                0,
                 1
               ],
               "back": [
-                "B",
                 "M",
                 "L",
+                "B",
                 "W"
               ],
               "corners": [
                 " ",
-                "rm2",
-                "N",
-                "N"
+                "L",
+                "B",
+                " "
               ],
               "isFlipped": false,
               "isPlaceable": false,
-              "id": "t4",
-              "frontUrl": "/images/cards/terrain/t4.png",
-              "backUrl": "/images/cards/terrain/t4b.png",
+              "id": "t0",
+              "frontUrl": "/images/cards/terrain/t0.png",
+              "backUrl": "/images/cards/terrain/t0b.png",
               "missionId": "sm0",
               "position": "#0|0"
             }
           },
-          "username": "asd",
+          "username": "testUser1",
           "score": 0,
-          "turnToken": false,
+          "turnToken": true,
           "turnStartToken": true,
           "isInGame": false,
-          "isMaster": true
+          "isMaster": false
         },
         {
           "hand": [
             {
               "corners": [
-                "L",
-                "W",
                 "N",
-                "P"
+                " ",
+                "W",
+                "W"
               ],
               "isFlipped": false,
-              "isPlaceable": true,
-              "id": "rw5",
-              "frontUrl": "/images/cards/resource/rw5.png",
+              "isPlaceable": false,
+              "id": "rw1",
+              "frontUrl": "/images/cards/resource/rw1.png",
               "backUrl": "/images/cards/resource/rwb.png",
-              "missionId": "sm0",
-              "mission": {
-                "points": 0,
-                "id": "sm0"
-              }
+              "missionId": "sm0"
             },
             {
               "corners": [
                 " ",
-                "I",
+                " ",
                 "N",
-                " "
+                "B"
               ],
               "isFlipped": false,
               "isPlaceable": false,
-              "id": "gm1",
-              "frontUrl": "/images/cards/gold/gm1.png",
-              "backUrl": "/images/cards/gold/gmb.png",
-              "missionId": "om1",
-              "mission": {
-                "seed": [
-                  0,
-                  0,
-                  0,
-                  0,
-                  0,
-                  0,
-                  1
-                ],
-                "points": 1,
-                "id": "om1",
-                "requirements": [
-                  2,
-                  1,
-                  0,
-                  0
-                ]
-              }
+              "id": "rb8",
+              "frontUrl": "/images/cards/resource/rb8.png",
+              "backUrl": "/images/cards/resource/rbb.png",
+              "missionId": "sm1"
             },
             {
               "corners": [
-                "B",
-                "L",
-                "I",
+                " ",
+                " ",
+                "N",
                 "N"
               ],
               "isFlipped": false,
               "isPlaceable": false,
-              "id": "rb6",
-              "frontUrl": "/images/cards/resource/rb6.png",
-              "backUrl": "/images/cards/resource/rbb.png",
-              "missionId": "sm0"
+              "id": "gl9",
+              "frontUrl": "/images/cards/gold/gl9.png",
+              "backUrl": "/images/cards/gold/glb.png",
+              "missionId": "sm3"
             }
           ],
           "codex": {
@@ -1482,48 +1468,29 @@
               {
                 "terrain": [
                   1,
-                  1,
-                  1,
+                  0,
+                  0,
                   0
                 ],
                 "back": [
-                  "M",
-                  "W",
                   "L",
+                  "W",
+                  "M",
                   "B"
                 ],
                 "corners": [
+                  "W",
                   " ",
-                  "rl5",
-                  "N",
-                  "N"
+                  " ",
+                  "M"
                 ],
                 "isFlipped": false,
                 "isPlaceable": false,
-                "id": "t5",
-                "frontUrl": "/images/cards/terrain/t5.png",
-                "backUrl": "/images/cards/terrain/t5b.png",
+                "id": "t1",
+                "frontUrl": "/images/cards/terrain/t1.png",
+                "backUrl": "/images/cards/terrain/t1b.png",
                 "missionId": "sm0",
                 "position": "#0|0"
-              },
-              {
-                "corners": [
-                  "M",
-                  "L",
-                  "N",
-                  "I"
-                ],
-                "isFlipped": false,
-                "isPlaceable": true,
-                "id": "rl5",
-                "frontUrl": "/images/cards/resource/rl5.png",
-                "backUrl": "/images/cards/resource/rlb.png",
-                "missionId": "sm0",
-                "position": "#1|1",
-                "mission": {
-                  "points": 0,
-                  "id": "sm0"
-                }
               }
             ],
             "objectivePoints": 0,
@@ -1536,50 +1503,55 @@
                 "frontUrl": "/images/cards/objective/ob0.png",
                 "backUrl": "/images/cards/objective/obb.png",
                 "missionId": "hm0"
+              },
+              {
+                "isFlipped": false,
+                "isPlaceable": false,
+                "id": "ob14",
+                "frontUrl": "/images/cards/objective/ob14.png",
+                "backUrl": "/images/cards/objective/obb.png",
+                "missionId": "om18"
               }
             ],
-            "availablePositions": [
-              "#-1|1",
-              "#1|1"
-            ],
+            "availablePositions": [],
             "resources": [
-              2,
-              2,
-              1,
               0,
               0,
               0,
-              1
+              0,
+              0,
+              0,
+              0
             ],
             "terrainCard": {
               "terrain": [
                 1,
-                1,
-                1,
+                0,
+                0,
                 0
               ],
               "back": [
-                "M",
-                "W",
                 "L",
+                "W",
+                "M",
                 "B"
               ],
               "corners": [
+                "W",
                 " ",
-                "rl5",
-                "N",
-                "N"
+                " ",
+                "M"
               ],
               "isFlipped": false,
               "isPlaceable": false,
-              "id": "t5",
-              "frontUrl": "/images/cards/terrain/t5.png",
-              "backUrl": "/images/cards/terrain/t5b.png",
+              "id": "t1",
+              "frontUrl": "/images/cards/terrain/t1.png",
+              "backUrl": "/images/cards/terrain/t1b.png",
               "missionId": "sm0",
               "position": "#0|0"
             }
           },
-          "username": "zxc",
+          "username": "testUser2",
           "score": 0,
           "turnToken": false,
           "turnStartToken": false,
@@ -1587,190 +1559,9 @@
           "isMaster": false
         }
       ],
-      "master": {
-        "hand": [
-          {
-            "corners": [
-              "W",
-              "W",
-              " ",
-              "N"
-            ],
-            "isFlipped": false,
-            "isPlaceable": true,
-            "id": "rw0",
-            "frontUrl": "/images/cards/resource/rw0.png",
-            "backUrl": "/images/cards/resource/rwb.png",
-            "missionId": "sm0",
-            "mission": {
-              "points": 0,
-              "id": "sm0"
-            }
-          },
-          {
-            "corners": [
-              " ",
-              "N",
-              "P",
-              " "
-            ],
-            "isFlipped": false,
-            "isPlaceable": false,
-            "id": "gb1",
-            "frontUrl": "/images/cards/gold/gb1.png",
-            "backUrl": "/images/cards/gold/gbb.png",
-            "missionId": "om10",
-            "mission": {
-              "seed": [
-                0,
-                0,
-                0,
-                0,
-                0,
-                1,
-                0
-              ],
-              "points": 1,
-              "id": "om10",
-              "requirements": [
-                0,
-                0,
-                1,
-                2
-              ]
-            }
-          },
-          {
-            "corners": [
-              "N",
-              "B",
-              "Q",
-              "L"
-            ],
-            "isFlipped": false,
-            "isPlaceable": true,
-            "id": "rl4",
-            "frontUrl": "/images/cards/resource/rl4.png",
-            "backUrl": "/images/cards/resource/rlb.png",
-            "missionId": "sm0",
-            "mission": {
-              "points": 0,
-              "id": "sm0"
-            }
-          }
-        ],
-        "codex": {
-          "field": [
-            {
-              "terrain": [
-                0,
-                1,
-                1,
-                1
-              ],
-              "back": [
-                "B",
-                "M",
-                "L",
-                "W"
-              ],
-              "corners": [
-                " ",
-                "rm2",
-                "N",
-                "N"
-              ],
-              "isFlipped": false,
-              "isPlaceable": false,
-              "id": "t4",
-              "frontUrl": "/images/cards/terrain/t4.png",
-              "backUrl": "/images/cards/terrain/t4b.png",
-              "missionId": "sm0",
-              "position": "#0|0"
-            },
-            {
-              "corners": [
-                " ",
-                "N",
-                "M",
-                "M"
-              ],
-              "isFlipped": false,
-              "isPlaceable": true,
-              "id": "rm2",
-              "frontUrl": "/images/cards/resource/rm2.png",
-              "backUrl": "/images/cards/resource/rmb.png",
-              "missionId": "sm0",
-              "position": "#1|1",
-              "mission": {
-                "points": 0,
-                "id": "sm0"
-              }
-            }
-          ],
-          "objectivePoints": 0,
-          "secretObjectivePoints": 0,
-          "secretObjectives": [
-            {
-              "isFlipped": false,
-              "isPlaceable": false,
-              "id": "ob13",
-              "frontUrl": "/images/cards/objective/ob13.png",
-              "backUrl": "/images/cards/objective/obb.png",
-              "missionId": "om17"
-            }
-          ],
-          "availablePositions": [
-            "#-1|1",
-            "#0|2",
-            "#2|0"
-          ],
-          "resources": [
-            2,
-            1,
-            1,
-            1,
-            0,
-            0,
-            0
-          ],
-          "terrainCard": {
-            "terrain": [
-              0,
-              1,
-              1,
-              1
-            ],
-            "back": [
-              "B",
-              "M",
-              "L",
-              "W"
-            ],
-            "corners": [
-              " ",
-              "rm2",
-              "N",
-              "N"
-            ],
-            "isFlipped": false,
-            "isPlaceable": false,
-            "id": "t4",
-            "frontUrl": "/images/cards/terrain/t4.png",
-            "backUrl": "/images/cards/terrain/t4b.png",
-            "missionId": "sm0",
-            "position": "#0|0"
-          }
-        },
-        "username": "asd",
-        "score": 0,
-        "turnToken": false,
-        "turnStartToken": true,
-        "isInGame": false,
-        "isMaster": true
-      },
+      "master": 0,
       "lobbySize": 2,
-      "isPreGameEnded": 2
+      "isPreGameEnded": 0
     }
   },
   "currentPlayer": 0,

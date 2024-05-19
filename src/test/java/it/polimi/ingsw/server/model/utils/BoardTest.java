@@ -25,6 +25,7 @@ class BoardTest {
     private User user;
     private User user1;
     private Lobby lobby;
+
     /**
      * Sets up the test environment before each test method is executed.
      *
@@ -33,8 +34,8 @@ class BoardTest {
     @BeforeEach
     public void setUp() throws IOException {
         board = new Board();
-        user=new User("testUser1");
-        user1=new User("testUser2");
+        user = new User("testUser1");
+        user1 = new User("testUser2");
         users = new ArrayList<>();
         users.add(user);
         users.add(user1);
@@ -42,9 +43,10 @@ class BoardTest {
         resourceDeck = new ArrayList<>();
         objectiveDeck = new ArrayList<>();
         terrainDeck = new ArrayList<>();
-        lobby=new Lobby(users,user,2);
-        gameController=new GameController(lobby);
+        lobby = new Lobby(users, 0, 2);
+        gameController = new GameController(lobby);
     }
+
     /**
      * Tests the shuffleDeck method of the Board class.
      *
@@ -63,6 +65,7 @@ class BoardTest {
         for (int i = 0; i < 16; i++)
             System.out.println(objectiveDeck.get(i).getId() + " " + objectiveDeck.get(i).getBackUrl() + " " + objectiveDeck.get(i).getFrontUrl() + " " + objectiveDeck.get(i).getMissionId());
     }
+
     /**
      * Tests the deserialize method of the Board class.
      */
@@ -75,6 +78,7 @@ class BoardTest {
         assertEquals(1, deserializedBoard.getResourceDeck().size());
         assertEquals("1", deserializedBoard.getResourceDeck().get(0).getId());
     }
+
     /**
      * Tests the getFlippedCards method of the Board class.
      */

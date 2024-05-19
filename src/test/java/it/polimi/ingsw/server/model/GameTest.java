@@ -38,7 +38,7 @@ class GameTest {
         players.add(user);
         players.add(user1);
         players.add(user2);
-        Lobby lobby = new Lobby(players, user, 3);
+        Lobby lobby = new Lobby(players, 0, 3);
         game = new Game(lobby);
     }
 
@@ -85,7 +85,7 @@ class GameTest {
     @Test
     void setLobby() {
         players.remove(2);
-        Lobby lobby1 = new Lobby(players, user, 2);
+        Lobby lobby1 = new Lobby(players, 0, 2);
         game.setLobby(lobby1);
         assertEquals(lobby1, game.getLobby());
     }

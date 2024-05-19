@@ -23,6 +23,7 @@ public class GameControllerTest {
     private User player1;
     private User player2;
     private Board board;
+
     /**
      * Sets up the test environment before each test case.
      * It initializes necessary objects and dependencies.
@@ -39,9 +40,10 @@ public class GameControllerTest {
         board = new Board();
         card = board.getGoldDeck().getFirst();
         card1 = board.getResourceDeck().getFirst();
-        Lobby lobby = new Lobby(players, player1, 2);
+        Lobby lobby = new Lobby(players, 0, 2);
         gameController = new GameController(lobby);
     }
+
     /**
      * Tests the {@code flipCard} method, which flips a game card.
      */
@@ -50,6 +52,7 @@ public class GameControllerTest {
         gameController.flipCard(card);
         assertTrue(card.isFlipped());
     }
+
     /**
      * Tests the {@code drawCardFromDeck} method, which draws a card from the deck.
      */
@@ -63,6 +66,7 @@ public class GameControllerTest {
         assertEquals(3, user.getHand().size());
         assertTrue(user.getHand().contains(card));
     }
+
     /**
      * Tests the {@code drawCardFromTerrain} method, which draws a card from the terrain.
      */
@@ -77,6 +81,7 @@ public class GameControllerTest {
         assertEquals(3, user.getHand().size());
         assertTrue(user.getHand().contains(card1));
     }
+
     /**
      * Tests the {@code loadGame} method, which loads a game state from a file.
      */
@@ -85,6 +90,7 @@ public class GameControllerTest {
         gameController.loadGame("autosave.json");
         assertEquals("testPlayer1", gameController.getGame().getLobby().getMaster().getUsername());
     }
+
     /**
      * Tests the {@code saveGame} method, which saves the current game state to a file.
      */
@@ -94,6 +100,7 @@ public class GameControllerTest {
         gameController.saveGame(true);
         assertEquals("testPlayer1", gameController.getGame().getLobby().getMaster().getUsername());
     }
+
     /**
      * Tests the {@code newGame} method, which starts a new game.
      */
@@ -116,6 +123,7 @@ public class GameControllerTest {
         assertFalse(gameController.getGame().isEnding());
         assertEquals(2, gameController.getGame().getLobby().getLobbySize());
     }
+
     /**
      * Tests the {@code getOrderedPlayers} method, which retrieves the ordered list of players.
      * It verifies that both players are contained in the list.
@@ -125,6 +133,7 @@ public class GameControllerTest {
         assertTrue(gameController.getOrderedPlayers().contains(player1));
         assertTrue(gameController.getOrderedPlayers().contains(player2));
     }
+
     /**
      * Tests the {@code setOrderedPlayers} method, which sets the ordered list of players.
      * It verifies that the set list matches the expected list of players.
@@ -134,6 +143,7 @@ public class GameControllerTest {
         gameController.setOrderedPlayers(players);
         assertEquals(players, gameController.getOrderedPlayers());
     }
+
     /**
      * Tests the {@code endGame} method, which concludes the current game.
      * It simulates the end game scenario and ensures that the correct player is at the top of the player list.
@@ -145,6 +155,7 @@ public class GameControllerTest {
         gameController.endGame();
         assertEquals(player1, gameController.getOrderedPlayers().getFirst());
     }
+
     /**
      * Tests the {@code flipTerrain} method, which flips a terrain card.
      * It verifies that the terrain card is successfully flipped and retains its state after flipping.
@@ -158,6 +169,7 @@ public class GameControllerTest {
         gameController.flipTerrain(test.isFlipped(), player1);
         assertEquals(test, gameController.getCurrentPlayer().getCodex().getTerrain());
     }
+
     /**
      * Tests the {@code secretObjectiveSelection} method, which selects a secret objective for a player.
      * It verifies that the selected secret objective matches the expected one for the player.
@@ -169,6 +181,7 @@ public class GameControllerTest {
         gameController.secretObjectiveSelection(gameController.getCurrentPlayer(), 1);
         assertEquals(test, gameController.getCurrentPlayer().getCodex().getSecretObjective());
     }
+
     /**
      * Tests the {@code handleFlippedCardDraw} method, which handles drawing a card from a flipped deck.
      * It verifies that the drawn card is added to the player's hand.
