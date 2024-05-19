@@ -78,16 +78,6 @@ public class Lobby implements Serializable {
         this.players = new ArrayList<>();
     }
 
-    /*
-    public static Lobby deserialize(String filePath) throws IOException {
-        Gson gson = new Gson();
-        try (FileReader reader = new FileReader(filePath)) {
-            return gson.fromJson(reader, Lobby.class);
-        }
-    }
-  // old version
-     */
-
     /**
      * Deserializes a lobby object from a JSON file.
      *
