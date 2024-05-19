@@ -95,7 +95,7 @@ public class WaitingRoomController extends GUIController {
         button.setFont(Font.font(button.getFont().getFamily(), FontWeight.BOLD, fontSize));
     }
 
-    public void setLabelProperties(@NotNull Label label, double width, double height, double fontSize) {
+    public synchronized void setLabelProperties(@NotNull Label label, double width, double height, double fontSize) {
         label.setPrefWidth(width);
         label.setPrefHeight(height);
         label.setFont(Font.font(label.getFont().getFamily(), FontWeight.BOLD, fontSize));
@@ -127,7 +127,7 @@ public class WaitingRoomController extends GUIController {
      * @param numOfPlayer The number representing the player whose label is to be set (1 for player master, 2 for player two, etc.).
      * @param username    The username of the player to be displayed in the label.
      */
-    private void setTextLabel(int numOfPlayer, String username) {
+    private synchronized void setTextLabel(int numOfPlayer, String username) {
         Platform.runLater(() -> {
             switch (numOfPlayer) {
                 case 1:
@@ -164,7 +164,12 @@ public class WaitingRoomController extends GUIController {
         }
 
         int lobbySize = client.getLobby().getLobbySize();
-        switch (lobbySize) {
+        setLabelVisibility(lobbySize);
+
+    }
+
+    public synchronized void setLabelVisibility(int size) {
+        switch (size) {
             case 2:
                 playerOneNameLabel.setVisible(true);
                 playerTwoNameLabel.setVisible(true);
@@ -181,10 +186,8 @@ public class WaitingRoomController extends GUIController {
                 playerFourNameLabel.setVisible(true);
                 break;
             default:
-                System.err.println("error");
                 break;
         }
-
     }
 
     public void startGame(@NotNull ActionEvent event) throws IOException {
