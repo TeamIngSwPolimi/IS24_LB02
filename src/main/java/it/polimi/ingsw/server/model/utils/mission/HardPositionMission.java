@@ -5,6 +5,7 @@ import it.polimi.ingsw.server.model.CodexNaturalis;
 import org.jetbrains.annotations.NotNull;
 import it.polimi.ingsw.server.model.utils.card.GameCard;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 
 /**
@@ -13,7 +14,7 @@ import java.util.ArrayList;
  * Points are awarded if the required cards are found in the correct positions and have the correct types.
  */
 @SuppressWarnings("SpellCheckingInspection")
-public class HardPositionMission extends Mission {
+public class HardPositionMission extends Mission implements Serializable {
     Character middle;
     Character firstRequirementType;
     Position firstRequirementPosition;
@@ -105,7 +106,7 @@ public class HardPositionMission extends Mission {
     /**
      * Represents a 2D position with x and y coordinates.
      */
-    public record Position(int x, int y) {
+    public record Position(int x, int y) implements Serializable {
         /**
          * Constructor for the Position class.
          *

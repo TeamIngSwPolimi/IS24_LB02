@@ -324,19 +324,24 @@ public class MainGameController extends GUIController implements View {
     }
 
     private void confirmButtonClick(MouseEvent event) {
-        confirmButton.setVisible(false);
-        confirmButton.setDisable(true);
-        handPane.setVisible(true);
-        terrainCard.setOpacity(0.5);
-        double cardWidth = CARD_FIT_WIDTH * 2;
-        double cardHeight = CARD_FIT_HEIGHT * 2;
-        setCardProperties(randomSecretObjectiveCard1, cardWidth, cardHeight, 2095);
-        setCardProperties(randomSecretObjectiveCard2, cardWidth, cardHeight, 2605);
-        gameScreenPane.getChildren().addAll(randomSecretObjectiveCard1, randomSecretObjectiveCard2);
-        guideLabel.setText("CHOOSE YOUR SECRET OBJECTIVE");
-        client.sendMessage("TERRAINCARDPLACED");
-        client.sendMessage(client.getPlayer());
-        client.sendMessage(client.getPlayer().getCodex().getTerrain().isFlipped());
+        if(!Objects.equals(guideLabel.getText(), "GAME ENDED")) {
+            confirmButton.setVisible(false);
+            confirmButton.setDisable(true);
+            handPane.setVisible(true);
+            terrainCard.setOpacity(0.5);
+            double cardWidth = CARD_FIT_WIDTH * 2;
+            double cardHeight = CARD_FIT_HEIGHT * 2;
+            setCardProperties(randomSecretObjectiveCard1, cardWidth, cardHeight, 2095);
+            setCardProperties(randomSecretObjectiveCard2, cardWidth, cardHeight, 2605);
+            gameScreenPane.getChildren().addAll(randomSecretObjectiveCard1, randomSecretObjectiveCard2);
+            guideLabel.setText("CHOOSE YOUR SECRET OBJECTIVE");
+            client.sendMessage("TERRAINCARDPLACED");
+            client.sendMessage(client.getPlayer());
+            client.sendMessage(client.getPlayer().getCodex().getTerrain().isFlipped());
+        }
+        else {
+            changeScene("/fxml/ResultScreen.fxml", stage);
+        }
     }
 
     private void setCardProperties(@NotNull ImageView card, double width, double height, double layoutX) {

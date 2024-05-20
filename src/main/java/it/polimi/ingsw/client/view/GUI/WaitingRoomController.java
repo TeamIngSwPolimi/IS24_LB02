@@ -44,36 +44,6 @@ public class WaitingRoomController extends GUIController {
     private double originalPlayerNameLabelHeight;
 
 
-    /*ArrayList<Label> waitingRoomLabel;
-
-    public WaitingRoomController() {
-        waitingRoomLabel = new ArrayList<>();
-        waitingRoomLabel.add(PlayerOneNameLabel);
-        waitingRoomLabel.add(playerTwoNameLabel);
-        waitingRoomLabel.add(playerThreeNameLabel);
-        waitingRoomLabel.add(playerFourNameLabel);
-    }*/
-
-    public static void changeScene(String fxmlFileName, Stage newStage) {
-
-        Platform.runLater(() -> {
-            try {
-                FXMLLoader loader = new FXMLLoader(GUIApplication.class.getResource(fxmlFileName));
-                Parent root = loader.load();
-                boolean isFullScreenBefore = newStage.isFullScreen();
-                Scene scene = new Scene(root);
-                newStage.setScene(scene);
-                newStage.setFullScreen(isFullScreenBefore);
-                newStage.setMinWidth(1300);
-                newStage.setMinHeight(850);
-                newStage.show();
-
-            } catch (IOException e) {
-                throw new RuntimeException();
-            }
-        });
-    }
-
     @FXML
     public void initialize() {
 

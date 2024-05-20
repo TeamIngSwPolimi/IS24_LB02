@@ -187,8 +187,12 @@ public class ClientHandler implements Runnable {
             sendObject("UPDATEPLAYER");
             sendObject(player);
             server.broadcast("UPDATELOBBY", server.getGameController().getGame().getLobby());
-            if (server.getGameController().isEnded())
+            if (server.getGameController().isEnded()) {
                 server.broadcast("ENDGAME", null);
+                server.getGameController().endGame();
+                server.broadcast("UPDATELOBBY", server.getGameController().getGame().getLobby());
+                server.broadcast("GOTORESULTSCREEN", null);
+            }
             else
                 server.broadcast("STARTTURN", server.getGameController().getCurrentPlayer().getUsername(), server.getGameController().getGame().isEnding());
         } catch (IOException | ClassNotFoundException e) {

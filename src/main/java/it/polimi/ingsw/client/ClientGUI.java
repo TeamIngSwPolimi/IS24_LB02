@@ -133,6 +133,9 @@ public class ClientGUI implements Runnable, Client {
                 case "ENDGAME":
                     endGame();
                     break;
+                case "GOTORESULTSCREEN":
+                    goToResultScreen();
+                    break;
                 case "CLOSE":
                     close();
                     break;
@@ -155,6 +158,12 @@ public class ClientGUI implements Runnable, Client {
     }
 
     public void endGame() {
+        Platform.runLater(() -> {
+            mainGameController.guideLabel.setText("CALCULATING SECRET OBJECTIVE POINTS...");
+        });
+    }
+
+    public void goToResultScreen() {
         Platform.runLater(() -> {
             mainGameController.guideLabel.setText("GAME ENDED");
             mainGameController.confirmButton.setText("go to result screen");
@@ -288,7 +297,7 @@ public class ClientGUI implements Runnable, Client {
         if (lobby.getPlayers().contains(player)) {
             sendMessage("UPDATEPLAYERONCLIENTHANDLER");
             sendMessage(player);
-            WaitingRoomController.changeScene("/fxml/GameScreen.fxml", GUIController.stage);
+            GUIController.changeScene("/fxml/GameScreen.fxml", GUIController.stage);
         }
     }
 

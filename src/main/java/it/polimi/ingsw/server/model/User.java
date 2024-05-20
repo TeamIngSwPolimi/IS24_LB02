@@ -44,7 +44,7 @@ public class User implements Serializable {
      */
     public User(String username) {
         this.username = username;
-        this.score = 0;
+        this.score = 18;
         this.isInGame = false;
         this.hand = new ArrayList<>();
         this.codex = new CodexNaturalis();
