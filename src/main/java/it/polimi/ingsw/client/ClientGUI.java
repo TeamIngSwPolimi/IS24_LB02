@@ -116,6 +116,9 @@ public class ClientGUI extends Client implements Runnable {
                 case "ENDGAME":
                     endGame();
                     break;
+                case "GOTORESULTSCREEN":
+                    goToResultScreen();
+                    break;
                 case "CLOSE":
                     close();
                     break;
