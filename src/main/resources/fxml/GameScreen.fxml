@@ -40,7 +40,7 @@
                             <children>
                                 <HBox prefHeight="30.0" prefWidth="933.0" spacing="5.0" AnchorPane.bottomAnchor="21.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                                     <children>
-                                        <Button fx:id="aboutGameButton" mnemonicParsing="false" onAction="#aboutGame" style="-fx-background-color: black;" text="About" textFill="#cfc395">
+                                        <Button fx:id="aboutGameButton" mnemonicParsing="false" onAction="#aboutGame" text="About" textFill="#cfc395">
                                             <font>
                                                 <Font name="Comfortaa Medium" size="15.0" />
                                             </font>
@@ -48,7 +48,7 @@
                                                 <Cursor fx:constant="CLOSED_HAND" />
                                             </cursor>
                                         </Button>
-                                        <Button fx:id="saveGameButton" mnemonicParsing="false" onAction="#saveGame" style="-fx-background-color: black;" text="Save" textFill="#cfc395">
+                                        <Button fx:id="saveGameButton" mnemonicParsing="false" onAction="#saveGame" text="Save" textFill="#cfc395">
                                             <font>
                                                 <Font name="Comfortaa Medium" size="15.0" />
                                             </font>
@@ -56,7 +56,7 @@
                                                 <Cursor fx:constant="CLOSED_HAND" />
                                             </cursor>
                                         </Button>
-                                        <Button fx:id="quitGameButton" mnemonicParsing="false" onAction="#quitGame" style="-fx-background-color: black;" text="Quit" textFill="#cfc395">
+                                        <Button fx:id="quitGameButton" mnemonicParsing="false" onAction="#quitGame" text="Quit" textFill="#cfc395">
                                             <font>
                                                 <Font name="Comfortaa Medium" size="15.0" />
                                             </font>
@@ -64,7 +64,7 @@
                                                 <Cursor fx:constant="CLOSED_HAND" />
                                             </cursor>
                                         </Button>
-                                        <Button fx:id="fullScreenButton" mnemonicParsing="false" onAction="#toggleFullScreen" style="-fx-background-color: black;" text="Full screen" textFill="#cfc395">
+                                        <Button fx:id="fullScreenButton" mnemonicParsing="false" onAction="#toggleFullScreen" text="Full screen" textFill="#cfc395">
                                             <font>
                                                 <Font name="Comfortaa Medium" size="15.0" />
                                             </font>
@@ -80,7 +80,7 @@
                                                 <Insets top="5.0" />
                                             </HBox.margin>
                                         </Label>
-                                        <Button fx:id="confirmButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" style="-fx-background-color: #90EE90;" text="Confirm" visible="false">
+                                        <Button fx:id="confirmButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" text="Confirm" visible="false">
                                             <font>
                                                 <Font name="Comfortaa SemiBold" size="14.0" />
                                             </font>
@@ -859,7 +859,7 @@
                     <children>
                         <VBox alignment="CENTER" prefHeight="200.0" prefWidth="239.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                             <children>
-                                <Button fx:id="scorePlateauButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#showPlateauScreen" prefHeight="69.0" prefWidth="217.0" style="-fx-background-color: #CFC395;" text="Score Plateau">
+                                <Button fx:id="scorePlateauButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#showPlateauScreen" prefHeight="69.0" prefWidth="217.0" text="Score Plateau">
                                     <font>
                                         <Font name="Comfortaa SemiBold" size="23.0" />
                                     </font>

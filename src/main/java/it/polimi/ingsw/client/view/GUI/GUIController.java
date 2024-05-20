@@ -80,7 +80,6 @@ public class GUIController extends GUIApplication {
             isFullScreen = false;
             fullScreenButton.setText("Full Screen");
         }
-
     }
 
     public void setFullScreenButtonText(String fullScreenButtonText) {
@@ -113,8 +112,7 @@ public class GUIController extends GUIApplication {
 
         boolean isFullScreenBefore = stage.isFullScreen();
         Scene newScene = new Scene(root);
-
-
+        scene.getStylesheets().add("/css/StartScreen.css");
         stage.setScene(newScene);
         stage.setMinHeight(710);
         stage.setMinWidth(1100);
@@ -129,6 +127,7 @@ public class GUIController extends GUIApplication {
                 Parent root = loader.load();
                 boolean isFullScreenBefore = newStage.isFullScreen();
                 Scene scene = new Scene(root);
+                scene.getStylesheets().add("/css/MainGameScreen.css");
                 newStage.setScene(scene);
                 newStage.setFullScreen(isFullScreenBefore);
                 newStage.setMinWidth(1300);

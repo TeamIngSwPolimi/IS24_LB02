@@ -1,0 +1,29 @@
+.button {
+    -fx-text-fill: #CFC395;
+    -fx-background-color:  black;
+}
+
+.button:hover {
+    -fx-text-fill: black;
+    -fx-background-color: #CFC395;
+}
+
+#scorePlateauButton{
+    -fx-text-fill: white;
+    -fx-background-color: #B8860B;
+}
+
+#scorePlateauButton:hover{
+    -fx-text-fill: black;
+    -fx-background-color: #FAFAD2;
+}
+
+#confirmButton{
+    -fx-text-fill: white;
+    -fx-background-color: #228B22;
+}
+
+#confirmButton:hover{
+    -fx-text-fill: black;
+    -fx-background-color: #ADFF2F;
+}
