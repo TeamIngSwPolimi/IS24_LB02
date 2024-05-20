@@ -11,11 +11,12 @@ import java.net.Socket;
 import java.util.Scanner;
 
 public class ClientCLI extends Client implements Runnable {
-    private CLIApplication cliApplication;
+    private final CLIApplication cliApplication;
+
     public ClientCLI(@NotNull Socket socket) {
         this.socket = socket;
         gameAlreadyStarted = false;
-        this.cliApplication=new CLIApplication();
+        this.cliApplication = new CLIApplication();
         try {
             out = new ObjectOutputStream(socket.getOutputStream());
             in = new ObjectInputStream(socket.getInputStream());
@@ -25,7 +26,7 @@ public class ClientCLI extends Client implements Runnable {
         this.disconnection = false;
     }
 
-    public static void launch(String[] args) {
+    public static void launch(String[] args) throws IOException {
         conn = new ConnectionUtil();
         ClientCLI clientCLI;
         try {
@@ -64,11 +65,15 @@ public class ClientCLI extends Client implements Runnable {
                 response = "CLOSE";
             }
 
-            handleServerResponse(response);
+            try {
+                handleServerResponse(response);
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
         }
     }
 
-    private void handleServerResponse(@NotNull String response) {
+    private void handleServerResponse(@NotNull String response) throws IOException {
         switch (response) {
             case "PING":
                 pongServer();
@@ -82,9 +87,6 @@ public class ClientCLI extends Client implements Runnable {
             case "UPDATELOBBY":
                 updateLobby();
                 break;
-            case "UPDATELOBBYWAITING":
-                updateLobbyWaiting();
-                break;
             case "PRINTLOBBY":
                 printLobby();
                 break;
@@ -92,13 +94,15 @@ public class ClientCLI extends Client implements Runnable {
                 printStatistics();
                 break;
             default:
+                in.skip(1);
                 break;
         }
     }
-    public void printLobby(){
+
+    public void printLobby() {
         try {
             lobby = (Lobby) in.readObject();
-            cliApplication.drawLobby(lobby.getLobbySize(),lobby.getPlayersUsernames());
+            cliApplication.drawLobby(lobby.getLobbySize(), lobby.getPlayersUsernames());
         } catch (IOException | ClassNotFoundException e) {
             throw new RuntimeException(e);
         }
@@ -107,11 +111,12 @@ public class ClientCLI extends Client implements Runnable {
     public void printStatistics() {
         try {
             lobby = (Lobby) in.readObject();
-            cliApplication.drawStatisticsBoard(lobby.getAllHands(),lobby.getAllResources(),lobby.getPlayersUsernames(),lobby.getAllSecretsBack());
+            cliApplication.drawStatisticsBoard(lobby.getAllHands(), lobby.getAllResources(), lobby.getPlayersUsernames(), lobby.getAllSecretsBack());
         } catch (IOException | ClassNotFoundException e) {
             throw new RuntimeException(e);
         }
     }
+
     public void updateLobby() {
         try {
             lobby = (Lobby) in.readObject();
@@ -119,13 +124,5 @@ public class ClientCLI extends Client implements Runnable {
             throw new RuntimeException(e);
         }
     }
-    public void updateLobbyWaiting() {
-        try {
-            lobby = (Lobby) in.readObject();
-            boolean waiting=(boolean) in.readObject();
-            lobby.setWaiting(waiting);
-        } catch (IOException | ClassNotFoundException e) {
-            throw new RuntimeException(e);
-        }
-    }
+
 }

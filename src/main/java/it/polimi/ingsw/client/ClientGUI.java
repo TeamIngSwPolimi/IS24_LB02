@@ -15,7 +15,7 @@ import java.net.Socket;
 import java.util.Objects;
 
 @SuppressWarnings("SpellCheckingInspection")
-public class ClientGUI extends Client implements Runnable  {
+public class ClientGUI extends Client implements Runnable {
 
     public ClientGUI(@NotNull Socket socket) {
         waitingRoomController = new WaitingRoomController();
@@ -82,9 +82,6 @@ public class ClientGUI extends Client implements Runnable  {
                 case "UPDATELOBBY":
                     updateLobby();
                     break;
-                case "UPDATELOBBYWAITING":
-                    updateLobbyWaiting();
-                    break;
                 case "UPDATEPLAYER":
                     updatePlayer();
                     break;
@@ -104,7 +101,7 @@ public class ClientGUI extends Client implements Runnable  {
                     startGame();
                     break;
                 case "SHOWBACKSECRETOBJECTIVE":
-                    if(mainGameController != null)
+                    if (mainGameController != null)
                         mainGameController.showBackSecretObjectives();
                     break;
                 case "STARTTURN":
@@ -128,7 +125,14 @@ public class ClientGUI extends Client implements Runnable  {
         }
     }
 
+
     public void endGame() {
+        Platform.runLater(() -> {
+            mainGameController.guideLabel.setText("CALCULATING SECRET OBJECTIVE POINTS...");
+        });
+    }
+
+    public void goToResultScreen() {
         Platform.runLater(() -> {
             mainGameController.guideLabel.setText("GAME ENDED");
             mainGameController.confirmButton.setText("go to result screen");
@@ -163,8 +167,8 @@ public class ClientGUI extends Client implements Runnable  {
     public void updatePlayerFromLobby() {
         try {
             lobby = (Lobby) in.readObject();
-            for(User user: lobby.getPlayers())
-                if(Objects.equals(user.getUsername(), player.getUsername()))
+            for (User user : lobby.getPlayers())
+                if (Objects.equals(user.getUsername(), player.getUsername()))
                     player = user;
         } catch (IOException | ClassNotFoundException e) {
             throw new RuntimeException(e);
@@ -177,7 +181,7 @@ public class ClientGUI extends Client implements Runnable  {
     public void updateBoard() {
         try {
             board = (Board) in.readObject();
-            if(mainGameController != null) {
+            if (mainGameController != null) {
                 mainGameController.flippedCardsPreparation();
                 mainGameController.deckPreparation();
             }
@@ -192,7 +196,7 @@ public class ClientGUI extends Client implements Runnable  {
     public void updatePlayer() {
         try {
             player = (User) in.readObject();
-            if(mainGameController != null)
+            if (mainGameController != null)
                 mainGameController.handPlayerPreparation();
         } catch (IOException | ClassNotFoundException e) {
             throw new RuntimeException(e);
@@ -279,6 +283,7 @@ public class ClientGUI extends Client implements Runnable  {
             throw new RuntimeException(e);
         }
     }
+
     public StartScreenController getStartScreenController() {
         return startScreenController;
     }
@@ -314,17 +319,21 @@ public class ClientGUI extends Client implements Runnable  {
     public void updateLobby() {
         try {
             lobby = (Lobby) in.readObject();
-            //GUIApplication.setClient(this);
+            GUIApplication.setClient(this);
+            if (waitingRoomController.playerOneNameLabel != null) {
+                waitingRoomController.setWaitingRoomLabelText();
+                waitingRoomController.startGameButton.setDisable(lobby.getNumOfPlayers() <= 1);
+            }
             if (mainGameController != null) {
                 mainGameController.addPointsToPlayer();
-                boolean go=true;
-                for(User user: lobby.getPlayers()) {
+                boolean go = true;
+                for (User user : lobby.getPlayers()) {
                     if (user.getHand().size() < 3) {
                         go = false;
                         break;
                     }
                 }
-                if(go) {
+                if (go) {
                     mainGameController.backCardsPreparation();
                 }
             }
@@ -341,20 +350,7 @@ public class ClientGUI extends Client implements Runnable  {
             }
         }
     }
-    public void updateLobbyWaiting(){
-        try {
-            lobby = (Lobby) in.readObject();
-            boolean waiting=(boolean) in.readObject();
-            lobby.setWaiting(waiting);
-            GUIApplication.setClient(this);
-            if (waitingRoomController.playerOneNameLabel != null) {
-                waitingRoomController.setWaitingRoomLabelText();
-                waitingRoomController.startGameButton.setDisable(lobby.getNumOfPlayers() <= 1);
-            }
-        } catch (IOException | ClassNotFoundException e) {
-            throw new RuntimeException(e);
-        }
-    }
+
     public User getPlayer() {
         return player;
     }
@@ -366,6 +362,4 @@ public class ClientGUI extends Client implements Runnable  {
     public void setStage(Stage stage) {
         this.stage = stage;
     }
-
-
 }

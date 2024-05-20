@@ -141,11 +141,10 @@ public class ClientHandler implements Runnable {
         new Thread(this::ping).start();
         sendObject("UPDATEGAMESTATUS");
         sendObject(server.getGameAlreadyStarted());
-        sendObject("UPDATELOBBYWAITING");
+        sendObject("UPDATELOBBY");
         sendObject(server.getLobby());
-        sendObject(server.getGameAlreadyStarted());
-        sendObject("PRINTLOBBY");
-        sendObject(server.getLobby());
+        //  sendObject("PRINTLOBBY");
+        //  sendObject(server.getLobby());
     }
 
     /**
@@ -190,9 +189,12 @@ public class ClientHandler implements Runnable {
             sendObject("UPDATEPLAYER");
             sendObject(player);
             server.broadcast("UPDATELOBBY", server.getGameController().getGame().getLobby());
-            if (server.getGameController().isEnded())
+            if (server.getGameController().isEnded()) {
                 server.broadcast("ENDGAME", null);
-            else
+                server.getGameController().endGame();
+                server.broadcast("UPDATELOBBY", server.getGameController().getGame().getLobby());
+                server.broadcast("GOTORESULTSCREEN", null);
+            } else
                 server.broadcast("STARTTURN", server.getGameController().getCurrentPlayer().getUsername(), server.getGameController().getGame().isEnding());
         } catch (IOException | ClassNotFoundException e) {
             throw new RuntimeException(e);
@@ -346,7 +348,6 @@ public class ClientHandler implements Runnable {
     public void readyToPlay() {
         server.setGameAlreadyStarted(true);
         server.startGame();
-
         server.broadcast("UPDATELOBBY", server.getLobby());
         server.broadcast("UPDATEBOARD", server.getGameController().getGame().getBoard());
         for (int i = 0; i < server.getGameController().getGame().getPlayers().size(); i++) {

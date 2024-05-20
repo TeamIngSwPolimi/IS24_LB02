@@ -44,6 +44,7 @@ public abstract class Client {
         ping = true;
         sendMessage("PONG");
     }
+
     /**
      * verify that server is not closed
      */
@@ -60,6 +61,7 @@ public abstract class Client {
             }
         }, 10000);
     }
+
     /**
      * send message to the server
      */
@@ -72,6 +74,7 @@ public abstract class Client {
             throw new RuntimeException(e);
         }
     }
+
     /**
      * set disconnection=true
      * close the connection with the server
@@ -85,6 +88,7 @@ public abstract class Client {
         }
         System.out.println("Connection closed");
     }
+
     /**
      * set boolean gameAlreadyStarted = server response
      */
@@ -95,9 +99,10 @@ public abstract class Client {
             throw new RuntimeException(e);
         }
     }
+
     public boolean getGameAlreadyStarted() {
         return this.gameAlreadyStarted;
     }
-    public abstract void updateLobby();
-    public abstract void updateLobbyWaiting();
+
+    public abstract void updateLobby() throws IOException, ClassNotFoundException;
 }
