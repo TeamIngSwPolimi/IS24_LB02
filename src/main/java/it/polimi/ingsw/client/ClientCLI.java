@@ -1,25 +1,21 @@
 package it.polimi.ingsw.client;
 
 import it.polimi.ingsw.client.view.CLIApplication;
+
 import it.polimi.ingsw.server.ConnectionUtil;
+import it.polimi.ingsw.server.model.Lobby;
 import org.jetbrains.annotations.NotNull;
 
 import java.io.*;
 import java.net.Socket;
 import java.util.Scanner;
-import java.util.Timer;
-import java.util.TimerTask;
 
-public class ClientCLI implements Runnable, Client {
-    private static ObjectOutputStream out;
-    private static ObjectInputStream in;
-    private static ConnectionUtil conn;
-    private boolean ping;
-    private final Socket socket;
-    private boolean disconnection;
-
+public class ClientCLI extends Client implements Runnable {
+    private CLIApplication cliApplication;
     public ClientCLI(@NotNull Socket socket) {
         this.socket = socket;
+        gameAlreadyStarted = false;
+        this.cliApplication=new CLIApplication();
         try {
             out = new ObjectOutputStream(socket.getOutputStream());
             in = new ObjectInputStream(socket.getInputStream());
@@ -30,17 +26,17 @@ public class ClientCLI implements Runnable, Client {
     }
 
     public static void launch(String[] args) {
-        ConnectionUtil conn = new ConnectionUtil();
+        conn = new ConnectionUtil();
         ClientCLI clientCLI;
         try {
             Socket socket = new Socket(conn.host, conn.port);
             clientCLI = new ClientCLI(socket);
             Thread thread = new Thread(clientCLI);
             thread.start();
+            CLIApplication.launch();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-        CLIApplication.launch();
         Scanner scanner = new Scanner(System.in);
         System.out.println("Enter commands:");
         while (scanner.hasNextLine()) {
@@ -72,7 +68,7 @@ public class ClientCLI implements Runnable, Client {
         }
     }
 
-    private void handleServerResponse(String response) {
+    private void handleServerResponse(@NotNull String response) {
         switch (response) {
             case "PING":
                 pongServer();
@@ -80,48 +76,56 @@ public class ClientCLI implements Runnable, Client {
             case "CLOSE":
                 close();
                 break;
+            case "UPDATEGAMESTATUS":
+                setGameAlreadyStarted();
+                break;
+            case "UPDATELOBBY":
+                updateLobby();
+                break;
+            case "UPDATELOBBYWAITING":
+                updateLobbyWaiting();
+                break;
+            case "PRINTLOBBY":
+                printLobby();
+                break;
+            case "PRINTSTATISTICS":
+                printStatistics();
+                break;
             default:
                 break;
         }
     }
-    public void pongServer() {
-        if (!ping) {
-            new Thread(this::serverStillOnline).start();
-        }
-        ping = true;
-        sendMessage("PONG");
-    }
-    public void serverStillOnline() {
-        Timer timer = new Timer();
-        timer.schedule(new TimerTask() {
-            @Override
-            public void run() {
-                if (ping) {
-                    ping = false;
-                } else {
-                    System.out.println("Server closed");
-                }
-            }
-        }, 10000);
-    }
-
-    public void sendMessage(Object message) {
+    public void printLobby(){
         try {
-            out.writeObject(message);
-            out.reset();
-            out.flush();
-        } catch (IOException e) {
+            lobby = (Lobby) in.readObject();
+            cliApplication.drawLobby(lobby.getLobbySize(),lobby.getPlayersUsernames());
+        } catch (IOException | ClassNotFoundException e) {
             throw new RuntimeException(e);
         }
     }
 
-    public void close() {
-        disconnection = true;
+    public void printStatistics() {
         try {
-            socket.close();
-        } catch (IOException e) {
+            lobby = (Lobby) in.readObject();
+            cliApplication.drawStatisticsBoard(lobby.getAllHands(),lobby.getAllResources(),lobby.getPlayersUsernames(),lobby.getAllSecretsBack());
+        } catch (IOException | ClassNotFoundException e) {
             throw new RuntimeException(e);
         }
-        System.out.println("Connection closed");
+    }
+    public void updateLobby() {
+        try {
+            lobby = (Lobby) in.readObject();
+        } catch (IOException | ClassNotFoundException e) {
+            throw new RuntimeException(e);
+        }
+    }
+    public void updateLobbyWaiting() {
+        try {
+            lobby = (Lobby) in.readObject();
+            boolean waiting=(boolean) in.readObject();
+            lobby.setWaiting(waiting);
+        } catch (IOException | ClassNotFoundException e) {
+            throw new RuntimeException(e);
+        }
     }
 }
