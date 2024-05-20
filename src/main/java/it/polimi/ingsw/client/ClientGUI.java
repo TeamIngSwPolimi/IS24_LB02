@@ -269,7 +269,7 @@ public class ClientGUI extends Client implements Runnable {
         if (lobby.getPlayers().contains(player)) {
             sendMessage("UPDATEPLAYERONCLIENTHANDLER");
             sendMessage(player);
-            WaitingRoomController.changeScene("/fxml/GameScreen.fxml", GUIController.stage);
+            GUIController.changeScene("/fxml/GameScreen.fxml", GUIController.stage);
         }
     }
 

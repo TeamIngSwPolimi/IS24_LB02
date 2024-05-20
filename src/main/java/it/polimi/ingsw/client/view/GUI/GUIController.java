@@ -122,6 +122,25 @@ public class GUIController extends GUIApplication {
         stage.show();
     }
 
+    public static void changeScene(String fxmlFileName, Stage newStage) {
+        Platform.runLater(() -> {
+            try {
+                FXMLLoader loader = new FXMLLoader(GUIApplication.class.getResource(fxmlFileName));
+                Parent root = loader.load();
+                boolean isFullScreenBefore = newStage.isFullScreen();
+                Scene scene = new Scene(root);
+                newStage.setScene(scene);
+                newStage.setFullScreen(isFullScreenBefore);
+                newStage.setMinWidth(1300);
+                newStage.setMinHeight(850);
+                newStage.show();
+
+            } catch (IOException e) {
+                throw new RuntimeException();
+            }
+        });
+    }
+
     public void closeWindow(@NotNull ActionEvent event) {
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         stage.close();
