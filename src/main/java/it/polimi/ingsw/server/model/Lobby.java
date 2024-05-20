@@ -5,6 +5,8 @@ import it.polimi.ingsw.server.exceptions.EmptyLobbyException;
 import it.polimi.ingsw.server.exceptions.NegativeOrNullSizeLobbyException;
 import it.polimi.ingsw.server.exceptions.TooManyPlayerException;
 import it.polimi.ingsw.server.exceptions.TooSpaciousLobbyException;
+import it.polimi.ingsw.server.model.utils.card.GameCard;
+import it.polimi.ingsw.server.model.utils.card.ObjectiveCard;
 
 import java.io.FileReader;
 import java.io.IOException;
@@ -20,6 +22,9 @@ public class Lobby implements Serializable {
     private int lobbySize;
     private int isPreGameEnded;
 
+
+    private boolean isWaiting;
+
     /**
      * Constructs a lobby object with default settings.
      * Initializes an empty list of players and sets the lobby size to 1.
@@ -28,6 +33,7 @@ public class Lobby implements Serializable {
         this.players = new ArrayList<>();
         this.isPreGameEnded = 0;
         this.lobbySize = 1;
+        this.isWaiting = false;
     }
 
     /**
@@ -42,6 +48,7 @@ public class Lobby implements Serializable {
         this.isPreGameEnded = 0;
         this.master = master;
         this.lobbySize = lobbySize;
+        this.isWaiting = false;
     }
 
     /**
@@ -167,4 +174,33 @@ public class Lobby implements Serializable {
     public void preGameEnded() {
         this.isPreGameEnded++;
     }
+    public ArrayList<ArrayList <GameCard>>  getAllHands() {
+        ArrayList<ArrayList <GameCard>> hands = new ArrayList<>();
+        for(User player:this.players){
+            hands.add(player.getHand());
+        }
+        return hands;
+    }
+    public ArrayList<int[]>  getAllResources() {
+        ArrayList<int[]> resources = new ArrayList<>();
+        for(User player:this.players){
+            resources.add(player.getCodex().getResources());
+        }
+        return resources;
+    }
+    public ArrayList<ObjectiveCard>  getAllSecretsBack() {
+        ArrayList<ObjectiveCard> allSecretsBack = new ArrayList<>();
+        for(User player:this.players){
+            allSecretsBack.add(player.getCodex().getSecretObjective());
+        }
+        return allSecretsBack;
+    }
+    public boolean isWaiting() {
+        return this.isWaiting;
+    }
+
+    public void setWaiting(boolean waiting) {
+        this.isWaiting = waiting;
+    }
+
 }

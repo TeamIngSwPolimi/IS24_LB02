@@ -141,7 +141,10 @@ public class ClientHandler implements Runnable {
         new Thread(this::ping).start();
         sendObject("UPDATEGAMESTATUS");
         sendObject(server.getGameAlreadyStarted());
-        sendObject("UPDATELOBBY");
+        sendObject("UPDATELOBBYWAITING");
+        sendObject(server.getLobby());
+        sendObject(server.getGameAlreadyStarted());
+        sendObject("PRINTLOBBY");
         sendObject(server.getLobby());
     }
 
@@ -343,6 +346,7 @@ public class ClientHandler implements Runnable {
     public void readyToPlay() {
         server.setGameAlreadyStarted(true);
         server.startGame();
+
         server.broadcast("UPDATELOBBY", server.getLobby());
         server.broadcast("UPDATEBOARD", server.getGameController().getGame().getBoard());
         for (int i = 0; i < server.getGameController().getGame().getPlayers().size(); i++) {

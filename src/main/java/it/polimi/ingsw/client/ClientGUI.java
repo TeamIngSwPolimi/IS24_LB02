@@ -13,26 +13,9 @@ import org.jetbrains.annotations.NotNull;
 import java.io.*;
 import java.net.Socket;
 import java.util.Objects;
-import java.util.Timer;
-import java.util.TimerTask;
-
 
 @SuppressWarnings("SpellCheckingInspection")
-public class ClientGUI implements Runnable, Client {
-    private static ObjectOutputStream out;
-    private static ObjectInputStream in;
-    private static Lobby lobby;
-    private static User player;
-    private static Board board;
-    private static StartScreenController startScreenController;
-    private static WaitingRoomController waitingRoomController;
-    private static MainGameController mainGameController;
-    private static ConnectionUtil conn;
-    private final Socket socket;
-    private boolean ping;
-    private boolean disconnection;
-    private boolean gameAlreadyStarted;
-    private Stage stage;
+public class ClientGUI extends Client implements Runnable  {
 
     public ClientGUI(@NotNull Socket socket) {
         waitingRoomController = new WaitingRoomController();
@@ -99,6 +82,9 @@ public class ClientGUI implements Runnable, Client {
                 case "UPDATELOBBY":
                     updateLobby();
                     break;
+                case "UPDATELOBBYWAITING":
+                    updateLobbyWaiting();
+                    break;
                 case "UPDATEPLAYER":
                     updatePlayer();
                     break;
@@ -140,18 +126,6 @@ public class ClientGUI implements Runnable, Client {
                     break;
             }
         }
-    }
-
-    /**
-     * set ping=true
-     * pong server to verify is still online
-     */
-    public void pongServer() {
-        if (!ping) {
-            new Thread(this::serverStillOnline).start();
-        }
-        ping = true;
-        sendMessage("PONG");
     }
 
     public void endGame() {
@@ -292,22 +266,6 @@ public class ClientGUI implements Runnable, Client {
         }
     }
 
-    /**
-     * verify that server is not closed
-     */
-    public void serverStillOnline() {
-        Timer timer = new Timer();
-        timer.schedule(new TimerTask() {
-            @Override
-            public void run() {
-                if (ping) {
-                    ping = false;
-                } else {
-                    System.out.println("Server closed");
-                }
-            }
-        }, 10000);
-    }
 
     /**
      * show alert into GUI
@@ -321,20 +279,6 @@ public class ClientGUI implements Runnable, Client {
             throw new RuntimeException(e);
         }
     }
-
-    /**
-     * send message to the server
-     */
-    public void sendMessage(Object message) {
-        try {
-            out.writeObject(message);
-            out.reset();
-            out.flush();
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
     public StartScreenController getStartScreenController() {
         return startScreenController;
     }
@@ -370,11 +314,7 @@ public class ClientGUI implements Runnable, Client {
     public void updateLobby() {
         try {
             lobby = (Lobby) in.readObject();
-            GUIApplication.setClient(this);
-            if (waitingRoomController.playerOneNameLabel != null) {
-                waitingRoomController.setWaitingRoomLabelText();
-                waitingRoomController.startGameButton.setDisable(lobby.getNumOfPlayers() <= 1);
-            }
+            //GUIApplication.setClient(this);
             if (mainGameController != null) {
                 mainGameController.addPointsToPlayer();
                 boolean go=true;
@@ -401,22 +341,20 @@ public class ClientGUI implements Runnable, Client {
             }
         }
     }
-
-    public boolean getGameAlreadyStarted() {
-        return this.gameAlreadyStarted;
-    }
-
-    /**
-     * set boolean gameAlreadyStarted = server response
-     */
-    public void setGameAlreadyStarted() {
+    public void updateLobbyWaiting(){
         try {
-            this.gameAlreadyStarted = (boolean) in.readObject();
+            lobby = (Lobby) in.readObject();
+            boolean waiting=(boolean) in.readObject();
+            lobby.setWaiting(waiting);
+            GUIApplication.setClient(this);
+            if (waitingRoomController.playerOneNameLabel != null) {
+                waitingRoomController.setWaitingRoomLabelText();
+                waitingRoomController.startGameButton.setDisable(lobby.getNumOfPlayers() <= 1);
+            }
         } catch (IOException | ClassNotFoundException e) {
             throw new RuntimeException(e);
         }
     }
-
     public User getPlayer() {
         return player;
     }
@@ -429,17 +367,5 @@ public class ClientGUI implements Runnable, Client {
         this.stage = stage;
     }
 
-    /**
-     * set disconnection=true
-     * close the connection with the server
-     */
-    public void close() {
-        disconnection = true;
-        try {
-            socket.close();
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-        System.out.println("server closed");
-    }
+
 }
