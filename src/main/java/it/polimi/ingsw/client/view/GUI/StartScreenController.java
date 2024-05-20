@@ -164,7 +164,7 @@ public class StartScreenController extends GUIController {
      */
 
 
-    public void loadGame(@NotNull ActionEvent event) {
+    public void loadGame(@NotNull ActionEvent event) throws IOException {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Select Game File");
         fileChooser.getExtensionFilters().addAll(

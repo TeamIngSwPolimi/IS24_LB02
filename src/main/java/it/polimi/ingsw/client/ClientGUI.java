@@ -13,26 +13,9 @@ import org.jetbrains.annotations.NotNull;
 import java.io.*;
 import java.net.Socket;
 import java.util.Objects;
-import java.util.Timer;
-import java.util.TimerTask;
-
 
 @SuppressWarnings("SpellCheckingInspection")
-public class ClientGUI implements Runnable, Client {
-    private static ObjectOutputStream out;
-    private static ObjectInputStream in;
-    private static Lobby lobby;
-    private static User player;
-    private static Board board;
-    private static StartScreenController startScreenController;
-    private static WaitingRoomController waitingRoomController;
-    private static MainGameController mainGameController;
-    private static ConnectionUtil conn;
-    private final Socket socket;
-    private boolean ping;
-    private boolean disconnection;
-    private boolean gameAlreadyStarted;
-    private Stage stage;
+public class ClientGUI extends Client implements Runnable {
 
     public ClientGUI(@NotNull Socket socket) {
         waitingRoomController = new WaitingRoomController();
@@ -118,7 +101,7 @@ public class ClientGUI implements Runnable, Client {
                     startGame();
                     break;
                 case "SHOWBACKSECRETOBJECTIVE":
-                    if(mainGameController != null)
+                    if (mainGameController != null)
                         mainGameController.showBackSecretObjectives();
                     break;
                 case "STARTTURN":
@@ -145,17 +128,6 @@ public class ClientGUI implements Runnable, Client {
         }
     }
 
-    /**
-     * set ping=true
-     * pong server to verify is still online
-     */
-    public void pongServer() {
-        if (!ping) {
-            new Thread(this::serverStillOnline).start();
-        }
-        ping = true;
-        sendMessage("PONG");
-    }
 
     public void endGame() {
         Platform.runLater(() -> {
@@ -198,8 +170,8 @@ public class ClientGUI implements Runnable, Client {
     public void updatePlayerFromLobby() {
         try {
             lobby = (Lobby) in.readObject();
-            for(User user: lobby.getPlayers())
-                if(Objects.equals(user.getUsername(), player.getUsername()))
+            for (User user : lobby.getPlayers())
+                if (Objects.equals(user.getUsername(), player.getUsername()))
                     player = user;
         } catch (IOException | ClassNotFoundException e) {
             throw new RuntimeException(e);
@@ -212,7 +184,7 @@ public class ClientGUI implements Runnable, Client {
     public void updateBoard() {
         try {
             board = (Board) in.readObject();
-            if(mainGameController != null) {
+            if (mainGameController != null) {
                 mainGameController.flippedCardsPreparation();
                 mainGameController.deckPreparation();
             }
@@ -227,7 +199,7 @@ public class ClientGUI implements Runnable, Client {
     public void updatePlayer() {
         try {
             player = (User) in.readObject();
-            if(mainGameController != null)
+            if (mainGameController != null)
                 mainGameController.handPlayerPreparation();
         } catch (IOException | ClassNotFoundException e) {
             throw new RuntimeException(e);
@@ -301,22 +273,6 @@ public class ClientGUI implements Runnable, Client {
         }
     }
 
-    /**
-     * verify that server is not closed
-     */
-    public void serverStillOnline() {
-        Timer timer = new Timer();
-        timer.schedule(new TimerTask() {
-            @Override
-            public void run() {
-                if (ping) {
-                    ping = false;
-                } else {
-                    System.out.println("Server closed");
-                }
-            }
-        }, 10000);
-    }
 
     /**
      * show alert into GUI
@@ -327,19 +283,6 @@ public class ClientGUI implements Runnable, Client {
             if (!(Objects.equals(alert, "a lobby has just been created") && player.getMaster()))
                 GUIApplication.showAlert(alert);
         } catch (IOException | ClassNotFoundException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    /**
-     * send message to the server
-     */
-    public void sendMessage(Object message) {
-        try {
-            out.writeObject(message);
-            out.reset();
-            out.flush();
-        } catch (IOException e) {
             throw new RuntimeException(e);
         }
     }
@@ -386,14 +329,14 @@ public class ClientGUI implements Runnable, Client {
             }
             if (mainGameController != null) {
                 mainGameController.addPointsToPlayer();
-                boolean go=true;
-                for(User user: lobby.getPlayers()) {
+                boolean go = true;
+                for (User user : lobby.getPlayers()) {
                     if (user.getHand().size() < 3) {
                         go = false;
                         break;
                     }
                 }
-                if(go) {
+                if (go) {
                     mainGameController.backCardsPreparation();
                 }
             }
@@ -411,21 +354,6 @@ public class ClientGUI implements Runnable, Client {
         }
     }
 
-    public boolean getGameAlreadyStarted() {
-        return this.gameAlreadyStarted;
-    }
-
-    /**
-     * set boolean gameAlreadyStarted = server response
-     */
-    public void setGameAlreadyStarted() {
-        try {
-            this.gameAlreadyStarted = (boolean) in.readObject();
-        } catch (IOException | ClassNotFoundException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
     public User getPlayer() {
         return player;
     }
@@ -436,19 +364,5 @@ public class ClientGUI implements Runnable, Client {
 
     public void setStage(Stage stage) {
         this.stage = stage;
-    }
-
-    /**
-     * set disconnection=true
-     * close the connection with the server
-     */
-    public void close() {
-        disconnection = true;
-        try {
-            socket.close();
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-        System.out.println("server closed");
     }
 }

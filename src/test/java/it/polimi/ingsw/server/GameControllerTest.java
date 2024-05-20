@@ -19,10 +19,18 @@ public class GameControllerTest {
     private GameController gameController;
     private GameCard card;
     private GameCard card1;
+    private GameCard card2;
+    private GameCard card3;
+    private ObjectiveCard objectiveCard;
+    private ObjectiveCard objectiveCard1;
+    private ObjectiveCard objectiveCard2;
+    private TerrainCard terrainCard;
     private ArrayList<User> players;
+    private ArrayList <ObjectiveCard> objectiveCards;
     private User player1;
     private User player2;
     private Board board;
+    private ObjectiveCard[] publicards;
 
     /**
      * Sets up the test environment before each test case.
@@ -40,8 +48,20 @@ public class GameControllerTest {
         board = new Board();
         card = board.getGoldDeck().getFirst();
         card1 = board.getResourceDeck().getFirst();
+        card2 = board.getResourceDeck().get(1);
+        card3 = board.getResourceDeck().get(2);
+        objectiveCard = board.getObjectiveDeck().getFirst();
+        objectiveCard1 = board.getObjectiveDeck().get(1);
+        objectiveCard2 = board.getObjectiveDeck().get(2);
+        terrainCard = board.getTerrainDeck().getFirst();
         Lobby lobby = new Lobby(players, 0, 2);
         gameController = new GameController(lobby);
+        objectiveCards = new ArrayList<>();
+        objectiveCards.add(objectiveCard);
+        objectiveCards.add(objectiveCard1);
+        publicards=new ObjectiveCard[2];
+        publicards[0]=objectiveCard1;
+        publicards[1]=objectiveCard2;
     }
 
     /**
@@ -151,9 +171,23 @@ public class GameControllerTest {
     @Test
     void endGame() {
         gameController.newGame();
-        gameController.getGame().getLobby().getMaster().setScore(19);
+        gameController.getGame().getLobby().getMaster().setScore(1);
+        gameController.getGame().getLobby().getMaster().getCodex().setTerrain(terrainCard);
+        gameController.getGame().getLobby().getMaster().getCodex().setSecretObjectives(objectiveCards);
+        gameController.getGame().getLobby().getMaster().getCodex().setSecretObjective(0);
+        System.out.println(gameController.getGame().getLobby().getMaster().getCodex().getSecretObjective());
+        assertEquals(objectiveCard, gameController.getGame().getLobby().getMaster().getCodex().getSecretObjective());
+        gameController.getGame().getBoard().setObjectives(publicards);
+        System.out.println(gameController.getGame().getLobby().getMaster().getScore());
+        gameController.getGame().getLobby().getMaster().addCardToHand(card1);
+        gameController.getGame().getLobby().getMaster().addCardToHand(card2);
+        gameController.getGame().getLobby().getMaster().addCardToHand(card3);
+        gameController.getGame().getLobby().getMaster().placeCard(card1,"#1|1");
+        gameController.getGame().getLobby().getMaster().placeCard(card2,"#2|2");
+        gameController.getGame().getLobby().getMaster().placeCard(card3,"#3|3");
         gameController.endGame();
         assertEquals(player1, gameController.getOrderedPlayers().getFirst());
+        assertEquals(3,gameController.getGame().getLobby().getMaster().getScore());
     }
 
     /**

@@ -143,6 +143,8 @@ public class ClientHandler implements Runnable {
         sendObject(server.getGameAlreadyStarted());
         sendObject("UPDATELOBBY");
         sendObject(server.getLobby());
+        //  sendObject("PRINTLOBBY");
+        //  sendObject(server.getLobby());
     }
 
     /**
@@ -192,8 +194,7 @@ public class ClientHandler implements Runnable {
                 server.getGameController().endGame();
                 server.broadcast("UPDATELOBBY", server.getGameController().getGame().getLobby());
                 server.broadcast("GOTORESULTSCREEN", null);
-            }
-            else
+            } else
                 server.broadcast("STARTTURN", server.getGameController().getCurrentPlayer().getUsername(), server.getGameController().getGame().isEnding());
         } catch (IOException | ClassNotFoundException e) {
             throw new RuntimeException(e);
