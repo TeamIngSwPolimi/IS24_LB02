@@ -149,7 +149,7 @@ public class MainGameController extends GUIController implements View {
                 isFullScreen = newValue;
                 if (isFullScreen) {
                     setFullScreenButtonText("Exit full Screen");
-                }else setFullScreenButtonText("Full screen");
+                } else setFullScreenButtonText("Full screen");
             });
         }
 
@@ -324,7 +324,7 @@ public class MainGameController extends GUIController implements View {
     }
 
     private void confirmButtonClick(MouseEvent event) {
-        if(!Objects.equals(guideLabel.getText(), "GAME ENDED")) {
+        if (!Objects.equals(guideLabel.getText(), "GAME ENDED")) {
             confirmButton.setVisible(false);
             confirmButton.setDisable(true);
             handPane.setVisible(true);
@@ -338,10 +338,8 @@ public class MainGameController extends GUIController implements View {
             client.sendMessage("TERRAINCARDPLACED");
             client.sendMessage(client.getPlayer());
             client.sendMessage(client.getPlayer().getCodex().getTerrain().isFlipped());
-        }
-        else {
+        } else
             changeScene("/fxml/ResultScreen.fxml", stage);
-        }
     }
 
     private void setCardProperties(@NotNull ImageView card, double width, double height, double layoutX) {
@@ -526,7 +524,7 @@ public class MainGameController extends GUIController implements View {
                 closeWindow(event);
             else if (result.get() == buttonTypeStartScreen)
                 returnToStartScreen(event);
-            else if(result.get() == buttonTypeResultScreen)
+            else if (result.get() == buttonTypeResultScreen)
                 goToResutScreen(event);
     }
 

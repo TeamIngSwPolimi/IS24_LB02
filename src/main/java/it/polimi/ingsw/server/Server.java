@@ -13,7 +13,6 @@ public class Server implements Runnable {
     private static ArrayList<ClientHandler> clientList;
     private static Lobby lobby;
     private ServerSocket serverSocket;
-    private static boolean gameAlreadyStarted;
     private GameController gameController;
     private static int readyPlayers;
 
@@ -47,7 +46,6 @@ public class Server implements Runnable {
         Server server = new Server();
         clientList = new ArrayList<>();
         lobby = new Lobby();
-        gameAlreadyStarted = false;
         readyPlayers = 0;
         Thread serverThread = new Thread(server);
         serverThread.start();
@@ -76,14 +74,6 @@ public class Server implements Runnable {
 
     public GameController getGameController() {
         return gameController;
-    }
-
-    public boolean getGameAlreadyStarted() {
-        return gameAlreadyStarted;
-    }
-
-    public void setGameAlreadyStarted(boolean gameAlreadyStartedParam) {
-        gameAlreadyStarted = gameAlreadyStartedParam;
     }
 
     public int getReadyPlayers() {

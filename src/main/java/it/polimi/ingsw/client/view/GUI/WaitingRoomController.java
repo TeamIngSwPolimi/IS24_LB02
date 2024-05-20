@@ -46,7 +46,6 @@ public class WaitingRoomController extends GUIController {
 
     @FXML
     public void initialize() {
-
         startGameButton.setVisible(client.getPlayer().getMaster());
         originalBackButtonWidth = backButton.getPrefWidth();
         originalBackButtonHeight = backButton.getPrefHeight();
@@ -56,7 +55,6 @@ public class WaitingRoomController extends GUIController {
         originalWaitingRoomLabelHeight = waitingRoomLabel.getPrefHeight();
         originalPlayerNameLabelWidth = playerOneNameLabel.getPrefWidth();
         originalPlayerNameLabelHeight = playerOneNameLabel.getPrefHeight();
-
     }
 
     public void setButtonProperties(@NotNull Button button, double width, double height, double fontSize) {

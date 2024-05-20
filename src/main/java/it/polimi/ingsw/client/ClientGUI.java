@@ -131,7 +131,7 @@ public class ClientGUI extends Client implements Runnable {
 
     public void endGame() {
         Platform.runLater(() -> {
-            mainGameController.guideLabel.setText("CALCULATING SECRET OBJECTIVE POINTS...");
+            mainGameController.guideLabel.setText("CALCULATING OBJECTIVE POINTS...");
         });
     }
 

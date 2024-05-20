@@ -63,6 +63,8 @@ public class ClientHandler implements Runnable {
                     break;
                 case "ASKIFEMPTYLOBBY":
                     boolean gameAlreadyExists = server.getLobby().getNumOfPlayers() > 0;
+                    server.getLobby().setWaiting(false);
+                    // update lobby ?
                     server.broadcast("RESPONSELOBBYEMPTY", gameAlreadyExists);
                     break;
                 case "UPDATEPLAYERREQUEST":
@@ -90,7 +92,7 @@ public class ClientHandler implements Runnable {
                     break;
                 case "GAMEREADY":
                     sendObject("STARTGAME");
-                    sendObject(server.getGameAlreadyStarted());
+                    sendObject(server.getLobby().isInGame());
                     break;
                 case "TERRAINCARDPLACED":
                     terrainCardPlaced();
@@ -140,7 +142,7 @@ public class ClientHandler implements Runnable {
     public void connection() {
         new Thread(this::ping).start();
         sendObject("UPDATEGAMESTATUS");
-        sendObject(server.getGameAlreadyStarted());
+        sendObject(server.getLobby().isInGame());
         sendObject("UPDATELOBBY");
         sendObject(server.getLobby());
         //  sendObject("PRINTLOBBY");
@@ -281,6 +283,7 @@ public class ClientHandler implements Runnable {
             player.setMaster(true);
             server.getLobby().setMaster(server.getLobby().getPlayers().indexOf(player));
             server.getLobby().setLobbySize(lobbySize);
+            server.getLobby().setWaiting(true);
             server.broadcast("RESPONSELOBBYEMPTY", true);
             sendObject("UPDATEPLAYER");
             sendObject(player);
@@ -346,7 +349,7 @@ public class ClientHandler implements Runnable {
     }
 
     public void readyToPlay() {
-        server.setGameAlreadyStarted(true);
+        server.getLobby().setIsInGame(true);
         server.startGame();
         server.broadcast("UPDATELOBBY", server.getLobby());
         server.broadcast("UPDATEBOARD", server.getGameController().getGame().getBoard());
@@ -354,7 +357,7 @@ public class ClientHandler implements Runnable {
             server.getClientList().get(i).sendObject("UPDATEPLAYER");
             server.getClientList().get(i).sendObject(server.getGameController().getGame().getPlayers().get(i));
         }
-        server.broadcast("STARTGAME", server.getGameAlreadyStarted());
+        server.broadcast("STARTGAME", server.getLobby().isInGame());
     }
 
     public void updateLobbyOnClientHandler() {
@@ -404,7 +407,7 @@ public class ClientHandler implements Runnable {
         server.getClientList().remove(this);
         if (server.getLobby().getPlayers().contains(player))
             removePlayerFromLobby();
-        System.out.println("it.polimi.ingsw.client disconnected");
+        System.out.println("client disconnected");
     }
 
     public Socket getSocket() {

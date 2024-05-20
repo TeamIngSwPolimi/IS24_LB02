@@ -18,6 +18,7 @@ import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 import it.polimi.ingsw.server.exceptions.EmptyLobbyException;
 import org.jetbrains.annotations.NotNull;
+
 import java.io.IOException;
 import java.util.Optional;
 
@@ -66,9 +67,8 @@ public class GUIController extends GUIApplication {
         Stage stage = (Stage) source.getScene().getWindow();
 
         stage.getScene().setOnKeyPressed(keyEvent -> {
-            if (keyEvent.getCode() == KeyCode.ESCAPE && isFullScreen) {
+            if (keyEvent.getCode() == KeyCode.ESCAPE && isFullScreen)
                 fullScreenButton.setText("Full Screen");
-            }
         });
 
         if (!(stage.isFullScreen())) {
@@ -103,7 +103,7 @@ public class GUIController extends GUIApplication {
         startScreenController.setFullScreenButtonText(fullScreenButton.getText());
         client.setStartScreenController(startScreenController);
 
-        if(client.getLobby().getNumOfPlayers() > 0)
+        if (client.getLobby().getNumOfPlayers() > 0)
             client.sendMessage("REMOVEPLAYERFROMLOBBY");
         client.sendMessage("ASKIFEMPTYLOBBY");
 

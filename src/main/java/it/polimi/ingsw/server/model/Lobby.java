@@ -21,9 +21,8 @@ public class Lobby implements Serializable {
     private int master;
     private int lobbySize;
     private int isPreGameEnded;
-
-
     private boolean isWaiting;
+    private boolean isInGame;
 
     /**
      * Constructs a lobby object with default settings.
@@ -34,6 +33,7 @@ public class Lobby implements Serializable {
         this.isPreGameEnded = 0;
         this.lobbySize = 1;
         this.isWaiting = false;
+        this.isInGame = false;
     }
 
     /**
@@ -49,6 +49,7 @@ public class Lobby implements Serializable {
         this.master = master;
         this.lobbySize = lobbySize;
         this.isWaiting = false;
+        this.isInGame = false;
     }
 
     /**
@@ -174,27 +175,31 @@ public class Lobby implements Serializable {
     public void preGameEnded() {
         this.isPreGameEnded++;
     }
-    public ArrayList<ArrayList <GameCard>>  getAllHands() {
-        ArrayList<ArrayList <GameCard>> hands = new ArrayList<>();
-        for(User player:this.players){
+
+    public ArrayList<ArrayList<GameCard>> getAllHands() {
+        ArrayList<ArrayList<GameCard>> hands = new ArrayList<>();
+        for (User player : this.players) {
             hands.add(player.getHand());
         }
         return hands;
     }
-    public ArrayList<int[]>  getAllResources() {
+
+    public ArrayList<int[]> getAllResources() {
         ArrayList<int[]> resources = new ArrayList<>();
-        for(User player:this.players){
+        for (User player : this.players) {
             resources.add(player.getCodex().getResources());
         }
         return resources;
     }
-    public ArrayList<ObjectiveCard>  getAllSecretsBack() {
+
+    public ArrayList<ObjectiveCard> getAllSecretsBack() {
         ArrayList<ObjectiveCard> allSecretsBack = new ArrayList<>();
-        for(User player:this.players){
+        for (User player : this.players) {
             allSecretsBack.add(player.getCodex().getSecretObjective());
         }
         return allSecretsBack;
     }
+
     public boolean isWaiting() {
         return this.isWaiting;
     }
@@ -203,4 +208,11 @@ public class Lobby implements Serializable {
         this.isWaiting = waiting;
     }
 
+    public boolean isInGame() {
+        return this.isInGame;
+    }
+
+    public void setIsInGame(boolean isInGame) {
+        this.isInGame = isInGame;
+    }
 }
