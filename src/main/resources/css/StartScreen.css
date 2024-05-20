@@ -1,12 +1,21 @@
 .root{
     -fx-background-image: url("../images/BackgroundStartScreen.jpg");
     -fx-background-size: cover;
-
 }
 
 .choice-box .label {
-    -fx-font-family: "Arial";
-    -fx-font-size: 18px;
+    -fx-font-family: "JetBrains Mono ExtraBold";
+    -fx-font-size: 19px;
     -fx-text-fill: green;
-    -fx-font-weight: bold;
+    -fx-background-color: #ffffff;
+}
+
+.button {
+    -fx-text-fill: #CFC395;
+    -fx-background-color:  black;
+}
+
+.button:hover {
+    -fx-text-fill: black;
+    -fx-background-color: #CFC395;
 }

@@ -34,7 +34,7 @@
                 <RowConstraints maxHeight="205.0" minHeight="10.0" prefHeight="57.0" vgrow="SOMETIMES" />
             </rowConstraints>
             <children>
-                <Label fx:id="waitingRoomLabel" alignment="CENTER" prefWidth="350.0" style="-fx-background-color: cornsilk;" text="WAITING ROOM" textFill="#141003" GridPane.columnIndex="1" GridPane.halignment="CENTER">
+                <Label fx:id="waitingRoomLabel" alignment="CENTER" prefHeight="52.0" prefWidth="350.0" style="-fx-background-color: cornsilk;" text="WAITING ROOM" textFill="#141003" GridPane.columnIndex="1" GridPane.halignment="CENTER">
                     <font>
                         <Font name="Comfortaa Medium" size="28.0" />
                     </font>
@@ -87,7 +87,7 @@
                         <Insets />
                     </GridPane.margin>
                 </VBox>
-                <Button fx:id="fullScreenButton" alignment="CENTER" minHeight="20.0" minWidth="100.0" mnemonicParsing="false" onAction="#toggleFullScreen" prefHeight="35.0" prefWidth="180.0" style="-fx-background-color: black;" text="Full Screen" textAlignment="CENTER" textFill="#cfc395" GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.valignment="TOP">
+                <Button fx:id="fullScreenButton" alignment="CENTER" minHeight="20.0" minWidth="100.0" mnemonicParsing="false" onAction="#toggleFullScreen" prefHeight="35.0" prefWidth="180.0" text="Full Screen" textAlignment="CENTER" textFill="#cfc395" GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.valignment="TOP">
                     <font>
                         <Font name="Comfortaa Medium" size="16.0" />
                     </font>
@@ -95,7 +95,7 @@
                         <Cursor fx:constant="CLOSED_HAND" />
                     </cursor>
                 </Button>
-                <Button fx:id="backButton" mnemonicParsing="false" onAction="#switchBackToStartScreen" style="-fx-background-color: Black;" text="&lt; Back" textFill="#cfc395" GridPane.halignment="CENTER" GridPane.hgrow="ALWAYS" GridPane.rowIndex="3" GridPane.valignment="BOTTOM" GridPane.vgrow="ALWAYS">
+                <Button fx:id="backButton" mnemonicParsing="false" onAction="#switchBackToStartScreen" text="&lt; Back" textFill="#cfc395" GridPane.halignment="CENTER" GridPane.hgrow="ALWAYS" GridPane.rowIndex="3" GridPane.valignment="BOTTOM" GridPane.vgrow="ALWAYS">
                     <font>
                         <Font name="Comfortaa Medium" size="20.0" />
                     </font>
@@ -106,7 +106,7 @@
                         <Insets bottom="1.0" />
                     </GridPane.margin>
                 </Button>
-                <Button fx:id="startGameButton" alignment="CENTER" contentDisplay="CENTER" layoutX="99.0" layoutY="666.0" mnemonicParsing="false" onAction="#startGame" style="-fx-background-color: Black;" text="Start game &gt;" textFill="#cfc395" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.hgrow="ALWAYS" GridPane.rowIndex="3" GridPane.valignment="BOTTOM" GridPane.vgrow="ALWAYS">
+                <Button fx:id="startGameButton" alignment="CENTER" contentDisplay="CENTER" layoutX="99.0" layoutY="666.0" mnemonicParsing="false" onAction="#startGame" text="Start game &gt;" textFill="#cfc395" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.hgrow="ALWAYS" GridPane.rowIndex="3" GridPane.valignment="BOTTOM" GridPane.vgrow="ALWAYS">
                     <font>
                         <Font name="Comfortaa Medium" size="20.0" />
                     </font>

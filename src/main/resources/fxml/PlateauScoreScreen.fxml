@@ -40,7 +40,7 @@
          <Font name="Comfortaa SemiBold" size="21.0" />
       </font>
    </Label>
-    <Button fx:id="closeGameButton" alignment="CENTER" contentDisplay="CENTER" layoutX="158.0" layoutY="746.0" mnemonicParsing="false" onAction="#closeWindow" style="-fx-background-color: black;" text="Close" textFill="#cfc395">
+    <Button fx:id="closeGameButton" alignment="CENTER" contentDisplay="CENTER" layoutX="158.0" layoutY="746.0" mnemonicParsing="false" onAction="#closeWindow" text="Close" textFill="#cfc395">
         <font>
             <Font name="Comfortaa Medium" size="20.0" />
         </font>

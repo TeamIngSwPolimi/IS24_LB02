@@ -1,5 +1,14 @@
 .root{
     -fx-background-image: url("../images/BackgroundStartScreen.jpg");
     -fx-background-size: cover;
+}
 
+.button {
+    -fx-text-fill: #CFC395;
+    -fx-background-color:  black;
+}
+
+.button:hover {
+    -fx-text-fill: black;
+    -fx-background-color: #CFC395;
 }

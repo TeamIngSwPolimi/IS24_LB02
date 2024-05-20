@@ -517,17 +517,20 @@ public class MainGameController extends GUIController implements View {
         alert.setContentText("Do you want to quit the game?");
         ButtonType buttonTypeQuit = new ButtonType("Quit and close Game");
         ButtonType buttonTypeStartScreen = new ButtonType("Quit and go to Start screen");
+        ButtonType buttonTypeResultScreen = new ButtonType("Quit and go to Result screen");
         ButtonType buttonTypeCancel = new ButtonType("Cancel");
-        alert.getButtonTypes().setAll(buttonTypeQuit, buttonTypeStartScreen, buttonTypeCancel);
+        alert.getButtonTypes().setAll(buttonTypeQuit, buttonTypeStartScreen, buttonTypeResultScreen, buttonTypeCancel);
         Optional<ButtonType> result = alert.showAndWait();
         if (result.isPresent())
             if (result.get() == buttonTypeQuit)
-                endGame(event);
+                closeWindow(event);
             else if (result.get() == buttonTypeStartScreen)
                 returnToStartScreen(event);
+            else if(result.get() == buttonTypeResultScreen)
+                goToResutScreen(event);
     }
 
-    private void endGame(@NotNull ActionEvent event) throws IOException {
+    private void goToResutScreen(@NotNull ActionEvent event) throws IOException {
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         boolean isFullScreenBefore = stage.isFullScreen();
         Parent root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("/fxml/ResultScreen.fxml")));
@@ -594,6 +597,7 @@ public class MainGameController extends GUIController implements View {
         Stage stage = new Stage();
 
         Scene newScene = new Scene(root);
+        newScene.getStylesheets().add("/css/PlateauScreen.css");
         stage.setScene(newScene);
 
         stage.setMinHeight(850);
