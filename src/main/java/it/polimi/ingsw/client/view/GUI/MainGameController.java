@@ -578,7 +578,6 @@ public class MainGameController extends GUIController implements View {
     private void returnToStartScreen(@NotNull ActionEvent event) throws IOException {
         client.sendMessage("QUIT");
         client.sendMessage(client.getPlayer());
-        client.setLobby(new Lobby());
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         boolean isFullScreenBefore = stage.isFullScreen();
         Parent root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("/fxml/StartScreen.fxml")));

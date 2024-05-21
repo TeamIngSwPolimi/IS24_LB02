@@ -20,7 +20,6 @@ public class ClientGUI extends Client implements Runnable {
     public ClientGUI(@NotNull Socket socket) {
         waitingRoomController = new WaitingRoomController();
         player = new User();
-        gameAlreadyStarted = false;
         this.socket = socket;
         try {
             out = new ObjectOutputStream(socket.getOutputStream());
@@ -50,7 +49,7 @@ public class ClientGUI extends Client implements Runnable {
 
     @Override
     public void run() {
-        System.out.println("it.polimi.ingsw.client started");
+        System.out.println("client started");
         sendMessage("CONNECTION");
         String response = null;
 
@@ -74,9 +73,6 @@ public class ClientGUI extends Client implements Runnable {
                     break;
                 case "RESPONSELOBBYEMPTY":
                     responseLobbyEmpty();
-                    break;
-                case "UPDATEGAMESTATUS":
-                    setGameAlreadyStarted();
                     break;
                 case "UPDATEBOARD":
                     updateBoard();
@@ -268,7 +264,6 @@ public class ClientGUI extends Client implements Runnable {
      * change scene from waitingRoomScreen.fxml to gameScreen.fxml
      */
     public void startGame() {
-        setGameAlreadyStarted();
         if (lobby.getPlayers().contains(player)) {
             sendMessage("UPDATEPLAYERONCLIENTHANDLER");
             sendMessage(player);
@@ -329,8 +324,6 @@ public class ClientGUI extends Client implements Runnable {
     public void updateLobby() {
         try {
             lobby = (Lobby) in.readObject();
-            for(User user: lobby.getRanking())
-                System.out.println(user.getUsername());
             GUIApplication.setClient(this);
             if (waitingRoomController.playerOneNameLabel != null) {
                 waitingRoomController.setWaitingRoomLabelText();
