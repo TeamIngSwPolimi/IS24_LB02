@@ -138,6 +138,7 @@ public class ClientGUI extends Client implements Runnable {
     }
 
     public void goToResultScreen() {
+        GUIApplication.setClient(this);
         Platform.runLater(() -> {
             mainGameController.guideLabel.setText("GAME ENDED");
             mainGameController.confirmButton.setText("go to result screen");
@@ -226,13 +227,13 @@ public class ClientGUI extends Client implements Runnable {
      */
     public void responseLobbyEmpty() {
         try {
-            boolean gameAlreadyExists = (boolean) in.readObject();
+            boolean lobbyAlreadyExists = (boolean) in.readObject();
             Platform.runLater(() -> {
                 if (startScreenController != null) {
-                    startScreenController.numberOfPlayers.setVisible(!gameAlreadyExists);
-                    startScreenController.newGameButton.setVisible(!gameAlreadyExists);
-                    startScreenController.loadGameButton.setVisible(!gameAlreadyExists);
-                    if (gameAlreadyExists) {
+                    startScreenController.numberOfPlayers.setVisible(!lobbyAlreadyExists);
+                    startScreenController.newGameButton.setVisible(!lobbyAlreadyExists);
+                    startScreenController.loadGameButton.setVisible(!lobbyAlreadyExists);
+                    if (lobbyAlreadyExists) {
                         startScreenController.joinGameButton.setText("Join Game");
                         startScreenController.joinGameButton.setVisible(true);
                     } else {
@@ -317,6 +318,10 @@ public class ClientGUI extends Client implements Runnable {
         return lobby;
     }
 
+    public void setLobby(Lobby lobbyParam) {
+        lobby = lobbyParam;
+    }
+
     public Board getBoard() {
         return board;
     }
@@ -324,6 +329,8 @@ public class ClientGUI extends Client implements Runnable {
     public void updateLobby() {
         try {
             lobby = (Lobby) in.readObject();
+            for(User user: lobby.getRanking())
+                System.out.println(user.getUsername());
             GUIApplication.setClient(this);
             if (waitingRoomController.playerOneNameLabel != null) {
                 waitingRoomController.setWaitingRoomLabelText();
@@ -342,6 +349,7 @@ public class ClientGUI extends Client implements Runnable {
                     mainGameController.backCardsPreparation();
                 }
             }
+
         } catch (IOException | ClassNotFoundException e) {
             throw new RuntimeException(e);
         }

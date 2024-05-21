@@ -2,6 +2,7 @@ package it.polimi.ingsw.client.view.GUI;
 
 import it.polimi.ingsw.client.view.View;
 import it.polimi.ingsw.server.model.CodexNaturalis;
+import it.polimi.ingsw.server.model.Lobby;
 import it.polimi.ingsw.server.model.User;
 import it.polimi.ingsw.server.model.utils.card.GameCard;
 import it.polimi.ingsw.server.model.utils.card.ObjectiveCard;
@@ -552,14 +553,7 @@ public class MainGameController extends GUIController implements View {
     }
 
     private void goToResutScreen(@NotNull ActionEvent event) throws IOException {
-        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-        boolean isFullScreenBefore = stage.isFullScreen();
-        Parent root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("/fxml/ResultScreen.fxml")));
-        stage.setScene(new Scene(root));
-        stage.setMinHeight(720);
-        stage.setMinWidth(1180);
-        stage.setFullScreen(isFullScreenBefore);
-        stage.show();
+        client.sendMessage("STOPGAME");
     }
 
     public void aboutGame() {
@@ -582,6 +576,9 @@ public class MainGameController extends GUIController implements View {
     }
 
     private void returnToStartScreen(@NotNull ActionEvent event) throws IOException {
+        client.sendMessage("QUIT");
+        client.sendMessage(client.getPlayer());
+        client.setLobby(new Lobby());
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         boolean isFullScreenBefore = stage.isFullScreen();
         Parent root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("/fxml/StartScreen.fxml")));

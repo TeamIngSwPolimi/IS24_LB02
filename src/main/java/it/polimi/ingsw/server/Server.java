@@ -2,6 +2,7 @@ package it.polimi.ingsw.server;
 
 import it.polimi.ingsw.server.model.Game;
 import it.polimi.ingsw.server.model.Lobby;
+import it.polimi.ingsw.server.model.User;
 
 import java.io.IOException;
 import java.net.ServerSocket;
@@ -107,6 +108,7 @@ public class Server implements Runnable {
     public void setLobby(Lobby lobbyParam) {
         lobby = lobbyParam;
     }
+
 
     public void setGameController(GameController gameController) {
         this.gameController = gameController;
