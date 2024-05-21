@@ -78,7 +78,7 @@ public class StartScreenController extends GUIController {
      */
     public void switchToWaitingRoomScreen(@NotNull ActionEvent event) throws IOException {
 
-        if (!client.getGameAlreadyStarted()) {
+        if (!client.getLobby().isInGame()) {
             if (client.getLobby().getNumOfPlayers() < client.getLobby().getLobbySize()) {
 
                 String username = usernameField.getText();

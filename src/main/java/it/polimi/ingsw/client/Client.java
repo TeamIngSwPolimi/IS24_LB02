@@ -30,7 +30,6 @@ public abstract class Client {
     protected Socket socket;
     protected boolean ping;
     protected boolean disconnection;
-    protected boolean gameAlreadyStarted;
     protected Stage stage;
 
     /**
@@ -87,21 +86,6 @@ public abstract class Client {
             throw new RuntimeException(e);
         }
         System.out.println("Connection closed");
-    }
-
-    /**
-     * set boolean gameAlreadyStarted = server response
-     */
-    public void setGameAlreadyStarted() {
-        try {
-            this.gameAlreadyStarted = (boolean) in.readObject();
-        } catch (IOException | ClassNotFoundException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    public boolean getGameAlreadyStarted() {
-        return this.gameAlreadyStarted;
     }
 
     public abstract void updateLobby() throws IOException, ClassNotFoundException;

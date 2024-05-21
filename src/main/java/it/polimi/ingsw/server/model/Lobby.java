@@ -180,6 +180,10 @@ public class Lobby implements Serializable {
         this.isPreGameEnded++;
     }
 
+    public void resetPreGameEnded() {
+        this.isPreGameEnded = 0;
+    }
+
     public ArrayList<ArrayList<GameCard>> getAllHands() {
         ArrayList<ArrayList<GameCard>> hands = new ArrayList<>();
         for (User player : this.players) {

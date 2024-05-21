@@ -140,6 +140,7 @@ public class ClientHandler implements Runnable {
                     }
                     break;
                 case "STOPGAME":
+                    server.getLobby().resetPreGameEnded();
                     server.getGameController().endGame();
                     server.broadcast("UPDATELOBBY", server.getGameController().getGame().getLobby());
                     server.broadcast("GOTORESULTSCREEN", null);
@@ -161,8 +162,6 @@ public class ClientHandler implements Runnable {
      */
     public void connection() {
         new Thread(this::ping).start();
-        sendObject("UPDATEGAMESTATUS");
-        sendObject(server.getLobby().isInGame());
         sendObject("UPDATELOBBY");
         sendObject(server.getLobby());
     }
