@@ -121,8 +121,6 @@ public class WaitingRoomController extends GUIController {
      * Method that sets the text labels of players' name in the waiting room screen based on the number of players in the lobby.
      */
     public void setWaitingRoomLabelText() {
-
-
         for (int i = 0; i < client.getLobby().getNumOfPlayers(); i++) {
             setTextLabel(i + 1, "Player " + (i + 1) + ": " + client.getLobby().getPlayers().get(i).getUsername());
         }
@@ -133,29 +131,13 @@ public class WaitingRoomController extends GUIController {
 
         int lobbySize = client.getLobby().getLobbySize();
         setLabelVisibility(lobbySize);
-
     }
 
     public synchronized void setLabelVisibility(int size) {
-        switch (size) {
-            case 2:
-                playerOneNameLabel.setVisible(true);
-                playerTwoNameLabel.setVisible(true);
-                break;
-            case 3:
-                playerOneNameLabel.setVisible(true);
-                playerTwoNameLabel.setVisible(true);
-                playerThreeNameLabel.setVisible(true);
-                break;
-            case 4:
-                playerOneNameLabel.setVisible(true);
-                playerTwoNameLabel.setVisible(true);
-                playerThreeNameLabel.setVisible(true);
-                playerFourNameLabel.setVisible(true);
-                break;
-            default:
-                break;
-        }
+        playerOneNameLabel.setVisible(size >= 1);
+        playerTwoNameLabel.setVisible(size >= 2);
+        playerThreeNameLabel.setVisible(size >= 3);
+        playerFourNameLabel.setVisible(size >= 4);
     }
 
     public void startGame(@NotNull ActionEvent event) throws IOException {
