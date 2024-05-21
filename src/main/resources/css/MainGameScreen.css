@@ -1,3 +1,7 @@
+.card.selected {
+    -fx-effect: dropshadow(gaussian, goldenrod, 18, 0.8, 0, 0);
+}
+
 .button {
     -fx-text-fill: #CFC395;
     -fx-background-color:  black;
