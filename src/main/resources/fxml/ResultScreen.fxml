@@ -42,7 +42,7 @@
                         <Cursor fx:constant="TEXT" />
                     </cursor>
                 </Label>
-                <Button fx:id="closeGameButton" contentDisplay="CENTER" mnemonicParsing="false" onAction="#closeWindow" text="Close" textFill="#cfc395" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="BOTTOM">
+                <Button fx:id="closeGameButton" contentDisplay="CENTER" mnemonicParsing="false" text="Close" textFill="#cfc395" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="BOTTOM">
                     <font>
                         <Font name="Comfortaa Medium" size="25.0" />
                     </font>

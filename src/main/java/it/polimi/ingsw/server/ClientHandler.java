@@ -1,6 +1,7 @@
 package it.polimi.ingsw.server;
 
 
+import it.polimi.ingsw.server.model.Lobby;
 import it.polimi.ingsw.server.model.User;
 import it.polimi.ingsw.server.exceptions.EmptyLobbyException;
 import it.polimi.ingsw.server.model.utils.Board;
@@ -124,6 +125,25 @@ public class ClientHandler implements Runnable {
                 case "LOADGAME":
                     loadGame();
                     break;
+                case "QUIT":
+                    try {
+                        User user = (User) in.readObject();
+                        Lobby lobby = server.getLobby();
+                        lobby.removePlayerFromLobby(user);
+                        if(lobby.getNumOfPlayers() == 0) {
+                            lobby.setIsInGame(false);
+                            lobby.setWaiting(false);
+                        }
+                        server.broadcast("UPDATELOBBY", server.getLobby());
+                    } catch (IOException | ClassNotFoundException | EmptyLobbyException e) {
+                        throw new RuntimeException(e);
+                    }
+                    break;
+                case "STOPGAME":
+                    server.getGameController().endGame();
+                    server.broadcast("UPDATELOBBY", server.getGameController().getGame().getLobby());
+                    server.broadcast("GOTORESULTSCREEN", null);
+                    break;
                 case "CLOSE":
                     close();
                     break;
@@ -194,6 +214,7 @@ public class ClientHandler implements Runnable {
                 server.getGameController().endGame();
                 server.broadcast("UPDATELOBBY", server.getGameController().getGame().getLobby());
                 server.broadcast("GOTORESULTSCREEN", null);
+                server.setLobby(new Lobby());
             } else
                 server.broadcast("STARTTURN", server.getGameController().getCurrentPlayer().getUsername(), server.getGameController().getGame().isEnding());
         } catch (IOException | ClassNotFoundException e) {

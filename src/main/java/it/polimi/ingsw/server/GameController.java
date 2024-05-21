@@ -19,6 +19,7 @@ import java.io.*;
 import java.lang.reflect.Type;
 import java.text.SimpleDateFormat;
 import java.util.*;
+import java.util.stream.Collectors;
 
 /**
  * GameController class handles the game logic and state transitions.
@@ -343,7 +344,11 @@ public class GameController {
      * Reorders players based on their scores.
      */
     public void reorderPlayersByScore() {
-        this.game.getLobby().getPlayers().sort(Comparator.comparingInt(User::getScore).reversed());
+        this.game.getLobby().setRanking(
+                this.game.getLobby().getPlayers().stream()
+                        .sorted(Comparator.comparingInt(User::getScore).reversed())
+                        .collect(Collectors.toCollection(ArrayList::new))
+        );
     }
 
     public User getCurrentPlayer() {
