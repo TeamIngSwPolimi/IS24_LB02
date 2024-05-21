@@ -140,6 +140,7 @@ public class MainGameController extends GUIController implements View {
     private ArrayList<ImageView> commonObjectives;
     private ArrayList<ImageView> secretObjectiveCards;
     private GameCard cardHandSelected;
+    private ImageView selectedCard = null;
 
     @FXML
     public void initialize() {
@@ -181,24 +182,10 @@ public class MainGameController extends GUIController implements View {
         hand.add(handCard1);
         hand.add(handCard2);
 
+
         for (ImageView handCard : hand)
-            handCard.setOnMouseClicked(mouseEvent -> {
-                MouseButton button = mouseEvent.getButton();
-                gameScreenPane.getChildren().removeIf(node -> node instanceof Rectangle);
-                String id = handCard.getId();
-                int index = Character.getNumericValue(id.charAt(id.length() - 1));
-                if (index < client.getPlayer().getHand().size()) {
-                    cardHandSelected = client.getPlayer().getHand().get(index);
-                    if (button == MouseButton.PRIMARY) {
-                        if (cardHandSelected.isPlaceable())
-                            drawAvailablePositions(client.getPlayer().getCodex().getAvailablePositions());
-                    } else if (button == MouseButton.SECONDARY) {
-                        client.sendMessage("HANDCARDFLIPPED");
-                        client.sendMessage(cardHandSelected);
-                        client.sendMessage(index);
-                    }
-                }
-            });
+            handCard.setOnMouseClicked(event -> handCardClicked(handCard, event));
+
 
         this.playerOneGrid = new PlayerGrid(namePlayerOne, playerOneGameScore, playerOneLeafPoints, playerOneMushroomPoints, playerOneWolfPoints, playerOneButterflyPoints, playerOneGoldenJarPoints, playerOneGoldenPaperPoints, playerOneGoldenFeatherPoints, handCard0BackPlayerOne, handCard1BackPlayerOne, handCard2BackPlayerOne, secretObjectiveCardBackPlayerOne);
         this.playerTwoGrid = new PlayerGrid(namePlayerTwo, playerTwoGameScore, playerTwoLeafPoints, playerTwoMushroomPoints, playerTwoWolfPoints, playerTwoButterflyPoints, playerTwoGoldenJarPoints, playerTwoGoldenPaperPoints, playerTwoGoldenFeatherPoints, handCard0BackPlayerTwo, handCard1BackPlayerTwo, handCard2BackPlayerTwo, secretObjectiveCardBackPlayerTwo);
@@ -248,6 +235,38 @@ public class MainGameController extends GUIController implements View {
         gameScrollPane.setHvalue(0.5);
 
     }
+
+    public void handCardClicked(@NotNull ImageView card, @NotNull MouseEvent event) {
+        MouseButton button = event.getButton();
+        gameScreenPane.getChildren().removeIf(node -> node instanceof Rectangle);
+        String id = card.getId();
+        int index = Character.getNumericValue(id.charAt(id.length() - 1));
+
+        if (index < client.getPlayer().getHand().size()) {
+            cardHandSelected = client.getPlayer().getHand().get(index);
+
+            if (button == MouseButton.PRIMARY) {
+                if (cardHandSelected.isPlaceable()) {
+                    drawAvailablePositions(client.getPlayer().getCodex().getAvailablePositions());
+                }
+                if (selectedCard != null) {
+                    selectedCard.getStyleClass().remove("selected");
+                }
+                if (selectedCard == card) {
+                    selectedCard = null;
+                } else {
+                    selectedCard = card;
+                    selectedCard.getStyleClass().add("selected");
+                }
+            } else if (button == MouseButton.SECONDARY) {
+                client.sendMessage("HANDCARDFLIPPED");
+                client.sendMessage(cardHandSelected);
+                client.sendMessage(index);
+            }
+        }
+    }
+
+
 
     public void setRandomCardsArrayList(@NotNull ArrayList<ImageView> arrayList, String request) {
         for (int i = 0; i < 2; i++) {
@@ -488,6 +507,10 @@ public class MainGameController extends GUIController implements View {
     }
 
     public void drawPlaceCard(@NotNull String position) {
+        if (selectedCard != null) {
+            selectedCard.getStyleClass().remove("selected");
+            selectedCard = null;
+        }
         double[] layout = calculateLayout(Integer.parseInt(position.split("\\|")[0].substring(1)), Integer.parseInt(position.split("\\|")[1]));
         imageView = new ImageView(new Image(cardHandSelected.isFlipped() ? cardHandSelected.getBackUrl() : cardHandSelected.getFrontUrl()));
         drawCardHelper(layout);
@@ -605,6 +628,5 @@ public class MainGameController extends GUIController implements View {
 
         stage.show();
     }
-
 
 }

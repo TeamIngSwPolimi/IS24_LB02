@@ -7,6 +7,9 @@
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.effect.ColorAdjust?>
 <?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.effect.Light.Distant?>
+<?import javafx.scene.effect.Lighting?>
+<?import javafx.scene.effect.Shadow?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
@@ -47,6 +50,13 @@
                                             <cursor>
                                                 <Cursor fx:constant="CLOSED_HAND" />
                                             </cursor>
+                                 <effect>
+                                    <Lighting bumpInput="$null">
+                                       <light>
+                                          <Light.Distant />
+                                       </light>
+                                    </Lighting>
+                                 </effect>
                                         </Button>
                                         <Button fx:id="saveGameButton" mnemonicParsing="false" onAction="#saveGame" text="Save" textFill="#cfc395">
                                             <font>
@@ -55,6 +65,13 @@
                                             <cursor>
                                                 <Cursor fx:constant="CLOSED_HAND" />
                                             </cursor>
+                                 <effect>
+                                    <Lighting bumpInput="$null">
+                                       <light>
+                                          <Light.Distant />
+                                       </light>
+                                    </Lighting>
+                                 </effect>
                                         </Button>
                                         <Button fx:id="quitGameButton" mnemonicParsing="false" onAction="#quitGame" text="Quit" textFill="#cfc395">
                                             <font>
@@ -63,6 +80,13 @@
                                             <cursor>
                                                 <Cursor fx:constant="CLOSED_HAND" />
                                             </cursor>
+                                 <effect>
+                                    <Lighting bumpInput="$null">
+                                       <light>
+                                          <Light.Distant />
+                                       </light>
+                                    </Lighting>
+                                 </effect>
                                         </Button>
                                         <Button fx:id="fullScreenButton" mnemonicParsing="false" onAction="#toggleFullScreen" text="Full screen" textFill="#cfc395">
                                             <font>
@@ -71,6 +95,13 @@
                                             <cursor>
                                                 <Cursor fx:constant="CLOSED_HAND" />
                                             </cursor>
+                                 <effect>
+                                    <Lighting bumpInput="$null">
+                                       <light>
+                                          <Light.Distant />
+                                       </light>
+                                    </Lighting>
+                                 </effect>
                                         </Button>
                                         <Label fx:id="guideLabel" text="CHOOSE THE SIDE OF THE TERRAIN CARD" textFill="#cc1616" visible="false">
                                             <font>
@@ -135,7 +166,7 @@
                                         <Image url="@../images/cards/objective/ob5.png" />
                                     </image>
                                     <cursor>
-                                        <Cursor fx:constant="CLOSED_HAND" />
+                                        <Cursor fx:constant="DEFAULT" />
                                     </cursor>
                                 </ImageView>
                                 <ImageView fx:id="commonObjectiveTwo" fitHeight="115.0" fitWidth="135.0" layoutX="16.0" layoutY="54.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
@@ -143,10 +174,10 @@
                                         <Image url="@../images/cards/objective/ob11.png" />
                                     </image>
                                     <cursor>
-                                        <Cursor fx:constant="CLOSED_HAND" />
+                                        <Cursor fx:constant="DEFAULT" />
                                     </cursor>
                                 </ImageView>
-                                <ImageView fx:id="handCard0" fitHeight="115.0" fitWidth="135.0" layoutX="162.0" layoutY="55.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+                                <ImageView fx:id="handCard0" fitHeight="115.0" fitWidth="135.0" layoutX="162.0" layoutY="55.0" pickOnBounds="true" preserveRatio="true" styleClass="card" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
                                     <image>
                                         <Image url="@../images/cards/resource/rl3.png" />
                                     </image>
@@ -154,7 +185,7 @@
                                         <Cursor fx:constant="CLOSED_HAND" />
                                     </cursor>
                                 </ImageView>
-                                <ImageView fx:id="handCard1" fitHeight="115.0" fitWidth="135.0" layoutX="307.0" layoutY="55.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="4" GridPane.halignment="CENTER">
+                                <ImageView fx:id="handCard1" fitHeight="115.0" fitWidth="135.0" layoutX="307.0" layoutY="55.0" pickOnBounds="true" preserveRatio="true" styleClass="card" GridPane.columnIndex="4" GridPane.halignment="CENTER">
                                     <image>
                                         <Image url="@../images/cards/gold/gm0.png" />
                                     </image>
@@ -162,7 +193,7 @@
                                         <Cursor fx:constant="CLOSED_HAND" />
                                     </cursor>
                                 </ImageView>
-                                <ImageView fx:id="handCard2" fitHeight="115.0" fitWidth="135.0" layoutX="452.0" layoutY="55.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="5" GridPane.halignment="CENTER">
+                                <ImageView fx:id="handCard2" fitHeight="115.0" fitWidth="135.0" layoutX="452.0" layoutY="55.0" pickOnBounds="true" preserveRatio="true" styleClass="card" GridPane.columnIndex="5" GridPane.halignment="CENTER">
                                     <image>
                                         <Image url="@../images/cards/resource/rw5.png" />
                                     </image>
@@ -175,7 +206,7 @@
                                         <Image url="@../images/cards/objective/ob15.png" />
                                     </image>
                                     <cursor>
-                                        <Cursor fx:constant="CLOSED_HAND" />
+                                        <Cursor fx:constant="DEFAULT" />
                                     </cursor>
                                 </ImageView>
                                 <Label text="OBJECTIVE 1" GridPane.halignment="CENTER" GridPane.valignment="TOP">
@@ -866,6 +897,16 @@
                                     <cursor>
                                         <Cursor fx:constant="CLOSED_HAND" />
                                     </cursor>
+                           <effect>
+                              <Lighting diffuseConstant="1.47">
+                                 <bumpInput>
+                                    <Shadow />
+                                 </bumpInput>
+                                 <light>
+                                    <Light.Distant />
+                                 </light>
+                              </Lighting>
+                           </effect>
                                 </Button>
                             </children></VBox>
                     </children>
