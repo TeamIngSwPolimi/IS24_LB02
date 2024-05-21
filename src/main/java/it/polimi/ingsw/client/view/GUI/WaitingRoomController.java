@@ -1,6 +1,8 @@
 package it.polimi.ingsw.client.view.GUI;
 
+import it.polimi.ingsw.server.model.CodexNaturalis;
 import it.polimi.ingsw.server.model.Lobby;
+import it.polimi.ingsw.server.model.User;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -9,6 +11,9 @@ import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import org.jetbrains.annotations.NotNull;
+
+import java.util.ArrayList;
+import java.util.Arrays;
 
 
 /**
@@ -24,6 +29,7 @@ public class WaitingRoomController extends GUIController {
     public Label playerTwoNameLabel;
     public Label playerThreeNameLabel;
     public Label playerFourNameLabel;
+    private ArrayList<Label> playersLabel;
     public Label waitingRoomLabel;
     public VBox waitingRoomVBox;
     private double originalBackButtonWidth;
@@ -35,7 +41,10 @@ public class WaitingRoomController extends GUIController {
     private double originalPlayerNameLabelWidth;
     private double originalPlayerNameLabelHeight;
 
-
+    /**
+     * Initializes the controller class. This method is automatically called
+     * after the FXML file has been loaded.
+     */
     @FXML
     public void initialize() {
         startGameButton.setVisible(client.getPlayer().getMaster());
@@ -47,20 +56,42 @@ public class WaitingRoomController extends GUIController {
         originalWaitingRoomLabelHeight = waitingRoomLabel.getPrefHeight();
         originalPlayerNameLabelWidth = playerOneNameLabel.getPrefWidth();
         originalPlayerNameLabelHeight = playerOneNameLabel.getPrefHeight();
+        playersLabel = new ArrayList<>(Arrays.asList(playerOneNameLabel, playerTwoNameLabel, playerThreeNameLabel, playerFourNameLabel));
     }
 
+    /**
+     * Sets the properties of a given button including its width, height, and font size.
+     *
+     * @param button   The button to modify.
+     * @param width    The desired width of the button.
+     * @param height   The desired height of the button.
+     * @param fontSize The desired font size of the button's text.
+     */
     public void setButtonProperties(@NotNull Button button, double width, double height, double fontSize) {
         button.setPrefWidth(width);
         button.setPrefHeight(height);
         button.setFont(Font.font(button.getFont().getFamily(), FontWeight.BOLD, fontSize));
     }
 
+    /**
+     * Sets the properties of a given label including its width, height, and font size.
+     *
+     * @param label    The label to modify.
+     * @param width    The desired width of the label.
+     * @param height   The desired height of the label.
+     * @param fontSize The desired font size of the label's text.
+     */
     public synchronized void setLabelProperties(@NotNull Label label, double width, double height, double fontSize) {
         label.setPrefWidth(width);
         label.setPrefHeight(height);
         label.setFont(Font.font(label.getFont().getFamily(), FontWeight.BOLD, fontSize));
     }
 
+    /**
+     * Adjusts the properties of UI elements based on whether the screen is in full screen mode.
+     *
+     * @param isFullScreenBefore A boolean indicating if the screen was previously in full screen mode.
+     */
     public void setFullScreenBefore(boolean isFullScreenBefore) {
         if (isFullScreenBefore) {
             setButtonProperties(backButton, 150.0, 80.0, 30);
@@ -75,62 +106,39 @@ public class WaitingRoomController extends GUIController {
         }
     }
 
-    private void setAllPlayerLabelsProperties(double width, double height, int fontSize) {
-        setLabelProperties(playerOneNameLabel, width, height, fontSize);
-        setLabelProperties(playerTwoNameLabel, width, height, fontSize);
-        setLabelProperties(playerThreeNameLabel, width, height, fontSize);
-        setLabelProperties(playerFourNameLabel, width, height, fontSize);
-    }
-
     /**
-     * Sets the name text label for the player in the waiting room screen based on the player's number.
+     * Sets the properties for all player name labels.
      *
-     * @param numOfPlayer The number representing the player whose label is to be set (1 for player master, 2 for player two, etc.).
-     * @param username    The username of the player to be displayed in the label.
+     * @param width    The desired width of the labels.
+     * @param height   The desired height of the labels.
+     * @param fontSize The desired font size of the labels' text.
      */
-    private synchronized void setTextLabel(int numOfPlayer, String username) {
-        Platform.runLater(() -> {
-            switch (numOfPlayer) {
-                case 1:
-                    playerOneNameLabel.setText(username);
-                    break;
-                case 2:
-                    playerTwoNameLabel.setText(username);
-                    break;
-                case 3:
-                    playerThreeNameLabel.setText(username);
-                    break;
-                case 4:
-                    playerFourNameLabel.setText(username);
-                    break;
-                default:
-                    System.err.println("error");
-                    break;
-            }
-        });
+    private void setAllPlayerLabelsProperties(double width, double height, int fontSize) {
+        for (Label playerLabel : playersLabel)
+            setLabelProperties(playerLabel, width, height, fontSize);
     }
 
     /**
-     * Method that sets the text labels of players' name in the waiting room screen based on the number of players in the lobby.
+     * Updates the text of player name labels in the waiting room based on the number of players in the lobby.
      */
     public void setWaitingRoomLabelText() {
         Lobby lobby = client.getLobby();
         int lobbySize = lobby.getLobbySize();
         int numPlayers = lobby.getNumOfPlayers();
-        for (int i = 0; i < numPlayers; i++)
-            setTextLabel(i + 1, "Player " + (i + 1) + ": " + lobby.getPlayers().get(i).getUsername());
-        for (int i = numPlayers; i < lobbySize; i++)
-            setTextLabel(i + 1, "Waiting Player " + (i + 1) + "...");
-        setLabelVisibility(lobbySize);
+        Platform.runLater(() -> {
+            for (int i = 0; i < lobbySize; i++) {
+                if (i < numPlayers)
+                    playersLabel.get(i).setText("Player " + (i + 1) + ": " + lobby.getPlayers().get(i).getUsername());
+                else
+                    playersLabel.get(i).setText("Waiting Player " + (i + 1) + "...");
+                playersLabel.get(i).setVisible(true);
+            }
+        });
     }
 
-    public synchronized void setLabelVisibility(int size) {
-        playerOneNameLabel.setVisible(size >= 1);
-        playerTwoNameLabel.setVisible(size >= 2);
-        playerThreeNameLabel.setVisible(size >= 3);
-        playerFourNameLabel.setVisible(size >= 4);
-    }
-
+    /**
+     * Sends a message to the server indicating that the player is ready to start the game.
+     */
     public void startGame() {
         client.sendMessage("READYTOPLAY");
     }
