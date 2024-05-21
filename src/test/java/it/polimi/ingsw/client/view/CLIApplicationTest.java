@@ -83,7 +83,7 @@ class CLIApplicationTest {
     }
 
     @Test
-    public void launch() {
+    public void launch() throws IOException {
         // OK
         CLIApplication.launch();
     }

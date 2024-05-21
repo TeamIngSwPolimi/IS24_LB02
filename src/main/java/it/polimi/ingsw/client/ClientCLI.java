@@ -13,6 +13,7 @@ import java.util.Scanner;
 public class ClientCLI extends Client implements Runnable {
     private final CLIApplication cliApplication;
 
+
     public ClientCLI(@NotNull Socket socket) throws IOException {
         this.cliApplication = new CLIApplication();
         this.disconnection = false;
@@ -24,11 +25,12 @@ public class ClientCLI extends Client implements Runnable {
 
     public static void launch(String[] args) throws IOException {
         conn = new ConnectionUtil();
-        ClientCLI clientCLI;
+        ClientCLI client;
         Socket socket = new Socket(conn.host, conn.port);
-        clientCLI = new ClientCLI(socket);
-        Thread thread = new Thread(clientCLI);
+        client = new ClientCLI(socket);
+        Thread thread = new Thread(client);
         thread.start();
+        CLIApplication.setClient(client);
         CLIApplication.launch();
     }
 
@@ -49,10 +51,14 @@ public class ClientCLI extends Client implements Runnable {
         }
     }
 
+
     private void handleServerResponse(@NotNull String response) throws IOException, ClassNotFoundException {
         switch (response) {
             case "PING":
                 pongServer();
+                break;
+            case "RESPONSELOBBYEMPTY":
+                responseLobbyEmpty();
                 break;
             case "UPDATEGAMESTATUS":
                 setGameAlreadyStarted();
@@ -71,6 +77,18 @@ public class ClientCLI extends Client implements Runnable {
                 break;
             default:
                 break;
+        }
+    }
+
+    private void responseLobbyEmpty() {
+
+        {
+            //// IF "QUIT" anytime => player disconnects
+            //// IF MASTER => QUIT/STOP will stop the game
+
+            //// IF SAVE anytime => will create a JSON with the state of the game
+
+            ////// ELSE => LOBBY
         }
     }
 

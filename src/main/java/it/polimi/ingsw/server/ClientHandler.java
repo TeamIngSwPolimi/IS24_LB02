@@ -145,8 +145,6 @@ public class ClientHandler implements Runnable {
         sendObject(server.getLobby().isInGame());
         sendObject("UPDATELOBBY");
         sendObject(server.getLobby());
-        sendObject("PRINTLOBBY");
-        sendObject(server.getLobby());
     }
 
     /**
@@ -261,15 +259,11 @@ public class ClientHandler implements Runnable {
     /**
      * check if client's username is valid
      */
-    public boolean checkUsername(String username) {
-        boolean invalid = false;
-        for (User player : this.server.getLobby().getPlayers()) {
-            if (username.equalsIgnoreCase(player.getUsername())) {
-                invalid = true;
-                break;
-            }
-        }
-        return invalid;
+    public boolean usernameTaken(String username) {
+        for (User player : this.server.getLobby().getPlayers())
+            if (username.equalsIgnoreCase(player.getUsername()))
+                return true;
+        return false;
     }
 
     /**
@@ -299,8 +293,8 @@ public class ClientHandler implements Runnable {
     public void joinLobby() {
         try {
             String username = (String) in.readObject(); //player's username
-            if (checkUsername(username)) {
-                sendObject("INVALIDUSERNAME");
+            if (usernameTaken(username)) {
+                System.out.println("The username: " + this.player.getUsername() + " has already been taken");
                 return;
             }
             this.player = new User(username);
