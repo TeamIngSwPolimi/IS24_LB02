@@ -13,73 +13,44 @@ import java.util.Scanner;
 public class ClientCLI extends Client implements Runnable {
     private final CLIApplication cliApplication;
 
-    public ClientCLI(@NotNull Socket socket) {
+    public ClientCLI(@NotNull Socket socket) throws IOException {
+        this.cliApplication = new CLIApplication();
+        this.disconnection = false;
         this.socket = socket;
         gameAlreadyStarted = false;
-        this.cliApplication = new CLIApplication();
-        try {
-            out = new ObjectOutputStream(socket.getOutputStream());
-            in = new ObjectInputStream(socket.getInputStream());
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-        this.disconnection = false;
+        out = new ObjectOutputStream(socket.getOutputStream());
+        in = new ObjectInputStream(socket.getInputStream());
     }
 
     public static void launch(String[] args) throws IOException {
         conn = new ConnectionUtil();
         ClientCLI clientCLI;
-        try {
-            Socket socket = new Socket(conn.host, conn.port);
-            clientCLI = new ClientCLI(socket);
-            Thread thread = new Thread(clientCLI);
-            thread.start();
-            CLIApplication.launch();
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-        Scanner scanner = new Scanner(System.in);
-        System.out.println("Enter commands:");
-        while (scanner.hasNextLine()) {
-            String command = scanner.nextLine();
-            clientCLI.sendMessage(command);
-        }
-        scanner.close();
+        Socket socket = new Socket(conn.host, conn.port);
+        clientCLI = new ClientCLI(socket);
+        Thread thread = new Thread(clientCLI);
+        thread.start();
+        CLIApplication.launch();
     }
 
     @Override
     public void run() {
-        System.out.println("ClientCLI started");
         sendMessage("CONNECTION");
-        String response = null;
-
         while (!disconnection) {
             try {
-                response = (String) in.readObject();
-            } catch (ClassNotFoundException | IOException e) {
-                System.out.println("Server closed");
-                disconnection = true;
-            }
-
-            if (response == null) {
-                response = "CLOSE";
-            }
-
-            try {
+                String response = (String) in.readObject();
+                if (response == null)
+                    response = "CLOSE";
                 handleServerResponse(response);
-            } catch (IOException e) {
+            } catch (IOException | ClassNotFoundException e) {
                 throw new RuntimeException(e);
             }
         }
     }
 
-    private void handleServerResponse(@NotNull String response) throws IOException {
+    private void handleServerResponse(@NotNull String response) throws IOException, ClassNotFoundException {
         switch (response) {
             case "PING":
                 pongServer();
-                break;
-            case "CLOSE":
-                close();
                 break;
             case "UPDATEGAMESTATUS":
                 setGameAlreadyStarted();
@@ -93,36 +64,27 @@ public class ClientCLI extends Client implements Runnable {
             case "PRINTSTATISTICS":
                 printStatistics();
                 break;
+            case "CLOSE":
+                close();
+                break;
             default:
-                in.skip(1);
+                in.skipBytes(in.available());
                 break;
         }
     }
 
-    public void printLobby() {
-        try {
-            lobby = (Lobby) in.readObject();
-            cliApplication.drawLobby(lobby.getLobbySize(), lobby.getPlayersUsernames());
-        } catch (IOException | ClassNotFoundException e) {
-            throw new RuntimeException(e);
-        }
+    public void printLobby() throws IOException, ClassNotFoundException {
+        updateLobby();
+        cliApplication.drawLobby(lobby.getLobbySize(), lobby.getPlayersUsernames());
     }
 
-    public void printStatistics() {
-        try {
-            lobby = (Lobby) in.readObject();
-            cliApplication.drawStatisticsBoard(lobby.getAllHands(), lobby.getAllResources(), lobby.getPlayersUsernames(), lobby.getAllSecretsBack());
-        } catch (IOException | ClassNotFoundException e) {
-            throw new RuntimeException(e);
-        }
+    public void printStatistics() throws IOException, ClassNotFoundException {
+        updateLobby();
+        cliApplication.drawStatisticsBoard(lobby.getAllHands(), lobby.getAllResources(), lobby.getPlayersUsernames(), lobby.getAllSecretsBack());
     }
 
-    public void updateLobby() {
-        try {
-            lobby = (Lobby) in.readObject();
-        } catch (IOException | ClassNotFoundException e) {
-            throw new RuntimeException(e);
-        }
+    public void updateLobby() throws IOException, ClassNotFoundException {
+        lobby = (Lobby) in.readObject();
     }
 
 }

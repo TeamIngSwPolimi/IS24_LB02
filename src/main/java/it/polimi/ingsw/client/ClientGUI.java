@@ -123,6 +123,11 @@ public class ClientGUI extends Client implements Runnable {
                     close();
                     break;
                 default:
+                    try {
+                        in.skipBytes(in.available());
+                    } catch (IOException e) {
+                        throw new RuntimeException(e);
+                    }
                     break;
             }
         }
