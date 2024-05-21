@@ -52,7 +52,7 @@ public class Server implements Runnable {
     }
 
     /**
-     * send message and object to all it.polimi.ingsw.client
+     * send message and object to all client
      */
     public void broadcast(String message, Object object) {
         for (ClientHandler client : clientList) {

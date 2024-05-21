@@ -31,7 +31,7 @@ public class Lobby implements Serializable {
     public Lobby() {
         this.players = new ArrayList<>();
         this.isPreGameEnded = 0;
-        this.lobbySize = 1;
+        this.lobbySize = 2;
         this.isWaiting = false;
         this.isInGame = false;
     }
