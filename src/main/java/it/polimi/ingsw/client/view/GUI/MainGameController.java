@@ -589,7 +589,7 @@ public class MainGameController extends GUIController implements View {
     }
 
 
-    public void saveGame(@NotNull ActionEvent event) throws IOException {
+    public void saveGame(@NotNull ActionEvent event) {
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
         alert.setHeaderText("SAVE");
         alert.setTitle("Save Game");
