@@ -1,22 +1,14 @@
 package it.polimi.ingsw.client.view.GUI;
 
-import com.sun.tools.javac.Main;
+import it.polimi.ingsw.server.model.Lobby;
 import javafx.application.Platform;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.input.KeyCode;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
-import javafx.stage.Stage;
 import org.jetbrains.annotations.NotNull;
-
-import java.io.IOException;
 
 
 /**
@@ -71,22 +63,23 @@ public class WaitingRoomController extends GUIController {
 
     public void setFullScreenBefore(boolean isFullScreenBefore) {
         if (isFullScreenBefore) {
-            setButtonProperties(backButton, 150, 80, 30);
-            setButtonProperties(startGameButton, 250, 80, 30);
-            setLabelProperties(waitingRoomLabel, 500, 100, 42);
-            setLabelProperties(playerOneNameLabel, 600, 80, 38);
-            setLabelProperties(playerTwoNameLabel, 600, 80, 38);
-            setLabelProperties(playerThreeNameLabel, 600, 80, 38);
-            setLabelProperties(playerFourNameLabel, 600, 80, 38);
+            setButtonProperties(backButton, 150.0, 80.0, 30);
+            setButtonProperties(startGameButton, 250.0, 80.0, 30);
+            setLabelProperties(waitingRoomLabel, 500.0, 100.0, 42);
+            setAllPlayerLabelsProperties(600.0, 80.0, 38);
         } else {
             setButtonProperties(backButton, originalBackButtonWidth, originalBackButtonHeight, 20);
             setButtonProperties(startGameButton, originalStartButtonWidth, originalStartButtonHeight, 20);
             setLabelProperties(waitingRoomLabel, originalWaitingRoomLabelWidth, originalWaitingRoomLabelHeight, 28);
-            setLabelProperties(playerOneNameLabel, originalPlayerNameLabelWidth, originalPlayerNameLabelHeight, 30);
-            setLabelProperties(playerTwoNameLabel, originalPlayerNameLabelWidth, originalPlayerNameLabelHeight, 30);
-            setLabelProperties(playerThreeNameLabel, originalPlayerNameLabelWidth, originalPlayerNameLabelHeight, 30);
-            setLabelProperties(playerFourNameLabel, originalPlayerNameLabelWidth, originalPlayerNameLabelHeight, 30);
+            setAllPlayerLabelsProperties(originalPlayerNameLabelWidth, originalPlayerNameLabelHeight, 30);
         }
+    }
+
+    private void setAllPlayerLabelsProperties(double width, double height, int fontSize) {
+        setLabelProperties(playerOneNameLabel, width, height, fontSize);
+        setLabelProperties(playerTwoNameLabel, width, height, fontSize);
+        setLabelProperties(playerThreeNameLabel, width, height, fontSize);
+        setLabelProperties(playerFourNameLabel, width, height, fontSize);
     }
 
     /**
@@ -121,15 +114,13 @@ public class WaitingRoomController extends GUIController {
      * Method that sets the text labels of players' name in the waiting room screen based on the number of players in the lobby.
      */
     public void setWaitingRoomLabelText() {
-        for (int i = 0; i < client.getLobby().getNumOfPlayers(); i++) {
-            setTextLabel(i + 1, "Player " + (i + 1) + ": " + client.getLobby().getPlayers().get(i).getUsername());
-        }
-
-        for (int i = client.getLobby().getNumOfPlayers(); i < 4; i++) {
+        Lobby lobby = client.getLobby();
+        int lobbySize = lobby.getLobbySize();
+        int numPlayers = lobby.getNumOfPlayers();
+        for (int i = 0; i < numPlayers; i++)
+            setTextLabel(i + 1, "Player " + (i + 1) + ": " + lobby.getPlayers().get(i).getUsername());
+        for (int i = numPlayers; i < lobbySize; i++)
             setTextLabel(i + 1, "Waiting Player " + (i + 1) + "...");
-        }
-
-        int lobbySize = client.getLobby().getLobbySize();
         setLabelVisibility(lobbySize);
     }
 
@@ -140,7 +131,7 @@ public class WaitingRoomController extends GUIController {
         playerFourNameLabel.setVisible(size >= 4);
     }
 
-    public void startGame(@NotNull ActionEvent event) throws IOException {
+    public void startGame() {
         client.sendMessage("READYTOPLAY");
     }
 
