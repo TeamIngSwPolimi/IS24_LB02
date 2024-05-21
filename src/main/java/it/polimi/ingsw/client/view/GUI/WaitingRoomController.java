@@ -1,8 +1,6 @@
 package it.polimi.ingsw.client.view.GUI;
 
-import it.polimi.ingsw.server.model.CodexNaturalis;
 import it.polimi.ingsw.server.model.Lobby;
-import it.polimi.ingsw.server.model.User;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
