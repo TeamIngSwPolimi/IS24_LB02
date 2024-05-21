@@ -216,24 +216,39 @@ public class LobbyTest {
         assertEquals(users.get(1).getUsername(), lobby.getPlayersUsernames().get(1));
         assertEquals(users.get(2).getUsername(), lobby.getPlayersUsernames().get(2));
     }
+    /**
+     * Test to verify that the lobby is not in a waiting state.
+     */
     @Test
     void isWaiting(){
         assertFalse(lobby.isWaiting());
     }
+    /**
+     * Test to set the lobby to a waiting state and verify the change.
+     */
     @Test
     void setWaiting(){
         lobby.setWaiting(true);
         assertTrue(lobby.isWaiting());
     }
+    /**
+     * Test to verify that the lobby is not in a game state.
+     */
     @Test
     void isInGame(){
         assertFalse(lobby.isInGame());
     }
+    /**
+     * Test to set the lobby to a game state and verify the change.
+     */
     @Test
     void setIsInGame(){
         lobby.setIsInGame(true);
         assertTrue(lobby.isInGame());
     }
+    /**
+     * Test to retrieve all resources from the players in the lobby and verify the correctness of the retrieved resources.
+     */
     @Test
     void getAllResources(){
         master.getCodex().setResources(new int[]{1,1,1,1,1,1,1});
@@ -248,6 +263,9 @@ public class LobbyTest {
         assertEquals(player1.getCodex().getResources(),lobby.getAllResources().get(1));
         assertEquals(player2.getCodex().getResources(),lobby.getAllResources().get(2));
     }
+    /**
+     * Test to retrieve all hands from the players in the lobby and verify the correctness of the retrieved hands.
+     */
     @Test
     void getAllHands(){
         ArrayList<User> users = new ArrayList<>();
@@ -259,6 +277,9 @@ public class LobbyTest {
         assertEquals(player1.getHand(),lobby.getAllHands().get(1));
         assertEquals(player2.getHand(),lobby.getAllHands().get(2));
     }
+    /**
+     * Test to retrieve the back URLs of all secret objective cards from the players in the lobby and verify the correctness of the retrieved URLs.
+     */
     @Test
     void getAllSecretsBack() throws IOException {
         ArrayList<User> users = new ArrayList<>();
@@ -275,6 +296,9 @@ public class LobbyTest {
         assertEquals(player1.getCodex().getSecretObjective().getBackUrl(),lobby.getAllSecretsBack().get(1).getBackUrl());
         assertEquals(player2.getCodex().getSecretObjective().getBackUrl(),lobby.getAllSecretsBack().get(2).getBackUrl());
     }
+    /**
+     * Test to set the master of the lobby and verify the change.
+     */
     @Test
     void setMaster(){
         ArrayList<User> users = new ArrayList<>();
@@ -285,6 +309,9 @@ public class LobbyTest {
         lobby.setMaster(2);
         assertEquals(player2, lobby.getMaster());
     }
+    /**
+     * Test to deserialize a valid JSON string into a Lobby object and verify the correctness of the deserialized object.
+     */
     @Test
     void deserializeValidJson() {
 
@@ -296,12 +323,8 @@ public class LobbyTest {
                 + "\"isWaiting\":false,"
                 + "\"isInGame\":false"
                 + "}";
-
-        // Deserialize the JSON string to a Lobby object
         Gson gson = new Gson();
         Lobby lobby = gson.fromJson(json, Lobby.class);
-
-        // Assertions to verify the deserialized object
         assertNotNull(lobby);
         assertEquals(2, lobby.getLobbySize());
         assertEquals(lobby.getPlayers().getFirst(), lobby.getMaster());
@@ -311,6 +334,9 @@ public class LobbyTest {
         assertEquals("player1", lobby.getPlayers().get(0).getUsername());
         assertEquals("player2", lobby.getPlayers().get(1).getUsername());
     }
+    /**
+     * Test to verify that the pre-game phase has not ended in the lobby.
+     */
     @Test
     void isPreGameEnded(){
         ArrayList<User> users = new ArrayList<>();
