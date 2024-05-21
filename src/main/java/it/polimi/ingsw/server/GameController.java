@@ -221,7 +221,6 @@ public class GameController {
             handleFlippedCardDraw(card, deck, player, board);
         else
             handleRegularCardDraw(deck, player);
-        saveGame(false);
         turnManager();
     }
 
@@ -284,7 +283,6 @@ public class GameController {
             codex.secretObjectivePointsUpdater(); // Calculates secretPoints
             this.game.getBoard().publicObjectivePointsUpdater(codex);  // Calculates objectivePoints
             player.setScore(player.getScore() + codex.getSecretObjectivePoints() + codex.getObjectivePoints()); // player.Points += secretPoints + objectivePoints
-            saveGame(false);
         }
         reorderPlayersByScore(); // Order players by player.getScore()
         saveGame(false);

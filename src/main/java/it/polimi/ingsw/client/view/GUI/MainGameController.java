@@ -177,16 +177,13 @@ public class MainGameController extends GUIController implements View {
         goldDeck.setOnMouseClicked(event -> randomCardSelected("GOLDDECKCARDDRAWN", client.getBoard().getGoldDeck().getFirst()));
         resourceDeck.setOnMouseClicked(event -> randomCardSelected("RESOURCEDECKCARDDRAWN", client.getBoard().getResourceDeck().getFirst()));
 
-
         hand = new ArrayList<>();
         hand.add(handCard0);
         hand.add(handCard1);
         hand.add(handCard2);
 
-
         for (ImageView handCard : hand)
             handCard.setOnMouseClicked(event -> handCardClicked(handCard, event));
-
 
         this.playerOneGrid = new PlayerGrid(namePlayerOne, playerOneGameScore, playerOneLeafPoints, playerOneMushroomPoints, playerOneWolfPoints, playerOneButterflyPoints, playerOneGoldenJarPoints, playerOneGoldenPaperPoints, playerOneGoldenFeatherPoints, handCard0BackPlayerOne, handCard1BackPlayerOne, handCard2BackPlayerOne, secretObjectiveCardBackPlayerOne);
         this.playerTwoGrid = new PlayerGrid(namePlayerTwo, playerTwoGameScore, playerTwoLeafPoints, playerTwoMushroomPoints, playerTwoWolfPoints, playerTwoButterflyPoints, playerTwoGoldenJarPoints, playerTwoGoldenPaperPoints, playerTwoGoldenFeatherPoints, handCard0BackPlayerTwo, handCard1BackPlayerTwo, handCard2BackPlayerTwo, secretObjectiveCardBackPlayerTwo);
@@ -217,6 +214,8 @@ public class MainGameController extends GUIController implements View {
         secretObjectiveCardsPreparation();
 
         backCardsPreparation();
+
+        addPointsToPlayer();
 
 
         User user1 = client.getPlayer(); // USE USERNAME "TestUser" to TEST
