@@ -330,4 +330,5 @@ class UserTest {
         assertNotNull(user);
         assertEquals("testUser1", user.getUsername());
     }
+
 }

@@ -86,8 +86,7 @@ public class CLIApplication implements View {
      */
     public static void launch() throws IOException {
         client.sendMessage("ASKIFEMPTYLOBBY");
-        String[] startingPage = getStartingFile();
-        printContent(startingPage);
+        printContent(getStartingFile());
         String username;
         String mode = "PLAY";
         boolean isValid;
