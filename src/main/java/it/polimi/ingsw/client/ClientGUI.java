@@ -60,6 +60,8 @@ public class ClientGUI extends Client implements Runnable {
             } catch (ClassNotFoundException | IOException e) {
                 System.out.println("Server closed");
                 disconnection = true;
+            } catch (ClassCastException e) {
+                continue; // check if it is possible to modify "default case" in orer to manage this
             }
 
             if (response == null) {
@@ -123,11 +125,6 @@ public class ClientGUI extends Client implements Runnable {
                     close();
                     break;
                 default:
-                    try {
-                        in.skipBytes(in.available());
-                    } catch (IOException e) {
-                        throw new RuntimeException(e);
-                    }
                     break;
             }
         }

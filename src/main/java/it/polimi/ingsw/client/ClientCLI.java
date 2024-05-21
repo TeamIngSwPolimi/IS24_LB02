@@ -43,6 +43,8 @@ public class ClientCLI extends Client implements Runnable {
                 handleServerResponse(response);
             } catch (IOException | ClassNotFoundException e) {
                 throw new RuntimeException(e);
+            } catch (ClassCastException e) {
+                continue; // check if it is possible to modify "default case" in orer to manage this
             }
         }
     }
@@ -68,7 +70,6 @@ public class ClientCLI extends Client implements Runnable {
                 close();
                 break;
             default:
-                in.skipBytes(in.available());
                 break;
         }
     }
@@ -86,5 +87,4 @@ public class ClientCLI extends Client implements Runnable {
     public void updateLobby() throws IOException, ClassNotFoundException {
         lobby = (Lobby) in.readObject();
     }
-
 }

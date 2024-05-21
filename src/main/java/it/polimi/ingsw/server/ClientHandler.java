@@ -145,8 +145,8 @@ public class ClientHandler implements Runnable {
         sendObject(server.getLobby().isInGame());
         sendObject("UPDATELOBBY");
         sendObject(server.getLobby());
-        //  sendObject("PRINTLOBBY");
-        //  sendObject(server.getLobby());
+        sendObject("PRINTLOBBY");
+        sendObject(server.getLobby());
     }
 
     /**
