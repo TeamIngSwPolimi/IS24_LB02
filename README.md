@@ -23,7 +23,7 @@ Legend:
 | UML                            | 🟢     |
 | Network                        | 🟢     |
 | Model (Complete Rules)         | 🟢     |
-| Controller                     | 🟡     |
+| Controller                     | 🟢     |
 | Test                           | 🟡     |
 | CLI (TUI)                      | 🟡     |
 | GUI                            | 🟡     |
