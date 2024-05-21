@@ -86,14 +86,14 @@ public class ClientGUI extends Client implements Runnable {
                 case "UPDATEPLAYERFROMLOBBY":
                     updatePlayerFromLobby();
                     break;
+                case "UPDATENUMOFPLAYERS":
+                    updateNumOfPlayers();
+                    break;
                 case "SHOWALERT":
                     showAlert();
                     break;
                 case "LOBBYCLOSED":
                     showLobbyClosedLabel();
-                    break;
-                case "READYTOSTART":
-                    readyToStart();
                     break;
                 case "STARTGAME":
                     startGame();
@@ -177,6 +177,14 @@ public class ClientGUI extends Client implements Runnable {
         }
     }
 
+    public void updateNumOfPlayers() {
+        try {
+            int numOfPlayers = (int) in.readObject();
+        } catch (IOException | ClassNotFoundException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
     /**
      * update board with the board sent by the client handler
      */
@@ -241,21 +249,6 @@ public class ClientGUI extends Client implements Runnable {
         } catch (IOException | ClassNotFoundException e) {
             throw new RuntimeException(e);
         }
-    }
-
-    /**
-     * update player's stats
-     * communicate to server that the client is ready to play
-     */
-    public void readyToStart() {
-        sendMessage("UPDATEPLAYERREQUEST");
-        sendMessage(board);
-        try {
-            player = (User) in.readObject();
-        } catch (IOException | ClassNotFoundException e) {
-            throw new RuntimeException(e);
-        }
-        sendMessage("GAMEREADY");
     }
 
     /**
