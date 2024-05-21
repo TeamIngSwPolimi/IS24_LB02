@@ -4,6 +4,7 @@ import it.polimi.ingsw.client.view.CLIApplication;
 
 import it.polimi.ingsw.server.ConnectionUtil;
 import it.polimi.ingsw.server.model.Lobby;
+import javafx.application.Platform;
 import org.jetbrains.annotations.NotNull;
 
 import java.io.*;
@@ -99,30 +100,28 @@ public class ClientCLI extends Client implements Runnable {
         }
     }
 
-    public void printLobby() {
-        try {
-            lobby = (Lobby) in.readObject();
-            cliApplication.drawLobby(lobby.getLobbySize(), lobby.getPlayersUsernames());
-        } catch (IOException | ClassNotFoundException e) {
-            throw new RuntimeException(e);
+    private void responseLobbyEmpty() throws IOException, ClassNotFoundException {
+        boolean lobbyAlreadyExists = (boolean) in.readObject();
+        if(lobbyAlreadyExists){
+            System.out.println("A lobby has been already created");
         }
+        else{
+            System.out.println("A lobby hasn't been already created");
+        }
+            //// IF "QUIT" anytime => player disconnects
+            //// IF MASTER => QUIT/STOP will stop the game
+
+            //// IF SAVE anytime => will create a JSON with the state of the game
+
+            ////// ELSE => LOBBY
     }
 
-    public void printStatistics() {
-        try {
-            lobby = (Lobby) in.readObject();
-            cliApplication.drawStatisticsBoard(lobby.getAllHands(), lobby.getAllResources(), lobby.getPlayersUsernames(), lobby.getAllSecretsBack());
-        } catch (IOException | ClassNotFoundException e) {
-            throw new RuntimeException(e);
-        }
+    private void printLobby() throws IOException, ClassNotFoundException {
+        cliApplication.drawLobby(lobby.getLobbySize(), lobby.getPlayersUsernames());
     }
 
-    public void updateLobby() {
-        try {
-            lobby = (Lobby) in.readObject();
-        } catch (IOException | ClassNotFoundException e) {
-            throw new RuntimeException(e);
-        }
+    private void printStatistics() throws IOException, ClassNotFoundException {
+        cliApplication.drawStatisticsBoard(lobby.getAllHands(), lobby.getAllResources(), lobby.getPlayersUsernames(), lobby.getAllSecretsBack());
     }
 
 }
