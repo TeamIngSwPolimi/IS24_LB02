@@ -264,7 +264,7 @@ public class GameController {
             char missionId = card.getMission().getType();
             int pointsToAdd = switch (missionId) {
                 case 's' -> card.getMission().getPoints();
-                case 'p' -> ((SimplePositionMission) card.getMission()).getPoints(player.getCodex(), position);
+                case 'p' -> card.getMission().getPoints(player.getCodex(), position);
                 default -> card.getMission().getPoints(player.getCodex()); // 'o' and 'h'
             };
             player.setScore(player.getScore() + pointsToAdd);

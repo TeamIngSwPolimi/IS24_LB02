@@ -161,7 +161,8 @@ public class MainGameController extends GUIController implements View {
 
         terrainCard.setVisible(true);
 
-        terrainCard.setOnMouseClicked(this::terrainCardClick);
+        if(!client.getLobby().isPreGameEnded())
+            terrainCard.setOnMouseClicked(this::terrainCardClick);
 
         confirmButton.setOnMouseClicked(this::confirmButtonClick);
         confirmButton.setVisible(true);
@@ -211,11 +212,23 @@ public class MainGameController extends GUIController implements View {
 
         commonObjectiveCardsPreparation();
 
-        secretObjectiveCardsPreparation();
+        if(!client.getLobby().isPreGameEnded())
+            secretObjectiveCardsPreparation();
 
         backCardsPreparation();
 
         addPointsToPlayer();
+
+        if(client.getLobby().isPreGameEnded()) {
+            drawCodexNaturalis(client.getPlayer().getCodex());
+            handPane.setVisible(true);
+            secretObjectiveCard.setVisible(true);
+            Image secretObjective = new Image(client.getPlayer().getCodex().getSecretObjective().getFrontUrl());
+            secretObjectiveCard.setImage(secretObjective);
+            confirmButton.setDisable(true);
+            confirmButton.setVisible(false);
+            client.sendMessage("TURNREQUEST");
+        }
 
 
         User user1 = client.getPlayer(); // USE USERNAME "TestUser" to TEST
