@@ -238,30 +238,24 @@ public class MainGameController extends GUIController implements View {
 
     public void handCardClicked(@NotNull ImageView card, @NotNull MouseEvent event) {
         MouseButton button = event.getButton();
-        gameScreenPane.getChildren().removeIf(node -> node instanceof Rectangle);
         String id = card.getId();
         int index = Character.getNumericValue(id.charAt(id.length() - 1));
-
         if (index < client.getPlayer().getHand().size()) {
             cardHandSelected = client.getPlayer().getHand().get(index);
-
+            gameScreenPane.getChildren().removeIf(node -> node instanceof Rectangle);
             if (button == MouseButton.PRIMARY) {
-                if (cardHandSelected.isPlaceable()) {
-                    drawAvailablePositions(client.getPlayer().getCodex().getAvailablePositions());
-                }
-                if (selectedCard != null) {
-                    selectedCard.getStyleClass().remove("selected");
-                }
-                if (selectedCard == card) {
-                    selectedCard = null;
-                } else {
-                    selectedCard = card;
-                    selectedCard.getStyleClass().add("selected");
-                }
+                if (cardHandSelected.isPlaceable()) drawAvailablePositions(client.getPlayer().getCodex().getAvailablePositions());
             } else if (button == MouseButton.SECONDARY) {
+                if (selectedCard == null && !cardHandSelected.isPlaceable() || (selectedCard!=null && (!cardHandSelected.isPlaceable() && !cardHandSelected.isFlipped() || cardHandSelected.getType() == 'r') && selectedCard.getStyleClass().toString().contains("selected")))
+                    drawAvailablePositions(client.getPlayer().getCodex().getAvailablePositions());
                 client.sendMessage("HANDCARDFLIPPED");
                 client.sendMessage(cardHandSelected);
                 client.sendMessage(index);
+            }
+            if (selectedCard != null && selectedCard != card) selectedCard.getStyleClass().remove("selected");
+            if (selectedCard != card) {
+                selectedCard = card;
+                selectedCard.getStyleClass().add("selected");
             }
         }
     }

@@ -210,6 +210,5 @@ public class GameCard extends Card {
         GameCard gameCard = (GameCard) o;
         return Objects.equals(id, gameCard.id);
     }
-
 }
 
