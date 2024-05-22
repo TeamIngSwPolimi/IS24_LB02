@@ -27,12 +27,12 @@ Legend:
 | Test                           | 🟡     |
 | CLI (TUI)                      | 🟡     |
 | GUI                            | 🟡     |
-| Persistence                    | 🟡     |
+| Persistence                    | 🟢     |
 
 ## Advanced features
 | Feature                         | Status |
 |---------------------------------|--------|
-| Persistence                     | 🟡    |
+| Persistence                     | 🟢    |
 | Multiple Games                  | 🔴     |
 | Resilience to Disconnections    | 🔴     |
 | Chat                            | 🔴     |
