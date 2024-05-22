@@ -2,6 +2,7 @@ package it.polimi.ingsw.client.view;
 
 import it.polimi.ingsw.client.ClientCLI;
 import it.polimi.ingsw.server.model.utils.card.ObjectiveCard;
+import javafx.application.Platform;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -1347,6 +1348,8 @@ public class CLIApplication implements View {
         }
     }
 
+
+
     public static class TextColorizer {
         private static final String RESET = "\u001B[0m";
         private static final String PURPLE = "\u001B[35m"; // Purple
@@ -1442,6 +1445,19 @@ public class CLIApplication implements View {
             return str;
         }
     }
+
+    public void drawPlayers() {
+        //TODO
+    }
+    public void myTurn(boolean isEnding){
+        if (isEnding)
+            System.out.println("IT'S YOUR TURN! (LAST TURN)");
+        else
+            System.out.println("IT'S YOUR TURN!");
+    }
+    public void waitYourTurn(String username) {
+            System.out.println("IT'S " + username.toUpperCase() + "'S TURN");
+        };
 
     public static void setClient(ClientCLI clientParam) {
         client = clientParam;

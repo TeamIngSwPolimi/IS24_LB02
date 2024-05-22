@@ -14,6 +14,7 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.net.Socket;
+import java.util.Objects;
 import java.util.Timer;
 import java.util.TimerTask;
 
@@ -87,6 +88,33 @@ public abstract class Client {
         }
         System.out.println("Connection closed");
     }
-
+    public abstract void updateBoard();
+    public abstract void showAlert();
     public abstract void updateLobby() throws IOException, ClassNotFoundException;
+    public abstract void startTurn();
+    public abstract void handCardFlippedResponse();
+    public abstract void drawCard();
+    public abstract void endGame();
+    public abstract void goToResultScreen();
+    public abstract void updatePlayer();
+    public void updateNumOfPlayers() {
+        try {
+            int numOfPlayers = (int) in.readObject();
+        } catch (IOException | ClassNotFoundException e) {
+            throw new RuntimeException(e);
+        }
+    }//DELETE
+    /**
+     * update player with the relative player into lobby sent by client handler
+     */
+    public void updatePlayerFromLobby() {
+        try {
+            lobby = (Lobby) in.readObject();
+            for (User user : lobby.getPlayers())
+                if (Objects.equals(user.getUsername(), player.getUsername()))
+                    player = user;
+        } catch (IOException | ClassNotFoundException e) {
+            throw new RuntimeException(e);
+        }
+    }
 }
