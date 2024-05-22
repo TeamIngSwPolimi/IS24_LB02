@@ -163,27 +163,6 @@ public class ClientGUI extends Client implements Runnable {
         mainGameController.drawDecksPane.setDisable(false);
     }
 
-    /**
-     * update player with the relative player into lobby sent by client handler
-     */
-    public void updatePlayerFromLobby() {
-        try {
-            lobby = (Lobby) in.readObject();
-            for (User user : lobby.getPlayers())
-                if (Objects.equals(user.getUsername(), player.getUsername()))
-                    player = user;
-        } catch (IOException | ClassNotFoundException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    public void updateNumOfPlayers() {
-        try {
-            int numOfPlayers = (int) in.readObject();
-        } catch (IOException | ClassNotFoundException e) {
-            throw new RuntimeException(e);
-        }
-    }
 
     /**
      * update board with the board sent by the client handler
