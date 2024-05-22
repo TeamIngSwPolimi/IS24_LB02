@@ -75,8 +75,9 @@ public class ClientCLI extends Client implements Runnable {
         }
     }
 
-    private void responseLobbyEmpty() {
+    private void responseLobbyEmpty() throws IOException, ClassNotFoundException {
 
+        boolean lobbyAlreadyExists = (boolean) in.readObject();
         {
             //// IF "QUIT" anytime => player disconnects
             //// IF MASTER => QUIT/STOP will stop the game

@@ -85,7 +85,7 @@ public class CLIApplication implements View {
      * Displays the starting page and handles user input for various commands like PLAY, QUIT and SAVE.
      */
     public static void launch() throws IOException {
-        client.sendMessage("ASKIFEMPTYLOBBY");
+        //   client.sendMessage("ASKIFEMPTYLOBBY"); TODO
         printContent(getStartingFile());
         String username;
         String mode = "PLAY";
@@ -100,7 +100,7 @@ public class CLIApplication implements View {
             } else if (username.toLowerCase().startsWith("play"))
                 username = username.substring(4);
             else if (username.toLowerCase().startsWith("quit"))
-                break;
+                break; // message QUIT (?)
 
             isValid = username.matches("^[a-zA-Z0-9_-]{3,12}$");
             if (isValid) break;
@@ -118,10 +118,8 @@ public class CLIApplication implements View {
      * @param content the array of strings to print
      */
     public static void printContent(String @NotNull [] content) {
-        for (String line : content) {
-            line = TextColorizer.colorizeString(line); // Apply coloring before printing
-            System.out.println(line);
-        }
+        for (String line : content)
+            System.out.println(TextColorizer.colorizeString(line)); // Apply coloring before printing
     }
 
 
@@ -131,10 +129,8 @@ public class CLIApplication implements View {
      * @param content the ArrayList of StringBuilder to print
      */
     public static void printContent(@NotNull ArrayList<StringBuilder> content) {
-        for (StringBuilder line : content) {
-            String coloredLine = TextColorizer.colorizeString(line.toString()); // Apply coloring before printing
-            System.out.println(coloredLine);
-        }
+        for (StringBuilder line : content)
+            System.out.println(TextColorizer.colorizeString(line.toString())); // Apply coloring before printing
     }
 
     /**
