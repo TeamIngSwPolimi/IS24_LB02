@@ -14,7 +14,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="746.0" prefWidth="1199.0" stylesheets="@../css/StartScreen.css" xmlns="http://javafx.com/javafx/21.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.polimi.ingsw.client.view.GUI.ResultScreenController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="950.0" prefWidth="1500.0" stylesheets="@../css/StartScreen.css" xmlns="http://javafx.com/javafx/21.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.polimi.ingsw.client.view.GUI.ResultScreenController">
     <children>
         <Pane opacity="0.79" prefHeight="746.0" prefWidth="1199.0" style="-fx-background-color: grey;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
             <effect>
@@ -34,17 +34,17 @@
                 <RowConstraints maxHeight="258.0" minHeight="10.0" prefHeight="90.0" vgrow="SOMETIMES" />
             </rowConstraints>
             <children>
-                <Label alignment="CENTER" contentDisplay="CENTER" maxHeight="50.0" maxWidth="220.0" style="-fx-background-color: oldlace;" text="GAME RESULTS" textFill="#1e1b10" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+                <Label alignment="CENTER" contentDisplay="CENTER" maxHeight="67.0" maxWidth="299.0" prefHeight="67.0" prefWidth="299.0" style="-fx-background-color: oldlace;" text="GAME RESULTS" textFill="#1e1b10" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
                     <font>
-                        <Font name="Comfortaa Medium" size="23.0" />
+                        <Font name="Comfortaa Medium" size="30.0" />
                     </font>
                     <cursor>
                         <Cursor fx:constant="TEXT" />
                     </cursor>
                 </Label>
-                <Button fx:id="closeGameButton" contentDisplay="CENTER" mnemonicParsing="false" text="Close" textFill="#cfc395" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="BOTTOM">
+                <Button fx:id="closeGameButton" contentDisplay="CENTER" mnemonicParsing="false" prefHeight="71.0" prefWidth="159.0" text="Close" textFill="#cfc395" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="BOTTOM">
                     <font>
-                        <Font name="Comfortaa Medium" size="25.0" />
+                        <Font name="Comfortaa Medium" size="35.0" />
                     </font>
                     <effect>
                         <Lighting bumpInput="$null" diffuseConstant="1.47">
@@ -53,9 +53,9 @@
                     <cursor>
                         <Cursor fx:constant="CLOSED_HAND" />
                     </cursor>
-               <GridPane.margin>
-                  <Insets bottom="5.0" />
-               </GridPane.margin>
+                    <GridPane.margin>
+                        <Insets bottom="5.0" />
+                    </GridPane.margin>
                 </Button>
                 <Button fx:id="fullScreenButton" alignment="CENTER" minHeight="20.0" minWidth="100.0" mnemonicParsing="false" onAction="#toggleFullScreen" prefHeight="35.0" prefWidth="180.0" text="Full Screen" textAlignment="CENTER" textFill="#cfc395" GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.valignment="TOP">
                     <font>
@@ -65,25 +65,25 @@
                         <Cursor fx:constant="CLOSED_HAND" />
                     </cursor>
                 </Button>
-                <Label alignment="CENTER" contentDisplay="CENTER" layoutX="500.0" layoutY="34.0" maxHeight="50.0" maxWidth="220.0" style="-fx-background-color: #6B8E23;" text="Player name" textFill="#cfc395" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER">
+                <Label alignment="CENTER" contentDisplay="CENTER" layoutX="500.0" layoutY="34.0" maxHeight="50.0" maxWidth="250.0" prefHeight="50.0" prefWidth="264.0" style="-fx-background-color: #6B8E23;" text="Player name" textFill="WHITE" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER">
                     <font>
-                        <Font name="Comfortaa Medium" size="23.0" />
+                        <Font name="Comfortaa Medium" size="30.0" />
                     </font>
                     <cursor>
                         <Cursor fx:constant="TEXT" />
                     </cursor>
                 </Label>
-                <Label alignment="CENTER" contentDisplay="CENTER" layoutX="500.0" layoutY="120.0" maxHeight="50.0" maxWidth="220.0" style="-fx-background-color: #6B8E23;" text="Ranking" textFill="#cfc395" GridPane.halignment="CENTER" GridPane.rowIndex="1">
+                <Label alignment="CENTER" contentDisplay="CENTER" layoutX="500.0" layoutY="120.0" maxHeight="50.0" maxWidth="250.0" style="-fx-background-color: #6B8E23;" text="Ranking" textFill="WHITE" GridPane.halignment="CENTER" GridPane.rowIndex="1">
                     <font>
-                        <Font name="Comfortaa Medium" size="23.0" />
+                        <Font name="Comfortaa Medium" size="30.0" />
                     </font>
                     <cursor>
                         <Cursor fx:constant="TEXT" />
                     </cursor>
                 </Label>
-                <Label alignment="CENTER" contentDisplay="CENTER" layoutX="500.0" layoutY="120.0" maxHeight="50.0" maxWidth="220.0" style="-fx-background-color: #6B8E23;" text="Score points" textFill="#cfc395" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER">
+                <Label alignment="CENTER" contentDisplay="CENTER" layoutX="500.0" layoutY="120.0" maxHeight="50.0" maxWidth="250.0" prefHeight="50.0" prefWidth="261.0" style="-fx-background-color: #6B8E23;" text="Score points" textFill="WHITE" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER">
                     <font>
-                        <Font name="Comfortaa Medium" size="23.0" />
+                        <Font name="Comfortaa Medium" size="30.0" />
                     </font>
                     <cursor>
                         <Cursor fx:constant="TEXT" />
