@@ -2,6 +2,7 @@ package it.polimi.ingsw.server.model.utils.mission;
 
 import com.google.gson.Gson;
 import it.polimi.ingsw.server.model.CodexNaturalis;
+import org.jetbrains.annotations.NotNull;
 
 import java.io.Serializable;
 import java.util.Arrays;
@@ -85,6 +86,17 @@ public class Mission implements Serializable {
      */
     public int getPoints(CodexNaturalis codex) {
         return this.points;
+    }
+
+    /**
+     * Retrieves the points associated with the mission based on touched cards.
+     *
+     * @param codex    The CodexNaturalis object containing game cards.
+     * @param position The position to check for touched cards.
+     * @return The points associated with the mission multiplied by the number of touched cards at the specified position.
+     */
+    public int getPoints(@NotNull CodexNaturalis codex, String position) {
+        return this.points * codex.countTouchedCards(position);
     }
 
     /**

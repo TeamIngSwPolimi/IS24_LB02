@@ -97,6 +97,14 @@ public class ClientHandler implements Runnable {
                     sendObject("STARTGAME");
                     sendObject(server.getLobby().isInGame());
                     break;
+                case "TURNREQUEST":
+                    sendObject("STARTTURN");
+                    sendObject(server.getGameController().getCurrentPlayer().getUsername());
+                    if(server.getGameController().getGame().isEnding())
+                        sendObject(true);
+                    else
+                        sendObject(false);
+                    break;
                 case "TERRAINCARDPLACED":
                     terrainCardPlaced();
                     break;
@@ -215,7 +223,6 @@ public class ClientHandler implements Runnable {
                 server.getGameController().endGame();
                 server.broadcast("UPDATELOBBY", server.getGameController().getGame().getLobby());
                 server.broadcast("GOTORESULTSCREEN", null);
-                server.setLobby(new Lobby());
             } else
                 server.broadcast("STARTTURN", server.getGameController().getCurrentPlayer().getUsername(), server.getGameController().getGame().isEnding());
         } catch (IOException | ClassNotFoundException e) {
