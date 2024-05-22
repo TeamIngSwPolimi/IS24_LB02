@@ -165,7 +165,7 @@ public class MainGameController extends GUIController implements View {
 
         terrainCard.setVisible(true);
 
-        if(!client.getLobby().isPreGameEnded())
+        if (!client.getLobby().isPreGameEnded())
             terrainCard.setOnMouseClicked(this::terrainCardClick);
 
         confirmButton.setOnMouseClicked(this::confirmButtonClick);
@@ -216,18 +216,18 @@ public class MainGameController extends GUIController implements View {
 
         commonObjectiveCardsPreparation();
 
-        if(!client.getLobby().isPreGameEnded())
+        if (!client.getLobby().isPreGameEnded())
             secretObjectiveCardsPreparation();
 
         backCardsPreparation();
 
         addPointsToPlayer();
 
-        if(client.getLobby().isPreGameEnded()) {
+        if (client.getLobby().isPreGameEnded()) {
             drawCodexNaturalis(client.getPlayer().getCodex());
             handPane.setVisible(true);
             secretObjectiveCard.setVisible(true);
-            for(PlayerGrid grid: playersGrid)
+            for (PlayerGrid grid : playersGrid)
                 grid.secretObjectiveBack.setVisible(true);
             Image secretObjective = new Image(client.getPlayer().getCodex().getSecretObjective().getFrontUrl());
             secretObjectiveCard.setImage(secretObjective);
@@ -263,13 +263,15 @@ public class MainGameController extends GUIController implements View {
             cardHandSelected = client.getPlayer().getHand().get(index);
             gameScreenPane.getChildren().removeIf(node -> node instanceof Rectangle);
             if (button == MouseButton.PRIMARY) {
-                if (cardHandSelected.isPlaceable()) drawAvailablePositions(client.getPlayer().getCodex().getAvailablePositions());
-            } else if (button == MouseButton.SECONDARY) {
-                if (selectedCard == null && !cardHandSelected.isPlaceable() || (selectedCard!=null && (!cardHandSelected.isPlaceable() && !cardHandSelected.isFlipped() || cardHandSelected.getType() == 'r') && selectedCard.getStyleClass().toString().contains("selected")))
+                if (cardHandSelected.isPlaceable())
                     drawAvailablePositions(client.getPlayer().getCodex().getAvailablePositions());
+            } else if (button == MouseButton.SECONDARY) {
+
                 client.sendMessage("HANDCARDFLIPPED");
                 client.sendMessage(cardHandSelected);
                 client.sendMessage(index);
+                if (!cardHandSelected.isPlaceable() || (cardHandSelected.isPlaceable() && !cardHandSelected.isFlipped()) || cardHandSelected.getType() == 'r')
+                    drawAvailablePositions(client.getPlayer().getCodex().getAvailablePositions());
             }
             if (selectedCard != null && selectedCard != card) selectedCard.getStyleClass().remove("selected");
             if (selectedCard != card) {
@@ -278,7 +280,6 @@ public class MainGameController extends GUIController implements View {
             }
         }
     }
-
 
 
     public void setRandomCardsArrayList(@NotNull ArrayList<ImageView> arrayList, String request) {
@@ -473,7 +474,7 @@ public class MainGameController extends GUIController implements View {
                 guideLabel.setText("IT'S YOUR TURN! (LAST TURN)");
             else
                 guideLabel.setText("IT'S YOUR TURN!");
-            if(client.getPlayer().getHand().size()>=3) {
+            if (client.getPlayer().getHand().size() >= 3) {
                 drawDecksPane.setDisable(true);
                 handPane.setDisable(false);
             } else {
