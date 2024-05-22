@@ -136,6 +136,8 @@ public class ClientGUI extends Client implements Runnable {
     public void goToResultScreen() {
         GUIApplication.setClient(this);
         Platform.runLater(() -> {
+            mainGameController.saveGameButton.setDisable(true);
+            mainGameController.quitGameButton.setDisable(true);
             mainGameController.guideLabel.setText("GAME ENDED");
             mainGameController.confirmButton.setText("go to result screen");
             mainGameController.confirmButton.setDisable(false);
@@ -193,6 +195,7 @@ public class ClientGUI extends Client implements Runnable {
     }
 
     public void startTurn() {
+        mainGameController.saveGameButton.setDisable(false);
         try {
             String currentPlayerUsername = (String) in.readObject();
             boolean isEnding = (boolean) in.readObject();

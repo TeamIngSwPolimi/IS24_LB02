@@ -285,7 +285,6 @@ public class GameController {
             player.setScore(player.getScore() + codex.getSecretObjectivePoints() + codex.getObjectivePoints()); // player.Points += secretPoints + objectivePoints
         }
         reorderPlayersByScore(); // Order players by player.getScore()
-        saveGame(false);
     }
 
 

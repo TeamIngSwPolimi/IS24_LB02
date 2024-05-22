@@ -117,6 +117,9 @@ public class ClientHandler implements Runnable {
                 case "CARDPLACED":
                     cardPlaced();
                     break;
+                case "CARDALREADYPLACED":
+                    sendObject("DRAWCARD");
+                    break;
                 case "GOLDCARDDRAWN":
                     cardDrawn(server.getGameController().getGame().getBoard().getFlippedGoldCards());
                     break;
@@ -213,7 +216,7 @@ public class ClientHandler implements Runnable {
             GameCard cardDrawn = (GameCard) in.readObject(); // cardDrawn needs to be fixed
             server.getGameController().drawCard(cardDrawn, deck);
             server.broadcast("UPDATEBOARD", server.getGameController().getGame().getBoard());
-            updatePlayerFromLobby(player);
+            player = updatePlayerFromLobby(player);
             server.broadcast("UPDATEPLAYERFROMLOBBY", server.getGameController().getGame().getLobby());
             sendObject("UPDATEPLAYER");
             sendObject(player);

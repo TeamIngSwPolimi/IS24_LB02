@@ -49,6 +49,8 @@ public class MainGameController extends GUIController implements View {
     private static final double CARD_FIT_HEIGHT = 100; // 662 px
     public AnchorPane gameScreenPane;
     public AnchorPane menuPane;
+    public Button saveGameButton;
+    public Button quitGameButton;
     public ScrollPane gameScrollPane;
     public VBox secretObjectivesVBox;
     public AnchorPane handPane;
@@ -155,6 +157,8 @@ public class MainGameController extends GUIController implements View {
             });
         }
 
+        saveGameButton.setDisable(true);
+
         client.setMainGameController(this);
 
         guideLabel.setVisible(true);
@@ -223,6 +227,8 @@ public class MainGameController extends GUIController implements View {
             drawCodexNaturalis(client.getPlayer().getCodex());
             handPane.setVisible(true);
             secretObjectiveCard.setVisible(true);
+            for(PlayerGrid grid: playersGrid)
+                grid.secretObjectiveBack.setVisible(true);
             Image secretObjective = new Image(client.getPlayer().getCodex().getSecretObjective().getFrontUrl());
             secretObjectiveCard.setImage(secretObjective);
             confirmButton.setDisable(true);
@@ -467,7 +473,14 @@ public class MainGameController extends GUIController implements View {
                 guideLabel.setText("IT'S YOUR TURN! (LAST TURN)");
             else
                 guideLabel.setText("IT'S YOUR TURN!");
-            handPane.setDisable(false);
+            if(client.getPlayer().getHand().size()>=3) {
+                drawDecksPane.setDisable(true);
+                handPane.setDisable(false);
+            } else {
+                drawDecksPane.setDisable(false);
+                handPane.setDisable(true);
+                client.sendMessage("CARDALREADYPLACED");
+            }
         });
     }
 
