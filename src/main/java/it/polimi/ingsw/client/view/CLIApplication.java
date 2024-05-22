@@ -1,5 +1,6 @@
 package it.polimi.ingsw.client.view;
 
+import it.polimi.ingsw.client.ClientCLI;
 import it.polimi.ingsw.server.model.utils.card.ObjectiveCard;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
@@ -12,10 +13,7 @@ import it.polimi.ingsw.server.model.utils.mission.HardPositionMission;
 import it.polimi.ingsw.server.model.utils.mission.ObjectMission;
 
 import java.io.*;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.NoSuchElementException;
-import java.util.Objects;
+import java.util.*;
 import java.util.stream.IntStream;
 
 @SuppressWarnings("SpellCheckingInspection")
@@ -77,6 +75,7 @@ public class CLIApplication implements View {
             "G   ",
             "════"};
     String nullNoCard = "                 ";
+    static ClientCLI client;
 
     public CLIApplication() {
     }
@@ -85,20 +84,32 @@ public class CLIApplication implements View {
      * Launches the CLI application.
      * Displays the starting page and handles user input for various commands like PLAY, QUIT and SAVE.
      */
-    public static void launch() {
-        String[] startingPage = getStartingFile();
-        printContent(startingPage);
-        // PLAY + USERNAME
+    public static void launch() throws IOException {
+        client.sendMessage("ASKIFEMPTYLOBBY");
+        printContent(getStartingFile());
+        String username;
+        String mode = "PLAY";
+        boolean isValid;
+        Scanner scanner = new Scanner(System.in);
+        while (scanner.hasNextLine()) {  // PLAY + USERNAME
+            username = scanner.nextLine();
 
-        //// IF "QUIT" anytime => player disconnects
-        //// IF MASTER => QUIT/STOP will stop the game
+            if (username.toLowerCase().startsWith("load")) {
+                username = username.substring(4);
+                mode = "LOAD";
+            } else if (username.toLowerCase().startsWith("play"))
+                username = username.substring(4);
+            else if (username.toLowerCase().startsWith("quit"))
+                break;
 
-        //// IF SAVE anytime => will create a JSON with the state of the game
-
+            isValid = username.matches("^[a-zA-Z0-9_-]{3,12}$");
+            if (isValid) break;
+            else System.out.println("Please enter a valid username!");
+        }
+        scanner.close();
         ////// IF this is the first User => send lobbyDraw creator message
 
-        ////// ELSE => LOBBY
-
+        client.sendMessage("JOINLOBBY");
     }
 
     /**
@@ -142,6 +153,7 @@ public class CLIApplication implements View {
         }
         return content.toArray(new String[0]);
     }
+
 
     /**
      * Draws the starting secret objectives and returns their string representation.
@@ -1434,4 +1446,9 @@ public class CLIApplication implements View {
             return str;
         }
     }
+
+    public static void setClient(ClientCLI clientParam) {
+        client = clientParam;
+    }
+
 }

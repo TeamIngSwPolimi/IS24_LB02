@@ -23,7 +23,6 @@ public class GameControllerTest {
     private GameCard card3;
     private ObjectiveCard objectiveCard;
     private ObjectiveCard objectiveCard1;
-    private ObjectiveCard objectiveCard2;
     private TerrainCard terrainCard;
     private ArrayList<User> players;
     private ArrayList <ObjectiveCard> objectiveCards;
@@ -52,7 +51,6 @@ public class GameControllerTest {
         card3 = board.getResourceDeck().get(2);
         objectiveCard = board.getObjectiveDeck().getFirst();
         objectiveCard1 = board.getObjectiveDeck().get(1);
-        objectiveCard2 = board.getObjectiveDeck().get(2);
         terrainCard = board.getTerrainDeck().getFirst();
         Lobby lobby = new Lobby(players, 0, 2);
         gameController = new GameController(lobby);
@@ -61,7 +59,7 @@ public class GameControllerTest {
         objectiveCards.add(objectiveCard1);
         publicards=new ObjectiveCard[2];
         publicards[0]=objectiveCard1;
-        publicards[1]=objectiveCard2;
+        publicards[1]=board.getObjectiveDeck().get(2);
     }
 
     /**

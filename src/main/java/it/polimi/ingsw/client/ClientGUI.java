@@ -20,7 +20,6 @@ public class ClientGUI extends Client implements Runnable {
     public ClientGUI(@NotNull Socket socket) {
         waitingRoomController = new WaitingRoomController();
         player = new User();
-        gameAlreadyStarted = false;
         this.socket = socket;
         try {
             out = new ObjectOutputStream(socket.getOutputStream());
@@ -50,7 +49,7 @@ public class ClientGUI extends Client implements Runnable {
 
     @Override
     public void run() {
-        System.out.println("it.polimi.ingsw.client started");
+        System.out.println("client started");
         sendMessage("CONNECTION");
         String response = null;
 
@@ -75,9 +74,6 @@ public class ClientGUI extends Client implements Runnable {
                 case "RESPONSELOBBYEMPTY":
                     responseLobbyEmpty();
                     break;
-                case "UPDATEGAMESTATUS":
-                    setGameAlreadyStarted();
-                    break;
                 case "UPDATEBOARD":
                     updateBoard();
                     break;
@@ -90,14 +86,14 @@ public class ClientGUI extends Client implements Runnable {
                 case "UPDATEPLAYERFROMLOBBY":
                     updatePlayerFromLobby();
                     break;
+                case "UPDATENUMOFPLAYERS":
+                    updateNumOfPlayers();
+                    break;
                 case "SHOWALERT":
                     showAlert();
                     break;
                 case "LOBBYCLOSED":
                     showLobbyClosedLabel();
-                    break;
-                case "READYTOSTART":
-                    readyToStart();
                     break;
                 case "STARTGAME":
                     startGame();
@@ -138,6 +134,7 @@ public class ClientGUI extends Client implements Runnable {
     }
 
     public void goToResultScreen() {
+        GUIApplication.setClient(this);
         Platform.runLater(() -> {
             mainGameController.guideLabel.setText("GAME ENDED");
             mainGameController.confirmButton.setText("go to result screen");
@@ -175,6 +172,14 @@ public class ClientGUI extends Client implements Runnable {
             for (User user : lobby.getPlayers())
                 if (Objects.equals(user.getUsername(), player.getUsername()))
                     player = user;
+        } catch (IOException | ClassNotFoundException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public void updateNumOfPlayers() {
+        try {
+            int numOfPlayers = (int) in.readObject();
         } catch (IOException | ClassNotFoundException e) {
             throw new RuntimeException(e);
         }
@@ -226,13 +231,13 @@ public class ClientGUI extends Client implements Runnable {
      */
     public void responseLobbyEmpty() {
         try {
-            boolean gameAlreadyExists = (boolean) in.readObject();
+            boolean lobbyAlreadyExists = (boolean) in.readObject();
             Platform.runLater(() -> {
                 if (startScreenController != null) {
-                    startScreenController.numberOfPlayers.setVisible(!gameAlreadyExists);
-                    startScreenController.newGameButton.setVisible(!gameAlreadyExists);
-                    startScreenController.loadGameButton.setVisible(!gameAlreadyExists);
-                    if (gameAlreadyExists) {
+                    startScreenController.numberOfPlayers.setVisible(!lobbyAlreadyExists);
+                    startScreenController.newGameButton.setVisible(!lobbyAlreadyExists);
+                    startScreenController.loadGameButton.setVisible(!lobbyAlreadyExists);
+                    if (lobbyAlreadyExists) {
                         startScreenController.joinGameButton.setText("Join Game");
                         startScreenController.joinGameButton.setVisible(true);
                     } else {
@@ -247,27 +252,11 @@ public class ClientGUI extends Client implements Runnable {
     }
 
     /**
-     * update player's stats
-     * communicate to server that the client is ready to play
-     */
-    public void readyToStart() {
-        sendMessage("UPDATEPLAYERREQUEST");
-        sendMessage(board);
-        try {
-            player = (User) in.readObject();
-        } catch (IOException | ClassNotFoundException e) {
-            throw new RuntimeException(e);
-        }
-        sendMessage("GAMEREADY");
-    }
-
-    /**
      * set gameAlreadyStarted
      * update player on client handler
      * change scene from waitingRoomScreen.fxml to gameScreen.fxml
      */
     public void startGame() {
-        setGameAlreadyStarted();
         if (lobby.getPlayers().contains(player)) {
             sendMessage("UPDATEPLAYERONCLIENTHANDLER");
             sendMessage(player);
@@ -317,6 +306,10 @@ public class ClientGUI extends Client implements Runnable {
         return lobby;
     }
 
+    public void setLobby(Lobby lobbyParam) {
+        lobby = lobbyParam;
+    }
+
     public Board getBoard() {
         return board;
     }
@@ -342,6 +335,7 @@ public class ClientGUI extends Client implements Runnable {
                     mainGameController.backCardsPreparation();
                 }
             }
+
         } catch (IOException | ClassNotFoundException e) {
             throw new RuntimeException(e);
         }

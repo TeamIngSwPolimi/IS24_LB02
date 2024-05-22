@@ -1,11 +1,15 @@
 package it.polimi.ingsw.client.view.GUI;
 
 
+import it.polimi.ingsw.server.model.Lobby;
 import it.polimi.ingsw.server.model.User;
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.input.MouseEvent;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Comparator;
 
 
@@ -23,44 +27,28 @@ public class ResultScreenController extends GUIController {
     public Label secondPlaceScoreLabel;
     public Label thirdPlaceScoreLabel;
     public Label fourthPlaceScoreLabel;
-
-    public ArrayList<Label> placeLabel;
-    public ArrayList<Label> playersName;
-    public ArrayList<Label> playersScore;
+    public Button closeGameButton;
 
     @FXML
     public void initialize() {
-        placeLabel = new ArrayList<>();
-        placeLabel.add(firstPlaceLabel);
-        placeLabel.add(secondPlaceLabel);
-        placeLabel.add(thirdPlaceLabel);
-        placeLabel.add(fourthPlaceLabel);
-
-        playersName = new ArrayList<>();
-        playersName.add(firstPlacePlayerNameLabel);
-        playersName.add(secondPlacePlayerNameLabel);
-        playersName.add(thirdPlacePlayerNameLabel);
-        playersName.add(fourthPlacePlayerNameLabel);
-
-        playersScore = new ArrayList<>();
-        playersScore.add(firstPlaceScoreLabel);
-        playersScore.add(secondPlaceScoreLabel);
-        playersScore.add(thirdPlaceScoreLabel);
-        playersScore.add(fourthPlaceScoreLabel);
-
-        for(int i=0; i<client.getLobby().getNumOfPlayers(); i++) {
+        ArrayList<User> playersRanking = client.getLobby().getRanking();
+        ArrayList<Label> placeLabel = new ArrayList<>(Arrays.asList(firstPlaceLabel, secondPlaceLabel, thirdPlaceLabel, fourthPlaceLabel));
+        ArrayList<Label> playersName = new ArrayList<>(Arrays.asList(firstPlacePlayerNameLabel, secondPlacePlayerNameLabel, thirdPlacePlayerNameLabel, fourthPlacePlayerNameLabel));
+        ArrayList<Label> playersScore = new ArrayList<>(Arrays.asList(firstPlaceScoreLabel, secondPlaceScoreLabel, thirdPlaceScoreLabel, fourthPlaceScoreLabel));
+        for (int i = 0; i < playersRanking.size(); i++) {
             placeLabel.get(i).setVisible(true);
             playersName.get(i).setVisible(true);
             playersScore.get(i).setVisible(true);
-        }
-
-        client.getLobby().getPlayers().sort(Comparator.comparing(User::getScore).reversed());
-        for(int i=0; i<client.getLobby().getNumOfPlayers(); i++) {
-            User user = client.getLobby().getPlayers().get(i);
+            User user = playersRanking.get(i);
             playersName.get(i).setText(user.getUsername());
             playersScore.get(i).setText(Integer.toString(user.getScore()));
         }
+        closeGameButton.setOnMouseClicked(this::closeGame);
     }
 
-
+    private void closeGame(MouseEvent event) {
+        client.sendMessage("QUIT");
+        client.sendMessage(client.getPlayer());
+        changeScene("/fxml/StartScreen.fxml", stage);
+    }
 }

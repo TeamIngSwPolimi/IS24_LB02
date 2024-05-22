@@ -19,6 +19,7 @@ import java.io.*;
 import java.lang.reflect.Type;
 import java.text.SimpleDateFormat;
 import java.util.*;
+import java.util.stream.Collectors;
 
 /**
  * GameController class handles the game logic and state transitions.
@@ -220,7 +221,6 @@ public class GameController {
             handleFlippedCardDraw(card, deck, player, board);
         else
             handleRegularCardDraw(deck, player);
-        saveGame(false);
         turnManager();
     }
 
@@ -283,7 +283,6 @@ public class GameController {
             codex.secretObjectivePointsUpdater(); // Calculates secretPoints
             this.game.getBoard().publicObjectivePointsUpdater(codex);  // Calculates objectivePoints
             player.setScore(player.getScore() + codex.getSecretObjectivePoints() + codex.getObjectivePoints()); // player.Points += secretPoints + objectivePoints
-            saveGame(false);
         }
         reorderPlayersByScore(); // Order players by player.getScore()
         saveGame(false);
@@ -343,7 +342,11 @@ public class GameController {
      * Reorders players based on their scores.
      */
     public void reorderPlayersByScore() {
-        this.game.getLobby().getPlayers().sort(Comparator.comparingInt(User::getScore).reversed());
+        this.game.getLobby().setRanking(
+                this.game.getLobby().getPlayers().stream()
+                        .sorted(Comparator.comparingInt(User::getScore).reversed())
+                        .collect(Collectors.toCollection(ArrayList::new))
+        );
     }
 
     public User getCurrentPlayer() {

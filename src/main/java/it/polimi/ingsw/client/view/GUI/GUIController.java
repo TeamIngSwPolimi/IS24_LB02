@@ -1,6 +1,7 @@
 package it.polimi.ingsw.client.view.GUI;
 
 
+import it.polimi.ingsw.server.model.Lobby;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -141,6 +142,8 @@ public class GUIController extends GUIApplication {
     }
 
     public void closeWindow(@NotNull ActionEvent event) {
+        client.sendMessage("STOPGAME");
+        client.sendMessage("QUIT");
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         stage.close();
     }

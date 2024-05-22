@@ -83,12 +83,6 @@ class CLIApplicationTest {
     }
 
     @Test
-    public void launch() {
-        // OK
-        CLIApplication.launch();
-    }
-
-    @Test
     void drawStartingSecretObjectives() throws IOException {
         // OK
         ArrayList<ObjectiveCard> secrets = new ArrayList<>();

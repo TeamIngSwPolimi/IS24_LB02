@@ -78,7 +78,7 @@ public class StartScreenController extends GUIController {
      */
     public void switchToWaitingRoomScreen(@NotNull ActionEvent event) throws IOException {
 
-        if (!client.getGameAlreadyStarted()) {
+        if (!client.getLobby().isInGame()) {
             if (client.getLobby().getNumOfPlayers() < client.getLobby().getLobbySize()) {
 
                 String username = usernameField.getText();
@@ -115,6 +115,7 @@ public class StartScreenController extends GUIController {
 
                     client.sendMessage("JOINLOBBY");
                     client.sendMessage(username);
+                    client.sendMessage("join");
                     client.sendMessage(numberOfPlayers.getValue());
 
                 } else {
@@ -164,23 +165,70 @@ public class StartScreenController extends GUIController {
 
 
     public void loadGame(@NotNull ActionEvent event) throws IOException {
-        FileChooser fileChooser = new FileChooser();
-        fileChooser.setTitle("Select Game File");
-        fileChooser.getExtensionFilters().addAll(
-                new FileChooser.ExtensionFilter("JSON Files", "*.json"),
-                new FileChooser.ExtensionFilter("All Files", "*.*")
-        );
 
-        File initialDirectory = new File(System.getProperty("user.dir"), "saves");
-        fileChooser.setInitialDirectory(initialDirectory);
+        if (!client.getLobby().isInGame()) {
+            if (client.getLobby().getNumOfPlayers() < client.getLobby().getLobbySize()) {
 
-        Stage primaryStage = (Stage) loadGameButton.getScene().getWindow();
-        File selectedFile = fileChooser.showOpenDialog(primaryStage);
+                String username = usernameField.getText();
 
-        client.sendMessage("LOADGAME");
-        if (selectedFile != null)
-            client.sendMessage(selectedFile.getName());
-        else
-            client.sendMessage("autosave.json");
+                if (!client.getLobby().getPlayersUsernames().contains(username)) {
+
+                    client.setPlayer(new User(username));
+
+                    if (client.getLobby().getNumOfPlayers() == 0)
+                        client.getPlayer().setMaster(true);
+
+                    FileChooser fileChooser = new FileChooser();
+                    fileChooser.setTitle("Select Game File");
+                    fileChooser.getExtensionFilters().addAll(
+                            new FileChooser.ExtensionFilter("JSON Files", "*.json"),
+                            new FileChooser.ExtensionFilter("All Files", "*.*")
+                    );
+
+                    File initialDirectory = new File(System.getProperty("user.dir"), "saves");
+                    fileChooser.setInitialDirectory(initialDirectory);
+
+                    stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+                    File selectedFile = fileChooser.showOpenDialog(stage);
+
+                    FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/WaitingRoomScreen.fxml"));
+                    Parent root = loader.load();
+
+                    WaitingRoomController waitingRoomController = loader.getController();
+                    waitingRoomController.setFullScreenButtonText(fullScreenButton.getText());
+
+                    client.setWaitingRoomController(waitingRoomController);
+
+                    boolean isFullScreenBefore = stage.isFullScreen();
+
+                    stage.fullScreenProperty().addListener((observable, oldValue, newValue) -> waitingRoomController.setFullScreenBefore(newValue));
+                    scene = new Scene(root);
+
+                    stage.setScene(scene);
+
+                    stage.setMinHeight(700);
+                    stage.setMinWidth(1200);
+                    stage.setFullScreen(isFullScreenBefore);
+
+                    stage.show();
+
+                    client.sendMessage("JOINLOBBY");
+                    client.sendMessage(username);
+                    client.sendMessage("load");
+                    if (selectedFile != null)
+                        client.sendMessage(selectedFile.getName());
+                    else
+                        client.sendMessage("autosave.json");
+
+                } else {
+                    showAlert("This username is already been taken");
+                }
+
+            } else {
+                showAlert("The lobby is full");
+            }
+        } else {
+            showAlert("Game already started");
+        }
     }
 }

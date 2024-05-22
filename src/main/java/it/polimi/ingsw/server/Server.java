@@ -2,6 +2,7 @@ package it.polimi.ingsw.server;
 
 import it.polimi.ingsw.server.model.Game;
 import it.polimi.ingsw.server.model.Lobby;
+import it.polimi.ingsw.server.model.User;
 
 import java.io.IOException;
 import java.net.ServerSocket;
@@ -14,7 +15,6 @@ public class Server implements Runnable {
     private static Lobby lobby;
     private ServerSocket serverSocket;
     private GameController gameController;
-    private static int readyPlayers;
 
     /**
      * open server on port 8001
@@ -46,7 +46,6 @@ public class Server implements Runnable {
         Server server = new Server();
         clientList = new ArrayList<>();
         lobby = new Lobby();
-        readyPlayers = 0;
         Thread serverThread = new Thread(server);
         serverThread.start();
     }
@@ -76,14 +75,6 @@ public class Server implements Runnable {
         return gameController;
     }
 
-    public int getReadyPlayers() {
-        return readyPlayers;
-    }
-
-    public void setReadyPlayers(int readyPlayersParam) {
-        readyPlayers = readyPlayersParam;
-    }
-
     public ArrayList<ClientHandler> getClientList() {
         return clientList;
     }
@@ -107,6 +98,7 @@ public class Server implements Runnable {
     public void setLobby(Lobby lobbyParam) {
         lobby = lobbyParam;
     }
+
 
     public void setGameController(GameController gameController) {
         this.gameController = gameController;

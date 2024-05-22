@@ -12,12 +12,14 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.Serializable;
+import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
 public class Lobby implements Serializable {
     private ArrayList<User> players;
+    private ArrayList<User> ranking;
     private int master;
     private int lobbySize;
     private int isPreGameEnded;
@@ -30,6 +32,7 @@ public class Lobby implements Serializable {
      */
     public Lobby() {
         this.players = new ArrayList<>();
+        this.ranking = new ArrayList<>();
         this.isPreGameEnded = 0;
         this.lobbySize = 2;
         this.isWaiting = false;
@@ -45,6 +48,7 @@ public class Lobby implements Serializable {
      */
     public Lobby(ArrayList<User> players, int master, int lobbySize) {
         this.players = players;
+        this.ranking = new ArrayList<>();
         this.isPreGameEnded = 0;
         this.master = master;
         this.lobbySize = lobbySize;
@@ -176,6 +180,10 @@ public class Lobby implements Serializable {
         this.isPreGameEnded++;
     }
 
+    public void resetPreGameEnded() {
+        this.isPreGameEnded = 0;
+    }
+
     public ArrayList<ArrayList<GameCard>> getAllHands() {
         ArrayList<ArrayList<GameCard>> hands = new ArrayList<>();
         for (User player : this.players) {
@@ -214,5 +222,13 @@ public class Lobby implements Serializable {
 
     public void setIsInGame(boolean isInGame) {
         this.isInGame = isInGame;
+    }
+
+    public ArrayList<User> getRanking() {
+        return this.ranking;
+    }
+
+    public void setRanking(ArrayList<User> ranking) {
+        this.ranking = ranking;
     }
 }

@@ -1,5 +1,8 @@
 package it.polimi.ingsw.server.model;
 
+import com.google.gson.Gson;
+import it.polimi.ingsw.server.GameController;
+import it.polimi.ingsw.server.model.utils.Board;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import it.polimi.ingsw.server.exceptions.EmptyLobbyException;
@@ -7,6 +10,7 @@ import it.polimi.ingsw.server.exceptions.NegativeOrNullSizeLobbyException;
 import it.polimi.ingsw.server.exceptions.TooManyPlayerException;
 import it.polimi.ingsw.server.exceptions.TooSpaciousLobbyException;
 
+import java.io.IOException;
 import java.util.ArrayList;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -17,17 +21,20 @@ public class LobbyTest {
     private User master;
     private User player1;
     private User player2;
+    private GameController gameController;
+    private Board board;
 
     /**
      * Sets up the test environment before each test method is executed.
      * Initializes users for the lobby and creates a lobby instance.
      */
     @BeforeEach
-    public void setUp() {
+    public void setUp() throws IOException {
         master = new User("master");
         player1 = new User("testUser1");
         player2 = new User("testUser2");
         lobby = new Lobby();
+        board = new Board();
     }
 
     /**
@@ -78,7 +85,7 @@ public class LobbyTest {
      */
     @Test
     public void GetLobbySize() {
-        assertEquals(1, lobby.getLobbySize());
+        assertEquals(2, lobby.getLobbySize());
         try {
             lobby.setLobbySize(4);
         } catch (Exception e) {
@@ -208,5 +215,135 @@ public class LobbyTest {
         assertEquals(users.getFirst().getUsername(), lobby.getPlayersUsernames().getFirst());
         assertEquals(users.get(1).getUsername(), lobby.getPlayersUsernames().get(1));
         assertEquals(users.get(2).getUsername(), lobby.getPlayersUsernames().get(2));
+    }
+    /**
+     * Test to verify that the lobby is not in a waiting state.
+     */
+    @Test
+    void isWaiting(){
+        assertFalse(lobby.isWaiting());
+    }
+    /**
+     * Test to set the lobby to a waiting state and verify the change.
+     */
+    @Test
+    void setWaiting(){
+        lobby.setWaiting(true);
+        assertTrue(lobby.isWaiting());
+    }
+    /**
+     * Test to verify that the lobby is not in a game state.
+     */
+    @Test
+    void isInGame(){
+        assertFalse(lobby.isInGame());
+    }
+    /**
+     * Test to set the lobby to a game state and verify the change.
+     */
+    @Test
+    void setIsInGame(){
+        lobby.setIsInGame(true);
+        assertTrue(lobby.isInGame());
+    }
+    /**
+     * Test to retrieve all resources from the players in the lobby and verify the correctness of the retrieved resources.
+     */
+    @Test
+    void getAllResources(){
+        master.getCodex().setResources(new int[]{1,1,1,1,1,1,1});
+        player1.getCodex().setResources(new int[]{2,2,3,3,4,4,69});
+        player2.getCodex().setResources(new int[]{6,2,3,3,4,4,9});
+        ArrayList<User> users = new ArrayList<>();
+        users.add(master);
+        users.add(player1);
+        users.add(player2);
+        lobby.setPlayers(users);
+        assertEquals(master.getCodex().getResources(),lobby.getAllResources().getFirst());
+        assertEquals(player1.getCodex().getResources(),lobby.getAllResources().get(1));
+        assertEquals(player2.getCodex().getResources(),lobby.getAllResources().get(2));
+    }
+    /**
+     * Test to retrieve all hands from the players in the lobby and verify the correctness of the retrieved hands.
+     */
+    @Test
+    void getAllHands(){
+        ArrayList<User> users = new ArrayList<>();
+        users.add(master);
+        users.add(player1);
+        users.add(player2);
+        lobby.setPlayers(users);
+        assertEquals(master.getHand(),lobby.getAllHands().getFirst());
+        assertEquals(player1.getHand(),lobby.getAllHands().get(1));
+        assertEquals(player2.getHand(),lobby.getAllHands().get(2));
+    }
+    /**
+     * Test to retrieve the back URLs of all secret objective cards from the players in the lobby and verify the correctness of the retrieved URLs.
+     */
+    @Test
+    void getAllSecretsBack() throws IOException {
+        ArrayList<User> users = new ArrayList<>();
+        users.add(master);
+        users.add(player1);
+        users.add(player2);
+        lobby.setPlayers(users);
+        gameController=new GameController(lobby);
+        gameController.newGame();
+        gameController.getGame().getPlayers().getFirst().selectSecretObjectiveCard(1);
+        gameController.getGame().getPlayers().get(1).selectSecretObjectiveCard(1);
+        gameController.getGame().getPlayers().get(2).selectSecretObjectiveCard(1);
+        assertEquals(master.getCodex().getSecretObjective().getBackUrl(),lobby.getAllSecretsBack().getFirst().getBackUrl());
+        assertEquals(player1.getCodex().getSecretObjective().getBackUrl(),lobby.getAllSecretsBack().get(1).getBackUrl());
+        assertEquals(player2.getCodex().getSecretObjective().getBackUrl(),lobby.getAllSecretsBack().get(2).getBackUrl());
+    }
+    /**
+     * Test to set the master of the lobby and verify the change.
+     */
+    @Test
+    void setMaster(){
+        ArrayList<User> users = new ArrayList<>();
+        users.add(master);
+        users.add(player1);
+        users.add(player2);
+        lobby.setPlayers(users);
+        lobby.setMaster(2);
+        assertEquals(player2, lobby.getMaster());
+    }
+    /**
+     * Test to deserialize a valid JSON string into a Lobby object and verify the correctness of the deserialized object.
+     */
+    @Test
+    void deserializeValidJson() {
+
+        String json = "{"
+                + "\"players\":[{\"username\":\"player1\"}, {\"username\":\"player2\"}],"
+                + "\"master\":0,"
+                + "\"lobbySize\":2,"
+                + "\"isPreGameEnded\":0,"
+                + "\"isWaiting\":false,"
+                + "\"isInGame\":false"
+                + "}";
+        Gson gson = new Gson();
+        Lobby lobby = gson.fromJson(json, Lobby.class);
+        assertNotNull(lobby);
+        assertEquals(2, lobby.getLobbySize());
+        assertEquals(lobby.getPlayers().getFirst(), lobby.getMaster());
+        assertFalse(lobby.isWaiting());
+        assertFalse(lobby.isInGame());
+        assertEquals(2, lobby.getNumOfPlayers());
+        assertEquals("player1", lobby.getPlayers().get(0).getUsername());
+        assertEquals("player2", lobby.getPlayers().get(1).getUsername());
+    }
+    /**
+     * Test to verify that the pre-game phase has not ended in the lobby.
+     */
+    @Test
+    void isPreGameEnded(){
+        ArrayList<User> users = new ArrayList<>();
+        users.add(master);
+        users.add(player1);
+        users.add(player2);
+        lobby.setPlayers(users);
+        assertFalse(lobby.isPreGameEnded());
     }
 }
