@@ -126,14 +126,12 @@ public class MainGameController extends GUIController  {
     public Label playerFourGoldenPaperPoints;
     public Label playerFourGoldenFeatherPoints;
     public GridPane drawDecksPane;
-    public ImageView openEyeSpyPlayerOne;
-    public ImageView openEyeSpyPlayerTwo;
-    public ImageView openEyeSpyPlayerThree;
-    public ImageView openEyeSpyPlayerFour;
-    public ImageView closedEyeSpyPlayerOne;
-    public ImageView closedEyeSpyPlayerTwo;
-    public ImageView closedEyeSpyPlayerThree;
-    public ImageView closedEyeSpyPlayerFour;
+    public ImageView spyEyePlayerOne;
+    public ImageView spyEyePlayerTwo;
+    public ImageView spyEyePlayerThree;
+    public ImageView spyEyePlayerFour;
+
+    private List<ImageView> spyEyes;
     PlayerGrid playerOneGrid;
     PlayerGrid playerTwoGrid;
     PlayerGrid playerThreeGrid;
@@ -146,7 +144,6 @@ public class MainGameController extends GUIController  {
     private ArrayList<ImageView> flippedGoldCards;
     private ArrayList<ImageView> commonObjectives;
     private ArrayList<ImageView> secretObjectiveCards;
-    private List<EyePair> eyePairs;
     private GameCard cardHandSelected;
     private ImageView selectedCard = null;
 
@@ -227,14 +224,14 @@ public class MainGameController extends GUIController  {
         gameScrollPane.setVvalue(0.5); // Center visual
         gameScrollPane.setHvalue(0.5);
 
-        eyePairs = new ArrayList<>();
-        eyePairs.add(new EyePair(openEyeSpyPlayerOne, closedEyeSpyPlayerOne));
-        eyePairs.add(new EyePair(openEyeSpyPlayerTwo, closedEyeSpyPlayerTwo));
-        eyePairs.add(new EyePair(openEyeSpyPlayerThree, closedEyeSpyPlayerThree));
-        eyePairs.add(new EyePair(openEyeSpyPlayerFour, closedEyeSpyPlayerFour));
+        spyEyes = new ArrayList<>();
+        spyEyes.add(spyEyePlayerOne);
+        spyEyes.add(spyEyePlayerTwo);
+        spyEyes.add(spyEyePlayerThree);
+        spyEyes.add(spyEyePlayerFour);
 
-        for (EyePair eyePair : eyePairs) {
-            setUpEyeSpy(eyePair.openEye, eyePair.closedEye);
+        for (ImageView spyEye : spyEyes) {
+            setUpSpyEye(spyEye);
         }
     }
 
@@ -619,42 +616,25 @@ public class MainGameController extends GUIController  {
       //  configureStage( stage, root, 950,1300, stage.isFullScreen()); TODO
     }
 
-    public void setUpEyeSpy(@NotNull ImageView openEye, @NotNull ImageView closedEye) {
-        closedEye.setDisable(true);
-        closedEye.setOpacity(0.3);
+    public void setUpSpyEye(@NotNull ImageView spyEye) {
+        spyEye.setOpacity(1.0); // Initial state is open
 
-        openEye.setOnMouseClicked(event -> {
-            closeAllEyes();
-            openEye.setDisable(true);
-            openEye.setOpacity(0.3);
-            closedEye.setDisable(false);
-            closedEye.setOpacity(1.0);
-        });
-
-        closedEye.setOnMouseClicked(event -> {
-            closedEye.setDisable(true);
-            closedEye.setOpacity(0.3);
-            openEye.setDisable(false);
-            openEye.setOpacity(1.0);
+        spyEye.setOnMouseClicked(event -> {
+            if (spyEye.getOpacity() == 1.0) {
+                closeAllSpyEyes();
+                spyEye.setDisable(true);
+                spyEye.setOpacity(0.3);
+            } else {
+                spyEye.setOpacity(1.0);
+                spyEye.setDisable(false);
+            }
         });
     }
 
-    private void closeAllEyes() {
-        for (EyePair eyePair : eyePairs) {
-            eyePair.openEye.setDisable(false);
-            eyePair.openEye.setOpacity(1.0);
-            eyePair.closedEye.setDisable(true);
-            eyePair.closedEye.setOpacity(0.3);
-        }
-    }
-
-    private static class EyePair {
-        ImageView openEye;
-        ImageView closedEye;
-
-        EyePair(ImageView openEye, ImageView closedEye) {
-            this.openEye = openEye;
-            this.closedEye = closedEye;
+    private void closeAllSpyEyes() {
+        for (ImageView spyEye : spyEyes) {
+            spyEye.setOpacity(1.0);
+            spyEye.setDisable(false);
         }
     }
 }
