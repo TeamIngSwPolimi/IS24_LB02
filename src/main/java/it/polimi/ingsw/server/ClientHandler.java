@@ -165,7 +165,7 @@ public class ClientHandler implements Runnable {
             lobby.setIsInGame(false);
             lobby.setWaiting(false);
         }
-        this.server.broadcast("UPDATELOBBY", lobby);
+        this.server.broadcast("FINALUPDATELOBBY", lobby);
         sendObjects("GOBACKTOSTARTSCREEN");
     }
 

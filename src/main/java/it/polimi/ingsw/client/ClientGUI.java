@@ -63,6 +63,9 @@ public class ClientGUI extends Client implements Runnable {
             case "UPDATELOBBY":
                 updateLobby((Lobby) streamObjects.get(1));
                 break;
+            case "FINALUPDATELOBBY":
+                finalUpdateLobby((Lobby) streamObjects.get(1));
+                break;
             case "UPDATEPLAYER":
                 updatePlayer((User) streamObjects.get(1));
                 break;
@@ -245,6 +248,11 @@ public class ClientGUI extends Client implements Runnable {
             if (go)
                 mainGameController.backCardsPreparation();
         }
+    }
+
+    public void finalUpdateLobby(Lobby lobbyParam) {
+        lobby = lobbyParam;
+        GUIApplication.setClient(this);
     }
 
     public void showLobbyClosedLabel() {
