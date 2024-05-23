@@ -485,17 +485,9 @@
                                                     </HBox.margin>
                                                 </Label>
                                                 <Label fx:id="playerOneGameScore" text="score: 0" />
-                                                <ImageView fx:id="openEyeSpyPlayerOne" fitHeight="20.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
+                                                <ImageView fx:id="spyEyePlayerOne" fitHeight="20.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
                                                     <image>
                                                         <Image url="@../images/icons/openEyeSpyIcon.png" />
-                                                    </image>
-                                                    <cursor>
-                                                        <Cursor fx:constant="CLOSED_HAND" />
-                                                    </cursor>
-                                                </ImageView>
-                                                <ImageView fx:id="closedEyeSpyPlayerOne" disable="true" fitHeight="20.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true" >
-                                                    <image>
-                                                        <Image url="@../images/icons/closedEyeSpyIcon.png" />
                                                     </image>
                                                     <cursor>
                                                         <Cursor fx:constant="CLOSED_HAND" />
@@ -627,17 +619,9 @@
                                                     </padding>
                                                 </Label>
                                                 <Label fx:id="playerTwoGameScore" text="score: 0" />
-                                                <ImageView fx:id="openEyeSpyPlayerTwo" fitHeight="20.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
+                                                <ImageView fx:id="spyEyePlayerTwo" fitHeight="20.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
                                                     <image>
                                                         <Image url="@../images/icons/openEyeSpyIcon.png" />
-                                                    </image>
-                                                    <cursor>
-                                                        <Cursor fx:constant="CLOSED_HAND" />
-                                                    </cursor>
-                                                </ImageView>
-                                                <ImageView fx:id="closedEyeSpyPlayerTwo" disable="true" fitHeight="20.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
-                                                    <image>
-                                                        <Image url="@../images/icons/closedEyeSpyIcon.png" />
                                                     </image>
                                                     <cursor>
                                                         <Cursor fx:constant="CLOSED_HAND" />
@@ -769,17 +753,9 @@
                                                     </padding>
                                                 </Label>
                                                 <Label fx:id="playerThreeGameScore" text="score: 0" />
-                                                <ImageView fx:id="openEyeSpyPlayerThree" fitHeight="20.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
+                                                <ImageView fx:id="spyEyePlayerThree" fitHeight="20.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
                                                     <image>
                                                         <Image url="@../images/icons/openEyeSpyIcon.png" />
-                                                    </image>
-                                                    <cursor>
-                                                        <Cursor fx:constant="CLOSED_HAND" />
-                                                    </cursor>
-                                                </ImageView>
-                                                <ImageView fx:id="closedEyeSpyPlayerThree" disable="true" fitHeight="20.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
-                                                    <image>
-                                                        <Image url="@../images/icons/closedEyeSpyIcon.png" />
                                                     </image>
                                                     <cursor>
                                                         <Cursor fx:constant="CLOSED_HAND" />
@@ -911,17 +887,9 @@
                                                     </padding>
                                                 </Label>
                                                 <Label fx:id="playerFourGameScore" text="score: 0" />
-                                                <ImageView fx:id="openEyeSpyPlayerFour" fitHeight="20.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
+                                                <ImageView fx:id="spyEyePlayerFour" fitHeight="20.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
                                                     <image>
                                                         <Image url="@../images/icons/openEyeSpyIcon.png" />
-                                                    </image>
-                                                    <cursor>
-                                                        <Cursor fx:constant="CLOSED_HAND" />
-                                                    </cursor>
-                                                </ImageView>
-                                                <ImageView fx:id="closedEyeSpyPlayerFour" disable="true" fitHeight="20.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
-                                                    <image>
-                                                        <Image url="@../images/icons/closedEyeSpyIcon.png" />
                                                     </image>
                                                     <cursor>
                                                         <Cursor fx:constant="CLOSED_HAND" />
