@@ -7,7 +7,6 @@
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.effect.ColorAdjust?>
 <?import javafx.scene.effect.DropShadow?>
-<?import javafx.scene.effect.Light.Distant?>
 <?import javafx.scene.effect.Lighting?>
 <?import javafx.scene.effect.Shadow?>
 <?import javafx.scene.image.Image?>
@@ -493,6 +492,22 @@
                                                         <Cursor fx:constant="CLOSED_HAND" />
                                                     </cursor>
                                                 </ImageView>
+                                                <ImageView fx:id="pawnPlayerOne" fitHeight="30.0" fitWidth="30.0" layoutX="151.0" layoutY="10.0" pickOnBounds="true" preserveRatio="true">
+                                                    <image>
+                                                        <Image url="@../images/plateau/PionRouge.png" />
+                                                    </image>
+                                                    <cursor>
+                                                        <Cursor fx:constant="CLOSED_HAND" />
+                                                    </cursor>
+                                                </ImageView>
+                                                <ImageView fx:id="blackPawn" fitHeight="30.0" fitWidth="30.0" layoutX="186.0" layoutY="10.0" pickOnBounds="true" preserveRatio="true">
+                                                    <image>
+                                                        <Image url="@../images/plateau/PionNoir.png" />
+                                                    </image>
+                                                    <cursor>
+                                                        <Cursor fx:constant="CLOSED_HAND" />
+                                                    </cursor>
+                                                </ImageView>
                                             </children>
                                         </HBox>
                                     </children>
@@ -622,6 +637,14 @@
                                                 <ImageView fx:id="spyEyePlayerTwo" fitHeight="20.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
                                                     <image>
                                                         <Image url="@../images/icons/openEyeSpyIcon.png" />
+                                                    </image>
+                                                    <cursor>
+                                                        <Cursor fx:constant="CLOSED_HAND" />
+                                                    </cursor>
+                                                </ImageView>
+                                                <ImageView fx:id="pawnPlayerTwo" fitHeight="30.0" fitWidth="30.0" layoutX="151.0" layoutY="10.0" pickOnBounds="true" preserveRatio="true">
+                                                    <image>
+                                                        <Image url="@../images/plateau/PionVert.png" />
                                                     </image>
                                                     <cursor>
                                                         <Cursor fx:constant="CLOSED_HAND" />
@@ -761,6 +784,14 @@
                                                         <Cursor fx:constant="CLOSED_HAND" />
                                                     </cursor>
                                                 </ImageView>
+                                                <ImageView fx:id="pawnPlayerThree" fitHeight="30.0" fitWidth="30.0" layoutX="151.0" layoutY="10.0" pickOnBounds="true" preserveRatio="true">
+                                                    <image>
+                                                        <Image url="@../images/plateau/PionJaune.png" />
+                                                    </image>
+                                                    <cursor>
+                                                        <Cursor fx:constant="CLOSED_HAND" />
+                                                    </cursor>
+                                                </ImageView>
                                             </children>
                                         </HBox>
                                     </children>
@@ -890,6 +921,14 @@
                                                 <ImageView fx:id="spyEyePlayerFour" fitHeight="20.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
                                                     <image>
                                                         <Image url="@../images/icons/openEyeSpyIcon.png" />
+                                                    </image>
+                                                    <cursor>
+                                                        <Cursor fx:constant="CLOSED_HAND" />
+                                                    </cursor>
+                                                </ImageView>
+                                                <ImageView fx:id="pawnPlayerFour" fitHeight="30.0" fitWidth="30.0" layoutX="151.0" layoutY="10.0" pickOnBounds="true" preserveRatio="true">
+                                                    <image>
+                                                        <Image url="@../images/plateau/PionBleu.png" />
                                                     </image>
                                                     <cursor>
                                                         <Cursor fx:constant="CLOSED_HAND" />
