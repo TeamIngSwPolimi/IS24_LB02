@@ -127,5 +127,26 @@ class GameTest {
         game.setIsEnding(true);
         assertTrue(game.isEnding());
     }
-
+    @Test
+    void testDeserialize() {
+        Lobby mockLobby = new Lobby();
+        ArrayList<User> mockPlayers = new ArrayList<>();
+        mockPlayers.add(new User("player1"));
+        mockPlayers.add(new User("player2"));
+        mockLobby.setPlayers(mockPlayers);
+        String json = "{"
+                + "\"isEnding\":false,"
+                + "\"board\":null,"
+                + "\"lobby\":{"
+                + "\"players\":[{\"username\":\"player1\"},{\"username\":\"player2\"}]"
+                + "}"
+                + "}";
+        Game game = Game.deserialize(json);
+        assertNotNull(game);
+        assertFalse(game.isEnding());
+        assertNotNull(game.getLobby());
+        assertEquals(2, game.getLobby().getPlayers().size());
+        assertEquals("player1", game.getLobby().getPlayers().get(0).getUsername());
+        assertEquals("player2", game.getLobby().getPlayers().get(1).getUsername());
+    }
 }
