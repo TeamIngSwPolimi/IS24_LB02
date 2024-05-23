@@ -74,11 +74,20 @@ Game Elements:
 
 Published by Cranio Creations.
 
-## Documentation
-WIP
-
 ### How to play
-WIP
+The Game consists in a jar file named [IS24_LB02_CodexNaturalis.jar](IS24_LB02_CodexNaturalis.jar) that can be started by command line. In order to start playing you'll need to start the Server and at least two Clients.
+#### Server
+```shell 
+      > java -jar .\IS24_LB02_CodexNaturalis.jar
+```
+The command above has to be used in order to start the Server.
+#### Client
+```shell 
+      > java -jar .\IS24_LB02_CodexNaturalis.jar
+```
+The above command is used to start a Client in GUI mode.
+```shell 
+      > java -jar .\IS24_LB02_CodexNaturalis.jar cli
+```
+While the above command is used to start the Client in TUI mode.
 
-## Notable Features
-WIP
