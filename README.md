@@ -75,19 +75,26 @@ Game Elements:
 Published by Cranio Creations.
 
 ### How to play
-The Game consists in a jar file named [IS24_LB02_CodexNaturalis.jar](IS24_LB02_CodexNaturalis.jar) that can be started by command line. In order to start playing you'll need to start the Server and at least two Clients.
+The game consists in a jar file named [IS24_LB02_CodexNaturalis.jar](IS24_LB02_CodexNaturalis.jar) that can be started by command line. In order to start playing you'll need to start the Server and at least two Clients.
 #### Server
 ```shell 
       > java -jar .\IS24_LB02_CodexNaturalis.jar
 ```
-The command above has to be used in order to start the Server.
+The command above is used to start a server if no server has been started yet via the usage of a try-catch statement.
+```shell 
+      > java -jar .\IS24_LB02_CodexNaturalis.jar server
+```
+The command above is used to start a server without the use of try-catch statements.
 #### Client
 ```shell 
       > java -jar .\IS24_LB02_CodexNaturalis.jar
 ```
-The above command is used to start a Client in GUI mode.
+```shell 
+      > java -jar .\IS24_LB02_CodexNaturalis.jar gui
+```
+The commands above are used to start a Client in GUI mode.
 ```shell 
       > java -jar .\IS24_LB02_CodexNaturalis.jar cli
 ```
-While the above command is used to start the Client in TUI mode.
+The command above is used to start the Client in TUI mode.
 
