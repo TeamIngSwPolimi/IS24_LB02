@@ -108,7 +108,7 @@ public class GUIController extends GUIApplication {
 
         stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         scene.getStylesheets().add("/css/StartScreen.css");
-        configureStage( stage, root, 950,1200, stage.isFullScreen());
+        configureStage( stage, root, 950,1300, stage.isFullScreen());
 
     }
 
