@@ -1,19 +1,22 @@
 package it.polimi.ingsw.client.view;
 
 import it.polimi.ingsw.client.ClientCLI;
-import it.polimi.ingsw.server.model.utils.card.ObjectiveCard;
-import javafx.application.Platform;
-import org.jetbrains.annotations.Contract;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 import it.polimi.ingsw.server.model.CodexNaturalis;
+import it.polimi.ingsw.server.model.Lobby;
 import it.polimi.ingsw.server.model.utils.card.Card;
 import it.polimi.ingsw.server.model.utils.card.GameCard;
+import it.polimi.ingsw.server.model.utils.card.ObjectiveCard;
 import it.polimi.ingsw.server.model.utils.card.TerrainCard;
 import it.polimi.ingsw.server.model.utils.mission.HardPositionMission;
 import it.polimi.ingsw.server.model.utils.mission.ObjectMission;
+import org.jetbrains.annotations.Contract;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
-import java.io.*;
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
 import java.util.*;
 import java.util.stream.IntStream;
 
@@ -80,39 +83,62 @@ public class CLIApplication implements View {
 
     public CLIApplication() {
     }
+
     public static void main(String[] args) throws IOException {
-        start();
+        start(args);
     }
+
     /**
      * Launches the CLI application.
      * Displays the starting page and handles user input for various commands like PLAY, QUIT and SAVE.
      */
-    public static void start() throws IOException {
-        client.sendMessages("ASKIFEMPTYLOBBY");
+    public static void start(String[] args) throws IOException {
         printContent(getStartingFile());
+        client.sendMessages("ASKIFEMPTYLOBBY");
         String username = "user";
         String mode = "join";
-        int numberOfPlayers = 2;
-        boolean isValid;
+        boolean isValid = false;
+        int numberOfPlayer = 2;
         Scanner scanner = new Scanner(System.in);
-        while (scanner.hasNextLine()) {  // PLAY + USERNAME
+        while (scanner.hasNextLine() && !isValid) {  // PLAY + USERNAME
             username = scanner.nextLine();
 
-            if (username.toLowerCase().startsWith("load")) {
-                username = username.substring(4);
-                mode = "load";
-            } else if (username.toLowerCase().startsWith("play"))
-                username = username.substring(4);
-            else if (username.toLowerCase().startsWith("quit"))
-                break; // message QUIT (?)
 
-            isValid = username.matches("^[a-zA-Z0-9_-]{3,12}$");
-            if (isValid) break;
-            else System.out.println("Please enter a valid username!");
+            char lastChar = username.charAt(username.length() - 1); // Extract the last character from the string
+            if (Character.isDigit(lastChar)) { // Check if the last character is a digit and convert it to an integer
+                numberOfPlayer = Character.getNumericValue(lastChar);
+                if (username.toLowerCase().startsWith("load")) {
+                    username = username.substring(4, username.length() - 1);
+                    mode = "load";
+                } else if (username.toLowerCase().startsWith("play"))
+                    username = username.substring(4, username.length() - 1);
+                else if (username.toLowerCase().startsWith("quit"))
+                    break; // message QUIT (?) TODO
+                if (numberOfPlayer < 2 || numberOfPlayer > 4) {
+                    System.out.println("Please enter a valid Lobby dimension!");
+                    continue;
+                } else isValid = true;
+            } else {
+                if (username.toLowerCase().startsWith("load")) {
+                    username = username.substring(4);
+                    mode = "load";
+                } else if (username.toLowerCase().startsWith("play"))
+                    username = username.substring(4);
+                else if (username.toLowerCase().startsWith("quit"))
+                    break; // message QUIT (?) TODO
+            }
+            username = username.trim();
+            isValid = isValid && username.matches("^[a-zA-Z0-9_-]{3,12}$");
+            if (!isValid) System.out.println("Please enter a valid username!");
         }
+
+        client.sendMessages("JOINLOBBY", username, mode, numberOfPlayer);
+        System.out.println("porci dio");
+        client.sendMessages("PRINTLOBBYREQUEST");
+    }
+
+    public void end(@NotNull Scanner scanner) { // TODO
         scanner.close();
-        ////// IF this is the first User => send lobbyDraw creator message
-        client.sendMessages("JOINLOBBY", username, mode, numberOfPlayers);
     }
 
     /**
@@ -132,6 +158,7 @@ public class CLIApplication implements View {
      * @param content the ArrayList of StringBuilder to print
      */
     public static void printContent(@NotNull ArrayList<StringBuilder> content) {
+        System.out.println("sosz4");
         for (StringBuilder line : content)
             System.out.println(TextColorizer.colorizeString(line.toString())); // Apply coloring before printing
     }
@@ -152,8 +179,6 @@ public class CLIApplication implements View {
         }
         return content.toArray(new String[0]);
     }
-
-
 
 
     /**
@@ -1219,6 +1244,7 @@ public class CLIApplication implements View {
      */
     public ArrayList<StringBuilder> drawLobby(int numPlayers, ArrayList<String> usernames) {
         ArrayList<StringBuilder> lobbyContent = new ArrayList<>();
+        System.out.println("sozfin");
         String lobbyFile;
         String LOBBY_2_FILE = "src/main/resources/cli/lobby2_page.txt";
         String LOBBY_3_FILE = "src/main/resources/cli/lobby3_page.txt";
@@ -1460,12 +1486,16 @@ public class CLIApplication implements View {
             System.out.println("IT'S YOUR TURN!");
     }
 
-    public void waitYourTurn(String username) {
+    public void waitYourTurn(@NotNull String username) {
         System.out.println("IT'S " + username.toUpperCase() + "'S TURN");
     }
 
     public static void setClient(ClientCLI clientParam) {
         client = clientParam;
+    }
+
+    public static Lobby getLobby() {
+        return client.getLobby();
     }
 
 }

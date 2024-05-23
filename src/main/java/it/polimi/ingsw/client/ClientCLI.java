@@ -22,6 +22,7 @@ public class ClientCLI extends Client implements Runnable {
     public ClientCLI(@NotNull Socket socket) throws IOException {
         this.cliApplication = new CLIApplication();
         this.disconnection = false;
+        player = new User();
         this.socket = socket;
         out = new ObjectOutputStream(socket.getOutputStream());
         in = new ObjectInputStream(socket.getInputStream());
@@ -39,6 +40,12 @@ public class ClientCLI extends Client implements Runnable {
     }
 
     public void handleResponse(@NotNull List<Object> streamObjects) throws IOException, ClassNotFoundException {
+
+        //// IF "QUIT" anytime => player disconnects
+        //// IF MASTER => QUIT/STOP will stop the game
+        //// IF SAVE anytime => will create a JSON with the state of the game
+        ////// ELSE => LOBBY
+
         switch (streamObjects.getFirst().toString()) {
             case "PING":
                 pongServer();
@@ -57,6 +64,7 @@ public class ClientCLI extends Client implements Runnable {
                 updateLobby((Lobby) streamObjects.get(1));
                 break;
             case "PRINTLOBBY":
+                System.out.println("sosz2");
                 printLobby();
                 break;
             case "PRINTSTATISTICS":
@@ -101,18 +109,11 @@ public class ClientCLI extends Client implements Runnable {
     }
 
     private void responseLobbyEmpty(boolean lobbyAlreadyExists) {
+        // check if is in start screen TODO
         if (lobbyAlreadyExists)
-            System.out.println("JOIN GAME");
+            System.out.println("A lobby already exists, join one!\n");
         else
-            System.out.println("A LOBBY DOESN'T EXIST YET");
-        {
-            //// IF "QUIT" anytime => player disconnects
-            //// IF MASTER => QUIT/STOP will stop the game
-
-            //// IF SAVE anytime => will create a JSON with the state of the game
-
-            ////// ELSE => LOBBY
-        }
+            System.out.println("A lobby doesn't exist yet, create one!\n");
     }
 
     /**
@@ -151,7 +152,8 @@ public class ClientCLI extends Client implements Runnable {
     }
 
     public void printLobby() {
-        cliApplication.drawLobby(lobby.getLobbySize(), lobby.getPlayersUsernames());
+        System.out.println("sosz3");
+        CLIApplication.printContent(cliApplication.drawLobby(lobby.getLobbySize(), lobby.getPlayersUsernames()));
     }
 
     public void printStatistics() {
@@ -186,4 +188,23 @@ public class ClientCLI extends Client implements Runnable {
         //cliApplication.drawDrawDecks(board.getResourceDeck(),board.getFlippedResourceCards(),board.getGoldDeck(),board.getFlippedGoldCards());
     }
 
+    public Lobby getLobby() {
+        return lobby;
+    }
+
+    public void setLobby(Lobby lobbyParam) {
+        lobby = lobbyParam;
+    }
+
+    public Board getBoard() {
+        return board;
+    }
+
+    public User getPlayer() {
+        return player;
+    }
+
+    public void setPlayer(User playerParam) {
+        player = playerParam;
+    }
 }

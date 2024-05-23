@@ -9,7 +9,9 @@ import it.polimi.ingsw.server.model.utils.card.GameCard;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.io.*;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 import java.net.Socket;
 import java.util.*;
 
@@ -94,6 +96,10 @@ public class ClientHandler implements Runnable {
                     this.mode = (String) streamObjects.get(2);
                 if (lobby.getPlayers().isEmpty()) this.persistentMode = this.mode;
                 joinLobby(lobby, lobby.getPlayers(), (String) streamObjects.get(1), streamObjects.get(3));
+                break;
+            case "PRINTLOBBYREQUEST":
+                System.out.println("sosz1");
+                sendObjects("PRINTLOBBY");
                 break;
             case "REMOVEPLAYERFROMLOBBY":
                 removePlayerFromLobby(lobby);
