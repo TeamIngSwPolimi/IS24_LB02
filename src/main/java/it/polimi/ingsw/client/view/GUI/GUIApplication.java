@@ -28,7 +28,7 @@ public class GUIApplication extends Application implements View {
 
             client.sendMessages("ASKIFEMPTYLOBBY");
 
-            configureStage(stage, root, 950, 1200, false);
+            configureStage(stage, root, 950, 1300, false);
 
         } catch (IOException e) {
             throw new RuntimeException();
