@@ -32,10 +32,9 @@ public class ClientGUI extends Client implements Runnable {
         ping = false;
     }
 
-    public static void launch(String[] args) {
+    public static void launch(String[] args) throws IOException {
         conn = new ConnectionUtil();
         ClientGUI client;
-        try {
             Socket socket = new Socket(conn.host, conn.port);
             client = new ClientGUI(socket);
             player.setMaster(false);
@@ -43,9 +42,7 @@ public class ClientGUI extends Client implements Runnable {
             thread.start();
             GUIApplication.setClient(client);
             GUIApplication.main(args);
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
+
     }
 
 

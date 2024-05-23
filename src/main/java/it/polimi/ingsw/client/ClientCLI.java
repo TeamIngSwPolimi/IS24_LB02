@@ -34,7 +34,7 @@ public class ClientCLI extends Client implements Runnable {
         Thread thread = new Thread(client);
         thread.start();
         CLIApplication.setClient(client);
-        CLIApplication.launch();
+        CLIApplication.main(args);
     }
 
     public void handleResponse(@NotNull List<Object> streamObjects) throws IOException, ClassNotFoundException {

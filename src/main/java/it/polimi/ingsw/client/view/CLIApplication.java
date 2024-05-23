@@ -80,16 +80,19 @@ public class CLIApplication implements View {
 
     public CLIApplication() {
     }
-
+    public static void main(String[] args) throws IOException {
+        start();
+    }
     /**
      * Launches the CLI application.
      * Displays the starting page and handles user input for various commands like PLAY, QUIT and SAVE.
      */
-    public static void launch() throws IOException {
-        //   client.sendMessages("ASKIFEMPTYLOBBY"); TODO
+    public static void start() throws IOException {
+        client.sendMessages("ASKIFEMPTYLOBBY");
         printContent(getStartingFile());
         String username = "user";
         String mode = "join";
+        int numberOfPlayers = 2;
         boolean isValid;
         Scanner scanner = new Scanner(System.in);
         while (scanner.hasNextLine()) {  // PLAY + USERNAME
@@ -109,9 +112,7 @@ public class CLIApplication implements View {
         }
         scanner.close();
         ////// IF this is the first User => send lobbyDraw creator message
-
-        client.sendMessages("JOINLOBBY", username, mode);
-        // client.sendMessages(numberOfPlayers.getValue()); TODO
+        client.sendMessages("JOINLOBBY", username, mode, numberOfPlayers);
     }
 
     /**
@@ -151,6 +152,8 @@ public class CLIApplication implements View {
         }
         return content.toArray(new String[0]);
     }
+
+
 
 
     /**
