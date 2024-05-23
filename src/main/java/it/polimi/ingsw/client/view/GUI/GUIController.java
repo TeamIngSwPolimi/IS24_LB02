@@ -107,9 +107,8 @@ public class GUIController extends GUIApplication {
         client.sendMessages("ASKIFEMPTYLOBBY");
 
         stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-        scene.getStylesheets().add("/css/StartScreen.css");
-        configureStage( stage, root, 950,1300, stage.isFullScreen());
-
+        configureStage(stage, root, 950, 1300, stage.isFullScreen());
+        stage.getScene().getStylesheets().add("/css/StartScreen.css");
     }
 
     public static void changeScene(String fxmlFileName, Stage newStage, String style) {
@@ -127,7 +126,7 @@ public class GUIController extends GUIApplication {
                     scene.getStylesheets().add(cssUrl.toExternalForm());
                 else
                     System.err.println("CSS style not found");
-                if(fxmlFileName.equals("/fxml/StartScreen.fxml")) {
+                if (fxmlFileName.equals("/fxml/StartScreen.fxml")) {
                     StartScreenController startScreenController = loader.getController();
                     //startScreenController.setFullScreenButtonText(fullScreenButton.getText()); TODO
                     client.setStartScreenController(startScreenController);
