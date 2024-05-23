@@ -11,9 +11,7 @@ import javafx.stage.Stage;
 import org.jetbrains.annotations.NotNull;
 
 import java.io.*;
-import java.lang.reflect.Array;
 import java.net.Socket;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
@@ -50,45 +48,8 @@ public class ClientGUI extends Client implements Runnable {
         }
     }
 
-    @Override
-    public void run() {
-        System.out.println("Client started");
-        sendMessages("CONNECTION");
-        while (!disconnection) {
-            try {
-                List<Object> streamObjects = readObjects(in);
-                if (streamObjects.getFirst().toString() == null)
-                    streamObjects.set(0, "CLOSE");
-                handleServerResponse(streamObjects);
-            } catch (ClassNotFoundException | IOException e) {
-                System.out.println("Server closed");
-                disconnection = true;
-            } catch (ClassCastException e) {
-                // check if it is possible to modify "default case" in order to manage this
-            }
-        }
-    }
 
-
-    public @NotNull List<Object> readObjects(@NotNull ObjectInputStream in) throws IOException, ClassNotFoundException {
-        return getObjects(in);
-    }
-
-    @NotNull
-    public static List<Object> getObjects(@NotNull ObjectInputStream in) throws IOException, ClassNotFoundException {
-        List<Object> receivedObjects = new ArrayList<>();
-        Object obj;
-        while ((obj = in.readObject()) != null)
-            if (obj.getClass().isArray())
-                for (int i = 0; i < Array.getLength(obj); i++)
-                    receivedObjects.add(Array.get(obj, i));
-            else
-                receivedObjects.add(obj);
-        return receivedObjects;
-    }
-
-
-    private void handleServerResponse(@NotNull List<Object> streamObjects) throws IOException, ClassNotFoundException {
+    public void handleResponse(@NotNull List<Object> streamObjects) throws IOException, ClassNotFoundException {
         switch (streamObjects.getFirst().toString()) {
             case "PING":
                 pongServer();

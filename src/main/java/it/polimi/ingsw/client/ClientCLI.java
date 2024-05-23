@@ -11,6 +11,7 @@ import org.jetbrains.annotations.NotNull;
 
 import java.io.*;
 import java.net.Socket;
+import java.util.List;
 import java.util.Objects;
 
 public class ClientCLI extends Client implements Runnable {
@@ -36,31 +37,13 @@ public class ClientCLI extends Client implements Runnable {
         CLIApplication.launch();
     }
 
-    @Override
-    public void run() {
-        sendMessages("CONNECTION");
-        while (!disconnection) {
-            try {
-                String response = (String) in.readObject();
-                if (response == null)
-                    response = "CLOSE";
-                handleServerResponse(response);
-            } catch (IOException | ClassNotFoundException e) {
-                throw new RuntimeException(e);
-            } catch (ClassCastException e) {
-                // check if it is possible to modify "default case" in orer to manage this
-            }
-        }
-    }
-
-
-    private void handleServerResponse(@NotNull String response) throws IOException, ClassNotFoundException {
-        switch (response) {
+    public void handleResponse(@NotNull List<Object> streamObjects) throws IOException, ClassNotFoundException {
+        switch (streamObjects.getFirst().toString()) {
             case "PING":
                 pongServer();
                 break;
             case "RESPONSELOBBYEMPTY":
-                responseLobbyEmpty();
+                responseLobbyEmpty((boolean) streamObjects.get(1));
                 break;
             case "UPDATEBOARD":
                 updateBoard();
@@ -112,9 +95,8 @@ public class ClientCLI extends Client implements Runnable {
         }
     }
 
-    private void responseLobbyEmpty() throws IOException, ClassNotFoundException {
+    private void responseLobbyEmpty(boolean lobbyAlreadyExists) throws IOException, ClassNotFoundException {
 
-        boolean lobbyAlreadyExists = (boolean) in.readObject();
         {
             //// IF "QUIT" anytime => player disconnects
             //// IF MASTER => QUIT/STOP will stop the game
