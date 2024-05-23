@@ -6,6 +6,7 @@ import it.polimi.ingsw.server.model.User;
 import it.polimi.ingsw.server.model.utils.card.GameCard;
 import it.polimi.ingsw.server.model.utils.card.ObjectiveCard;
 import it.polimi.ingsw.server.model.utils.card.TerrainCard;
+import javafx.application.HostServices;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -558,21 +559,38 @@ public class MainGameController extends GUIController  {
     }
 
     public void aboutGame() {
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle("RULEBOOK");
+        alert.setHeaderText(null);
+        alert.setContentText("Choose a rulebook:");
+
+        ButtonType buttonTypeEN = new ButtonType("RulebookEN");
+        ButtonType buttonTypeIT = new ButtonType("RulebookIT");
+        ButtonType buttonTypeCancel = new ButtonType("Cancel");
+
+        alert.getButtonTypes().setAll(buttonTypeEN, buttonTypeIT, buttonTypeCancel);
+
+        Optional<ButtonType> result = alert.showAndWait();
+        if (result.isPresent()) {
+            if (result.get() == buttonTypeEN) {
+                openPDF("CodexRulebookEN.pdf");
+            } else if (result.get() == buttonTypeIT) {
+                openPDF("CodexRulebookIT.pdf");
+            }
+        }
+    }
+
+    private void openPDF(String fileName) {
         try {
-            URL resource = getClass().getResource("/rulebooks/CodexRulebookEN.pdf");
+            URL resource = getClass().getResource("/rulebooks/" + fileName);
             if (resource != null) {
-                File file = new File(resource.toURI());
-                if (file.exists())
-                    Desktop.getDesktop().open(file);
-                else
-                    throw new IOException("File not found");
-            } else
-                throw new IOException("Resource not found");
-        } catch (IOException | URISyntaxException e) {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setHeaderText("Error");
-            alert.setContentText("An error occurred while opening the file: " + e.getMessage());
-            alert.showAndWait();
+                HostServices hostServices = getHostServices();
+                hostServices.showDocument(resource.toExternalForm());
+            } else {
+                System.err.println("File not found: " + fileName);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
         }
     }
 
