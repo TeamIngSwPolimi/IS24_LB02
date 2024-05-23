@@ -21,6 +21,7 @@ public class ClientCLI extends Client implements Runnable {
     public ClientCLI(@NotNull Socket socket) throws IOException {
         this.cliApplication = new CLIApplication();
         this.disconnection = false;
+        player = new User();
         this.socket = socket;
         out = new ObjectOutputStream(socket.getOutputStream());
         in = new ObjectInputStream(socket.getInputStream());
@@ -31,10 +32,11 @@ public class ClientCLI extends Client implements Runnable {
         ClientCLI client;
         Socket socket = new Socket(conn.host, conn.port);
         client = new ClientCLI(socket);
+        player.setMaster(false);
         Thread thread = new Thread(client);
         thread.start();
         CLIApplication.setClient(client);
-        CLIApplication.launch();
+        CLIApplication.main(args);
     }
 
     public void handleResponse(@NotNull List<Object> streamObjects) throws IOException, ClassNotFoundException {

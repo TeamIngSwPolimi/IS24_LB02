@@ -19,12 +19,6 @@ public class GUIApplication extends Application {
     @Override
     public void start(@NotNull Stage stage) {
         try {
-            if (client.getLobby().getLobbySize() == 0)
-                try {
-                    client.getLobby().setLobbySize(1);
-                } catch (Exception e) {
-                    throw new RuntimeException(e);
-                }
 
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/StartScreen.fxml"));
             Parent root = loader.load();

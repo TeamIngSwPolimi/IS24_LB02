@@ -2,7 +2,6 @@ package it.polimi.ingsw.client.view;
 
 import it.polimi.ingsw.client.ClientCLI;
 import it.polimi.ingsw.server.model.utils.card.ObjectiveCard;
-import javafx.application.Platform;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -85,12 +84,14 @@ public class CLIApplication implements View {
      * Launches the CLI application.
      * Displays the starting page and handles user input for various commands like PLAY, QUIT and SAVE.
      */
-    public static void launch() throws IOException {
-        //   client.sendMessages("ASKIFEMPTYLOBBY"); TODO
+    public static void start(String[] args) throws IOException {
+        System.out.println("sOs");
+        client.sendMessages("ASKIFEMPTYLOBBY");
         printContent(getStartingFile());
         String username = "user";
         String mode = "join";
         boolean isValid;
+        int numberOfPlayer=2;
         Scanner scanner = new Scanner(System.in);
         while (scanner.hasNextLine()) {  // PLAY + USERNAME
             username = scanner.nextLine();
@@ -109,9 +110,14 @@ public class CLIApplication implements View {
         }
         scanner.close();
         ////// IF this is the first User => send lobbyDraw creator message
-
-        client.sendMessages("JOINLOBBY", username, mode);
-        // client.sendMessages(numberOfPlayers.getValue()); TODO
+        System.out.println("SOS");
+        client.sendMessages("JOINLOBBY", username, mode, numberOfPlayer);
+        System.out.println("SOS2");
+        client.sendMessages("PRINTLOBBYREQUEST");
+        System.out.println("SOS69");
+    }
+    public static void main(String[] args) throws IOException {
+        start(args);
     }
 
     /**
