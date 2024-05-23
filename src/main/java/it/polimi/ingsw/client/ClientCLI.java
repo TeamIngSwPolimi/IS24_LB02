@@ -1,7 +1,6 @@
 package it.polimi.ingsw.client;
 
 import it.polimi.ingsw.client.view.CLIApplication;
-
 import it.polimi.ingsw.server.ConnectionUtil;
 import it.polimi.ingsw.server.model.Lobby;
 import it.polimi.ingsw.server.model.User;
@@ -9,7 +8,9 @@ import it.polimi.ingsw.server.model.utils.Board;
 import it.polimi.ingsw.server.model.utils.card.GameCard;
 import org.jetbrains.annotations.NotNull;
 
-import java.io.*;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 import java.net.Socket;
 import java.util.List;
 import java.util.Objects;
@@ -28,9 +29,9 @@ public class ClientCLI extends Client implements Runnable {
 
     public static void launch(String[] args) throws IOException {
         conn = new ConnectionUtil();
-        ClientCLI client;
         Socket socket = new Socket(conn.host, conn.port);
-        client = new ClientCLI(socket);
+        ClientCLI client = new ClientCLI(socket);
+        player.setMaster(false);
         Thread thread = new Thread(client);
         thread.start();
         CLIApplication.setClient(client);
@@ -99,7 +100,7 @@ public class ClientCLI extends Client implements Runnable {
         }
     }
 
-    private void responseLobbyEmpty(boolean lobbyAlreadyExists){
+    private void responseLobbyEmpty(boolean lobbyAlreadyExists) {
         if (lobbyAlreadyExists)
             System.out.println("JOIN GAME");
         else
