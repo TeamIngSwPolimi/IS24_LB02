@@ -46,10 +46,10 @@ public class ClientCLI extends Client implements Runnable {
                 responseLobbyEmpty((boolean) streamObjects.get(1));
                 break;
             case "UPDATEBOARD":
-                updateBoard();
+                updateBoard((Board) streamObjects.get(1));
                 break;
             case "UPDATELOBBY":
-                updateLobby();
+                updateLobby((Lobby) streamObjects.get(1));
                 break;
             case "PRINTLOBBY":
                 printLobby();
@@ -58,10 +58,10 @@ public class ClientCLI extends Client implements Runnable {
                 printStatistics();
                 break;
             case "UPDATEPLAYER":
-                updatePlayer();
+                updatePlayer((User) streamObjects.get(1));
                 break;
             case "UPDATEPLAYERFROMLOBBY":
-                // updatePlayerFromLobby();
+                updatePlayerFromLobby((Lobby) streamObjects.get(1));
                 break;
             case "SHOWALERT":
                 showAlert();
@@ -72,10 +72,10 @@ public class ClientCLI extends Client implements Runnable {
                 //cliApplication.drawStartingSecretObjectives(); TODO
                 break;
             case "STARTTURN":
-                startTurn();
+                startTurn((String) streamObjects.get(1), (boolean) streamObjects.get(2));
                 break;
             case "HANDCARDFLIPPEDRESPONSE":
-                handCardFlippedResponse();
+                handCardFlippedResponse((GameCard) streamObjects.get(1), (int) streamObjects.get(2));
                 break;
             case "DRAWCARD":
                 drawCard();
@@ -95,8 +95,11 @@ public class ClientCLI extends Client implements Runnable {
         }
     }
 
-    private void responseLobbyEmpty(boolean lobbyAlreadyExists) throws IOException, ClassNotFoundException {
-
+    private void responseLobbyEmpty(boolean lobbyAlreadyExists){
+        if (lobbyAlreadyExists)
+            System.out.println("JOIN GAME");
+        else
+            System.out.println("A LOBBY DOESN'T EXIST YET");
         {
             //// IF "QUIT" anytime => player disconnects
             //// IF MASTER => QUIT/STOP will stop the game
@@ -127,30 +130,19 @@ public class ClientCLI extends Client implements Runnable {
         }
     }
 
-    public void startTurn() {
-        try {
-            String currentPlayerUsername = (String) in.readObject();
-            boolean isEnding = (boolean) in.readObject();
-            if (Objects.equals(player.getUsername(), currentPlayerUsername))
-                cliApplication.myTurn(isEnding);
-            else
-                cliApplication.waitYourTurn(currentPlayerUsername);
-        } catch (IOException | ClassNotFoundException e) {
-            throw new RuntimeException(e);
-        }
+    public void startTurn(String currentPlayerUsername, boolean isEnding) {
+        if (Objects.equals(player.getUsername(), currentPlayerUsername))
+            cliApplication.myTurn(isEnding);
+        else
+            cliApplication.waitYourTurn(currentPlayerUsername);
+
     }
 
-    public void handCardFlippedResponse() {
-        try {
-            GameCard handCard = (GameCard) in.readObject();
-            int index = (int) in.readObject();
-            player.getHand().get(index).setFlip(handCard.isFlipped());
-            player.getHand().get(index).setPlaceable(handCard.isPlaceable());
-            // TODO
-            //mainGameController.handPlayerPreparation();
-        } catch (IOException | ClassNotFoundException e) {
-            throw new RuntimeException(e);
-        }
+    public void handCardFlippedResponse(@NotNull GameCard handCard, int index) {
+        player.getHand().get(index).setFlip(handCard.isFlipped());
+        player.getHand().get(index).setPlaceable(handCard.isPlaceable());
+        // TODO
+        //mainGameController.handPlayerPreparation();
     }
 
     public void printLobby() {
@@ -176,26 +168,17 @@ public class ClientCLI extends Client implements Runnable {
         // aspetto il comando da decidere per andare in result screen
     }
 
-    public void updateLobby() throws IOException, ClassNotFoundException {
-        lobby = (Lobby) in.readObject();
+    public void updateLobby(Lobby lobbyParam) throws IOException, ClassNotFoundException {
+        lobby = lobbyParam;
     }
 
-    public void updatePlayer() {
-        try {
-            player = (User) in.readObject();
-            //cliApplication.drawHandAndObjectives(player.getGame().getBoard().getObjectives(), player.getHand(),player.getCodex().getSecretObjective());
-        } catch (IOException | ClassNotFoundException e) {
-            throw new RuntimeException(e);
-        }
+    public void updatePlayer(User playerParam) {
+        player = playerParam;
     }
 
-    public void updateBoard() {
-        try {
-            board = (Board) in.readObject();
-            //cliApplication.drawDrawDecks(board.getResourceDeck(),board.getFlippedResourceCards(),board.getGoldDeck(),board.getFlippedGoldCards());
-        } catch (IOException | ClassNotFoundException e) {
-            throw new RuntimeException(e);
-        }
+    public void updateBoard(Board boardParam) {
+        board = boardParam;
+        //cliApplication.drawDrawDecks(board.getResourceDeck(),board.getFlippedResourceCards(),board.getGoldDeck(),board.getFlippedGoldCards());
     }
 
 }

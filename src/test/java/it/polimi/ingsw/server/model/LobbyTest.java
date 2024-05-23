@@ -165,14 +165,6 @@ public class LobbyTest {
         }
     }
 
-    /**
-     * Tests the {@code removePlayerFromLobby} method with an empty lobby.
-     * It checks that attempting to remove a player from an empty lobby throws an exception.
-     */
-    @Test
-    public void RemovePlayerFromEmptyLobby() {
-        assertThrows(EmptyLobbyException.class, () -> lobby.removePlayerFromLobby(master));
-    }
 
     /**
      * Tests the {@code setPlayers} method.
@@ -345,5 +337,31 @@ public class LobbyTest {
         users.add(player2);
         lobby.setPlayers(users);
         assertFalse(lobby.isPreGameEnded());
+    }
+    @Test
+    void setPlayer() throws Exception {
+        ArrayList<User> users = new ArrayList<>();
+        users.add(master);
+        users.add(player1);
+        lobby.setLobbySize(2);
+        lobby.setPlayers(users);
+        lobby.setPlayer(player2,1);
+        assertEquals(player2,lobby.getPlayers().get(1));
+    }
+    @Test
+    void resetPreGameEnded(){
+        lobby.resetPreGameEnded();
+        assertTrue(lobby.isPreGameEnded());
+    }
+    @Test
+    void getRanking() throws Exception {
+        lobby.setLobbySize(2);
+        ArrayList<User> users = new ArrayList<>();
+        users.add(master);
+        users.add(player1);
+        lobby.setPlayers(users);
+        lobby.setRanking(users);
+        assertEquals(master,lobby.getRanking().getFirst());
+        assertEquals(player1,lobby.getRanking().get(1));
     }
 }

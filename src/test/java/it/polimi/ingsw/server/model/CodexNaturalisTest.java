@@ -197,4 +197,26 @@ class CodexNaturalisTest {
         assertEquals(0, user.getCodex().getObjectivePoints());
         assertEquals(0, user.getCodex().getSecretObjectivePoints());
     }
+    @Test
+    void testDeserialize() {
+        String json = "{"
+                + "\"field\":[],"
+                + "\"objectivePoints\":10,"
+                + "\"secretObjectivePoints\":5,"
+                + "\"secretObjectives\":[],"
+                + "\"availablePositions\":[],"
+                + "\"resources\":[1, 2, 3, 4, 5, 6, 7],"
+                + "\"terrainCard\":null"
+                + "}";
+        CodexNaturalis codex = CodexNaturalis.deserialize(json);
+        assertNotNull(codex);
+        assertEquals(10, codex.getObjectivePoints());
+        assertEquals(5, codex.getSecretObjectivePoints());
+        assertTrue(codex.getField().isEmpty());
+        assertTrue(codex.getSecretObjectiveCards().isEmpty());
+        assertTrue(codex.getAvailablePositions().isEmpty());
+        int[] expectedResources = {1, 2, 3, 4, 5, 6, 7};
+        assertArrayEquals(expectedResources, codex.getResources());
+        assertNull(codex.getTerrain());
+    }
 }
