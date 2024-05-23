@@ -102,19 +102,8 @@ public class StartScreenController extends GUIController {
                     client.setWaitingRoomController(waitingRoomController);
 
                     stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-
-                    boolean isFullScreenBefore = stage.isFullScreen();
-
                     stage.fullScreenProperty().addListener((observable, oldValue, newValue) -> waitingRoomController.setFullScreenBefore(newValue));
-                    scene = new Scene(root);
-
-                    stage.setScene(scene);
-
-                    stage.setMinHeight(700);
-                    stage.setMinWidth(1200);
-                    stage.setFullScreen(isFullScreenBefore);
-
-                    stage.show();
+                    configureStage( stage, root, 950,1300, stage.isFullScreen());
 
                     client.sendMessages("JOINLOBBY", username, "join", numberOfPlayers.getValue());
                 } else {
@@ -200,16 +189,11 @@ public class StartScreenController extends GUIController {
 
                     boolean isFullScreenBefore = stage.isFullScreen();
 
+
+
                     stage.fullScreenProperty().addListener((observable, oldValue, newValue) -> waitingRoomController.setFullScreenBefore(newValue));
+                    configureStage( stage, root, 950,1200, stage.isFullScreen());
                     scene = new Scene(root);
-
-                    stage.setScene(scene);
-
-                    stage.setMinHeight(700);
-                    stage.setMinWidth(1200);
-                    stage.setFullScreen(isFullScreenBefore);
-
-                    stage.show();
 
                     client.sendMessages("JOINLOBBY", username, "load", selectedFile != null ? selectedFile.getName() : "autosave.json");
                 } else {

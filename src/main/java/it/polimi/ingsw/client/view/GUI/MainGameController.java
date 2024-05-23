@@ -577,13 +577,8 @@ public class MainGameController extends GUIController  {
         client.sendMessages("STOPGAME");
         client.sendMessages("QUIT", client.getPlayer());
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-        boolean isFullScreenBefore = stage.isFullScreen();
         Parent root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("/fxml/StartScreen.fxml")));
-        stage.setScene(new Scene(root));
-        stage.setMinHeight(710);
-        stage.setMinWidth(1100);
-        stage.setFullScreen(isFullScreenBefore);
-        stage.show();
+        configureStage( stage, root, 950,1300, stage.isFullScreen());
     }
 
 
@@ -621,6 +616,7 @@ public class MainGameController extends GUIController  {
         stage.setMaxWidth(400);
 
         stage.show();
+      //  configureStage( stage, root, 950,1300, stage.isFullScreen()); TODO
     }
 
     public void setUpEyeSpy(@NotNull ImageView openEye, @NotNull ImageView closedEye) {

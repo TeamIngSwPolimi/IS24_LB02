@@ -107,16 +107,9 @@ public class GUIController extends GUIApplication {
         client.sendMessages("ASKIFEMPTYLOBBY");
 
         stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-
-
-        boolean isFullScreenBefore = stage.isFullScreen();
-        Scene newScene = new Scene(root);
         scene.getStylesheets().add("/css/StartScreen.css");
-        stage.setScene(newScene);
-        stage.setMinHeight(950);
-        stage.setMinWidth(1100);
-        stage.setFullScreen(isFullScreenBefore);
-        stage.show();
+        configureStage( stage, root, 950,1200, stage.isFullScreen());
+
     }
 
     public static void changeScene(String fxmlFileName, Stage newStage, String style) {

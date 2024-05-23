@@ -20,13 +20,6 @@ public class GUIApplication extends Application implements View {
     @Override
     public void start(@NotNull Stage stage) {
         try {
-            if (client.getLobby().getLobbySize() == 0)
-                try {
-                    client.getLobby().setLobbySize(1);
-                } catch (Exception e) {
-                    throw new RuntimeException(e);
-                }
-
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/StartScreen.fxml"));
             Parent root = loader.load();
 
@@ -35,16 +28,19 @@ public class GUIApplication extends Application implements View {
 
             client.sendMessages("ASKIFEMPTYLOBBY");
 
-            stage.setScene(new Scene(root));
-            stage.setMinHeight(950);
-            stage.setMinWidth(1100);
-            stage.show();
+            configureStage(stage, root, 950, 1200, false);
 
         } catch (IOException e) {
             throw new RuntimeException();
         }
     }
-
+    static void configureStage(@NotNull Stage stage, Parent root, double minHeight, double minWidth, boolean isFullScreen) {
+        stage.setScene(new Scene(root));
+        stage.setMinHeight(minHeight);
+        stage.setMinWidth(minWidth);
+        stage.setFullScreen(isFullScreen);
+        stage.show();
+    }
     public static void main(String[] args) {
         launch(args);
     }
