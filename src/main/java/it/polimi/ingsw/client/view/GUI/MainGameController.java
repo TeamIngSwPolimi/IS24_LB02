@@ -126,6 +126,14 @@ public class MainGameController extends GUIController implements View {
     public Label playerFourGoldenPaperPoints;
     public Label playerFourGoldenFeatherPoints;
     public GridPane drawDecksPane;
+    public ImageView openEyeSpyPlayerOne;
+    public ImageView openEyeSpyPlayerTwo;
+    public ImageView openEyeSpyPlayerThree;
+    public ImageView openEyeSpyPlayerFour;
+    public ImageView closedEyeSpyPlayerOne;
+    public ImageView closedEyeSpyPlayerTwo;
+    public ImageView closedEyeSpyPlayerThree;
+    public ImageView closedEyeSpyPlayerFour;
     PlayerGrid playerOneGrid;
     PlayerGrid playerTwoGrid;
     PlayerGrid playerThreeGrid;
@@ -138,6 +146,7 @@ public class MainGameController extends GUIController implements View {
     private ArrayList<ImageView> flippedGoldCards;
     private ArrayList<ImageView> commonObjectives;
     private ArrayList<ImageView> secretObjectiveCards;
+    private List<EyePair> eyePairs;
     private GameCard cardHandSelected;
     private ImageView selectedCard = null;
 
@@ -217,6 +226,16 @@ public class MainGameController extends GUIController implements View {
 
         gameScrollPane.setVvalue(0.5); // Center visual
         gameScrollPane.setHvalue(0.5);
+
+        eyePairs = new ArrayList<>();
+        eyePairs.add(new EyePair(openEyeSpyPlayerOne, closedEyeSpyPlayerOne));
+        eyePairs.add(new EyePair(openEyeSpyPlayerTwo, closedEyeSpyPlayerTwo));
+        eyePairs.add(new EyePair(openEyeSpyPlayerThree, closedEyeSpyPlayerThree));
+        eyePairs.add(new EyePair(openEyeSpyPlayerFour, closedEyeSpyPlayerFour));
+
+        for (EyePair eyePair : eyePairs) {
+            setUpEyeSpy(eyePair.openEye, eyePair.closedEye);
+        }
     }
 
     public void handCardClicked(@NotNull ImageView card, @NotNull MouseEvent event) {
@@ -517,7 +536,7 @@ public class MainGameController extends GUIController implements View {
         Optional<ButtonType> result = alert.showAndWait();
         if (result.isPresent())
             if (result.get() == buttonTypeQuit)
-                closeWindow(event);
+                closeGame(event);
             else if (result.get() == buttonTypeStartScreen)
                 returnToStartScreen(event);
             else if (result.get() == buttonTypeResultScreen)
@@ -526,6 +545,13 @@ public class MainGameController extends GUIController implements View {
 
     private void goToResultScreen() {
         client.sendMessages("STOPGAME");
+    }
+
+    public void closeGame(@NotNull ActionEvent event) {
+        client.sendMessages("STOPGAME");
+        client.sendMessages("QUIT");
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        stage.close();
     }
 
     public void aboutGame() {
@@ -596,4 +622,42 @@ public class MainGameController extends GUIController implements View {
         stage.show();
     }
 
+    public void setUpEyeSpy(@NotNull ImageView openEye, @NotNull ImageView closedEye) {
+        closedEye.setDisable(true);
+        closedEye.setOpacity(0.3);
+
+        openEye.setOnMouseClicked(event -> {
+            closeAllEyes();
+            openEye.setDisable(true);
+            openEye.setOpacity(0.3);
+            closedEye.setDisable(false);
+            closedEye.setOpacity(1.0);
+        });
+
+        closedEye.setOnMouseClicked(event -> {
+            closedEye.setDisable(true);
+            closedEye.setOpacity(0.3);
+            openEye.setDisable(false);
+            openEye.setOpacity(1.0);
+        });
+    }
+
+    private void closeAllEyes() {
+        for (EyePair eyePair : eyePairs) {
+            eyePair.openEye.setDisable(false);
+            eyePair.openEye.setOpacity(1.0);
+            eyePair.closedEye.setDisable(true);
+            eyePair.closedEye.setOpacity(0.3);
+        }
+    }
+
+    private static class EyePair {
+        ImageView openEye;
+        ImageView closedEye;
+
+        EyePair(ImageView openEye, ImageView closedEye) {
+            this.openEye = openEye;
+            this.closedEye = closedEye;
+        }
+    }
 }

@@ -1,13 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.effect.*?>
-<?import javafx.scene.image.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.effect.ColorAdjust?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.effect.Light.Distant?>
+<?import javafx.scene.effect.Lighting?>
+<?import javafx.scene.effect.Shadow?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Line?>
-<?import javafx.scene.text.*?>
+<?import javafx.scene.text.Font?>
+
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="800.0" minWidth="1000.0" prefHeight="950.0" prefWidth="1500.0" style="-fx-background-color: #F5F5DC;" xmlns="http://javafx.com/javafx/21.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.polimi.ingsw.client.view.GUI.MainGameController">
     <effect>
         <ColorAdjust />
@@ -37,13 +50,10 @@
                                             <cursor>
                                                 <Cursor fx:constant="CLOSED_HAND" />
                                             </cursor>
-                                 <effect>
-                                    <Lighting bumpInput="$null">
-                                       <light>
-                                          <Light.Distant />
-                                       </light>
-                                    </Lighting>
-                                 </effect>
+                                            <effect>
+                                                <Lighting bumpInput="$null">
+                                                </Lighting>
+                                            </effect>
                                         </Button>
                                         <Button fx:id="saveGameButton" mnemonicParsing="false" onAction="#saveGame" text="Save" textFill="#cfc395">
                                             <font>
@@ -52,13 +62,10 @@
                                             <cursor>
                                                 <Cursor fx:constant="CLOSED_HAND" />
                                             </cursor>
-                                 <effect>
-                                    <Lighting bumpInput="$null">
-                                       <light>
-                                          <Light.Distant />
-                                       </light>
-                                    </Lighting>
-                                 </effect>
+                                            <effect>
+                                                <Lighting bumpInput="$null">
+                                                </Lighting>
+                                            </effect>
                                         </Button>
                                         <Button fx:id="quitGameButton" mnemonicParsing="false" onAction="#quitGame" text="Quit" textFill="#cfc395">
                                             <font>
@@ -67,13 +74,10 @@
                                             <cursor>
                                                 <Cursor fx:constant="CLOSED_HAND" />
                                             </cursor>
-                                 <effect>
-                                    <Lighting bumpInput="$null">
-                                       <light>
-                                          <Light.Distant />
-                                       </light>
-                                    </Lighting>
-                                 </effect>
+                                            <effect>
+                                                <Lighting bumpInput="$null">
+                                                </Lighting>
+                                            </effect>
                                         </Button>
                                         <Button fx:id="fullScreenButton" mnemonicParsing="false" onAction="#toggleFullScreen" text="Full screen" textFill="#cfc395">
                                             <font>
@@ -82,13 +86,10 @@
                                             <cursor>
                                                 <Cursor fx:constant="CLOSED_HAND" />
                                             </cursor>
-                                 <effect>
-                                    <Lighting bumpInput="$null">
-                                       <light>
-                                          <Light.Distant />
-                                       </light>
-                                    </Lighting>
-                                 </effect>
+                                            <effect>
+                                                <Lighting bumpInput="$null">
+                                                </Lighting>
+                                            </effect>
                                         </Button>
                                         <Label fx:id="guideLabel" text="CHOOSE THE SIDE OF THE TERRAIN CARD" textFill="#cc1616" visible="false">
                                             <font>
@@ -484,22 +485,22 @@
                                                     </HBox.margin>
                                                 </Label>
                                                 <Label fx:id="playerOneGameScore" text="score: 0" />
-                                    <ImageView fx:id="openEyeSpyPlayerOne" fitHeight="20.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
-                                       <image>
-                                          <Image url="@../images/icons/openEyeSpyIcon.png" />
-                                       </image>
-                                       <cursor>
-                                          <Cursor fx:constant="CLOSED_HAND" />
-                                       </cursor>
-                                    </ImageView>
-                                    <ImageView fx:id="closedEyeSpyPlayerOne" fitHeight="20.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
-                                       <image>
-                                          <Image url="@../images/icons/closedEyeSpyIcon.png" />
-                                       </image>
-                                       <cursor>
-                                          <Cursor fx:constant="CLOSED_HAND" />
-                                       </cursor>
-                                    </ImageView>
+                                                <ImageView fx:id="openEyeSpyPlayerOne" fitHeight="20.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
+                                                    <image>
+                                                        <Image url="@../images/icons/openEyeSpyIcon.png" />
+                                                    </image>
+                                                    <cursor>
+                                                        <Cursor fx:constant="CLOSED_HAND" />
+                                                    </cursor>
+                                                </ImageView>
+                                                <ImageView fx:id="closedEyeSpyPlayerOne" disable="true" fitHeight="20.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true" >
+                                                    <image>
+                                                        <Image url="@../images/icons/closedEyeSpyIcon.png" />
+                                                    </image>
+                                                    <cursor>
+                                                        <Cursor fx:constant="CLOSED_HAND" />
+                                                    </cursor>
+                                                </ImageView>
                                             </children>
                                         </HBox>
                                     </children>
@@ -634,7 +635,7 @@
                                                         <Cursor fx:constant="CLOSED_HAND" />
                                                     </cursor>
                                                 </ImageView>
-                                                <ImageView fx:id="closedEyeSpyPlayerTwo" fitHeight="20.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
+                                                <ImageView fx:id="closedEyeSpyPlayerTwo" disable="true" fitHeight="20.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
                                                     <image>
                                                         <Image url="@../images/icons/closedEyeSpyIcon.png" />
                                                     </image>
@@ -776,7 +777,7 @@
                                                         <Cursor fx:constant="CLOSED_HAND" />
                                                     </cursor>
                                                 </ImageView>
-                                                <ImageView fx:id="closedEyeSpyPlayerThree" fitHeight="20.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
+                                                <ImageView fx:id="closedEyeSpyPlayerThree" disable="true" fitHeight="20.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
                                                     <image>
                                                         <Image url="@../images/icons/closedEyeSpyIcon.png" />
                                                     </image>
@@ -918,7 +919,7 @@
                                                         <Cursor fx:constant="CLOSED_HAND" />
                                                     </cursor>
                                                 </ImageView>
-                                                <ImageView fx:id="closedEyeSpyPlayerFour" fitHeight="20.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
+                                                <ImageView fx:id="closedEyeSpyPlayerFour" disable="true" fitHeight="20.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
                                                     <image>
                                                         <Image url="@../images/icons/closedEyeSpyIcon.png" />
                                                     </image>
@@ -948,16 +949,13 @@
                                     <cursor>
                                         <Cursor fx:constant="CLOSED_HAND" />
                                     </cursor>
-                           <effect>
-                              <Lighting diffuseConstant="1.47">
-                                 <bumpInput>
-                                    <Shadow />
-                                 </bumpInput>
-                                 <light>
-                                    <Light.Distant />
-                                 </light>
-                              </Lighting>
-                           </effect>
+                                    <effect>
+                                        <Lighting diffuseConstant="1.47">
+                                            <bumpInput>
+                                                <Shadow />
+                                            </bumpInput>
+                                        </Lighting>
+                                    </effect>
                                 </Button>
                             </children></VBox>
                     </children>

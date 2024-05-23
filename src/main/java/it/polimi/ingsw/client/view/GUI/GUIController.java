@@ -113,7 +113,7 @@ public class GUIController extends GUIApplication {
         Scene newScene = new Scene(root);
         scene.getStylesheets().add("/css/StartScreen.css");
         stage.setScene(newScene);
-        stage.setMinHeight(710);
+        stage.setMinHeight(950);
         stage.setMinWidth(1100);
         stage.setFullScreen(isFullScreenBefore);
         stage.show();
@@ -145,13 +145,6 @@ public class GUIController extends GUIApplication {
         });
     }
 
-
-    public void closeWindow(@NotNull ActionEvent event) {
-        client.sendMessages("STOPGAME");
-        client.sendMessages("QUIT");
-        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-        stage.close();
-    }
 
     @FXML
     public void exitApplication() {
