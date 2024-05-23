@@ -48,6 +48,5 @@ public class ResultScreenController extends GUIController {
 
     private void closeGame(MouseEvent event) {
         client.sendMessages("QUIT", client.getPlayer());
-        changeScene("/fxml/StartScreen.fxml", stage, "/css/MainGameScreen.css");
     }
 }

@@ -53,8 +53,8 @@ public class StartScreenController extends GUIController {
         }
 
         newGameButton.setDisable(true);
+
         usernameWarning.setVisible(false);
-        joinGameButton.setVisible(false);
 
         usernameField.textProperty().addListener((observableValue, oldValue, newValue) -> {
             if (newValue.length() > 12) {
@@ -68,7 +68,6 @@ public class StartScreenController extends GUIController {
                 usernameWarning.setVisible(!isValid);
             }
         });
-
     }
 
     /**
