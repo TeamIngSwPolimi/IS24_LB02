@@ -1,26 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.Cursor?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.ScrollPane?>
-<?import javafx.scene.effect.ColorAdjust?>
-<?import javafx.scene.effect.DropShadow?>
-<?import javafx.scene.effect.Light.Distant?>
-<?import javafx.scene.effect.Lighting?>
-<?import javafx.scene.effect.Shadow?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.ColumnConstraints?>
-<?import javafx.scene.layout.GridPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.RowConstraints?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.effect.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
 <?import javafx.scene.shape.Line?>
-<?import javafx.scene.text.Font?>
-
+<?import javafx.scene.text.*?>
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="800.0" minWidth="1000.0" prefHeight="950.0" prefWidth="1500.0" style="-fx-background-color: #F5F5DC;" xmlns="http://javafx.com/javafx/21.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.polimi.ingsw.client.view.GUI.MainGameController">
     <effect>
         <ColorAdjust />
@@ -497,6 +484,22 @@
                                                     </HBox.margin>
                                                 </Label>
                                                 <Label fx:id="playerOneGameScore" text="score: 0" />
+                                    <ImageView fx:id="openEyeSpyPlayerOne" fitHeight="20.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
+                                       <image>
+                                          <Image url="@../images/icons/openEyeSpyIcon.png" />
+                                       </image>
+                                       <cursor>
+                                          <Cursor fx:constant="CLOSED_HAND" />
+                                       </cursor>
+                                    </ImageView>
+                                    <ImageView fx:id="closedEyeSpyPlayerOne" fitHeight="20.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
+                                       <image>
+                                          <Image url="@../images/icons/closedEyeSpyIcon.png" />
+                                       </image>
+                                       <cursor>
+                                          <Cursor fx:constant="CLOSED_HAND" />
+                                       </cursor>
+                                    </ImageView>
                                             </children>
                                         </HBox>
                                     </children>
@@ -623,6 +626,22 @@
                                                     </padding>
                                                 </Label>
                                                 <Label fx:id="playerTwoGameScore" text="score: 0" />
+                                                <ImageView fx:id="openEyeSpyPlayerTwo" fitHeight="20.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
+                                                    <image>
+                                                        <Image url="@../images/icons/openEyeSpyIcon.png" />
+                                                    </image>
+                                                    <cursor>
+                                                        <Cursor fx:constant="CLOSED_HAND" />
+                                                    </cursor>
+                                                </ImageView>
+                                                <ImageView fx:id="closedEyeSpyPlayerTwo" fitHeight="20.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
+                                                    <image>
+                                                        <Image url="@../images/icons/closedEyeSpyIcon.png" />
+                                                    </image>
+                                                    <cursor>
+                                                        <Cursor fx:constant="CLOSED_HAND" />
+                                                    </cursor>
+                                                </ImageView>
                                             </children>
                                         </HBox>
                                     </children>
@@ -749,6 +768,22 @@
                                                     </padding>
                                                 </Label>
                                                 <Label fx:id="playerThreeGameScore" text="score: 0" />
+                                                <ImageView fx:id="openEyeSpyPlayerThree" fitHeight="20.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
+                                                    <image>
+                                                        <Image url="@../images/icons/openEyeSpyIcon.png" />
+                                                    </image>
+                                                    <cursor>
+                                                        <Cursor fx:constant="CLOSED_HAND" />
+                                                    </cursor>
+                                                </ImageView>
+                                                <ImageView fx:id="closedEyeSpyPlayerThree" fitHeight="20.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
+                                                    <image>
+                                                        <Image url="@../images/icons/closedEyeSpyIcon.png" />
+                                                    </image>
+                                                    <cursor>
+                                                        <Cursor fx:constant="CLOSED_HAND" />
+                                                    </cursor>
+                                                </ImageView>
                                             </children>
                                         </HBox>
                                     </children>
@@ -875,6 +910,22 @@
                                                     </padding>
                                                 </Label>
                                                 <Label fx:id="playerFourGameScore" text="score: 0" />
+                                                <ImageView fx:id="openEyeSpyPlayerFour" fitHeight="20.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
+                                                    <image>
+                                                        <Image url="@../images/icons/openEyeSpyIcon.png" />
+                                                    </image>
+                                                    <cursor>
+                                                        <Cursor fx:constant="CLOSED_HAND" />
+                                                    </cursor>
+                                                </ImageView>
+                                                <ImageView fx:id="closedEyeSpyPlayerFour" fitHeight="20.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
+                                                    <image>
+                                                        <Image url="@../images/icons/closedEyeSpyIcon.png" />
+                                                    </image>
+                                                    <cursor>
+                                                        <Cursor fx:constant="CLOSED_HAND" />
+                                                    </cursor>
+                                                </ImageView>
                                             </children>
                                         </HBox>
                                     </children>
