@@ -94,4 +94,8 @@ public class Server implements Runnable {
     public void removeLoadUsername(String username) {
         loadUsernames .remove(username);
     }
+
+    public void removeAllUsernames() {
+        loadUsernames = new ArrayList<>();
+    }
 }

@@ -248,12 +248,14 @@ public class ClientHandler implements Runnable {
      * send lobby updated to all clients
      */
     public void removePlayerFromLobby(Lobby lobby) throws IOException {
-        this.server.removeLoadUsername(this.player.getUsername());
         if (this.player.getMaster()) {
             lobby.removeAllPlayers();
+            this.server.removeAllUsernames();
             this.server.broadcast("LOBBYCLOSED");
-        } else
+        } else {
             lobby.removePlayerFromLobby(this.player);
+            this.server.removeLoadUsername(this.player.getUsername());
+        }
         this.server.broadcast("UPDATELOBBY", lobby);
         this.player.setMaster(false);
         if (this.server.getClientList().contains(this))
