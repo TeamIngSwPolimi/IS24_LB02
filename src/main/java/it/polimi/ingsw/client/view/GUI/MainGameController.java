@@ -230,9 +230,15 @@ public class MainGameController extends GUIController  {
         spyEyes.add(spyEyePlayerThree);
         spyEyes.add(spyEyePlayerFour);
 
-        for (ImageView spyEye : spyEyes) {
-            setUpSpyEye(spyEye);
+        for (int i=0; i<client.getLobby().getNumOfPlayers(); i++) {
+            setUpSpyEye(spyEyes.get(i), client.getLobby().getPlayers().get(i).getUsername());
         }
+
+        for(int i=0; i<client.getLobby().getNumOfPlayers(); i++)
+            if(Objects.equals(client.getLobby().getPlayers().get(i).getUsername(), client.getPlayer().getUsername())) {
+                spyEyes.get(i).setDisable(true);
+                spyEyes.get(i).setOpacity(0.3);
+            }
     }
 
     public void handCardClicked(@NotNull ImageView card, @NotNull MouseEvent event) {
@@ -616,14 +622,22 @@ public class MainGameController extends GUIController  {
       //  configureStage( stage, root, 950,1300, stage.isFullScreen()); TODO
     }
 
-    public void setUpSpyEye(@NotNull ImageView spyEye) {
+    public void setUpSpyEye(@NotNull ImageView spyEye, String username) {
         spyEye.setOpacity(1.0); // Initial state is open
-
         spyEye.setOnMouseClicked(event -> {
+            System.out.println(client.getPlayer().getTurnStartToken());
+            if(client.getPlayer().getTurnStartToken())
+                handPane.setDisable(!Objects.equals(username, client.getPlayer().getUsername()));
+            else
+                handPane.setDisable(true);
+            gameScreenPane.getChildren().clear();
             if (spyEye.getOpacity() == 1.0) {
                 closeAllSpyEyes();
                 spyEye.setDisable(true);
                 spyEye.setOpacity(0.3);
+                for(User user: client.getLobby().getPlayers())
+                    if(Objects.equals(user.getUsername(), username))
+                        drawCodexNaturalis(user.getCodex());
             } else {
                 spyEye.setOpacity(1.0);
                 spyEye.setDisable(false);
