@@ -548,6 +548,7 @@ public class MainGameController extends GUIController implements View {
     }
 
     private void returnToStartScreen(@NotNull ActionEvent event) throws IOException {
+        client.sendMessages("STOPGAME");
         client.sendMessages("QUIT", client.getPlayer());
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         boolean isFullScreenBefore = stage.isFullScreen();
