@@ -179,6 +179,8 @@ public class StartScreenController extends GUIController {
                     stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
                     File selectedFile = fileChooser.showOpenDialog(stage);
 
+                    if (selectedFile == null) return;
+
                     FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/WaitingRoomScreen.fxml"));
                     Parent root = loader.load();
 
@@ -187,15 +189,13 @@ public class StartScreenController extends GUIController {
 
                     client.setWaitingRoomController(waitingRoomController);
 
-                    boolean isFullScreenBefore = stage.isFullScreen();
-
 
 
                     stage.fullScreenProperty().addListener((observable, oldValue, newValue) -> waitingRoomController.setFullScreenBefore(newValue));
                     configureStage( stage, root, 950,1200, stage.isFullScreen());
                     scene = new Scene(root);
 
-                    client.sendMessages("JOINLOBBY", username, "load", selectedFile != null ? selectedFile.getName() : "autosave.json");
+                    client.sendMessages("JOINLOBBY", username, "load", selectedFile.getName());
                 } else {
                     showAlert("This username is already been taken");
                 }
