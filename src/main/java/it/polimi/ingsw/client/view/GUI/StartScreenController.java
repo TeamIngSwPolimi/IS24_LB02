@@ -113,11 +113,7 @@ public class StartScreenController extends GUIController {
 
                     stage.show();
 
-                    client.sendMessage("JOINLOBBY");
-                    client.sendMessage(username);
-                    client.sendMessage("join");
-                    client.sendMessage(numberOfPlayers.getValue());
-
+                    client.sendMessages("JOINLOBBY", username, "join", numberOfPlayers.getValue());
                 } else {
                     showAlert("This username is already been taken");
                 }
@@ -212,14 +208,7 @@ public class StartScreenController extends GUIController {
 
                     stage.show();
 
-                    client.sendMessage("JOINLOBBY");
-                    client.sendMessage(username);
-                    client.sendMessage("load");
-                    if (selectedFile != null)
-                        client.sendMessage(selectedFile.getName());
-                    else
-                        client.sendMessage("autosave.json");
-
+                    client.sendMessages("JOINLOBBY", username, "load", selectedFile != null ? selectedFile.getName() : "autosave.json");
                 } else {
                     showAlert("This username is already been taken");
                 }

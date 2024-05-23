@@ -86,10 +86,10 @@ public class CLIApplication implements View {
      * Displays the starting page and handles user input for various commands like PLAY, QUIT and SAVE.
      */
     public static void launch() throws IOException {
-        //   client.sendMessage("ASKIFEMPTYLOBBY"); TODO
+        //   client.sendMessages("ASKIFEMPTYLOBBY"); TODO
         printContent(getStartingFile());
-        String username;
-        String mode = "PLAY";
+        String username = "user";
+        String mode = "join";
         boolean isValid;
         Scanner scanner = new Scanner(System.in);
         while (scanner.hasNextLine()) {  // PLAY + USERNAME
@@ -97,7 +97,7 @@ public class CLIApplication implements View {
 
             if (username.toLowerCase().startsWith("load")) {
                 username = username.substring(4);
-                mode = "LOAD";
+                mode = "load";
             } else if (username.toLowerCase().startsWith("play"))
                 username = username.substring(4);
             else if (username.toLowerCase().startsWith("quit"))
@@ -110,7 +110,8 @@ public class CLIApplication implements View {
         scanner.close();
         ////// IF this is the first User => send lobbyDraw creator message
 
-        client.sendMessage("JOINLOBBY");
+        client.sendMessages("JOINLOBBY", username, mode);
+        // client.sendMessages(numberOfPlayers.getValue()); TODO
     }
 
     /**
@@ -1349,7 +1350,6 @@ public class CLIApplication implements View {
     }
 
 
-
     public static class TextColorizer {
         private static final String RESET = "\u001B[0m";
         private static final String PURPLE = "\u001B[35m"; // Purple
@@ -1449,15 +1449,17 @@ public class CLIApplication implements View {
     public void drawPlayers() {
         //TODO
     }
-    public void myTurn(boolean isEnding){
+
+    public void myTurn(boolean isEnding) {
         if (isEnding)
             System.out.println("IT'S YOUR TURN! (LAST TURN)");
         else
             System.out.println("IT'S YOUR TURN!");
     }
+
     public void waitYourTurn(String username) {
-            System.out.println("IT'S " + username.toUpperCase() + "'S TURN");
-        };
+        System.out.println("IT'S " + username.toUpperCase() + "'S TURN");
+    }
 
     public static void setClient(ClientCLI clientParam) {
         client = clientParam;

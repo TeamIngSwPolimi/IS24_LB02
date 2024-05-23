@@ -1,20 +1,18 @@
 package it.polimi.ingsw.server;
 
-import it.polimi.ingsw.server.model.Game;
 import it.polimi.ingsw.server.model.Lobby;
-import it.polimi.ingsw.server.model.User;
 
 import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.util.ArrayList;
-import java.util.List;
 
 public class Server implements Runnable {
     private static ArrayList<ClientHandler> clientList;
     private static Lobby lobby;
+    private static GameController gameController;
+    private static ArrayList<String> loadUsernames;
     private ServerSocket serverSocket;
-    private GameController gameController;
 
     /**
      * open server on port 8001
@@ -46,6 +44,7 @@ public class Server implements Runnable {
         Server server = new Server();
         clientList = new ArrayList<>();
         lobby = new Lobby();
+        loadUsernames = new ArrayList<>();
         Thread serverThread = new Thread(server);
         serverThread.start();
     }
@@ -53,42 +52,19 @@ public class Server implements Runnable {
     /**
      * send message and object to all client
      */
-    public void broadcast(String message, Object object) {
+    public void broadcast(String message, Object... objects) {
         for (ClientHandler client : clientList) {
-            client.sendObject(message);
-            if (object != null)
-                client.sendObject(object);
+            try {
+                client.sendObjects(message, objects);
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
         }
     }
 
-    public void broadcast(String message, Object object, Object object2) {
-        for (ClientHandler client : clientList) {
-            client.sendObject(message);
-            if (object != null)
-                client.sendObject(object);
-            if (object2 != null)
-                client.sendObject(object2);
-        }
-    }
-
-    public GameController getGameController() {
-        return gameController;
-    }
 
     public ArrayList<ClientHandler> getClientList() {
         return clientList;
-    }
-
-    /**
-     * game controller instantiation and start game
-     */
-    public void startGame() {
-        try {
-            gameController = new GameController(lobby);
-            gameController.newGame();
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
     }
 
     public Lobby getLobby() {
@@ -99,8 +75,23 @@ public class Server implements Runnable {
         lobby = lobbyParam;
     }
 
+    public ArrayList<String> getLoadUsernames() {
+        return loadUsernames;
+    }
 
-    public void setGameController(GameController gameController) {
-        this.gameController = gameController;
+    public void addLoadUsernames(String loadUsernamesParam) {
+        loadUsernames.add(loadUsernamesParam);
+    }
+
+    public GameController getGameController() {
+        return gameController;
+    }
+
+    public void setGameController(GameController gameControllerParam) {
+        gameController = gameControllerParam;
+    }
+
+    public void resetLoadUsernames() {
+        loadUsernames = new ArrayList<>();
     }
 }

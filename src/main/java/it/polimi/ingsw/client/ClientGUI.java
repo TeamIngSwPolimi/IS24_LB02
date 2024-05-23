@@ -11,7 +11,10 @@ import javafx.stage.Stage;
 import org.jetbrains.annotations.NotNull;
 
 import java.io.*;
+import java.lang.reflect.Array;
 import java.net.Socket;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 @SuppressWarnings("SpellCheckingInspection")
@@ -49,88 +52,100 @@ public class ClientGUI extends Client implements Runnable {
 
     @Override
     public void run() {
-        System.out.println("client started");
-        sendMessage("CONNECTION");
-        String response = null;
-
+        System.out.println("Client started");
+        sendMessages("CONNECTION");
         while (!disconnection) {
             try {
-                response = (String) in.readObject();
+                List<Object> streamObjects = readObjects(in);
+                if (streamObjects.getFirst().toString() == null)
+                    streamObjects.set(0, "CLOSE");
+                handleServerResponse(streamObjects);
             } catch (ClassNotFoundException | IOException e) {
                 System.out.println("Server closed");
                 disconnection = true;
             } catch (ClassCastException e) {
-                continue; // check if it is possible to modify "default case" in orer to manage this
-            }
-
-            if (response == null) {
-                response = "CLOSE";
-            }
-
-            switch (response) {
-                case "PING":
-                    pongServer();
-                    break;
-                case "RESPONSELOBBYEMPTY":
-                    responseLobbyEmpty();
-                    break;
-                case "UPDATEBOARD":
-                    updateBoard();
-                    break;
-                case "UPDATELOBBY":
-                    updateLobby();
-                    break;
-                case "UPDATEPLAYER":
-                    updatePlayer();
-                    break;
-                case "UPDATEPLAYERFROMLOBBY":
-                    updatePlayerFromLobby();
-                    break;
-                case "UPDATENUMOFPLAYERS":
-                    updateNumOfPlayers();
-                    break;
-                case "SHOWALERT":
-                    showAlert();
-                    break;
-                case "LOBBYCLOSED":
-                    showLobbyClosedLabel();
-                    break;
-                case "STARTGAME":
-                    startGame();
-                    break;
-                case "SHOWBACKSECRETOBJECTIVE":
-                    if (mainGameController != null)
-                        mainGameController.showBackSecretObjectives();
-                    break;
-                case "STARTTURN":
-                    startTurn();
-                    break;
-                case "HANDCARDFLIPPEDRESPONSE":
-                    handCardFlippedResponse();
-                    break;
-                case "DRAWCARD":
-                    drawCard();
-                    break;
-                case "ENDGAME":
-                    endGame();
-                    break;
-                case "GOTORESULTSCREEN":
-                    goToResultScreen();
-                    break;
-                case "CLOSE":
-                    close();
-                    break;
-                default:
-                    break;
+                // check if it is possible to modify "default case" in order to manage this
             }
         }
     }
 
 
+    public @NotNull List<Object> readObjects(@NotNull ObjectInputStream in) throws IOException, ClassNotFoundException {
+        return getObjects(in);
+    }
+
+    @NotNull
+    public static List<Object> getObjects(@NotNull ObjectInputStream in) throws IOException, ClassNotFoundException {
+        List<Object> receivedObjects = new ArrayList<>();
+        Object obj;
+        while ((obj = in.readObject()) != null)
+            if (obj.getClass().isArray())
+                for (int i = 0; i < Array.getLength(obj); i++)
+                    receivedObjects.add(Array.get(obj, i));
+            else
+                receivedObjects.add(obj);
+        return receivedObjects;
+    }
+
+
+    private void handleServerResponse(@NotNull List<Object> streamObjects) throws IOException, ClassNotFoundException {
+        switch (streamObjects.getFirst().toString()) {
+            case "PING":
+                pongServer();
+                break;
+            case "RESPONSELOBBYEMPTY":
+                responseLobbyEmpty((boolean) streamObjects.get(1));
+                break;
+            case "UPDATEBOARD":
+                updateBoard((Board) streamObjects.get(1));
+                break;
+            case "UPDATELOBBY":
+                updateLobby((Lobby) streamObjects.get(1));
+                break;
+            case "UPDATEPLAYER":
+                updatePlayer((User) streamObjects.get(1));
+                break;
+            case "UPDATEPLAYERFROMLOBBY":
+                updatePlayerFromLobby((Lobby) streamObjects.get(1));
+                break;
+            case "SHOWALERT":
+                showAlert((String) streamObjects.get(1));
+                break;
+            case "LOBBYCLOSED":
+                showLobbyClosedLabel();
+                break;
+            case "STARTGAME":
+                startGame();
+                break;
+            case "SHOWBACKSECRETOBJECTIVE":
+                if (mainGameController != null)
+                    mainGameController.showBackSecretObjectives();
+                break;
+            case "STARTTURN":
+                startTurn((String) streamObjects.get(1), (boolean) streamObjects.get(2));
+                break;
+            case "HANDCARDFLIPPEDRESPONSE":
+                handCardFlippedResponse((GameCard) streamObjects.get(1), (int) streamObjects.get(2));
+                break;
+            case "DRAWCARD":
+                drawCard();
+                break;
+            case "ENDGAME":
+                endGame();
+                break;
+            case "GOTORESULTSCREEN":
+                goToResultScreen();
+                break;
+            case "CLOSE":
+                close();
+                break;
+            default:
+                break;
+        }
+    }
+
     public void endGame() {
-        Platform.runLater(() -> {
-            mainGameController.guideLabel.setText("CALCULATING OBJECTIVE POINTS...");
-        });
+        Platform.runLater(() -> mainGameController.guideLabel.setText("CALCULATING OBJECTIVE POINTS..."));
     }
 
     public void goToResultScreen() {
@@ -145,16 +160,10 @@ public class ClientGUI extends Client implements Runnable {
         });
     }
 
-    public void handCardFlippedResponse() {
-        try {
-            GameCard handCard = (GameCard) in.readObject();
-            int index = (int) in.readObject();
-            player.getHand().get(index).setFlip(handCard.isFlipped());
-            player.getHand().get(index).setPlaceable(handCard.isPlaceable());
-            mainGameController.handPlayerPreparation();
-        } catch (IOException | ClassNotFoundException e) {
-            throw new RuntimeException(e);
-        }
+    public void handCardFlippedResponse(@NotNull GameCard handCard, int index) {
+        player.getHand().get(index).setFlip(handCard.isFlipped());
+        player.getHand().get(index).setPlaceable(handCard.isPlaceable());
+        mainGameController.handPlayerPreparation();
     }
 
     /**
@@ -169,68 +178,49 @@ public class ClientGUI extends Client implements Runnable {
     /**
      * update board with the board sent by the client handler
      */
-    public void updateBoard() {
-        try {
-            board = (Board) in.readObject();
-            if (mainGameController != null) {
-                mainGameController.flippedCardsPreparation();
-                mainGameController.deckPreparation();
-            }
-        } catch (IOException | ClassNotFoundException e) {
-            throw new RuntimeException(e);
+    public void updateBoard(Board boardParam) {
+        board = boardParam;
+        if (mainGameController != null) {
+            mainGameController.flippedCardsPreparation();
+            mainGameController.deckPreparation();
         }
     }
 
     /**
      * update player with the player sent by client handler
      */
-    public void updatePlayer() {
-        try {
-            player = (User) in.readObject();
-            if (mainGameController != null)
-                mainGameController.handPlayerPreparation();
-        } catch (IOException | ClassNotFoundException e) {
-            throw new RuntimeException(e);
-        }
+    public void updatePlayer(User playerParam) {
+        player = playerParam;
+        if (mainGameController != null)
+            mainGameController.handPlayerPreparation();
     }
 
-    public void startTurn() {
+    public void startTurn(String currentPlayerUsername, boolean isEnding) {
         mainGameController.saveGameButton.setDisable(false);
-        try {
-            String currentPlayerUsername = (String) in.readObject();
-            boolean isEnding = (boolean) in.readObject();
-            if (Objects.equals(player.getUsername(), currentPlayerUsername))
-                mainGameController.myTurn(isEnding);
-            else
-                mainGameController.waitYourTurn(currentPlayerUsername);
-        } catch (IOException | ClassNotFoundException e) {
-            throw new RuntimeException(e);
-        }
+        if (Objects.equals(player.getUsername(), currentPlayerUsername))
+            mainGameController.myTurn(isEnding);
+        else
+            mainGameController.waitYourTurn(currentPlayerUsername);
     }
 
     /**
      * change start screen menu based on server response about if lobby is empty or not
      */
-    public void responseLobbyEmpty() {
-        try {
-            boolean lobbyAlreadyExists = (boolean) in.readObject();
-            Platform.runLater(() -> {
-                if (startScreenController != null) {
-                    startScreenController.numberOfPlayers.setVisible(!lobbyAlreadyExists);
-                    startScreenController.newGameButton.setVisible(!lobbyAlreadyExists);
-                    startScreenController.loadGameButton.setVisible(!lobbyAlreadyExists);
-                    if (lobbyAlreadyExists) {
-                        startScreenController.joinGameButton.setText("Join Game");
-                        startScreenController.joinGameButton.setVisible(true);
-                    } else {
-                        startScreenController.joinGameButton.setText("");
-                        startScreenController.joinGameButton.setVisible(false);
-                    }
+    public void responseLobbyEmpty(boolean lobbyAlreadyExists) {
+        Platform.runLater(() -> {
+            if (startScreenController != null) {
+                startScreenController.numberOfPlayers.setVisible(!lobbyAlreadyExists);
+                startScreenController.newGameButton.setVisible(!lobbyAlreadyExists);
+                startScreenController.loadGameButton.setVisible(!lobbyAlreadyExists);
+                if (lobbyAlreadyExists) {
+                    startScreenController.joinGameButton.setText("Join Game");
+                    startScreenController.joinGameButton.setVisible(true);
+                } else {
+                    startScreenController.joinGameButton.setText("");
+                    startScreenController.joinGameButton.setVisible(false);
                 }
-            });
-        } catch (IOException | ClassNotFoundException e) {
-            throw new RuntimeException(e);
-        }
+            }
+        });
     }
 
     /**
@@ -240,9 +230,8 @@ public class ClientGUI extends Client implements Runnable {
      */
     public void startGame() {
         if (lobby.getPlayers().contains(player)) {
-            sendMessage("UPDATEPLAYERONCLIENTHANDLER");
-            sendMessage(player);
-            GUIController.changeScene("/fxml/GameScreen.fxml", GUIController.stage);
+            sendMessages("UPDATEPLAYERONCLIENTHANDLER", player);
+            GUIController.changeScene("/fxml/GameScreen.fxml", GUIController.stage, "/css/MainGameScreen.css");
         }
     }
 
@@ -250,34 +239,17 @@ public class ClientGUI extends Client implements Runnable {
     /**
      * show alert into GUI
      */
-    public void showAlert() {
-        try {
-            String alert = (String) in.readObject();
-            if (!(Objects.equals(alert, "a lobby has just been created") && player.getMaster()))
-                GUIApplication.showAlert(alert);
-        } catch (IOException | ClassNotFoundException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    public StartScreenController getStartScreenController() {
-        return startScreenController;
+    public void showAlert(String alert) {
+        if (!(Objects.equals(alert, "a lobby has just been created") && player.getMaster()))
+            GUIApplication.showAlert(alert);
     }
 
     public void setStartScreenController(StartScreenController controllerParam) {
         startScreenController = controllerParam;
     }
 
-    public WaitingRoomController getWaitingRoomController() {
-        return waitingRoomController;
-    }
-
     public void setWaitingRoomController(WaitingRoomController controllerParam) {
         waitingRoomController = controllerParam;
-    }
-
-    public MainGameController getMainGameController() {
-        return mainGameController;
     }
 
     public void setMainGameController(MainGameController controllerParam) {
@@ -296,30 +268,23 @@ public class ClientGUI extends Client implements Runnable {
         return board;
     }
 
-    public void updateLobby() {
-        try {
-            lobby = (Lobby) in.readObject();
-            GUIApplication.setClient(this);
-            if (waitingRoomController.playerOneNameLabel != null) {
-                waitingRoomController.setWaitingRoomLabelText();
-                waitingRoomController.startGameButton.setDisable(lobby.getNumOfPlayers() <= 1);
-            }
-            if (mainGameController != null) {
-                mainGameController.addPointsToPlayer();
-                boolean go = true;
-                for (User user : lobby.getPlayers()) {
-                    if (user.getHand().size() < 3) {
-                        go = false;
-                        break;
-                    }
+    public void updateLobby(Lobby lobbyParam) {
+        lobby = lobbyParam;
+        GUIApplication.setClient(this);
+        if (waitingRoomController.playerOneNameLabel != null) {
+            waitingRoomController.setWaitingRoomLabelText();
+            waitingRoomController.startGameButton.setDisable(lobby.getNumOfPlayers() <= 1);
+        }
+        if (mainGameController != null) {
+            mainGameController.addPointsToPlayer();
+            boolean go = true;
+            for (User user : lobby.getPlayers())
+                if (user.getHand().size() < 3) {
+                    go = false;
+                    break;
                 }
-                if (go) {
-                    mainGameController.backCardsPreparation();
-                }
-            }
-
-        } catch (IOException | ClassNotFoundException e) {
-            throw new RuntimeException(e);
+            if (go)
+                mainGameController.backCardsPreparation();
         }
     }
 

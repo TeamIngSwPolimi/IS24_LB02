@@ -1,182 +1,182 @@
 package it.polimi.ingsw.server;
 
 
+import it.polimi.ingsw.server.model.Game;
 import it.polimi.ingsw.server.model.Lobby;
 import it.polimi.ingsw.server.model.User;
-import it.polimi.ingsw.server.exceptions.EmptyLobbyException;
 import it.polimi.ingsw.server.model.utils.Board;
 import it.polimi.ingsw.server.model.utils.card.GameCard;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.io.*;
 import java.net.Socket;
-import java.util.ArrayList;
-import java.util.Objects;
-import java.util.Timer;
-import java.util.TimerTask;
+import java.util.*;
+
+import static it.polimi.ingsw.client.ClientGUI.getObjects;
+
 
 @SuppressWarnings("SpellCheckingInspection")
 public class ClientHandler implements Runnable {
-    private final Socket clientSocket;
     private final ObjectInputStream in;
     private final ObjectOutputStream out;
     private final Server server;
     private boolean pong;
     private boolean disconnection;
     private User player;
-    private String fileName;
     private String mode;
+    private String persistentMode;
+    private String fileName;
 
-    public ClientHandler(Server server, @NotNull Socket socket) {
+    public ClientHandler(@NotNull Server server, @NotNull Socket socket) throws IOException {
         this.disconnection = false;
-        this.clientSocket = socket;
         this.server = server;
         this.pong = true;
-        try {
-            this.in = new ObjectInputStream(socket.getInputStream());
-            this.out = new ObjectOutputStream(socket.getOutputStream());
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
+        this.persistentMode = "join";
+        this.fileName = "autosave.json";
+        this.in = new ObjectInputStream(socket.getInputStream());
+        this.out = new ObjectOutputStream(socket.getOutputStream());
+        this.server.setGameController(new GameController(this.server.getLobby()));
     }
 
     @Override
     public void run() {
-        System.out.println("it.polimi.ingsw.client connected");
-        String request = null;
-
-        while (!disconnection) {
+        System.out.println("Client connected");
+        while (!this.disconnection) {
             try {
-                request = (String) in.readObject();
+                List<Object> streamObjects = readObjects(in);
+                if (streamObjects.getFirst().toString() == null)
+                    streamObjects.set(0, "CLOSE");
+                System.out.println(streamObjects);
+                handleServerResponse(streamObjects);
+
             } catch (IOException | ClassNotFoundException e) {
-                disconnection = true;
-                request = "CLOSE";
-            }
-
-            if (request == null) {
-                request = "CLOSE";
-            }
-
-            switch (request) {
-                case "CONNECTION":
-                    connection();
-                    break;
-                case "PONG":
-                    pong = true;
-                    break;
-                case "ASKIFEMPTYLOBBY":
-                    boolean gameAlreadyExists = server.getLobby().getNumOfPlayers() > 0;
-                    server.getLobby().setWaiting(false);
-                    // update lobby ?
-                    server.broadcast("RESPONSELOBBYEMPTY", gameAlreadyExists);
-                    break;
-                case "UPDATEPLAYERREQUEST":
-                    updatePlayerRequest();
-                    break;
-                case "UPDATEPLAYERONCLIENTHANDLER":
-                    try {
-                        player = (User) in.readObject();
-                    } catch (IOException | ClassNotFoundException e) {
-                        throw new RuntimeException(e);
-                    }
-                    break;
-                case "UPDATELOBBYONCLIENTHANDLER":
-                    updateLobbyOnClientHandler();
-                    server.broadcast("UPDATELOBBY", server.getLobby());
-                    break;
-                case "JOINLOBBY":
-                    joinLobby();
-                    break;
-                case "REMOVEPLAYERFROMLOBBY":
-                    removePlayerFromLobby();
-                    break;
-                case "READYTOPLAY":
-                    readyToPlay();
-                    break;
-                case "GAMEREADY":
-                    sendObject("STARTGAME");
-                    sendObject(server.getLobby().isInGame());
-                    break;
-                case "TURNREQUEST":
-                    sendObject("STARTTURN");
-                    sendObject(server.getGameController().getCurrentPlayer().getUsername());
-                    if(server.getGameController().getGame().isEnding())
-                        sendObject(true);
-                    else
-                        sendObject(false);
-                    break;
-                case "TERRAINCARDPLACED":
-                    terrainCardPlaced();
-                    break;
-                case "SECRETOBJECTIVESELECTED":
-                    secretObjectiveCardSelected();
-                    break;
-                case "HANDCARDFLIPPED":
-                    handCardFlipped();
-                    break;
-                case "CARDPLACED":
-                    cardPlaced();
-                    break;
-                case "CARDALREADYPLACED":
-                    sendObject("DRAWCARD");
-                    break;
-                case "GOLDCARDDRAWN":
-                    cardDrawn(server.getGameController().getGame().getBoard().getFlippedGoldCards());
-                    break;
-                case "RESOURCECARDDRAWN":
-                    cardDrawn(server.getGameController().getGame().getBoard().getFlippedResourceCards());
-                    break;
-                case "GOLDDECKCARDDRAWN":
-                    cardDrawn(server.getGameController().getGame().getBoard().getGoldDeck());
-                    break;
-                case "RESOURCEDECKCARDDRAWN":
-                    cardDrawn(server.getGameController().getGame().getBoard().getResourceDeck());
-                    break;
-                case "SAVEGAME":
-                    server.getGameController().saveGame(true);
-                    break;
-                case "LOADGAME":
-                    loadGame();
-                    break;
-                case "QUIT":
-                    try {
-                        User user = (User) in.readObject();
-                        Lobby lobby = server.getLobby();
-                        lobby.removePlayerFromLobby(user);
-                        if(lobby.getNumOfPlayers() == 0) {
-                            lobby.setIsInGame(false);
-                            lobby.setWaiting(false);
-                        }
-                        server.broadcast("UPDATELOBBY", server.getLobby());
-                    } catch (IOException | ClassNotFoundException | EmptyLobbyException e) {
-                        throw new RuntimeException(e);
-                    }
-                    break;
-                case "STOPGAME":
-                    server.getLobby().resetPreGameEnded();
-                    server.getGameController().endGame();
-                    server.broadcast("UPDATELOBBY", server.getGameController().getGame().getLobby());
-                    server.broadcast("GOTORESULTSCREEN", null);
-                    break;
-                case "CLOSE":
-                    close();
-                    break;
-                default:
-                    break;
+                this.disconnection = true;
+                try {
+                    close(server.getGameController().getGame().getLobby());
+                } catch (IOException ex) {
+                    throw new RuntimeException(ex);
+                }
+            } catch (Exception e) {
+                throw new RuntimeException(e);
             }
         }
     }
 
+    private void handleServerResponse(@NotNull List<Object> streamObjects) throws Exception {
+        GameController gameController = server.getGameController();
+        Game game = gameController.getGame();
+        Board board = game.getBoard();
+        Lobby lobby = game.getLobby();
+        ArrayList<User> players = lobby.getPlayers();
+        switch (streamObjects.getFirst().toString()) {
+            case "CONNECTION":
+                connection(lobby);
+                break;
+            case "PONG":
+                this.pong = true;
+                break;
+            case "ASKIFEMPTYLOBBY":
+                lobby.setWaiting(false);
+                this.server.broadcast("RESPONSELOBBYEMPTY", lobby.getNumOfPlayers() > 0);
+                break;
+            case "UPDATEPLAYERREQUEST":
+                updatePlayerRequest((Board) streamObjects.get(1), gameController);
+                break;
+            case "UPDATEPLAYERONCLIENTHANDLER":
+                this.player = (User) streamObjects.get(1);
+                break;
+            case "UPDATELOBBYONCLIENTHANDLER":
+                updateLobbyOnClientHandler(lobby, players, (GameCard) streamObjects.get(1), gameController);
+                this.server.broadcast("UPDATELOBBY", lobby);
+                break;
+            case "JOINLOBBY":
+                if (streamObjects.get(2) != null)
+                    this.mode = (String) streamObjects.get(2);
+                if (lobby.getPlayers().isEmpty()) this.persistentMode = this.mode;
+                joinLobby(lobby, lobby.getPlayers(), (String) streamObjects.get(1), streamObjects.get(3));
+                break;
+            case "REMOVEPLAYERFROMLOBBY":
+                removePlayerFromLobby(lobby);
+                break;
+            case "READYTOPLAY":
+                readyToPlay(lobby);
+                break;
+            case "GAMEREADY":
+                sendObjects("STARTGAME", lobby.isInGame());
+                break;
+            case "TURNREQUEST":
+                sendObjects("STARTTURN", gameController.getCurrentPlayer().getUsername(), game.isEnding());
+                break;
+            case "TERRAINCARDPLACED":
+                terrainCardPlaced(lobby, players, (User) streamObjects.get(1), (boolean) streamObjects.get(2), gameController);
+                break;
+            case "SECRETOBJECTIVESELECTED":
+                secretObjectiveCardSelected(lobby, (int) streamObjects.get(1), gameController);
+                break;
+            case "HANDCARDFLIPPED":
+                handCardFlipped((GameCard) streamObjects.get(1), (int) streamObjects.get(2), gameController);
+                break;
+            case "CARDPLACED":
+                cardPlaced(lobby, players, (GameCard) streamObjects.get(1), (String) streamObjects.get(2), gameController);
+                break;
+            case "CARDALREADYPLACED":
+                sendObjects("DRAWCARD");
+                break;
+            case "GOLDCARDDRAWN":
+                cardDrawn(board.getFlippedGoldCards(), board, lobby, game, players, (GameCard) streamObjects.get(1), gameController);
+                break;
+            case "RESOURCECARDDRAWN":
+                cardDrawn(board.getFlippedResourceCards(), board, lobby, game, players, (GameCard) streamObjects.get(1), gameController);
+                break;
+            case "GOLDDECKCARDDRAWN":
+                cardDrawn(board.getGoldDeck(), board, lobby, game, players, (GameCard) streamObjects.get(1), gameController);
+                break;
+            case "RESOURCEDECKCARDDRAWN":
+                cardDrawn(board.getResourceDeck(), board, lobby, game, players, (GameCard) streamObjects.get(1), gameController);
+                break;
+            case "SAVEGAME":
+                gameController.saveGame(true);
+                break;
+            case "QUIT":
+                quit(lobby, (User) streamObjects.get(1));
+                break;
+            case "STOPGAME":
+                stopGame(lobby, gameController);
+                break;
+            case "CLOSE":
+                close(lobby);
+                break;
+            default:
+                break;
+        }
+    }
+
+    private void stopGame(@NotNull Lobby lobby, @NotNull GameController gameController) {
+        this.persistentMode = "join";
+        lobby.resetPreGameEnded();
+        gameController.endGame();
+        this.server.broadcast("UPDATELOBBY", lobby);
+        this.server.broadcast("GOTORESULTSCREEN");
+    }
+
+    private void quit(@NotNull Lobby lobby, User user) {
+        lobby.removePlayerFromLobby(user);
+        if (lobby.getNumOfPlayers() == 0) {
+            lobby.setIsInGame(false);
+            lobby.setWaiting(false);
+        }
+        this.server.broadcast("UPDATELOBBY", lobby);
+    }
 
     /**
      * start ping session
      * send game status updated to all clients
      * send lobby updated to all clients
      */
-    public void connection() {
+    public void connection(Lobby lobby) throws IOException {
         new Thread(this::ping).start();
-        sendObject("UPDATELOBBY");
-        sendObject(server.getLobby());
+        sendObjects("UPDATELOBBY", lobby);
     }
 
     /**
@@ -189,79 +189,56 @@ public class ClientHandler implements Runnable {
             public void run() {
                 if (pong) {
                     pong = false;
-                    sendObject("PING");
+                    try {
+                        sendObjects("PING");
+                    } catch (IOException e) {
+                        throw new RuntimeException(e);
+                    }
                 } else {
-                    System.out.println("alert: client disconnected");
+                    System.out.println("Alert: Client disconnected");
                     disconnection = true;
                 }
             }
         }, 10000);
     }
 
-    public void handCardFlipped() {
-        try {
-            GameCard handCard = (GameCard) in.readObject();
-            int index = (int) in.readObject();
-            server.getGameController().flipCard(handCard);
-            sendObject("HANDCARDFLIPPEDRESPONSE");
-            sendObject(handCard);
-            sendObject(index);
-        } catch (IOException | ClassNotFoundException e) {
-            throw new RuntimeException(e);
-        }
+    public void handCardFlipped(GameCard handCard, int index, @NotNull GameController gameController) throws IOException {
+        gameController.flipCard(handCard);
+        sendObjects("HANDCARDFLIPPEDRESPONSE", handCard, index);
     }
 
-    public void cardDrawn(ArrayList<GameCard> deck) {
-        try {
-            GameCard cardDrawn = (GameCard) in.readObject(); // cardDrawn needs to be fixed
-            server.getGameController().drawCard(cardDrawn, deck);
-            server.broadcast("UPDATEBOARD", server.getGameController().getGame().getBoard());
-            player = updatePlayerFromLobby(player);
-            server.broadcast("UPDATEPLAYERFROMLOBBY", server.getGameController().getGame().getLobby());
-            sendObject("UPDATEPLAYER");
-            sendObject(player);
-            server.broadcast("UPDATELOBBY", server.getGameController().getGame().getLobby());
-            if (server.getGameController().isEnded()) {
-                server.broadcast("ENDGAME", null);
-                server.getGameController().endGame();
-                server.broadcast("UPDATELOBBY", server.getGameController().getGame().getLobby());
-                server.broadcast("GOTORESULTSCREEN", null);
-            } else
-                server.broadcast("STARTTURN", server.getGameController().getCurrentPlayer().getUsername(), server.getGameController().getGame().isEnding());
-        } catch (IOException | ClassNotFoundException e) {
-            throw new RuntimeException(e);
-        }
+    public void cardDrawn(ArrayList<GameCard> deck, Board board, Lobby lobby, Game game, ArrayList<User> players, GameCard cardDrawn, @NotNull GameController gameController) throws IOException {
+        gameController.drawCard(cardDrawn, deck);
+        this.server.broadcast("UPDATEBOARD", board);
+        this.player = updatePlayerFromLobby(this.player, players);
+        this.server.broadcast("UPDATEPLAYERFROMLOBBY", lobby);
+        sendObjects("UPDATEPLAYER", this.player);
+        this.server.broadcast("UPDATELOBBY", lobby);
+        if (gameController.isEnded()) {
+            this.persistentMode = "join";
+            this.server.broadcast("ENDGAME");
+            gameController.endGame();
+            this.server.broadcast("UPDATELOBBY", lobby);
+            this.server.broadcast("GOTORESULTSCREEN");
+        } else
+            this.server.broadcast("STARTTURN", gameController.getCurrentPlayer().getUsername(), game.isEnding());
     }
 
-    public void cardPlaced() {
-        try {
-            GameCard handCardSelected = (GameCard) in.readObject();
-            String position = (String) in.readObject();
-            server.getGameController().placeCard(handCardSelected, position);
-            player = updatePlayerFromLobby(player);
-            sendObject("UPDATEPLAYER");
-            sendObject(player);
-            server.broadcast("UPDATELOBBY", server.getGameController().getGame().getLobby());
-            sendObject("DRAWCARD");
-        } catch (IOException | ClassNotFoundException e) {
-            throw new RuntimeException(e);
-        }
+    public void cardPlaced(Lobby lobby, ArrayList<User> players, GameCard handCardSelected, String position, @NotNull GameController gameController) throws IOException {
+        gameController.placeCard(handCardSelected, position);
+        this.player = updatePlayerFromLobby(this.player, players);
+        sendObjects("UPDATEPLAYER", this.player);
+        this.server.broadcast("UPDATELOBBY", lobby);
+        sendObjects("DRAWCARD");
     }
 
-    public void secretObjectiveCardSelected() {
-        try {
-            int secretObjectiveCardIndex = (int) in.readObject();
-            server.getGameController().secretObjectiveSelection(player, secretObjectiveCardIndex);
-            sendObject("UPDATEPLAYER");
-            sendObject(player);
-            server.broadcast("UPDATELOBBY", server.getGameController().getGame().getLobby());
-            if (server.getGameController().getGame().getLobby().isPreGameEnded()) {
-                User currentPlayer = server.getGameController().getCurrentPlayer();
-                server.broadcast("SHOWBACKSECRETOBJECTIVE", null);
-                server.broadcast("STARTTURN", currentPlayer.getUsername(), false);
-            }
-        } catch (IOException | ClassNotFoundException e) {
-            throw new RuntimeException(e);
+    public void secretObjectiveCardSelected(Lobby lobby, int secretObjectiveCardIndex, @NotNull GameController gameController) throws IOException {
+        gameController.secretObjectiveSelection(this.player, secretObjectiveCardIndex);
+        sendObjects("UPDATEPLAYER", player);
+        this.server.broadcast("UPDATELOBBY", lobby);
+        if (lobby.isPreGameEnded()) {
+            this.server.broadcast("SHOWBACKSECRETOBJECTIVE");
+            this.server.broadcast("STARTTURN", gameController.getCurrentPlayer().getUsername(), false);
         }
     }
 
@@ -270,32 +247,39 @@ public class ClientHandler implements Runnable {
      * send player updated to the client
      * send lobby updated to all clients
      */
-    public void removePlayerFromLobby() {
+    public void removePlayerFromLobby(Lobby lobby) throws IOException {
         if (this.player.getMaster()) {
-            server.getLobby().removeAllPlayers();
-            server.broadcast("LOBBYCLOSED", null);
+            lobby.removeAllPlayers();
+            this.server.broadcast("LOBBYCLOSED");
         } else
-            try {
-                server.getLobby().removePlayerFromLobby(this.player);
-            } catch (EmptyLobbyException e) {
-                throw new RuntimeException(e);
-            }
-        server.broadcast("UPDATELOBBY", server.getLobby());
-        player.setMaster(false);
-        if (server.getClientList().contains(this)) {
-            sendObject("UPDATEPLAYER");
-            sendObject(player);
-        }
+            lobby.removePlayerFromLobby(this.player);
+        this.server.broadcast("UPDATELOBBY", lobby);
+        this.player.setMaster(false);
+        if (this.server.getClientList().contains(this))
+            sendObjects("UPDATEPLAYER", this.player);
     }
 
-    /**
-     * check if client's username is valid
-     */
-    public boolean usernameTaken(String username) {
-        for (User player : this.server.getLobby().getPlayers())
-            if (username.equalsIgnoreCase(player.getUsername()))
-                return true;
-        return false;
+
+    public void joinLobby(Lobby lobby, ArrayList<User> players, String username, Object thirdObject) throws Exception {
+        int lobbySize = 2;
+        if (Objects.equals(this.mode, "load")) {
+            persistentMode = "load";
+            assert thirdObject instanceof String;
+            this.fileName = (String) thirdObject;
+            lobbySize = lobbyTracker(this.fileName).getNumOfPlayers();
+        }
+        if (usernameTaken(username, players)) {
+            System.out.println("The username: " + this.player.getUsername() + " has already been taken");
+            return;
+        }
+        this.player = new User(username);
+        lobbySize = Objects.equals(this.mode, "join") ? Integer.parseInt((String) thirdObject) : lobbySize;
+        addPlayerToLobbyAndNotifyAllClients(lobby, players, lobbySize);
+    }
+
+    private Lobby lobbyTracker(String fileName) {
+        GameController gameController = new GameController(fileName);
+        return gameController.getGame().getLobby();
     }
 
     /**
@@ -303,156 +287,115 @@ public class ClientHandler implements Runnable {
      * send player updated to the client
      * send lobby updated to all clients
      */
-    public void addPlayerToLobbyAndNotifyAllClients(String mode) throws Exception {
-        int lobbySize;
-        if(Objects.equals(mode, "join"))
-            lobbySize = Integer.parseInt((String) in.readObject());
-        else
-            lobbySize = server.getGameController().getGame().getLobby().getNumOfPlayers();
-        if (server.getLobby().getNumOfPlayers() == 0) {
-            player.setMaster(true);
-            server.getLobby().setMaster(server.getLobby().getPlayers().indexOf(player));
-            server.getLobby().setLobbySize(lobbySize);
-            server.getLobby().setWaiting(true);
-            server.broadcast("RESPONSELOBBYEMPTY", true);
-            sendObject("UPDATEPLAYER");
-            sendObject(player);
+    private void addPlayerToLobbyAndNotifyAllClients(@NotNull Lobby lobby, ArrayList<User> players, int lobbySize) throws Exception {
+        if (lobby.getNumOfPlayers() == 0) {
+            this.player.setMaster(true);
+            lobby.setMaster(players.indexOf(this.player));
+            lobby.setLobbySize(lobbySize);
+            lobby.setWaiting(true);
+            this.server.broadcast("RESPONSELOBBYEMPTY", true);
         }
-        if (server.getLobby().getNumOfPlayers() > 0) {
-            sendObject("UPDATEPLAYER");
-            sendObject(player);
-        }
-        server.getLobby().addPlayerToLobby(this.player);
-        server.broadcast("UPDATELOBBY", server.getLobby());
+        sendObjects("UPDATEPLAYER", this.player);
+        lobby.addPlayerToLobby(this.player);
+        this.server.addLoadUsernames(this.player.getUsername());
+        this.server.broadcast("UPDATELOBBY", lobby);
     }
 
-    public void joinLobby() {
-        try {
-            String username = (String) in.readObject(); //player's username
-            mode = (String) in.readObject();
-            if(Objects.equals(mode, "load")) {
-                fileName = (String) in.readObject();
-                server.setGameController(new GameController());
-                server.getGameController().loadGame(fileName);
-                server.broadcast("UPDATENUMOFPLAYERS", server.getGameController().getGame().getLobby().getNumOfPlayers());
-            }
+    /**
+     * check if client's username is valid
+     */
+    private boolean usernameTaken(String username, @NotNull ArrayList<User> players) {
+        for (User player : players)
+            if (username.equalsIgnoreCase(player.getUsername()))
+                return true;
+        return false;
+    }
 
-            if (usernameTaken(username)) {
-                System.out.println("The username: " + this.player.getUsername() + " has already been taken");
-                return;
-            }
-            this.player = new User(username);
-            addPlayerToLobbyAndNotifyAllClients(mode);
-        } catch (Exception e) {
-            try {
-                throw e;
-            } catch (Exception ex) {
-                throw new RuntimeException(ex);
-            }
+    public void readyToPlay(@NotNull Lobby lobby) throws IOException {
+        lobby.setIsInGame(true);
+        GameController gameController;
+        if (Objects.equals(this.persistentMode, "join")) {
+            lobby.resetPreGameEnded();
+            server.setGameController(new GameController(lobby));
+            gameController = server.getGameController();
+            gameController.newGame();
+        } else {
+            server.setGameController(new GameController(this.fileName));
+            gameController = server.getGameController();
         }
+        Game game = gameController.getGame();
+        Board board = game.getBoard();
+        lobby = game.getLobby();
+        ArrayList<User> players = lobby.getPlayers();
+        if (Objects.equals(this.persistentMode, "load"))
+            for (int userIndex = 0; userIndex < players.size(); userIndex++)
+                players.get(userIndex).setUsername(this.server.getLoadUsernames().get(userIndex));
+        this.server.broadcast("UPDATELOBBY", lobby);
+        this.server.broadcast("UPDATEBOARD", board);
+        for (int i = 0; i < players.size(); i++)
+            this.server.getClientList().get(i).sendObjects("UPDATEPLAYER", players.get(i));
+        this.server.broadcast("STARTGAME", lobby.isInGame());
     }
 
     /**
      * place terrain card
      * send lobby updated to all clients
      */
-    public void terrainCardPlaced() {
-        try {
-            User user = (User) in.readObject();
-            boolean isTerrainCardFlipped = (boolean) in.readObject();
-            player = updatePlayerFromLobby(user);
-            server.getGameController().flipTerrain(isTerrainCardFlipped, player);
-            server.broadcast("UPDATELOBBY", server.getGameController().getGame().getLobby());
-            sendObject("UPDATEPLAYER");
-            sendObject(user);
-        } catch (IOException | ClassNotFoundException e) {
-            throw new RuntimeException(e);
-        }
+    public void terrainCardPlaced(Lobby lobby, ArrayList<User> players, User user, boolean isTerrainCardFlipped, @NotNull GameController gameController) throws IOException {
+        this.player = updatePlayerFromLobby(user, players);
+        assert this.player != null;
+        gameController.flipTerrain(isTerrainCardFlipped, this.player);
+        this.server.broadcast("UPDATELOBBY", lobby);
+        sendObjects("UPDATEPLAYER", user);
     }
 
-    public User updatePlayerFromLobby(User user) {
-        ArrayList<User> players = server.getGameController().getGame().getLobby().getPlayers();
+    private @Nullable User updatePlayerFromLobby(User user, @NotNull ArrayList<User> players) {
         for (User lobbyPlayer : players)
             if (Objects.equals(user.getUsername(), lobbyPlayer.getUsername()))
                 return lobbyPlayer;
         return null;
     }
 
-    public void sendObject(Object object) {
-        if (server.getClientList().contains(this)) {
-            try {
-                out.writeObject(object);
-                out.reset();
-                out.flush();
-            } catch (IOException e) {
-                throw new RuntimeException();
+
+    public void updateLobbyOnClientHandler(@NotNull Lobby lobby, ArrayList<User> players, GameCard terrainCard, @NotNull GameController gameController) {
+        gameController.placeCard(terrainCard, terrainCard.getPosition());
+        for (int i = 0; i < lobby.getNumOfPlayers(); i++)
+            if (Objects.equals(players.get(i).getUsername(), this.player.getUsername())) {
+                players.get(i).setCodex(this.player.getCodex());
+                players.get(i).setHand(this.player.getHand());
+                players.get(i).setScore(this.player.getScore());
+                players.get(i).setTurnToken(this.player.getTurnToken());
+                players.get(i).setStartTurnToken(this.player.getTurnStartToken());
             }
+    }
+
+    public void updatePlayerRequest(Board board, @NotNull GameController gameController) throws IOException {
+        gameController.giveCardsToPlayers(board);
+        gameController.giveTerrainToPlayers(board);
+        sendObjects(this.player);
+    }
+
+    public void close(@NotNull Lobby lobby) throws IOException {
+        ArrayList<User> players = lobby.getPlayers();
+        this.disconnection = true;
+        this.server.getClientList().remove(this);
+        if (!players.isEmpty() && players.contains(this.player))
+            removePlayerFromLobby(lobby);
+        System.out.println("Client disconnected");
+    }
+
+    public void sendObjects(Object @NotNull ... objects) throws IOException {
+        for (Object obj : objects) {
+            out.writeObject(obj);
+            out.reset();
         }
+        out.writeObject(null);
+        out.reset();
+        out.flush();
     }
 
-    public void readyToPlay() {
-        server.getLobby().setIsInGame(true);
-        if(Objects.equals(mode, "join"))
-            server.startGame();
-        else {
-            Lobby lobby = server.getGameController().getGame().getLobby();
-            for(int i=0; i<server.getGameController().getGame().getLobby().getNumOfPlayers(); i++)
-                lobby.getPlayers().get(i).setUsername(server.getLobby().getPlayers().get(i).getUsername());
-        }
-        server.broadcast("UPDATELOBBY", server.getGameController().getGame().getLobby());
-        server.broadcast("UPDATEBOARD", server.getGameController().getGame().getBoard());
-        for (int i = 0; i < server.getGameController().getGame().getPlayers().size(); i++) {
-            server.getClientList().get(i).sendObject("UPDATEPLAYER");
-            server.getClientList().get(i).sendObject(server.getGameController().getGame().getPlayers().get(i));
-        }
-        server.broadcast("STARTGAME", server.getLobby().isInGame());
+    public @NotNull List<Object> readObjects(@NotNull ObjectInputStream in) throws IOException, ClassNotFoundException {
+        return getObjects(in);
     }
 
-    public void updateLobbyOnClientHandler() {
-        try {
-            GameCard terrainCard = (GameCard) in.readObject();
-            server.getGameController().placeCard(terrainCard, terrainCard.getPosition());
-        } catch (IOException | ClassNotFoundException e) {
-            throw new RuntimeException(e);
-        }
-
-        ArrayList<User> players = server.getLobby().getPlayers();
-        for (int i = 0; i < server.getLobby().getNumOfPlayers(); i++) {
-            if (Objects.equals(server.getLobby().getPlayers().get(i).getUsername(), player.getUsername())) {
-                players.get(i).setCodex(player.getCodex());
-                players.get(i).setHand(player.getHand());
-                players.get(i).setScore(player.getScore());
-                players.get(i).setTurnToken(player.getTurnToken());
-                players.get(i).setStartTurnToken(player.getTurnStartToken());
-            }
-        }
-    }
-
-    public void updatePlayerRequest() {
-        try {
-            Board board = (Board) in.readObject();
-            server.getGameController().giveCardsToPlayers(board);
-            server.getGameController().giveTerrainToPlayers(board);
-            sendObject(player);
-        } catch (IOException | ClassNotFoundException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    private void loadGame() {
-        server.setGameController(new GameController());
-        server.getGameController().loadGame(fileName);
-    }
-
-    public void close() {
-        disconnection = true;
-        server.getClientList().remove(this);
-        if (server.getLobby().getPlayers().contains(player))
-            removePlayerFromLobby();
-        System.out.println("client disconnected");
-    }
-
-    public Socket getSocket() {
-        return this.clientSocket;
-    }
 }

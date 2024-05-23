@@ -32,7 +32,7 @@ public class GUIApplication extends Application {
             StartScreenController startScreenController = loader.getController();
             client.setStartScreenController(startScreenController);
 
-            client.sendMessage("ASKIFEMPTYLOBBY");
+            client.sendMessages("ASKIFEMPTYLOBBY");
 
             stage.setScene(new Scene(root));
             stage.setMinHeight(710);

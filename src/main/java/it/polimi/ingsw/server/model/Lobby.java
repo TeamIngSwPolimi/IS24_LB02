@@ -75,12 +75,10 @@ public class Lobby implements Serializable {
      *
      * @param player is the username of the player
      */
-    public void removePlayerFromLobby(User player) throws EmptyLobbyException {
-        if (!players.isEmpty()) {
+    public void removePlayerFromLobby(User player) {
+        if (!players.isEmpty())
             players.remove(player);
-        } else {
-            throw new EmptyLobbyException("Empty lobby");
-        }
+        else System.err.println("Invalid lobby size");
     }
 
     /**
@@ -161,6 +159,10 @@ public class Lobby implements Serializable {
         this.players = players;
     }
 
+    public void setPlayer(User player, int index) {
+        this.players.set(index, player);
+    }
+
     /**
      * Retrieves the usernames of all players in the lobby.
      *
@@ -179,6 +181,7 @@ public class Lobby implements Serializable {
     public void preGameEnded() {
         this.isPreGameEnded++;
     }
+
 
     public void resetPreGameEnded() {
         this.isPreGameEnded = 0;

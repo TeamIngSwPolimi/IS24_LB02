@@ -13,7 +13,6 @@ import org.jetbrains.annotations.NotNull;
 import it.polimi.ingsw.server.model.utils.card.GameCard;
 import it.polimi.ingsw.server.model.utils.card.ObjectiveCard;
 import it.polimi.ingsw.server.model.utils.card.TerrainCard;
-import it.polimi.ingsw.server.model.utils.mission.SimplePositionMission;
 
 import java.io.*;
 import java.lang.reflect.Type;
@@ -38,7 +37,8 @@ public class GameController {
         currentPlayer = 0;
     }
 
-    public GameController() {
+    public GameController(String fileName) {
+        loadGame(fileName);
     }
 
     //Lobby & Pregame
@@ -284,6 +284,7 @@ public class GameController {
             this.game.getBoard().publicObjectivePointsUpdater(codex);  // Calculates objectivePoints
             player.setScore(player.getScore() + codex.getSecretObjectivePoints() + codex.getObjectivePoints()); // player.Points += secretPoints + objectivePoints
         }
+        this.game.setIsEnding(false);
         reorderPlayersByScore(); // Order players by player.getScore()
     }
 

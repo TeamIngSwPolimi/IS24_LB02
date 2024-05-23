@@ -1,7 +1,6 @@
 package it.polimi.ingsw.client.view.GUI;
 
 
-import it.polimi.ingsw.server.model.Lobby;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -9,19 +8,17 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
-import javafx.scene.control.ButtonType;
 import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
-import it.polimi.ingsw.server.exceptions.EmptyLobbyException;
 import org.jetbrains.annotations.NotNull;
 
+import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.util.Optional;
+import java.net.URL;
 
 
 /**
@@ -42,6 +39,7 @@ public class GUIController extends GUIApplication {
     public Button backButton;
     @FXML
     public Button fullScreenButton;
+    @FXML
     public Button closeGameButton;
     @FXML
     protected TextField usernameField;
@@ -105,8 +103,8 @@ public class GUIController extends GUIApplication {
         client.setStartScreenController(startScreenController);
 
         if (client.getLobby().getNumOfPlayers() > 0)
-            client.sendMessage("REMOVEPLAYERFROMLOBBY");
-        client.sendMessage("ASKIFEMPTYLOBBY");
+            client.sendMessages("REMOVEPLAYERFROMLOBBY");
+        client.sendMessages("ASKIFEMPTYLOBBY");
 
         stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
 
@@ -121,35 +119,42 @@ public class GUIController extends GUIApplication {
         stage.show();
     }
 
-    public static void changeScene(String fxmlFileName, Stage newStage) {
+    public static void changeScene(String fxmlFileName, Stage newStage, String style) {
         Platform.runLater(() -> {
             try {
-                FXMLLoader loader = new FXMLLoader(GUIApplication.class.getResource(fxmlFileName));
+                URL fxmlUrl = GUIApplication.class.getResource(fxmlFileName); // Get the absolute path of the FXML file
+                if (fxmlUrl == null)
+                    throw new FileNotFoundException("FXML file not found: " + fxmlFileName);
+                FXMLLoader loader = new FXMLLoader(fxmlUrl); // Load the FXML file
                 Parent root = loader.load();
                 boolean isFullScreenBefore = newStage.isFullScreen();
                 Scene scene = new Scene(root);
-                scene.getStylesheets().add("/css/MainGameScreen.css");
-                newStage.setScene(scene);
+                URL cssUrl = GUIApplication.class.getResource(style); // Add the CSS style
+                if (cssUrl != null)
+                    scene.getStylesheets().add(cssUrl.toExternalForm());
+                else
+                    System.err.println("CSS style not found");
+                newStage.setScene(scene); // Set the new scene on the stage
                 newStage.setFullScreen(isFullScreenBefore);
                 newStage.setMinWidth(1300);
                 newStage.setMinHeight(850);
                 newStage.show();
-
             } catch (IOException e) {
-                throw new RuntimeException();
+                throw new RuntimeException(e);
             }
         });
     }
 
+
     public void closeWindow(@NotNull ActionEvent event) {
-        client.sendMessage("STOPGAME");
-        client.sendMessage("QUIT");
+        client.sendMessages("STOPGAME");
+        client.sendMessages("QUIT");
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         stage.close();
     }
 
     @FXML
-    public void exitApplication(ActionEvent event) {
+    public void exitApplication() {
         Platform.exit();
     }
 

@@ -2,14 +2,11 @@ package it.polimi.ingsw.client;
 
 import it.polimi.ingsw.client.view.CLIApplication;
 
-import it.polimi.ingsw.client.view.GUI.GUIApplication;
-import it.polimi.ingsw.client.view.GUI.GUIController;
 import it.polimi.ingsw.server.ConnectionUtil;
 import it.polimi.ingsw.server.model.Lobby;
 import it.polimi.ingsw.server.model.User;
 import it.polimi.ingsw.server.model.utils.Board;
 import it.polimi.ingsw.server.model.utils.card.GameCard;
-import javafx.application.Platform;
 import org.jetbrains.annotations.NotNull;
 
 import java.io.*;
@@ -41,7 +38,7 @@ public class ClientCLI extends Client implements Runnable {
 
     @Override
     public void run() {
-        sendMessage("CONNECTION");
+        sendMessages("CONNECTION");
         while (!disconnection) {
             try {
                 String response = (String) in.readObject();
@@ -51,7 +48,7 @@ public class ClientCLI extends Client implements Runnable {
             } catch (IOException | ClassNotFoundException e) {
                 throw new RuntimeException(e);
             } catch (ClassCastException e) {
-                continue; // check if it is possible to modify "default case" in orer to manage this
+                // check if it is possible to modify "default case" in orer to manage this
             }
         }
     }
@@ -81,10 +78,7 @@ public class ClientCLI extends Client implements Runnable {
                 updatePlayer();
                 break;
             case "UPDATEPLAYERFROMLOBBY":
-                updatePlayerFromLobby();
-                break;
-            case "UPDATENUMOFPLAYERS":
-                updateNumOfPlayers();
+                // updatePlayerFromLobby();
                 break;
             case "SHOWALERT":
                 showAlert();
@@ -130,10 +124,11 @@ public class ClientCLI extends Client implements Runnable {
             ////// ELSE => LOBBY
         }
     }
+
     /**
      * show alert into TUI
      */
-    public void showAlert(){
+    public void showAlert() {
         try {
             String alert = (String) in.readObject();
             if (!(Objects.equals(alert, "a lobby has just been created") && player.getMaster()))
@@ -142,14 +137,15 @@ public class ClientCLI extends Client implements Runnable {
             throw new RuntimeException(e);
         }
     }
-    public void startGame(){
+
+    public void startGame() {
         if (lobby.getPlayers().contains(player)) {
-            sendMessage("UPDATEPLAYERONCLIENTHANDLER");
-            sendMessage(player);
+            sendMessages("UPDATEPLAYERONCLIENTHANDLER", player);
             cliApplication.drawPlayers();
         }
     }
-    public void startTurn(){
+
+    public void startTurn() {
         try {
             String currentPlayerUsername = (String) in.readObject();
             boolean isEnding = (boolean) in.readObject();
@@ -161,7 +157,8 @@ public class ClientCLI extends Client implements Runnable {
             throw new RuntimeException(e);
         }
     }
-    public void handCardFlippedResponse(){
+
+    public void handCardFlippedResponse() {
         try {
             GameCard handCard = (GameCard) in.readObject();
             int index = (int) in.readObject();
@@ -173,6 +170,7 @@ public class ClientCLI extends Client implements Runnable {
             throw new RuntimeException(e);
         }
     }
+
     public void printLobby() {
         cliApplication.drawLobby(lobby.getLobbySize(), lobby.getPlayersUsernames());
     }
@@ -180,22 +178,27 @@ public class ClientCLI extends Client implements Runnable {
     public void printStatistics() {
         cliApplication.drawStatisticsBoard(lobby.getAllHands(), lobby.getAllResources(), lobby.getPlayersUsernames(), lobby.getAllSecretsBack());
     }
-    public void drawCard(){
+
+    public void drawCard() {
         // TODO
     }
+
     public void endGame() {
         System.out.println("CALCULATING OBJECTIVE POINTS...");
     }
+
     public void goToResultScreen() {
-        cliApplication.setClient(this);
+        CLIApplication.setClient(this);
         System.out.println("GAME ENDED");
         System.out.println("go to result screen");
         // aspetto il comando da decidere per andare in result screen
     }
+
     public void updateLobby() throws IOException, ClassNotFoundException {
         lobby = (Lobby) in.readObject();
     }
-    public void updatePlayer(){
+
+    public void updatePlayer() {
         try {
             player = (User) in.readObject();
             //cliApplication.drawHandAndObjectives(player.getGame().getBoard().getObjectives(), player.getHand(),player.getCodex().getSecretObjective());
@@ -203,12 +206,12 @@ public class ClientCLI extends Client implements Runnable {
             throw new RuntimeException(e);
         }
     }
+
     public void updateBoard() {
         try {
             board = (Board) in.readObject();
             //cliApplication.drawDrawDecks(board.getResourceDeck(),board.getFlippedResourceCards(),board.getGoldDeck(),board.getFlippedGoldCards());
-            }
-        catch (IOException | ClassNotFoundException e) {
+        } catch (IOException | ClassNotFoundException e) {
             throw new RuntimeException(e);
         }
     }

@@ -1,6 +1,5 @@
 package it.polimi.ingsw.client;
 
-import it.polimi.ingsw.client.view.CLIApplication;
 import it.polimi.ingsw.client.view.GUI.MainGameController;
 import it.polimi.ingsw.client.view.GUI.StartScreenController;
 import it.polimi.ingsw.client.view.GUI.WaitingRoomController;
@@ -9,11 +8,13 @@ import it.polimi.ingsw.server.model.Lobby;
 import it.polimi.ingsw.server.model.User;
 import it.polimi.ingsw.server.model.utils.Board;
 import javafx.stage.Stage;
+import org.jetbrains.annotations.NotNull;
 
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.net.Socket;
+import java.util.ArrayList;
 import java.util.Objects;
 import java.util.Timer;
 import java.util.TimerTask;
@@ -32,6 +33,7 @@ public abstract class Client {
     protected boolean ping;
     protected boolean disconnection;
     protected Stage stage;
+    protected ArrayList<String> loadUsernames;
 
     /**
      * set ping=true
@@ -42,7 +44,7 @@ public abstract class Client {
             new Thread(this::serverStillOnline).start();
         }
         ping = true;
-        sendMessage("PONG");
+        sendMessages("PONG");
     }
 
     /**
@@ -62,12 +64,13 @@ public abstract class Client {
         }, 10000);
     }
 
-    /**
-     * send message to the server
-     */
-    public void sendMessage(Object message) {
+    public void sendMessages(Object @NotNull ... messages) {
         try {
-            out.writeObject(message);
+            for (Object obj : messages) {
+                out.writeObject(obj);
+                out.reset();
+            }
+            out.writeObject(null);
             out.reset();
             out.flush();
         } catch (IOException e) {
@@ -88,33 +91,32 @@ public abstract class Client {
         }
         System.out.println("Connection closed");
     }
-    public abstract void updateBoard();
-    public abstract void showAlert();
-    public abstract void updateLobby() throws IOException, ClassNotFoundException;
-    public abstract void startTurn();
-    public abstract void handCardFlippedResponse();
+
+    // public abstract void updateBoard();
+
+    //  public abstract void showAlert();
+
+    // public abstract void updateLobby() throws IOException, ClassNotFoundException;
+
+    // public abstract void startTurn();
+
+    // public abstract void handCardFlippedResponse();
+
     public abstract void drawCard();
+
     public abstract void endGame();
+
     public abstract void goToResultScreen();
-    public abstract void updatePlayer();
-    public void updateNumOfPlayers() {
-        try {
-            int numOfPlayers = (int) in.readObject();
-        } catch (IOException | ClassNotFoundException e) {
-            throw new RuntimeException(e);
-        }
-    }//DELETE
+
+    // public abstract void updatePlayer();
+
     /**
      * update player with the relative player into lobby sent by client handler
      */
-    public void updatePlayerFromLobby() {
-        try {
-            lobby = (Lobby) in.readObject();
-            for (User user : lobby.getPlayers())
-                if (Objects.equals(user.getUsername(), player.getUsername()))
-                    player = user;
-        } catch (IOException | ClassNotFoundException e) {
-            throw new RuntimeException(e);
-        }
+    public void updatePlayerFromLobby(Lobby lobbyParam) {
+        lobby = lobbyParam;
+        for (User user : lobby.getPlayers())
+            if (Objects.equals(user.getUsername(), player.getUsername()))
+                player = user;
     }
 }

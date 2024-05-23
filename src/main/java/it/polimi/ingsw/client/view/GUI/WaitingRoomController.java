@@ -138,7 +138,7 @@ public class WaitingRoomController extends GUIController {
      * Sends a message to the server indicating that the player is ready to start the game.
      */
     public void startGame() {
-        client.sendMessage("READYTOPLAY");
+        client.sendMessages("READYTOPLAY");
     }
 
 }
