@@ -134,6 +134,12 @@ public class GUIController extends GUIApplication {
                     scene.getStylesheets().add(cssUrl.toExternalForm());
                 else
                     System.err.println("CSS style not found");
+                if(fxmlFileName.equals("/fxml/StartScreen.fxml")) {
+                    StartScreenController startScreenController = loader.getController();
+                    //startScreenController.setFullScreenButtonText(fullScreenButton.getText()); TODO
+                    client.setStartScreenController(startScreenController);
+                }
+                client.sendMessages("ASKIFEMPTYLOBBY");
                 newStage.setScene(scene); // Set the new scene on the stage
                 newStage.setFullScreen(isFullScreenBefore);
                 newStage.setMinWidth(1300);

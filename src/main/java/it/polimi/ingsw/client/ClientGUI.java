@@ -49,7 +49,7 @@ public class ClientGUI extends Client implements Runnable {
     }
 
 
-    public void handleResponse(@NotNull List<Object> streamObjects) throws IOException, ClassNotFoundException {
+    public void handleResponse(@NotNull List<Object> streamObjects) {
         switch (streamObjects.getFirst().toString()) {
             case "PING":
                 pongServer();
@@ -96,6 +96,9 @@ public class ClientGUI extends Client implements Runnable {
                 break;
             case "GOTORESULTSCREEN":
                 goToResultScreen();
+                break;
+            case "GOBACKTOSTARTSCREEN":
+                GUIController.changeScene("/fxml/StartScreen.fxml", GUIController.stage, "/css/MainGameScreen.css");
                 break;
             case "CLOSE":
                 close();
@@ -173,13 +176,8 @@ public class ClientGUI extends Client implements Runnable {
                 startScreenController.numberOfPlayers.setVisible(!lobbyAlreadyExists);
                 startScreenController.newGameButton.setVisible(!lobbyAlreadyExists);
                 startScreenController.loadGameButton.setVisible(!lobbyAlreadyExists);
-                if (lobbyAlreadyExists) {
-                    startScreenController.joinGameButton.setText("Join Game");
-                    startScreenController.joinGameButton.setVisible(true);
-                } else {
-                    startScreenController.joinGameButton.setText("");
-                    startScreenController.joinGameButton.setVisible(false);
-                }
+                startScreenController.joinGameButton.setVisible(lobbyAlreadyExists);
+                startScreenController.joinGameButton.setText(lobbyAlreadyExists?"Join Game":" ");
             }
         });
     }

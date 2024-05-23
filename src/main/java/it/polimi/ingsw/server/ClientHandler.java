@@ -47,7 +47,6 @@ public class ClientHandler implements Runnable {
                 List<Object> streamObjects = readObjects(in);
                 if (streamObjects.getFirst().toString() == null)
                     streamObjects.set(0, "CLOSE");
-                System.out.println(streamObjects);
                 handleServerResponse(streamObjects);
 
             } catch (IOException | ClassNotFoundException e) {
@@ -160,13 +159,14 @@ public class ClientHandler implements Runnable {
         this.server.broadcast("GOTORESULTSCREEN");
     }
 
-    private void quit(@NotNull Lobby lobby, User user) {
+    private void quit(@NotNull Lobby lobby, User user) throws IOException {
         lobby.removePlayerFromLobby(user);
         if (lobby.getNumOfPlayers() == 0) {
             lobby.setIsInGame(false);
             lobby.setWaiting(false);
         }
         this.server.broadcast("UPDATELOBBY", lobby);
+        sendObjects("GOBACKTOSTARTSCREEN");
     }
 
     /**
