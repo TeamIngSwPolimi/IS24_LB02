@@ -39,7 +39,7 @@ import java.net.URL;
 import java.util.*;
 import java.util.List;
 
-public class MainGameController extends GUIController implements View {
+public class MainGameController extends GUIController  {
 
     private static final double CARD_FIT_WIDTH = 150; // 993 px
     private static final double CARD_FIT_HEIGHT = 100; // 662 px

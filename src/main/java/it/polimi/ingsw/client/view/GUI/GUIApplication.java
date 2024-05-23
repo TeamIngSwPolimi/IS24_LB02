@@ -1,6 +1,7 @@
 package it.polimi.ingsw.client.view.GUI;
 
 import it.polimi.ingsw.client.ClientGUI;
+import it.polimi.ingsw.client.view.View;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
@@ -13,7 +14,7 @@ import org.jetbrains.annotations.NotNull;
 
 import java.io.IOException;
 
-public class GUIApplication extends Application {
+public class GUIApplication extends Application implements View {
     protected static ClientGUI client;
 
     @Override
@@ -70,4 +71,5 @@ public class GUIApplication extends Application {
             alert.showAndWait();
         });
     }
+
 }
