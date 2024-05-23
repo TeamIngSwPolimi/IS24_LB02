@@ -97,10 +97,10 @@ public class WaitingRoomController extends GUIController {
             setLabelProperties(waitingRoomLabel, 500.0, 100.0, 42);
             setAllPlayerLabelsProperties(600.0, 80.0, 38);
         } else {
-            setButtonProperties(backButton, originalBackButtonWidth, originalBackButtonHeight, 20);
-            setButtonProperties(startGameButton, originalStartButtonWidth, originalStartButtonHeight, 20);
-            setLabelProperties(waitingRoomLabel, originalWaitingRoomLabelWidth, originalWaitingRoomLabelHeight, 28);
-            setAllPlayerLabelsProperties(originalPlayerNameLabelWidth, originalPlayerNameLabelHeight, 30);
+            setButtonProperties(backButton, originalBackButtonWidth, originalBackButtonHeight, 30);
+            setButtonProperties(startGameButton, originalStartButtonWidth, originalStartButtonHeight, 30);
+            setLabelProperties(waitingRoomLabel, originalWaitingRoomLabelWidth, originalWaitingRoomLabelHeight, 35);
+            setAllPlayerLabelsProperties(originalPlayerNameLabelWidth, originalPlayerNameLabelHeight, 35);
         }
     }
 

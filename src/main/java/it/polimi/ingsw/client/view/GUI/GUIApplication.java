@@ -35,7 +35,7 @@ public class GUIApplication extends Application {
             client.sendMessages("ASKIFEMPTYLOBBY");
 
             stage.setScene(new Scene(root));
-            stage.setMinHeight(710);
+            stage.setMinHeight(950);
             stage.setMinWidth(1100);
             stage.show();
 
