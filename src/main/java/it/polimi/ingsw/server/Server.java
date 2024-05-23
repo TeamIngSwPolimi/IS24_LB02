@@ -91,7 +91,7 @@ public class Server implements Runnable {
         gameController = gameControllerParam;
     }
 
-    public void resetLoadUsernames() {
-        loadUsernames = new ArrayList<>();
+    public void removeLoadUsername(String username) {
+        loadUsernames .remove(username);
     }
 }

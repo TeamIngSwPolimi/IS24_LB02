@@ -61,10 +61,10 @@ public class ClientGUI extends Client implements Runnable {
                 updateBoard((Board) streamObjects.get(1));
                 break;
             case "UPDATELOBBY":
-                updateLobby((Lobby) streamObjects.get(1));
+                updateLobbyChangeScene((Lobby) streamObjects.get(1));
                 break;
             case "FINALUPDATELOBBY":
-                finalUpdateLobby((Lobby) streamObjects.get(1));
+                updateLobby((Lobby) streamObjects.get(1));
                 break;
             case "UPDATEPLAYER":
                 updatePlayer((User) streamObjects.get(1));
@@ -230,9 +230,8 @@ public class ClientGUI extends Client implements Runnable {
         return board;
     }
 
-    public void updateLobby(Lobby lobbyParam) {
-        lobby = lobbyParam;
-        GUIApplication.setClient(this);
+    public void updateLobbyChangeScene(Lobby lobby) {
+        updateLobby(lobby);
         if (waitingRoomController.playerOneNameLabel != null) {
             waitingRoomController.setWaitingRoomLabelText();
             waitingRoomController.startGameButton.setDisable(lobby.getNumOfPlayers() <= 1);
@@ -250,7 +249,7 @@ public class ClientGUI extends Client implements Runnable {
         }
     }
 
-    public void finalUpdateLobby(Lobby lobbyParam) {
+    public void updateLobby(Lobby lobbyParam) {
         lobby = lobbyParam;
         GUIApplication.setClient(this);
     }

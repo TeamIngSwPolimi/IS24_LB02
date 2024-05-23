@@ -48,7 +48,11 @@ public class ClientCLI extends Client implements Runnable {
             case "UPDATEBOARD":
                 updateBoard((Board) streamObjects.get(1));
                 break;
+                /* case "UPDATELOBBY":
+                updateLobbyChangeScene((Lobby) streamObjects.get(1));
+                break;*/ // check
             case "UPDATELOBBY":
+            case "FINALUPDATELOBBY":
                 updateLobby((Lobby) streamObjects.get(1));
                 break;
             case "PRINTLOBBY":
