@@ -65,11 +65,12 @@ public class ClientHandler implements Runnable {
     }
 
     private void handleServerResponse(@NotNull List<Object> streamObjects) throws Exception {
-        GameController gameController = server.getGameController();
+        GameController gameController = this.server.getGameController();
         Game game = gameController.getGame();
         Board board = game.getBoard();
         Lobby lobby = game.getLobby();
         ArrayList<User> players = lobby.getPlayers();
+        System.out.println(streamObjects.getFirst().toString());
         switch (streamObjects.getFirst().toString()) {
             case "CONNECTION":
                 connection(lobby);
@@ -390,6 +391,8 @@ public class ClientHandler implements Runnable {
         this.server.getClientList().remove(this);
         if (!players.isEmpty() && players.contains(this.player))
             removePlayerFromLobby(lobby);
+        if(players.contains(this.player))
+            this.server.broadcast("GOTORESULTSCREEN");
         System.out.println("Client disconnected");
     }
 

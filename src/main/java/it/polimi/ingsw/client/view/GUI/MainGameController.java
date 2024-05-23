@@ -6,6 +6,7 @@ import it.polimi.ingsw.server.model.User;
 import it.polimi.ingsw.server.model.utils.card.GameCard;
 import it.polimi.ingsw.server.model.utils.card.ObjectiveCard;
 import it.polimi.ingsw.server.model.utils.card.TerrainCard;
+import javafx.application.HostServices;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -126,14 +127,12 @@ public class MainGameController extends GUIController  {
     public Label playerFourGoldenPaperPoints;
     public Label playerFourGoldenFeatherPoints;
     public GridPane drawDecksPane;
-    public ImageView openEyeSpyPlayerOne;
-    public ImageView openEyeSpyPlayerTwo;
-    public ImageView openEyeSpyPlayerThree;
-    public ImageView openEyeSpyPlayerFour;
-    public ImageView closedEyeSpyPlayerOne;
-    public ImageView closedEyeSpyPlayerTwo;
-    public ImageView closedEyeSpyPlayerThree;
-    public ImageView closedEyeSpyPlayerFour;
+    public ImageView spyEyePlayerOne;
+    public ImageView spyEyePlayerTwo;
+    public ImageView spyEyePlayerThree;
+    public ImageView spyEyePlayerFour;
+
+    private List<ImageView> spyEyes;
     PlayerGrid playerOneGrid;
     PlayerGrid playerTwoGrid;
     PlayerGrid playerThreeGrid;
@@ -146,7 +145,6 @@ public class MainGameController extends GUIController  {
     private ArrayList<ImageView> flippedGoldCards;
     private ArrayList<ImageView> commonObjectives;
     private ArrayList<ImageView> secretObjectiveCards;
-    private List<EyePair> eyePairs;
     private GameCard cardHandSelected;
     private ImageView selectedCard = null;
 
@@ -227,15 +225,21 @@ public class MainGameController extends GUIController  {
         gameScrollPane.setVvalue(0.5); // Center visual
         gameScrollPane.setHvalue(0.5);
 
-        eyePairs = new ArrayList<>();
-        eyePairs.add(new EyePair(openEyeSpyPlayerOne, closedEyeSpyPlayerOne));
-        eyePairs.add(new EyePair(openEyeSpyPlayerTwo, closedEyeSpyPlayerTwo));
-        eyePairs.add(new EyePair(openEyeSpyPlayerThree, closedEyeSpyPlayerThree));
-        eyePairs.add(new EyePair(openEyeSpyPlayerFour, closedEyeSpyPlayerFour));
+        spyEyes = new ArrayList<>();
+        spyEyes.add(spyEyePlayerOne);
+        spyEyes.add(spyEyePlayerTwo);
+        spyEyes.add(spyEyePlayerThree);
+        spyEyes.add(spyEyePlayerFour);
 
-        for (EyePair eyePair : eyePairs) {
-            setUpEyeSpy(eyePair.openEye, eyePair.closedEye);
+        for (int i=0; i<client.getLobby().getNumOfPlayers(); i++) {
+            setUpSpyEye(spyEyes.get(i), client.getLobby().getPlayers().get(i).getUsername());
         }
+
+        for(int i=0; i<client.getLobby().getNumOfPlayers(); i++)
+            if(Objects.equals(client.getLobby().getPlayers().get(i).getUsername(), client.getPlayer().getUsername())) {
+                spyEyes.get(i).setDisable(true);
+                spyEyes.get(i).setOpacity(0.3);
+            }
     }
 
     public void handCardClicked(@NotNull ImageView card, @NotNull MouseEvent event) {
@@ -555,21 +559,38 @@ public class MainGameController extends GUIController  {
     }
 
     public void aboutGame() {
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle("RULEBOOK");
+        alert.setHeaderText(null);
+        alert.setContentText("Choose a rulebook:");
+
+        ButtonType buttonTypeEN = new ButtonType("RulebookEN");
+        ButtonType buttonTypeIT = new ButtonType("RulebookIT");
+        ButtonType buttonTypeCancel = new ButtonType("Cancel");
+
+        alert.getButtonTypes().setAll(buttonTypeEN, buttonTypeIT, buttonTypeCancel);
+
+        Optional<ButtonType> result = alert.showAndWait();
+        if (result.isPresent()) {
+            if (result.get() == buttonTypeEN) {
+                openPDF("CodexRulebookEN.pdf");
+            } else if (result.get() == buttonTypeIT) {
+                openPDF("CodexRulebookIT.pdf");
+            }
+        }
+    }
+
+    private void openPDF(String fileName) {
         try {
-            URL resource = getClass().getResource("/rulebooks/CodexRulebookEN.pdf");
+            URL resource = getClass().getResource("/rulebooks/" + fileName);
             if (resource != null) {
-                File file = new File(resource.toURI());
-                if (file.exists())
-                    Desktop.getDesktop().open(file);
-                else
-                    throw new IOException("File not found");
-            } else
-                throw new IOException("Resource not found");
-        } catch (IOException | URISyntaxException e) {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setHeaderText("Error");
-            alert.setContentText("An error occurred while opening the file: " + e.getMessage());
-            alert.showAndWait();
+                HostServices hostServices = getHostServices();
+                hostServices.showDocument(resource.toExternalForm());
+            } else {
+                System.err.println("File not found: " + fileName);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
         }
     }
 
@@ -619,42 +640,33 @@ public class MainGameController extends GUIController  {
       //  configureStage( stage, root, 950,1300, stage.isFullScreen()); TODO
     }
 
-    public void setUpEyeSpy(@NotNull ImageView openEye, @NotNull ImageView closedEye) {
-        closedEye.setDisable(true);
-        closedEye.setOpacity(0.3);
-
-        openEye.setOnMouseClicked(event -> {
-            closeAllEyes();
-            openEye.setDisable(true);
-            openEye.setOpacity(0.3);
-            closedEye.setDisable(false);
-            closedEye.setOpacity(1.0);
-        });
-
-        closedEye.setOnMouseClicked(event -> {
-            closedEye.setDisable(true);
-            closedEye.setOpacity(0.3);
-            openEye.setDisable(false);
-            openEye.setOpacity(1.0);
+    public void setUpSpyEye(@NotNull ImageView spyEye, String username) {
+        spyEye.setOpacity(1.0); // Initial state is open
+        spyEye.setOnMouseClicked(event -> {
+            System.out.println(client.getPlayer().getTurnStartToken());
+            if(client.getPlayer().getTurnStartToken())
+                handPane.setDisable(!Objects.equals(username, client.getPlayer().getUsername()));
+            else
+                handPane.setDisable(true);
+            gameScreenPane.getChildren().clear();
+            if (spyEye.getOpacity() == 1.0) {
+                closeAllSpyEyes();
+                spyEye.setDisable(true);
+                spyEye.setOpacity(0.3);
+                for(User user: client.getLobby().getPlayers())
+                    if(Objects.equals(user.getUsername(), username))
+                        drawCodexNaturalis(user.getCodex());
+            } else {
+                spyEye.setOpacity(1.0);
+                spyEye.setDisable(false);
+            }
         });
     }
 
-    private void closeAllEyes() {
-        for (EyePair eyePair : eyePairs) {
-            eyePair.openEye.setDisable(false);
-            eyePair.openEye.setOpacity(1.0);
-            eyePair.closedEye.setDisable(true);
-            eyePair.closedEye.setOpacity(0.3);
-        }
-    }
-
-    private static class EyePair {
-        ImageView openEye;
-        ImageView closedEye;
-
-        EyePair(ImageView openEye, ImageView closedEye) {
-            this.openEye = openEye;
-            this.closedEye = closedEye;
+    private void closeAllSpyEyes() {
+        for (ImageView spyEye : spyEyes) {
+            spyEye.setOpacity(1.0);
+            spyEye.setDisable(false);
         }
     }
 }
