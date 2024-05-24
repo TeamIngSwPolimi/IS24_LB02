@@ -19,7 +19,7 @@ public class Launcher {
             } else if (isPartialMatch(mode, "server")) {
                 Server.launch();
             } else if (isPartialMatch(mode, "cli")) {
-                ClientCLI.launch();
+                ClientCLI.launch(args);
             } else {
                 System.out.println("Invalid input. Please enter a valid mode.");
             }

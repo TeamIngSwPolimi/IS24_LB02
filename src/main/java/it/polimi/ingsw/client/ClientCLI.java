@@ -12,12 +12,13 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.net.Socket;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
 public class ClientCLI extends Client implements Runnable {
     private final CLIApplication cliApplication;
-
+    private ArrayList<StringBuilder> printedLobby;
 
     public ClientCLI(@NotNull Socket socket) throws IOException {
         this.cliApplication = new CLIApplication();
@@ -26,9 +27,10 @@ public class ClientCLI extends Client implements Runnable {
         this.socket = socket;
         out = new ObjectOutputStream(socket.getOutputStream());
         in = new ObjectInputStream(socket.getInputStream());
+        printedLobby = null;
     }
 
-    public static void launch() throws IOException, InterruptedException {
+    public static void launch(String[] args) throws IOException, InterruptedException {
         conn = new ConnectionUtil();
         Socket socket = new Socket(conn.host, conn.port);
         ClientCLI client = new ClientCLI(socket);
@@ -36,7 +38,7 @@ public class ClientCLI extends Client implements Runnable {
         Thread thread = new Thread(client);
         thread.start();
         CLIApplication.setClient(client);
-        CLIApplication.main();
+        CLIApplication.main(args);
 
     }
 
@@ -65,7 +67,6 @@ public class ClientCLI extends Client implements Runnable {
                 updateLobby((Lobby) streamObjects.get(1));
                 break;
             case "PRINTLOBBY":
-                System.out.println("sosz2");
                 printLobby();
                 break;
             case "PRINTSTATISTICS":
@@ -108,10 +109,6 @@ public class ClientCLI extends Client implements Runnable {
         }
     }
 
-    @Override
-    public void updateLobbyChangeScene(Lobby lobby) {
-        updateLobby(lobby);
-    }
 
     private void responseLobbyEmpty(boolean lobbyAlreadyExists) {
         if (!lobby.getPlayers().contains(player))
@@ -156,10 +153,6 @@ public class ClientCLI extends Client implements Runnable {
         //mainGameController.handPlayerPreparation();
     }
 
-    public void printLobby() throws IOException, InterruptedException {
-        System.out.println("sosz3");
-        CLIApplication.printContent(cliApplication.drawLobby(lobby.getLobbySize(), lobby.getPlayersUsernames()));
-    }
 
     public void printStatistics() {
         cliApplication.drawStatisticsBoard(lobby.getAllHands(), lobby.getAllResources(), lobby.getPlayersUsernames(), lobby.getAllSecretsBack());
@@ -188,6 +181,22 @@ public class ClientCLI extends Client implements Runnable {
         lobby = lobbyParam;
     }
 
+    @Override
+    public void updateLobbyChangeScene(Lobby lobby) throws IOException, InterruptedException {
+        updateLobby(lobby);
+        if (lobby.getPlayers().contains(player) && lobby.isWaiting())
+            if (printedLobby != null) {
+                cliApplication.updateLobbyFile(printedLobby, lobby.getNumOfPlayers(), lobby.getPlayersUsernames());
+                CLIApplication.printContent(printedLobby);
+            } else
+                printLobby();
+    }
+
+    public void printLobby() throws IOException, InterruptedException {
+        printedLobby = cliApplication.drawLobby(lobby.getLobbySize(), lobby.getPlayersUsernames());
+        CLIApplication.printContent(printedLobby);
+    }
+
     public void updatePlayer(User playerParam) {
         player = playerParam;
     }
@@ -195,10 +204,6 @@ public class ClientCLI extends Client implements Runnable {
     public void updateBoard(Board boardParam) {
         board = boardParam;
         //cliApplication.drawDrawDecks(board.getResourceDeck(),board.getFlippedResourceCards(),board.getGoldDeck(),board.getFlippedGoldCards());
-    }
-
-    public Lobby getLobby() {
-        return lobby;
     }
 
     public void setLobby(Lobby lobbyParam) {

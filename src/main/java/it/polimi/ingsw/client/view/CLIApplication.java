@@ -1,11 +1,6 @@
 package it.polimi.ingsw.client.view;
 
 import it.polimi.ingsw.client.ClientCLI;
-
-import it.polimi.ingsw.server.model.utils.card.ObjectiveCard;
-import org.jetbrains.annotations.Contract;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 import it.polimi.ingsw.server.model.CodexNaturalis;
 import it.polimi.ingsw.server.model.Lobby;
 import it.polimi.ingsw.server.model.utils.card.Card;
@@ -89,9 +84,6 @@ public class CLIApplication implements View {
     public CLIApplication() {
     }
 
-    public static void main() throws IOException, InterruptedException {
-        start();
-    }
 
     /**
      * Launches the CLI application.
@@ -143,14 +135,14 @@ public class CLIApplication implements View {
     public void end(@NotNull Scanner scanner) { // TODO
         scanner.close();
     }
-  
-    public static void main(String[] args) throws IOException {
-        start(args);
+
+    public static void main(String[] args) throws IOException, InterruptedException {
+        start();
     }
 
     public static void clearTerminal() throws IOException, InterruptedException {
-       for (int i = 0; i < 50; i++)
-                System.out.println();
+        for (int i = 0; i < 50; i++)
+            System.out.println();
     }
 
     /**
@@ -171,7 +163,6 @@ public class CLIApplication implements View {
      */
     public static void printContent(@NotNull ArrayList<StringBuilder> content) throws IOException, InterruptedException {
         clearTerminal();
-        System.out.println("sosz4");
         for (StringBuilder line : content)
             System.out.println(TextColorizer.colorizeString(line.toString())); // Apply coloring before printing
     }
@@ -1257,7 +1248,6 @@ public class CLIApplication implements View {
      */
     public ArrayList<StringBuilder> drawLobby(int numPlayers, ArrayList<String> usernames) {
         ArrayList<StringBuilder> lobbyContent = new ArrayList<>();
-        System.out.println("sozfin");
         String lobbyFile;
         String LOBBY_2_FILE = "src/main/resources/cli/lobby2_page.txt";
         String LOBBY_3_FILE = "src/main/resources/cli/lobby3_page.txt";

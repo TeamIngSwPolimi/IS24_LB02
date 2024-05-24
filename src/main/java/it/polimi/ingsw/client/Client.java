@@ -45,7 +45,7 @@ public abstract class Client {
                 if (streamObjects.getFirst().toString() == null)
                     streamObjects.set(0, "CLOSE");
                 handleResponse(streamObjects);
-                if(disconnection)
+                if (disconnection)
                     break;
             } catch (ClassNotFoundException | IOException | InterruptedException e) {
                 System.out.println("Server closed");
@@ -146,7 +146,7 @@ public abstract class Client {
 
     public abstract void updateLobby(Lobby lobbyParam);
 
-    public abstract void updateLobbyChangeScene(Lobby lobby);
+    public abstract void updateLobbyChangeScene(Lobby lobby) throws IOException, InterruptedException;
     // public abstract void startTurn();
 
     // public abstract void handCardFlippedResponse();
@@ -161,6 +161,7 @@ public abstract class Client {
     public Lobby getLobby() {
         return lobby;
     }
+
     /**
      * update player with the relative player into lobby sent by client handler
      */
