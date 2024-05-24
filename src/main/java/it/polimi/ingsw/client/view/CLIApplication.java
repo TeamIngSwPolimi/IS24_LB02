@@ -84,7 +84,7 @@ public class CLIApplication implements View {
     public CLIApplication() {
     }
 
-    public static void main(String[] args) throws IOException {
+    public static void main(String[] args) throws IOException, InterruptedException {
         start(args);
     }
 
@@ -92,12 +92,11 @@ public class CLIApplication implements View {
      * Launches the CLI application.
      * Displays the starting page and handles user input for various commands like PLAY, QUIT and SAVE.
      */
-    public static void start(String[] args) throws IOException {
+    public static void start(String[] args) throws IOException, InterruptedException {
         printContent(getStartingFile());
         client.sendMessages("ASKIFEMPTYLOBBY");
         String username = "user";
         String mode = "join";
-        boolean isValid;
         int numberOfPlayers = 2;
         Scanner scanner = new Scanner(System.in);
         while (scanner.hasNextLine()) {
@@ -125,10 +124,6 @@ public class CLIApplication implements View {
                 System.out.println("Please enter a valid username (3-12 characters, letters, digits, underscores, hyphens)!");
             else break;
         }
-        System.out.println("-------");
-        System.out.println(username.getClass());
-        System.out.println(mode.getClass());
-        System.out.println(numberOfPlayers);
         client.sendMessages("JOINLOBBY", username, mode, numberOfPlayers);
         client.sendMessages("PRINTLOBBYREQUEST");
     }
@@ -137,23 +132,49 @@ public class CLIApplication implements View {
         scanner.close();
     }
 
+    public static void clearTerminal() throws IOException, InterruptedException {
+        if (hasPermission())
+            clear();
+        else
+            for (int i = 0; i < 50; i++)
+                System.out.println();
+    }
+
+    private static boolean hasPermission() throws IOException {
+        Process process = new ProcessBuilder("id", "-u").start();
+        BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()));
+        String userId = reader.readLine();
+        int uid = Integer.parseInt(userId.trim());
+        return uid == 0;
+    }
+
+    private static void clear() throws IOException, InterruptedException {
+        if (System.getProperty("os.name").contains("Windows"))
+            new ProcessBuilder("cmd", "/c", "cls").inheritIO().start().waitFor();
+        else {
+            System.out.print("\033[H\033[2J");
+            System.out.flush();
+        }
+    }
+
     /**
      * Prints the content of a String array to the console with colorization.
      *
      * @param content the array of strings to print
      */
-    public static void printContent(String @NotNull [] content) {
+    public static void printContent(String @NotNull [] content) throws IOException, InterruptedException {
+        clearTerminal();
         for (String line : content)
             System.out.println(TextColorizer.colorizeString(line)); // Apply coloring before printing
     }
-
 
     /**
      * Prints the content of an ArrayList of StringBuilder to the console with colorization.
      *
      * @param content the ArrayList of StringBuilder to print
      */
-    public static void printContent(@NotNull ArrayList<StringBuilder> content) {
+    public static void printContent(@NotNull ArrayList<StringBuilder> content) throws IOException, InterruptedException {
+        clearTerminal();
         System.out.println("sosz4");
         for (StringBuilder line : content)
             System.out.println(TextColorizer.colorizeString(line.toString())); // Apply coloring before printing
@@ -210,7 +231,7 @@ public class CLIApplication implements View {
      *
      * @param codex the CodexNaturalis game instance
      */
-    public void drawCodexNaturalis(@NotNull CodexNaturalis codex) { // Draw CodexNaturalis
+    public void drawCodexNaturalis(@NotNull CodexNaturalis codex) throws IOException, InterruptedException { // Draw CodexNaturalis
         ArrayList<GameCard> orderedField = sortCardsField(codex.getField());
         ArrayList<StringBuilder> printingField = new ArrayList<>(7);
         ArrayList<Integer> indexEvenY = new ArrayList<>();

@@ -45,7 +45,7 @@ public abstract class Client {
                 if (streamObjects.getFirst().toString() == null)
                     streamObjects.set(0, "CLOSE");
                 handleResponse(streamObjects);
-            } catch (ClassNotFoundException | IOException e) {
+            } catch (ClassNotFoundException | IOException | InterruptedException e) {
                 System.out.println("Server closed");
                 disconnection = true;
             } catch (ClassCastException e) {
@@ -54,7 +54,7 @@ public abstract class Client {
         }
     }
 
-    public abstract void handleResponse(@NotNull List<Object> streamObjects) throws IOException, ClassNotFoundException;
+    public abstract void handleResponse(@NotNull List<Object> streamObjects) throws IOException, ClassNotFoundException, InterruptedException;
 
     public @NotNull List<Object> readObjects(@NotNull ObjectInputStream in) throws IOException, ClassNotFoundException {
         return getObjects(in);

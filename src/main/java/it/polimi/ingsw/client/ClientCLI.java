@@ -28,7 +28,7 @@ public class ClientCLI extends Client implements Runnable {
         in = new ObjectInputStream(socket.getInputStream());
     }
 
-    public static void launch(String[] args) throws IOException {
+    public static void launch(String[] args) throws IOException, InterruptedException {
         conn = new ConnectionUtil();
         Socket socket = new Socket(conn.host, conn.port);
         ClientCLI client = new ClientCLI(socket);
@@ -39,7 +39,7 @@ public class ClientCLI extends Client implements Runnable {
         CLIApplication.main(args);
     }
 
-    public void handleResponse(@NotNull List<Object> streamObjects) throws IOException, ClassNotFoundException {
+    public void handleResponse(@NotNull List<Object> streamObjects) throws IOException, ClassNotFoundException, InterruptedException {
 
         //// IF "QUIT" anytime => player disconnects
         //// IF MASTER => QUIT/STOP will stop the game
@@ -151,7 +151,7 @@ public class ClientCLI extends Client implements Runnable {
         //mainGameController.handPlayerPreparation();
     }
 
-    public void printLobby() {
+    public void printLobby() throws IOException, InterruptedException {
         System.out.println("sosz3");
         CLIApplication.printContent(cliApplication.drawLobby(lobby.getLobbySize(), lobby.getPlayersUsernames()));
     }
