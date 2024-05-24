@@ -1,6 +1,7 @@
 package it.polimi.ingsw.client;
 
 import it.polimi.ingsw.client.view.GUI.MainGameController;
+import it.polimi.ingsw.client.view.GUI.PlateauScreenController;
 import it.polimi.ingsw.client.view.GUI.StartScreenController;
 import it.polimi.ingsw.client.view.GUI.WaitingRoomController;
 import it.polimi.ingsw.server.ConnectionUtil;
@@ -26,6 +27,7 @@ public abstract class Client {
     protected static StartScreenController startScreenController;
     protected static WaitingRoomController waitingRoomController;
     protected static MainGameController mainGameController;
+    protected static PlateauScreenController plateauScreenController;
     protected static ConnectionUtil conn;
     protected Socket socket;
     protected boolean ping;
