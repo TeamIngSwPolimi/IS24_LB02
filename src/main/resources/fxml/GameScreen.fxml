@@ -42,6 +42,14 @@
                             <children>
                                 <HBox prefHeight="30.0" prefWidth="933.0" spacing="5.0" AnchorPane.bottomAnchor="21.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                                     <children>
+                              <ImageView fx:id="fullScreenButton" fitHeight="35.0" fitWidth="80.0" onMouseClicked="#toggleFullScreen" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../images/fullScreenIcon.png" />
+                                 </image>
+                                 <cursor>
+                                    <Cursor fx:constant="CLOSED_HAND" />
+                                 </cursor>
+                              </ImageView>
                                         <Button fx:id="aboutGameButton" mnemonicParsing="false" onAction="#aboutGame" text="About" textFill="#cfc395">
                                             <font>
                                                 <Font name="Comfortaa Medium" size="15.0" />
@@ -67,18 +75,6 @@
                                             </effect>
                                         </Button>
                                         <Button fx:id="quitGameButton" mnemonicParsing="false" onAction="#quitGame" text="Quit" textFill="#cfc395">
-                                            <font>
-                                                <Font name="Comfortaa Medium" size="15.0" />
-                                            </font>
-                                            <cursor>
-                                                <Cursor fx:constant="CLOSED_HAND" />
-                                            </cursor>
-                                            <effect>
-                                                <Lighting bumpInput="$null">
-                                                </Lighting>
-                                            </effect>
-                                        </Button>
-                                        <Button fx:id="fullScreenButton" mnemonicParsing="false" onAction="#toggleFullScreen" text="Full screen" textFill="#cfc395">
                                             <font>
                                                 <Font name="Comfortaa Medium" size="15.0" />
                                             </font>

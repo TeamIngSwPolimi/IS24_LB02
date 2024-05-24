@@ -3,7 +3,6 @@ package it.polimi.ingsw.client.view.GUI;
 
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
-import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
@@ -12,10 +11,8 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
-import javafx.scene.input.KeyCode;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
-import javafx.stage.WindowEvent;
 import org.jetbrains.annotations.NotNull;
 
 import java.io.FileNotFoundException;
@@ -30,21 +27,20 @@ import java.net.URL;
 public class GUIController extends GUIApplication {
 
     @FXML
-    public static Stage stage;
-    @FXML
-    public static Scene scene;
-    @FXML
     public AnchorPane anchorPane;
     @FXML
     public ImageView imageView;
     @FXML
     public Button backButton;
     @FXML
-    public Button fullScreenButton;
+    public ImageView fullScreenButton;
+    @FXML
     public Button scorePlateauButton;
     @FXML
-    protected TextField usernameField;
-    public boolean isFullScreen;
+    public TextField usernameField;
+    @FXML
+    public static Stage stage;
+    public boolean isFullScreen = false;
 
 
     @FXML
@@ -53,39 +49,18 @@ public class GUIController extends GUIApplication {
         client.setStage(stage);
     }
 
-
-    /**
-     * Toggles the full-screen mode when the "Full Screen" button is clicked on the screen.
-     * Also, it listens for the ESC key press to exit full-screen mode.
-     *
-     * @param event the event that triggers this method, in this case, the click of the "Full Screen" button.
-     */
     @FXML
-    public void toggleFullScreen(@NotNull ActionEvent event) {
-
-        Node source = (Node) event.getSource();
-        Stage stage = (Stage) source.getScene().getWindow();
-
-        stage.getScene().setOnKeyPressed(keyEvent -> {
-            if (keyEvent.getCode() == KeyCode.ESCAPE && isFullScreen)
-                fullScreenButton.setText("Full Screen");
-        });
+    public void toggleFullScreen() {
+        Stage stage = (Stage) fullScreenButton.getScene().getWindow();
 
         if (!(stage.isFullScreen())) {
             stage.setFullScreen(true);
             isFullScreen = true;
-            fullScreenButton.setText("Exit Full Screen");
         } else {
             stage.setFullScreen(false);
             isFullScreen = false;
-            fullScreenButton.setText("Full Screen");
         }
     }
-
-    public void setFullScreenButtonText(String fullScreenButtonText) {
-        fullScreenButton.setText(fullScreenButtonText);
-    }
-
 
     /**
      * Method triggered when "< Back" button is clicked
@@ -100,7 +75,6 @@ public class GUIController extends GUIApplication {
         Parent root = loader.load();
 
         StartScreenController startScreenController = loader.getController();
-        startScreenController.setFullScreenButtonText(fullScreenButton.getText());
         client.setStartScreenController(startScreenController);
 
         if (client.getLobby().getNumOfPlayers() > 0)
