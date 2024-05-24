@@ -37,6 +37,7 @@ public class ClientCLI extends Client implements Runnable {
         thread.start();
         CLIApplication.setClient(client);
         CLIApplication.main();
+
     }
 
     @Override

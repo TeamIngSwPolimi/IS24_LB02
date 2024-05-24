@@ -20,16 +20,12 @@ import java.util.Objects;
 @SuppressWarnings("SpellCheckingInspection")
 public class ClientGUI extends Client implements Runnable {
 
-    public ClientGUI(@NotNull Socket socket) {
+    public ClientGUI(@NotNull Socket socket) throws IOException {
         waitingRoomController = new WaitingRoomController();
         player = new User();
         this.socket = socket;
-        try {
-            out = new ObjectOutputStream(socket.getOutputStream());
-            in = new ObjectInputStream(socket.getInputStream());
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
+        out = new ObjectOutputStream(socket.getOutputStream());
+        in = new ObjectInputStream(socket.getInputStream());
         this.disconnection = false;
         ping = false;
     }
@@ -222,9 +218,7 @@ public class ClientGUI extends Client implements Runnable {
         mainGameController = controllerParam;
     }
 
-    public Lobby getLobby() {
-        return lobby;
-    }
+
 
     public void setLobby(Lobby lobbyParam) {
         lobby = lobbyParam;

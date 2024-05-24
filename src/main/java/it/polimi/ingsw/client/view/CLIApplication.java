@@ -1,6 +1,11 @@
 package it.polimi.ingsw.client.view;
 
 import it.polimi.ingsw.client.ClientCLI;
+
+import it.polimi.ingsw.server.model.utils.card.ObjectiveCard;
+import org.jetbrains.annotations.Contract;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import it.polimi.ingsw.server.model.CodexNaturalis;
 import it.polimi.ingsw.server.model.Lobby;
 import it.polimi.ingsw.server.model.utils.card.Card;
@@ -138,27 +143,14 @@ public class CLIApplication implements View {
     public void end(@NotNull Scanner scanner) { // TODO
         scanner.close();
     }
+  
+    public static void main(String[] args) throws IOException {
+        start(args);
+    }
 
     public static void clearTerminal() throws IOException, InterruptedException {
-        if (hasPermission())
-            clear();
-        else
-            for (int i = 0; i < 50; i++)
+       for (int i = 0; i < 50; i++)
                 System.out.println();
-    }
-
-    private static boolean hasPermission() throws IOException {
-        return Integer.parseInt(new BufferedReader(new InputStreamReader(new ProcessBuilder("id", "-u").start().getInputStream())).readLine().trim()) == 0;
-    }
-
-
-    private static void clear() throws IOException, InterruptedException {
-        if (System.getProperty("os.name").contains("Windows"))
-            new ProcessBuilder("cmd", "/c", "cls").inheritIO().start().waitFor();
-        else {
-            System.out.print("\033[H\033[2J");
-            System.out.flush();
-        }
     }
 
     /**

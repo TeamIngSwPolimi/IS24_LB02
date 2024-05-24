@@ -86,7 +86,9 @@ public class ClientHandler implements Runnable {
                 this.pong = true;
                 break;
             case "ASKIFEMPTYLOBBY":
+                System.out.println("SOS");
                 lobby.setWaiting(false);
+                System.out.println(lobby.getNumOfPlayers() > 0);
                 this.server.broadcast("RESPONSELOBBYEMPTY", lobby.getNumOfPlayers() > 0);
                 break;
             case "UPDATEPLAYERREQUEST":
@@ -106,7 +108,7 @@ public class ClientHandler implements Runnable {
                 joinLobby(lobby, lobby.getPlayers(), (String) streamObjects.get(1), streamObjects.get(3));
                 break;
             case "PRINTLOBBYREQUEST":
-                System.out.println("sosz1");
+                this.server.broadcast("UPDATELOBBY",lobby);
                 sendObjects("PRINTLOBBY");
                 break;
             case "REMOVEPLAYERFROMLOBBY":

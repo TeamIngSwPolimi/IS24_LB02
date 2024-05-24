@@ -158,7 +158,9 @@ public abstract class Client {
     public abstract void goToResultScreen();
 
     // public abstract void updatePlayer();
-
+    public Lobby getLobby() {
+        return lobby;
+    }
     /**
      * update player with the relative player into lobby sent by client handler
      */
