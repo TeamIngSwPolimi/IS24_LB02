@@ -28,7 +28,7 @@ public class ClientCLI extends Client implements Runnable {
         in = new ObjectInputStream(socket.getInputStream());
     }
 
-    public static void launch(String[] args) throws IOException, InterruptedException {
+    public static void launch() throws IOException, InterruptedException {
         conn = new ConnectionUtil();
         Socket socket = new Socket(conn.host, conn.port);
         ClientCLI client = new ClientCLI(socket);
@@ -36,7 +36,7 @@ public class ClientCLI extends Client implements Runnable {
         Thread thread = new Thread(client);
         thread.start();
         CLIApplication.setClient(client);
-        CLIApplication.main(args);
+        CLIApplication.main();
     }
 
     public void handleResponse(@NotNull List<Object> streamObjects) throws IOException, ClassNotFoundException, InterruptedException {

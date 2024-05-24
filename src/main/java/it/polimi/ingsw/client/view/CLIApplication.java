@@ -84,24 +84,31 @@ public class CLIApplication implements View {
     public CLIApplication() {
     }
 
-    public static void main(String[] args) throws IOException, InterruptedException {
-        start(args);
+    public static void main() throws IOException, InterruptedException {
+        start();
     }
 
     /**
      * Launches the CLI application.
      * Displays the starting page and handles user input for various commands like PLAY, QUIT and SAVE.
      */
-    public static void start(String[] args) throws IOException, InterruptedException {
+    public static void start() throws IOException, InterruptedException {
         printContent(getStartingFile());
         client.sendMessages("ASKIFEMPTYLOBBY");
+        String[] userInputs = getUserInputs();
+        client.sendMessages("JOINLOBBY", userInputs[0], userInputs[1], Integer.parseInt(userInputs[2]));
+        client.sendMessages("PRINTLOBBYREQUEST");
+    }
+
+    @Contract(" -> new")
+    private static String @NotNull [] getUserInputs() {
         String username = "user";
         String mode = "join";
         int numberOfPlayers = 2;
         Scanner scanner = new Scanner(System.in);
         while (scanner.hasNextLine()) {
             String input = scanner.nextLine().trim();
-            if (input.toLowerCase().startsWith("load ")) { // Default mode if no specific command is given
+            if (input.toLowerCase().startsWith("load ")) {
                 mode = "load";
                 username = input.substring(5);
             } else if (input.toLowerCase().startsWith("play ")) {
@@ -109,24 +116,24 @@ public class CLIApplication implements View {
                 username = input.substring(5);
             } else if (input.toLowerCase().startsWith("quit")) {
                 mode = "quit";
-                break; // TODO
+                break;
             } else
                 username = input;
-            if (!username.isEmpty() && Character.isDigit(username.charAt(username.length() - 1))) { // Extract the last character to check for number of players
+            if (!username.isEmpty() && Character.isDigit(username.charAt(username.length() - 1))) {
                 numberOfPlayers = Character.getNumericValue(username.charAt(username.length() - 1));
                 username = username.substring(0, username.length() - 1).trim();
             }
-            if (numberOfPlayers < 2 || numberOfPlayers > 4) {  // Validate number of players
+            if (numberOfPlayers < 2 || numberOfPlayers > 4) {
                 System.out.println("Please enter a valid Lobby dimension (2-4 players)!");
                 continue;
             }
-            if (!username.matches("^[a-zA-Z0-9_-]{3,12}$")) // Validate username
+            if (!username.matches("^[a-zA-Z0-9_-]{3,12}$"))
                 System.out.println("Please enter a valid username (3-12 characters, letters, digits, underscores, hyphens)!");
             else break;
         }
-        client.sendMessages("JOINLOBBY", username, mode, numberOfPlayers);
-        client.sendMessages("PRINTLOBBYREQUEST");
+        return new String[]{username, mode, String.valueOf(numberOfPlayers)};
     }
+
 
     public void end(@NotNull Scanner scanner) { // TODO
         scanner.close();
