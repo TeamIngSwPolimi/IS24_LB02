@@ -138,6 +138,8 @@ public class StartScreenController extends GUIController {
 
         Optional<ButtonType> result = alert.showAndWait();
         if (result.isPresent() && result.get() == buttonTypeOK) {
+            client.sendMessages("STOPEXECUTIONREQUEST");
+            client.sendMessages("CLOSE");
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             stage.close();
         }

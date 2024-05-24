@@ -3,6 +3,7 @@ package it.polimi.ingsw.client.view.GUI;
 
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
@@ -14,6 +15,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
+import javafx.stage.WindowEvent;
 import org.jetbrains.annotations.NotNull;
 
 import java.io.FileNotFoundException;
@@ -141,12 +143,6 @@ public class GUIController extends GUIApplication {
                 throw new RuntimeException(e);
             }
         });
-    }
-
-
-    @FXML
-    public void exitApplication() {
-        Platform.exit();
     }
 
 }
