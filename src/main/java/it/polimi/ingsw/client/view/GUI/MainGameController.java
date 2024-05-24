@@ -150,14 +150,6 @@ public class MainGameController extends GUIController  {
     @FXML
     public void initialize() {
 
-        if (stage != null) {
-            stage.fullScreenProperty().addListener((observable, oldValue, newValue) -> {
-                isFullScreen = newValue;
-                if (isFullScreen)
-                    setFullScreenButtonText("Exit full Screen");
-                else setFullScreenButtonText("Full screen");
-            });
-        }
 
         saveGameButton.setDisable(true);
         client.setMainGameController(this);
@@ -224,15 +216,11 @@ public class MainGameController extends GUIController  {
         gameScrollPane.setVvalue(0.5); // Center visual
         gameScrollPane.setHvalue(0.5);
 
-        spyEyes = new ArrayList<>();
-        spyEyes.add(spyEyePlayerOne);
-        spyEyes.add(spyEyePlayerTwo);
-        spyEyes.add(spyEyePlayerThree);
-        spyEyes.add(spyEyePlayerFour);
+        spyEyes = new ArrayList<>(Arrays.asList(spyEyePlayerOne, spyEyePlayerTwo, spyEyePlayerThree, spyEyePlayerFour));
 
-        for (int i=0; i<client.getLobby().getNumOfPlayers(); i++) {
+        for (int i=0; i<client.getLobby().getNumOfPlayers(); i++)
             setUpSpyEye(spyEyes.get(i), client.getLobby().getPlayers().get(i).getUsername());
-        }
+
 
         for(int i=0; i<client.getLobby().getNumOfPlayers(); i++)
             if(Objects.equals(client.getLobby().getPlayers().get(i).getUsername(), client.getPlayer().getUsername())) {

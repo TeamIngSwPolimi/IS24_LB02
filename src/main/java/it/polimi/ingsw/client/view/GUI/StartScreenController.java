@@ -97,7 +97,6 @@ public class StartScreenController extends GUIController {
                     Parent root = loader.load();
 
                     WaitingRoomController waitingRoomController = loader.getController();
-                    waitingRoomController.setFullScreenButtonText(fullScreenButton.getText());
 
                     client.setWaitingRoomController(waitingRoomController);
 
@@ -186,11 +185,7 @@ public class StartScreenController extends GUIController {
                     Parent root = loader.load();
 
                     WaitingRoomController waitingRoomController = loader.getController();
-                    waitingRoomController.setFullScreenButtonText(fullScreenButton.getText());
-
                     client.setWaitingRoomController(waitingRoomController);
-
-
 
                     stage.fullScreenProperty().addListener((observable, oldValue, newValue) -> waitingRoomController.setFullScreenBefore(newValue));
                     configureStage( stage, root, 950,1300, stage.isFullScreen());
