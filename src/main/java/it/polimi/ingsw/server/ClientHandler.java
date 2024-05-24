@@ -283,7 +283,7 @@ public class ClientHandler implements Runnable {
             return;
         }
         this.player = new User(username);
-        lobbySize = Objects.equals(this.mode, "join") ? Integer.parseInt((String) thirdObject) : lobbySize;
+        lobbySize = Objects.equals(this.mode, "join") ? (thirdObject instanceof String ? Integer.parseInt((String) thirdObject) : (Integer) thirdObject) : lobbySize;
         addPlayerToLobbyAndNotifyAllClients(lobby, players, lobbySize);
     }
 
@@ -391,7 +391,7 @@ public class ClientHandler implements Runnable {
         this.server.getClientList().remove(this);
         if (!players.isEmpty() && players.contains(this.player))
             removePlayerFromLobby(lobby);
-        if(players.contains(this.player))
+        if (players.contains(this.player))
             this.server.broadcast("GOTORESULTSCREEN");
         System.out.println("Client disconnected");
     }

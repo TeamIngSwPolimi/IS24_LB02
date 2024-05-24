@@ -97,14 +97,12 @@ public class CLIApplication implements View {
         client.sendMessages("ASKIFEMPTYLOBBY");
         String username = "user";
         String mode = "join";
-        boolean isValid = false;
+        boolean isValid;
         int numberOfPlayers = 2;
         Scanner scanner = new Scanner(System.in);
-        while (scanner.hasNextLine() && !isValid) {
+        while (scanner.hasNextLine()) {
             String input = scanner.nextLine().trim();
-
-            // Default mode if no specific command is given
-            if (input.toLowerCase().startsWith("load ")) {
+            if (input.toLowerCase().startsWith("load ")) { // Default mode if no specific command is given
                 mode = "load";
                 username = input.substring(5);
             } else if (input.toLowerCase().startsWith("play ")) {
@@ -123,11 +121,14 @@ public class CLIApplication implements View {
                 System.out.println("Please enter a valid Lobby dimension (2-4 players)!");
                 continue;
             }
-            isValid = username.matches("^[a-zA-Z0-9_-]{3,12}$"); // Validate username
-            if (!isValid)
+            if (!username.matches("^[a-zA-Z0-9_-]{3,12}$")) // Validate username
                 System.out.println("Please enter a valid username (3-12 characters, letters, digits, underscores, hyphens)!");
+            else break;
         }
-
+        System.out.println("-------");
+        System.out.println(username.getClass());
+        System.out.println(mode.getClass());
+        System.out.println(numberOfPlayers);
         client.sendMessages("JOINLOBBY", username, mode, numberOfPlayers);
         client.sendMessages("PRINTLOBBYREQUEST");
     }
