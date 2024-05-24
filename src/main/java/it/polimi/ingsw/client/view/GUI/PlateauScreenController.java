@@ -27,8 +27,8 @@ public class PlateauScreenController extends GUIController {
     @FXML
     private ImageView yellowPawn;
 
-    private List<ImageView> pawnPlayers;
-    private final Map<Integer, Pair<Integer, Integer>> scorePositions;
+    private  List<ImageView> pawnPlayers;
+    public Map<Integer, Pair<Integer, Integer>> scorePositions;
 
     private static final double X_OFFSET = 3;
     private static final double Y_OFFSET = 3;
@@ -45,7 +45,7 @@ public class PlateauScreenController extends GUIController {
     }
 
     private @Unmodifiable Map<Integer, Pair<Integer, Integer>> initializeScorePositions() {
-        return Map.ofEntries(Map.entry(1, new Pair<>(9, 3)), Map.entry(2, new Pair<>(9, 5)), Map.entry(3, new Pair<>(8, 6)), Map.entry(4, new Pair<>(8, 4)), Map.entry(5, new Pair<>(8, 2)), Map.entry(6, new Pair<>(8, 0)), Map.entry(7, new Pair<>(7, 0)), Map.entry(8, new Pair<>(7, 2)), Map.entry(9, new Pair<>(7, 4)), Map.entry(10, new Pair<>(7, 6)), Map.entry(11, new Pair<>(6, 6)), Map.entry(12, new Pair<>(6, 4)), Map.entry(13, new Pair<>(6, 2)), Map.entry(14, new Pair<>(6, 0)), Map.entry(15, new Pair<>(5, 0)), Map.entry(16, new Pair<>(5, 2)), Map.entry(17, new Pair<>(5, 4)), Map.entry(18, new Pair<>(5, 6)), Map.entry(19, new Pair<>(4, 6)), Map.entry(20, new Pair<>(3, 3)), Map.entry(21, new Pair<>(4, 0)), Map.entry(22, new Pair<>(2, 0)), Map.entry(23, new Pair<>(1, 0)), Map.entry(24, new Pair<>(1, 1)), Map.entry(25, new Pair<>(0, 3)), Map.entry(26, new Pair<>(0, 5)), Map.entry(27, new Pair<>(1, 6)), Map.entry(28, new Pair<>(2, 6)), Map.entry(29, new Pair<>(1, 3)));
+        return Map.ofEntries(Map.entry(1, new Pair<>(9, 3)), Map.entry(2, new Pair<>(9, 5)), Map.entry(3, new Pair<>(8, 6)), Map.entry(4, new Pair<>(8, 4)), Map.entry(5, new Pair<>(8, 2)), Map.entry(6, new Pair<>(8, 0)), Map.entry(7, new Pair<>(7, 0)), Map.entry(8, new Pair<>(7, 2)), Map.entry(9, new Pair<>(7, 4)), Map.entry(10, new Pair<>(7, 6)), Map.entry(11, new Pair<>(6, 6)), Map.entry(12, new Pair<>(6, 4)), Map.entry(13, new Pair<>(6, 2)), Map.entry(14, new Pair<>(6, 0)), Map.entry(15, new Pair<>(5, 0)), Map.entry(16, new Pair<>(5, 2)), Map.entry(17, new Pair<>(5, 4)), Map.entry(18, new Pair<>(5, 6)), Map.entry(19, new Pair<>(4, 6)), Map.entry(20, new Pair<>(3, 3)), Map.entry(21, new Pair<>(4, 0)), Map.entry(22, new Pair<>(2, 0)), Map.entry(23, new Pair<>(1, 0)), Map.entry(24, new Pair<>(0, 1)), Map.entry(25, new Pair<>(0, 3)), Map.entry(26, new Pair<>(0, 5)), Map.entry(27, new Pair<>(1, 6)), Map.entry(28, new Pair<>(2, 6)), Map.entry(29, new Pair<>(1, 3)));
     }
 
     /**
@@ -71,14 +71,17 @@ public class PlateauScreenController extends GUIController {
     /**
      * Moves the player pawns to their respective positions on the board based on their scores.
      */
-    private void movePlayerPawns() {
-        Platform.runLater(()-> {
+    public void movePlayerPawns() {
+        Platform.runLater(() -> {
             List<User> players = client.getLobby().getPlayers();
 
             for (int i = 0; i < players.size(); i++) {
                 User player = players.get(i);
                 int score = player.getScore();
-                Pair<Integer, Integer> position = scorePositions.get(score);
+
+                Pair<Integer, Integer> position = score >= 29
+                        ? scorePositions.get(29)
+                        : scorePositions.get(score);
 
                 if (position != null) {
                     int rowIndex = position.getKey();
@@ -94,5 +97,6 @@ public class PlateauScreenController extends GUIController {
                 }
             }
         });
+
     }
 }
