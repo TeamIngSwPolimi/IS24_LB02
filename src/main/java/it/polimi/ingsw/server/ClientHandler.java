@@ -62,6 +62,13 @@ public class ClientHandler implements Runnable {
                 throw new RuntimeException(e);
             }
         }
+
+        try {
+            in.close();
+            out.close();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     private void handleServerResponse(@NotNull List<Object> streamObjects) throws Exception {
@@ -149,6 +156,9 @@ public class ClientHandler implements Runnable {
                 break;
             case "STOPGAME":
                 stopGame(lobby, gameController);
+                break;
+            case "STOPEXECUTIONREQUEST":
+                sendObjects("STOPEXECUTION");
                 break;
             case "CLOSE":
                 close(lobby);

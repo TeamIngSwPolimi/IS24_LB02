@@ -52,6 +52,14 @@ public abstract class Client {
                 // check if it is possible to modify "default case" in order to manage this
             }
         }
+
+        try {
+            in.close();
+            out.close();
+            socket.close();
+        } catch (IOException e) {
+            System.out.println("\n");
+        }
     }
 
     public abstract void handleResponse(@NotNull List<Object> streamObjects) throws IOException, ClassNotFoundException, InterruptedException;
