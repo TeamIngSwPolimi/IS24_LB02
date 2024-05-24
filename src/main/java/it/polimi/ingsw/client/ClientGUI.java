@@ -100,6 +100,10 @@ public class ClientGUI extends Client implements Runnable {
             case "GOBACKTOSTARTSCREEN":
                 GUIController.changeScene("/fxml/StartScreen.fxml", GUIController.stage, "/css/MainGameScreen.css");
                 break;
+            case "STOPEXECUTION":
+                System.out.println("dentro");
+                this.disconnection=true;
+                break;
             case "CLOSE":
                 close();
                 break;
@@ -271,6 +275,10 @@ public class ClientGUI extends Client implements Runnable {
 
     public void setPlayer(User playerParam) {
         player = playerParam;
+    }
+
+    public Stage getStage() {
+        return this.stage;
     }
 
     public void setStage(Stage stage) {
