@@ -124,7 +124,7 @@ public class ClientCLI extends Client implements Runnable {
     public void showAlert() {
         try {
             String alert = (String) in.readObject();
-            if (!(Objects.equals(alert, "a lobby has just been created") && player.getMaster()))
+            if (!(Objects.equals(alert, "a lobby has just been created") && player.isMaster()))
                 System.out.println(alert);
         } catch (IOException | ClassNotFoundException e) {
             throw new RuntimeException(e);

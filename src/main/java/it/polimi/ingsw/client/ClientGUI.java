@@ -98,7 +98,7 @@ public class ClientGUI extends Client implements Runnable {
                 break;
             case "STOPEXECUTION":
                 sendMessages("CLOSE");
-                this.disconnection=true;
+                this.disconnection = true;
                 break;
             case "CLOSE":
                 close();
@@ -202,7 +202,7 @@ public class ClientGUI extends Client implements Runnable {
      * show alert into GUI
      */
     public void showAlert(String alert) {
-        if (!(Objects.equals(alert, "a lobby has just been created") && player.getMaster()))
+        if (!(Objects.equals(alert, "a lobby has just been created") && player.isMaster()))
             GUIApplication.showAlert(alert);
     }
 
@@ -217,7 +217,6 @@ public class ClientGUI extends Client implements Runnable {
     public void setMainGameController(MainGameController controllerParam) {
         mainGameController = controllerParam;
     }
-
 
 
     public void setLobby(Lobby lobbyParam) {

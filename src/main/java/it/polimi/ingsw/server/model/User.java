@@ -1,9 +1,8 @@
 package it.polimi.ingsw.server.model;
 
 import com.google.gson.Gson;
-import org.jetbrains.annotations.NotNull;
-
 import it.polimi.ingsw.server.model.utils.card.GameCard;
+import org.jetbrains.annotations.NotNull;
 
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -266,7 +265,7 @@ public class User implements Serializable {
      *
      * @return True if the user is the master, false otherwise.
      */
-    public Boolean getMaster() {
+    public Boolean isMaster() {
         return this.isMaster;
     }
 

@@ -108,7 +108,7 @@ public class ClientHandler implements Runnable {
                 joinLobby(lobby, lobby.getPlayers(), (String) streamObjects.get(1), streamObjects.get(3));
                 break;
             case "PRINTLOBBYREQUEST":
-                this.server.broadcast("UPDATELOBBY",lobby);
+                this.server.broadcast("UPDATELOBBY", lobby);
                 sendObjects("PRINTLOBBY");
                 break;
             case "REMOVEPLAYERFROMLOBBY":
@@ -207,7 +207,7 @@ public class ClientHandler implements Runnable {
         timer.schedule(new TimerTask() {
             @Override
             public void run() {
-                if(server.getClientList().contains(handler))
+                if (server.getClientList().contains(handler))
                     if (pong) {
                         pong = false;
                         try {
@@ -269,7 +269,7 @@ public class ClientHandler implements Runnable {
      * send lobby updated to all clients
      */
     public void removePlayerFromLobby(Lobby lobby) throws IOException {
-        if (this.player.getMaster()) {
+        if (this.player.isMaster()) {
             lobby.removeAllPlayers();
             this.server.removeAllUsernames();
             this.server.broadcast("LOBBYCLOSED");

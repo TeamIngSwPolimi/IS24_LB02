@@ -45,7 +45,7 @@ public class WaitingRoomController extends GUIController {
      */
     @FXML
     public void initialize() {
-        startGameButton.setVisible(client.getPlayer().getMaster());
+        startGameButton.setVisible(client.getPlayer().isMaster());
         originalBackButtonWidth = backButton.getPrefWidth();
         originalBackButtonHeight = backButton.getPrefHeight();
         originalStartButtonWidth = startGameButton.getPrefWidth();
