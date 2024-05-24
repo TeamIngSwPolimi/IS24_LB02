@@ -30,8 +30,8 @@ public class PlateauScreenController extends GUIController {
     private  List<ImageView> pawnPlayers;
     public Map<Integer, Pair<Integer, Integer>> scorePositions;
 
-    private static final double X_OFFSET = 3;
-    private static final double Y_OFFSET = 3;
+    private static final double X_OFFSET = 2;
+    private static final double Y_OFFSET = 2;
 
     public PlateauScreenController() {
         scorePositions = initializeScorePositions();

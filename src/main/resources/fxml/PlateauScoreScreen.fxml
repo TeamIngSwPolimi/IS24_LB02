@@ -59,12 +59,12 @@
                <RowConstraints maxHeight="251.0" minHeight="10.0" prefHeight="79.0" vgrow="SOMETIMES" />
            </rowConstraints>
             <children>
-               <ImageView fx:id="redPawn" fitHeight="35.0" fitWidth="40.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.rowIndex="9">
+               <ImageView fx:id="redPawn" fitHeight="35.0" fitWidth="40.0" pickOnBounds="true" preserveRatio="true" visible="false" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="9" GridPane.valignment="TOP">
                   <image>
                      <Image url="@../images/plateau/PionRouge.png" />
                   </image>
                </ImageView>
-               <ImageView fx:id="greenPawn" fitHeight="35.0" fitWidth="40.0" pickOnBounds="true" preserveRatio="true" visible="false" GridPane.columnIndex="1" GridPane.rowIndex="9">
+               <ImageView fx:id="greenPawn" fitHeight="35.0" fitWidth="40.0" pickOnBounds="true" preserveRatio="true" visible="false" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="9">
                   <image>
                      <Image url="@../images/plateau/PionVert.png" />
                   </image>
@@ -74,7 +74,7 @@
                      <Image url="@../images/plateau/PionJaune.png" />
                   </image>
                </ImageView>
-               <ImageView fx:id="bluePawn" fitHeight="35.0" fitWidth="40.0" pickOnBounds="true" preserveRatio="true" visible="false" GridPane.columnIndex="1" GridPane.rowIndex="9">
+               <ImageView fx:id="bluePawn" fitHeight="35.0" fitWidth="40.0" pickOnBounds="true" preserveRatio="true" visible="false" GridPane.columnIndex="1" GridPane.rowIndex="9" GridPane.valignment="TOP">
                   <image>
                      <Image url="@../images/plateau/PionBleu.png" />
                   </image>
