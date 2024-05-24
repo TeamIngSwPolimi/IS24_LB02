@@ -1,6 +1,7 @@
 package it.polimi.ingsw.client.view.GUI;
 
 import it.polimi.ingsw.server.model.User;
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.geometry.HPos;
@@ -11,6 +12,7 @@ import javafx.scene.layout.GridPane;
 import javafx.stage.Stage;
 import javafx.util.Pair;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Unmodifiable;
 
 import java.util.*;
 
@@ -42,38 +44,8 @@ public class PlateauScreenController extends GUIController {
         movePlayerPawns();
     }
 
-    private Map<Integer, Pair<Integer, Integer>> initializeScorePositions() {
-        Map<Integer, Pair<Integer, Integer>> positions = new HashMap<>();
-        positions.put(1, new Pair<>(9, 3));
-        positions.put(2, new Pair<>(9, 5));
-        positions.put(3, new Pair<>(8, 6));
-        positions.put(4, new Pair<>(8, 4));
-        positions.put(5, new Pair<>(8, 2));
-        positions.put(6, new Pair<>(8, 0));
-        positions.put(7, new Pair<>(7, 0));
-        positions.put(8, new Pair<>(7, 2));
-        positions.put(9, new Pair<>(7, 4));
-        positions.put(10, new Pair<>(7, 6));
-        positions.put(11, new Pair<>(6, 6));
-        positions.put(12, new Pair<>(6, 4));
-        positions.put(13, new Pair<>(6, 2));
-        positions.put(14, new Pair<>(6, 0));
-        positions.put(15, new Pair<>(5, 0));
-        positions.put(16, new Pair<>(5, 2));
-        positions.put(17, new Pair<>(5, 4));
-        positions.put(18, new Pair<>(5, 6));
-        positions.put(19, new Pair<>(4, 6));
-        positions.put(20, new Pair<>(3, 3));
-        positions.put(21, new Pair<>(4, 0));
-        positions.put(22, new Pair<>(2, 0));
-        positions.put(23, new Pair<>(1, 0));
-        positions.put(24, new Pair<>(1, 1));
-        positions.put(25, new Pair<>(0, 3));
-        positions.put(26, new Pair<>(5, 5));
-        positions.put(27, new Pair<>(1, 6));
-        positions.put(28, new Pair<>(2, 6));
-        positions.put(29, new Pair<>(1, 3));
-        return Collections.unmodifiableMap(positions);
+    private @Unmodifiable Map<Integer, Pair<Integer, Integer>> initializeScorePositions() {
+        return Map.ofEntries(Map.entry(1, new Pair<>(9, 3)), Map.entry(2, new Pair<>(9, 5)), Map.entry(3, new Pair<>(8, 6)), Map.entry(4, new Pair<>(8, 4)), Map.entry(5, new Pair<>(8, 2)), Map.entry(6, new Pair<>(8, 0)), Map.entry(7, new Pair<>(7, 0)), Map.entry(8, new Pair<>(7, 2)), Map.entry(9, new Pair<>(7, 4)), Map.entry(10, new Pair<>(7, 6)), Map.entry(11, new Pair<>(6, 6)), Map.entry(12, new Pair<>(6, 4)), Map.entry(13, new Pair<>(6, 2)), Map.entry(14, new Pair<>(6, 0)), Map.entry(15, new Pair<>(5, 0)), Map.entry(16, new Pair<>(5, 2)), Map.entry(17, new Pair<>(5, 4)), Map.entry(18, new Pair<>(5, 6)), Map.entry(19, new Pair<>(4, 6)), Map.entry(20, new Pair<>(3, 3)), Map.entry(21, new Pair<>(4, 0)), Map.entry(22, new Pair<>(2, 0)), Map.entry(23, new Pair<>(1, 0)), Map.entry(24, new Pair<>(1, 1)), Map.entry(25, new Pair<>(0, 3)), Map.entry(26, new Pair<>(0, 5)), Map.entry(27, new Pair<>(1, 6)), Map.entry(28, new Pair<>(2, 6)), Map.entry(29, new Pair<>(1, 3)));
     }
 
     /**
@@ -100,25 +72,27 @@ public class PlateauScreenController extends GUIController {
      * Moves the player pawns to their respective positions on the board based on their scores.
      */
     private void movePlayerPawns() {
-        List<User> players = client.getLobby().getPlayers();
+        Platform.runLater(()-> {
+            List<User> players = client.getLobby().getPlayers();
 
-        for (int i = 0; i < players.size(); i++) {
-            User player = players.get(i);
-            int score = player.getScore();
-            Pair<Integer, Integer> position = scorePositions.get(score);
+            for (int i = 0; i < players.size(); i++) {
+                User player = players.get(i);
+                int score = player.getScore();
+                Pair<Integer, Integer> position = scorePositions.get(score);
 
-            if (position != null) {
-                int rowIndex = position.getKey();
-                int columnIndex = position.getValue();
-                ImageView pawn = pawnPlayers.get(i);
+                if (position != null) {
+                    int rowIndex = position.getKey();
+                    int columnIndex = position.getValue();
+                    ImageView pawn = pawnPlayers.get(i);
 
-                GridPane.setRowIndex(pawn, rowIndex);
-                GridPane.setColumnIndex(pawn, columnIndex);
-                GridPane.setHalignment(pawn, HPos.CENTER);
-                GridPane.setValignment(pawn, VPos.CENTER);
-                pawn.setTranslateX(i * X_OFFSET);
-                pawn.setTranslateY(i * Y_OFFSET);
+                    GridPane.setRowIndex(pawn, rowIndex);
+                    GridPane.setColumnIndex(pawn, columnIndex);
+                    GridPane.setHalignment(pawn, HPos.CENTER);
+                    GridPane.setValignment(pawn, VPos.CENTER);
+                    pawn.setTranslateX(i * X_OFFSET);
+                    pawn.setTranslateY(i * Y_OFFSET);
+                }
             }
-        }
+        });
     }
 }
