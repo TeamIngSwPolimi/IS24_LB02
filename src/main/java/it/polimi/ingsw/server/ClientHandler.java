@@ -201,20 +201,22 @@ public class ClientHandler implements Runnable {
      */
     public void ping() {
         Timer timer = new Timer();
+        ClientHandler handler = this;
         timer.schedule(new TimerTask() {
             @Override
             public void run() {
-                if (pong) {
-                    pong = false;
-                    try {
-                        sendObjects("PING");
-                    } catch (IOException e) {
-                        throw new RuntimeException(e);
+                if(server.getClientList().contains(handler))
+                    if (pong) {
+                        pong = false;
+                        try {
+                            sendObjects("PING");
+                        } catch (IOException e) {
+                            throw new RuntimeException(e);
+                        }
+                    } else {
+                        System.out.println("Alert: Client disconnected");
+                        disconnection = true;
                     }
-                } else {
-                    System.out.println("Alert: Client disconnected");
-                    disconnection = true;
-                }
             }
         }, 10000);
     }
