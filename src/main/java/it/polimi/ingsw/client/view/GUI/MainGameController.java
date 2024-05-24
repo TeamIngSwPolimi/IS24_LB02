@@ -531,30 +531,19 @@ public class MainGameController extends GUIController  {
         alert.setHeaderText("QUIT");
         alert.setTitle("Quit Game");
         alert.setContentText("Do you want to quit the game?");
-        ButtonType buttonTypeQuit = new ButtonType("Quit and close Game");
         ButtonType buttonTypeStartScreen = new ButtonType("Quit and go to Start screen");
         ButtonType buttonTypeResultScreen = new ButtonType("Quit and go to Result screen");
         ButtonType buttonTypeCancel = new ButtonType("Cancel");
-        alert.getButtonTypes().setAll(buttonTypeQuit, buttonTypeStartScreen, buttonTypeResultScreen, buttonTypeCancel);
+        alert.getButtonTypes().setAll( buttonTypeStartScreen, buttonTypeResultScreen, buttonTypeCancel);
         Optional<ButtonType> result = alert.showAndWait();
         if (result.isPresent())
-            if (result.get() == buttonTypeQuit)
-                closeGame(event);
-            else if (result.get() == buttonTypeStartScreen)
+            if (result.get() == buttonTypeStartScreen)
                 returnToStartScreen(event);
             else if (result.get() == buttonTypeResultScreen)
                 goToResultScreen();
     }
-
     private void goToResultScreen() {
         client.sendMessages("STOPGAME");
-    }
-
-    public void closeGame(@NotNull ActionEvent event) {
-        client.sendMessages("STOPGAME");
-        client.sendMessages("QUIT");
-        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-        stage.close();
     }
 
     public void aboutGame() {
