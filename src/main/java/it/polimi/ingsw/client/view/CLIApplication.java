@@ -151,7 +151,6 @@ public class CLIApplication implements View {
      * @param content the array of strings to print
      */
     public static void printContent(String @NotNull [] content) throws IOException, InterruptedException {
-        clearTerminal();
         for (String line : content)
             System.out.println(TextColorizer.colorizeString(line)); // Apply coloring before printing
     }
@@ -162,7 +161,6 @@ public class CLIApplication implements View {
      * @param content the ArrayList of StringBuilder to print
      */
     public static void printContent(@NotNull ArrayList<StringBuilder> content) throws IOException, InterruptedException {
-        clearTerminal();
         for (StringBuilder line : content)
             System.out.println(TextColorizer.colorizeString(line.toString())); // Apply coloring before printing
     }

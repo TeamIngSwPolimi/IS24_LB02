@@ -131,10 +131,15 @@ public class ClientCLI extends Client implements Runnable {
         }
     }
 
-    public void startGame() {
+    public void startGame() throws IOException, InterruptedException {
         if (lobby.getPlayers().contains(player)) {
             sendMessages("UPDATEPLAYERONCLIENTHANDLER", player);
             cliApplication.drawPlayers();
+            for(int i=0;i<5;i++)
+                System.out.println();
+            CLIApplication.printContent(cliApplication.drawDrawDecks(board.getResourceDeck(),board.getFlippedResourceCards(),board.getGoldDeck(),board.getFlippedGoldCards()));
+            cliApplication.drawCodexNaturalis(player.getCodex());
+            //cliApplication.drawHandAndObjectives(board.getObjectiveCards(), player.getHand(),null); TODO case no secreat objective
         }
     }
 
