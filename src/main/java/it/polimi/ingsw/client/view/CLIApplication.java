@@ -98,42 +98,37 @@ public class CLIApplication implements View {
         String username = "user";
         String mode = "join";
         boolean isValid = false;
-        int numberOfPlayer = 2;
+        int numberOfPlayers = 2;
         Scanner scanner = new Scanner(System.in);
-        while (scanner.hasNextLine() && !isValid) {  // PLAY + USERNAME
-            username = scanner.nextLine();
+        while (scanner.hasNextLine() && !isValid) {
+            String input = scanner.nextLine().trim();
 
-
-            char lastChar = username.charAt(username.length() - 1); // Extract the last character from the string
-            if (Character.isDigit(lastChar)) { // Check if the last character is a digit and convert it to an integer
-                numberOfPlayer = Character.getNumericValue(lastChar);
-                if (username.toLowerCase().startsWith("load")) {
-                    username = username.substring(4, username.length() - 1);
-                    mode = "load";
-                } else if (username.toLowerCase().startsWith("play"))
-                    username = username.substring(4, username.length() - 1);
-                else if (username.toLowerCase().startsWith("quit"))
-                    break; // message QUIT (?) TODO
-                if (numberOfPlayer < 2 || numberOfPlayer > 4) {
-                    System.out.println("Please enter a valid Lobby dimension!");
-                    continue;
-                } else isValid = true;
-            } else {
-                if (username.toLowerCase().startsWith("load")) {
-                    username = username.substring(4);
-                    mode = "load";
-                } else if (username.toLowerCase().startsWith("play"))
-                    username = username.substring(4);
-                else if (username.toLowerCase().startsWith("quit"))
-                    break; // message QUIT (?) TODO
+            // Default mode if no specific command is given
+            if (input.toLowerCase().startsWith("load ")) {
+                mode = "load";
+                username = input.substring(5);
+            } else if (input.toLowerCase().startsWith("play ")) {
+                mode = "join";
+                username = input.substring(5);
+            } else if (input.toLowerCase().startsWith("quit")) {
+                mode = "quit";
+                break; // Exit the loop if the command is quit
+            } else
+                username = input;
+            if (!username.isEmpty() && Character.isDigit(username.charAt(username.length() - 1))) { // Extract the last character to check for number of players
+                numberOfPlayers = Character.getNumericValue(username.charAt(username.length() - 1));
+                username = username.substring(0, username.length() - 1).trim();
             }
-            username = username.trim();
-            isValid = isValid && username.matches("^[a-zA-Z0-9_-]{3,12}$");
-            if (!isValid) System.out.println("Please enter a valid username!");
+            if (numberOfPlayers < 2 || numberOfPlayers > 4) {  // Validate number of players
+                System.out.println("Please enter a valid Lobby dimension (2-4 players)!");
+                continue;
+            }
+            isValid = username.matches("^[a-zA-Z0-9_-]{3,12}$"); // Validate username
+            if (!isValid)
+                System.out.println("Please enter a valid username (3-12 characters, letters, digits, underscores, hyphens)!");
         }
 
-        client.sendMessages("JOINLOBBY", username, mode, numberOfPlayer);
-        System.out.println("porci dio");
+        client.sendMessages("JOINLOBBY", username, mode, numberOfPlayers);
         client.sendMessages("PRINTLOBBYREQUEST");
     }
 
