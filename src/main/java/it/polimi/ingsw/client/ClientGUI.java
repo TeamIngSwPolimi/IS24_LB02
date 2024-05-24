@@ -230,6 +230,7 @@ public class ClientGUI extends Client implements Runnable {
         return board;
     }
 
+    @Override
     public void updateLobbyChangeScene(Lobby lobby) {
         updateLobby(lobby);
         if (waitingRoomController.playerOneNameLabel != null) {

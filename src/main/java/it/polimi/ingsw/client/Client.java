@@ -136,6 +136,7 @@ public abstract class Client {
 
     public abstract void updateLobby(Lobby lobbyParam);
 
+    public abstract void updateLobbyChangeScene(Lobby lobby);
     // public abstract void startTurn();
 
     // public abstract void handCardFlippedResponse();

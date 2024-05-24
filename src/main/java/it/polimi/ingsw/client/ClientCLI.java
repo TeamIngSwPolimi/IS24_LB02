@@ -57,10 +57,9 @@ public class ClientCLI extends Client implements Runnable {
             case "UPDATEBOARD":
                 updateBoard((Board) streamObjects.get(1));
                 break;
-                /* case "UPDATELOBBY":
-                updateLobbyChangeScene((Lobby) streamObjects.get(1));
-                break;*/ // check
             case "UPDATELOBBY":
+                updateLobbyChangeScene((Lobby) streamObjects.get(1));
+                break;
             case "FINALUPDATELOBBY":
                 updateLobby((Lobby) streamObjects.get(1));
                 break;
@@ -103,18 +102,22 @@ public class ClientCLI extends Client implements Runnable {
             case "CLOSE":
                 close();
                 break;
-
             default:
                 break;
         }
     }
 
+    @Override
+    public void updateLobbyChangeScene(Lobby lobby) {
+        updateLobby(lobby);
+    }
+
     private void responseLobbyEmpty(boolean lobbyAlreadyExists) {
-        // check if is in start screen TODO
-        if (lobbyAlreadyExists)
-            System.out.println("A lobby already exists, join one!\n");
-        else
-            System.out.println("A lobby doesn't exist yet, create one!\n");
+        if (!lobby.getPlayers().contains(player))
+            if (lobbyAlreadyExists)
+                System.out.println("A lobby already exists, join one!\n");
+            else
+                System.out.println("A lobby doesn't exist yet, create one!\n");
     }
 
     /**
