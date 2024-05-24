@@ -39,8 +39,7 @@ public class GUIController extends GUIApplication {
     public Button backButton;
     @FXML
     public Button fullScreenButton;
-    @FXML
-    public Button closeGameButton;
+    public Button scorePlateauButton;
     @FXML
     protected TextField usernameField;
     public boolean isFullScreen;
