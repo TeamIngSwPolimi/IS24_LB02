@@ -235,15 +235,24 @@ public class GameController {
         card.flip();
         player.drawCard(card);
         GameCard addingCard;
+        ArrayList<GameCard> baseDeck;
         if (card.getType() == 'g') {
-            addingCard = board.getGoldDeck().getFirst();
-            board.removeFirstGold();
+            baseDeck = board.getGoldDeck();
+            if (!baseDeck.isEmpty()) {
+                addingCard = baseDeck.getFirst();
+                board.removeFirstGold();
+                addingCard.setFlip(true);
+                deck.add(addingCard);
+            }
         } else {
-            addingCard = board.getResourceDeck().getFirst();
-            board.removeFirstResource();
+            baseDeck = board.getResourceDeck();
+            if (!baseDeck.isEmpty()) {
+                board.removeFirstResource();
+                addingCard = baseDeck.getFirst();
+                addingCard.setFlip(true);
+                deck.add(addingCard);
+            }
         }
-        addingCard.setFlip(true);
-        deck.add(addingCard);
     }
 
 
