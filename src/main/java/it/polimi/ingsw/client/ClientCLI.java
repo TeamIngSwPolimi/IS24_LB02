@@ -95,6 +95,16 @@ public class ClientCLI extends Client implements Runnable {
             case "DRAWCARD":
                 drawCard();
                 break;
+            case "RESOURCEDECKEMPTY":
+                //resourceDeckEmpty();
+                break;
+            case "GOLDDECKEMPTY":
+                //goldDeckEmpty();
+                break;
+            case "MAKEFLIPPEDRESOURCECARDINVISIBLE":
+                break;
+            case "MAKEFLIPPEDGOLDCARDINVISIBLE":
+                break;
             case "ENDGAME":
                 endGame();
                 break;

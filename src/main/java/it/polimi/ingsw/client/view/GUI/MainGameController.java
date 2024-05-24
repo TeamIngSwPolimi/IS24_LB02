@@ -271,10 +271,19 @@ public class MainGameController extends GUIController  {
             int finalI = i;
             arrayList.get(i).setOnMouseClicked(event -> {
                 ArrayList<GameCard> gameCard;
-                if (Objects.equals(request, "GOLDCARDDRAWN"))
+                if (Objects.equals(request, "GOLDCARDDRAWN")) {
                     gameCard = client.getBoard().getFlippedGoldCards();
-                else
+                    if(client.getBoard().getGoldDeck().isEmpty())
+                        client.sendMessages("FLIPPEDGOLDCARDINVISIBLE", finalI);
+                }
+                else {
                     gameCard = client.getBoard().getFlippedResourceCards();
+                    if(client.getBoard().getResourceDeck().isEmpty()) {
+                        client.sendMessages("FLIPPEDRESOURCECARDINVISIBLE", finalI);
+                        /*arrayList.get(finalI).setDisable(true);
+                        arrayList.get(finalI).setVisible(false);*/
+                    }
+                }
                 randomCardSelected(request, gameCard.get(finalI));
             });
         }
@@ -382,10 +391,16 @@ public class MainGameController extends GUIController  {
     }
 
     public void deckPreparation() {
-        Image backResourceDeck = new Image(client.getBoard().getResourceDeck().getFirst().getBackUrl());
-        resourceDeck.setImage(backResourceDeck);
-        Image backGoldDeck = new Image(client.getBoard().getGoldDeck().getFirst().getBackUrl());
-        goldDeck.setImage(backGoldDeck);
+        ArrayList<GameCard> resourceGameDeck = client.getBoard().getResourceDeck();
+        ArrayList<GameCard> goldGameDeck = client.getBoard().getGoldDeck();
+        if(!resourceGameDeck.isEmpty()) {
+            Image backResourceDeck = new Image(resourceGameDeck.getFirst().getBackUrl());
+            resourceDeck.setImage(backResourceDeck);
+        }
+        if(!goldGameDeck.isEmpty()) {
+            Image backGoldDeck = new Image(goldGameDeck.getFirst().getBackUrl());
+            goldDeck.setImage(backGoldDeck);
+        }
     }
 
     public void handPlayerPreparation() {
@@ -655,5 +670,13 @@ public class MainGameController extends GUIController  {
             spyEye.setOpacity(1.0);
             spyEye.setDisable(false);
         }
+    }
+
+    public ArrayList<ImageView> getFlippedResourceCards() {
+        return this.flippedResourceCards;
+    }
+
+    public ArrayList<ImageView> getFlippedGoldCards() {
+        return this.flippedGoldCards;
     }
 }

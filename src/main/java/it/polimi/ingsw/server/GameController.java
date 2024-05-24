@@ -247,8 +247,8 @@ public class GameController {
         } else {
             baseDeck = board.getResourceDeck();
             if (!baseDeck.isEmpty()) {
-                board.removeFirstResource();
                 addingCard = baseDeck.getFirst();
+                board.removeFirstResource();
                 addingCard.setFlip(true);
                 deck.add(addingCard);
             }

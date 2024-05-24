@@ -7,6 +7,7 @@ import it.polimi.ingsw.server.model.User;
 import it.polimi.ingsw.server.model.utils.Board;
 import it.polimi.ingsw.server.model.utils.card.GameCard;
 import javafx.application.Platform;
+import javafx.scene.image.ImageView;
 import javafx.stage.Stage;
 import org.jetbrains.annotations.NotNull;
 
@@ -14,6 +15,7 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.net.Socket;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
@@ -87,6 +89,18 @@ public class ClientGUI extends Client implements Runnable {
             case "DRAWCARD":
                 drawCard();
                 break;
+            case "RESOURCEDECKEMPTY":
+                resourceDeckEmpty();
+                break;
+            case "GOLDDECKEMPTY":
+                goldDeckEmpty();
+                break;
+            case "MAKEFLIPPEDRESOURCECARDINVISIBLE":
+                flippedCardVisibleManagement((int) streamObjects.get(1), mainGameController.getFlippedResourceCards());
+                break;
+            case "MAKEFLIPPEDGOLDCARDINVISIBLE":
+                flippedCardVisibleManagement((int) streamObjects.get(1), mainGameController.getFlippedGoldCards());
+                break;
             case "ENDGAME":
                 endGame();
                 break;
@@ -108,9 +122,33 @@ public class ClientGUI extends Client implements Runnable {
         }
     }
 
+    public void flippedCardVisibleManagement(int index, @NotNull ArrayList<ImageView> flippedCards) {
+        Platform.runLater(() -> {
+            flippedCards.get(index).setDisable(true);
+            flippedCards.get(index).setVisible(false);
+        });
+    }
+
     @Override
     public void endGame() {
-        Platform.runLater(() -> mainGameController.guideLabel.setText("CALCULATING OBJECTIVE POINTS..."));
+        Platform.runLater(() -> {
+            mainGameController.guideLabel.setText("CALCULATING OBJECTIVE POINTS...");
+            mainGameController.handPane.setDisable(true);
+        });
+    }
+
+    public void resourceDeckEmpty() {
+        Platform.runLater(() -> {
+            mainGameController.resourceDeck.setVisible(false);
+            mainGameController.resourceDeck.setDisable(true);
+        });
+    }
+
+    public void goldDeckEmpty() {
+        Platform.runLater(() -> {
+            mainGameController.goldDeck.setVisible(false);
+            mainGameController.goldDeck.setDisable(true);
+        });
     }
 
     @Override
