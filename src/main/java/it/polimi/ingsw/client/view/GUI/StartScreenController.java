@@ -5,6 +5,7 @@ import javafx.animation.FadeTransition;
 import javafx.animation.RotateTransition;
 import javafx.animation.TranslateTransition;
 import javafx.event.ActionEvent;
+import javafx.event.Event;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.HPos;
@@ -70,6 +71,24 @@ public class StartScreenController extends GUIController {
                 loadGameButton.setDisable(newValue.isEmpty() || !isValid);
                 joinGameButton.setDisable(newValue.isEmpty() || !isValid);
                 usernameWarning.setVisible(!isValid);
+
+                newGameButton.setOnAction(event -> {
+                    try {
+                        switchToWaitingRoomScreen(event);
+                    } catch (IOException e) {
+                        e.printStackTrace();
+                    }
+                });
+
+                usernameField.setOnKeyPressed(event -> {
+                    if (event.getCode() == KeyCode.ENTER) {
+                        try {
+                            switchToWaitingRoomScreen(event);
+                        } catch (IOException e) {
+                            e.printStackTrace();
+                        }
+                    }
+                });
             }
         });
     }
@@ -79,7 +98,7 @@ public class StartScreenController extends GUIController {
      *
      * @throws IOException if an I/O exception occurs while loading the WaitingScreen.fxml file
      */
-    public void switchToWaitingRoomScreen(@NotNull ActionEvent event) throws IOException {
+    public void switchToWaitingRoomScreen(@NotNull Event event) throws IOException {
 
         if (!client.getLobby().isInGame()) {
             if (client.getLobby().getNumOfPlayers() < client.getLobby().getLobbySize()) {
