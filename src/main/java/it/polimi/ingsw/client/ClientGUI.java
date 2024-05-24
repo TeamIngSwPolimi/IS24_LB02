@@ -101,7 +101,7 @@ public class ClientGUI extends Client implements Runnable {
                 GUIController.changeScene("/fxml/StartScreen.fxml", GUIController.stage, "/css/MainGameScreen.css");
                 break;
             case "STOPEXECUTION":
-                System.out.println("dentro");
+                sendMessages("CLOSE");
                 this.disconnection=true;
                 break;
             case "CLOSE":

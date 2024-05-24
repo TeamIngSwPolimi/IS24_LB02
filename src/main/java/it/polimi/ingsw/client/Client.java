@@ -45,6 +45,8 @@ public abstract class Client {
                 if (streamObjects.getFirst().toString() == null)
                     streamObjects.set(0, "CLOSE");
                 handleResponse(streamObjects);
+                if(disconnection)
+                    break;
             } catch (ClassNotFoundException | IOException | InterruptedException e) {
                 System.out.println("Server closed");
                 disconnection = true;
