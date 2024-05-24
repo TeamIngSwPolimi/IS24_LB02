@@ -77,7 +77,6 @@ public class ClientHandler implements Runnable {
         Board board = game.getBoard();
         Lobby lobby = game.getLobby();
         ArrayList<User> players = lobby.getPlayers();
-        System.out.println(streamObjects.getFirst().toString());
         switch (streamObjects.getFirst().toString()) {
             case "CONNECTION":
                 connection(lobby);
@@ -133,7 +132,7 @@ public class ClientHandler implements Runnable {
                 handCardFlipped((GameCard) streamObjects.get(1), (int) streamObjects.get(2), gameController);
                 break;
             case "CARDPLACED":
-                cardPlaced(lobby, players, (GameCard) streamObjects.get(1), (String) streamObjects.get(2), gameController);
+                cardPlaced(lobby, players, (GameCard) streamObjects.get(1), (String) streamObjects.get(2), gameController, board);
                 break;
             case "CARDALREADYPLACED":
                 sendObjects("DRAWCARD");
@@ -149,6 +148,12 @@ public class ClientHandler implements Runnable {
                 break;
             case "RESOURCEDECKCARDDRAWN":
                 cardDrawn(board.getResourceDeck(), board, lobby, game, players, (GameCard) streamObjects.get(1), gameController);
+                break;
+            case "FLIPPEDGOLDCARDINVISIBLE":
+                server.broadcast("MAKEFLIPPEDGOLDCARDINVISIBLE", streamObjects.get(1));
+                break;
+            case "FLIPPEDRESOURCECARDINVISIBLE":
+                server.broadcast("MAKEFLIPPEDRESOURCECARDINVISIBLE", streamObjects.get(1));
                 break;
             case "SAVEGAME":
                 gameController.saveGame(true);
@@ -228,29 +233,46 @@ public class ClientHandler implements Runnable {
         sendObjects("HANDCARDFLIPPEDRESPONSE", handCard, index);
     }
 
+    public void endGame(@NotNull GameController gameController, Lobby lobby) {
+        this.persistentMode = "join";
+        this.server.removeAllUsernames();
+        this.server.broadcast("ENDGAME");
+        gameController.endGame();
+        this.server.broadcast("UPDATELOBBY", lobby);
+        this.server.broadcast("GOTORESULTSCREEN");
+    }
+
     public void cardDrawn(ArrayList<GameCard> deck, Board board, Lobby lobby, Game game, ArrayList<User> players, GameCard cardDrawn, @NotNull GameController gameController) throws IOException {
         gameController.drawCard(cardDrawn, deck);
+        checkDeckSize(board);
         this.server.broadcast("UPDATEBOARD", board);
         this.player = updatePlayerFromLobby(this.player, players);
         this.server.broadcast("UPDATEPLAYERFROMLOBBY", lobby);
         sendObjects("UPDATEPLAYER", this.player);
         this.server.broadcast("UPDATELOBBY", lobby);
-        if (gameController.isEnded()) {
-            this.persistentMode = "join";
-            this.server.broadcast("ENDGAME");
-            gameController.endGame();
-            this.server.broadcast("UPDATELOBBY", lobby);
-            this.server.broadcast("GOTORESULTSCREEN");
-        } else
+        if (gameController.isEnded())
+            endGame(gameController, lobby);
+        else
             this.server.broadcast("STARTTURN", gameController.getCurrentPlayer().getUsername(), game.isEnding());
     }
 
-    public void cardPlaced(Lobby lobby, ArrayList<User> players, GameCard handCardSelected, String position, @NotNull GameController gameController) throws IOException {
+    public void cardPlaced(Lobby lobby, ArrayList<User> players, GameCard handCardSelected, String position, @NotNull GameController gameController, @NotNull Board board) throws IOException {
         gameController.placeCard(handCardSelected, position);
         this.player = updatePlayerFromLobby(this.player, players);
         sendObjects("UPDATEPLAYER", this.player);
-        this.server.broadcast("UPDATELOBBY", lobby);
-        sendObjects("DRAWCARD");
+        if(board.getResourceDeck().isEmpty() && board.getGoldDeck().isEmpty() && board.getFlippedResourceCards().isEmpty() && board.getFlippedGoldCards().isEmpty())
+            endGame(gameController, lobby);
+        else {
+            this.server.broadcast("UPDATELOBBY", lobby);
+            sendObjects("DRAWCARD");
+        }
+    }
+
+    private void checkDeckSize(@NotNull Board board) throws IOException {
+        if(board.getResourceDeck().isEmpty())
+            server.broadcast("RESOURCEDECKEMPTY");
+        if(board.getGoldDeck().isEmpty())
+            server.broadcast("GOLDDECKEMPTY");
     }
 
     public void secretObjectiveCardSelected(Lobby lobby, int secretObjectiveCardIndex, @NotNull GameController gameController) throws IOException {

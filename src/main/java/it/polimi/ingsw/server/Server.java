@@ -98,4 +98,5 @@ public class Server implements Runnable {
     public void removeAllUsernames() {
         loadUsernames = new ArrayList<>();
     }
+
 }

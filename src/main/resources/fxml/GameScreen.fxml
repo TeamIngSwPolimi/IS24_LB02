@@ -278,25 +278,16 @@
                                             </font>
                                         </Label>
                                         <ImageView fx:id="resourceDeck" fitHeight="121.0" fitWidth="116.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER">
-                                            <image>
-                                                <Image url="@../images/cards/resource/rb8.png" />
-                                            </image>
                                             <cursor>
                                                 <Cursor fx:constant="CLOSED_HAND" />
                                             </cursor>
                                         </ImageView>
                                         <ImageView fx:id="randomResourceCard0" fitHeight="121.0" fitWidth="116.0" layoutX="65.0" layoutY="74.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER">
-                                            <image>
-                                                <Image url="@../images/cards/resource/rl4.png" />
-                                            </image>
                                             <cursor>
                                                 <Cursor fx:constant="CLOSED_HAND" />
                                             </cursor>
                                         </ImageView>
                                         <ImageView fx:id="randomResourceCard1" fitHeight="121.0" fitWidth="116.0" layoutX="65.0" layoutY="164.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="CENTER">
-                                            <image>
-                                                <Image url="@../images/cards/resource/rm7.png" />
-                                            </image>
                                             <cursor>
                                                 <Cursor fx:constant="CLOSED_HAND" />
                                             </cursor>
@@ -320,25 +311,16 @@
                                             </font>
                                         </Label>
                                         <ImageView fx:id="goldDeck" fitHeight="121.0" fitWidth="116.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER">
-                                            <image>
-                                                <Image url="@../images/cards/gold/gw5.png" />
-                                            </image>
                                             <cursor>
                                                 <Cursor fx:constant="CLOSED_HAND" />
                                             </cursor>
                                         </ImageView>
                                         <ImageView fx:id="randomGoldCard0" fitHeight="121.0" fitWidth="116.0" layoutX="65.0" layoutY="74.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER">
-                                            <image>
-                                                <Image url="@../images/cards/gold/gbb.png" />
-                                            </image>
                                             <cursor>
                                                 <Cursor fx:constant="CLOSED_HAND" />
                                             </cursor>
                                         </ImageView>
                                         <ImageView fx:id="randomGoldCard1" fitHeight="121.0" fitWidth="116.0" layoutX="65.0" layoutY="164.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="CENTER">
-                                            <image>
-                                                <Image url="@../images/cards/gold/gb7.png" />
-                                            </image>
                                             <cursor>
                                                 <Cursor fx:constant="CLOSED_HAND" />
                                             </cursor>
