@@ -3,7 +3,6 @@ package it.polimi.ingsw.server.model.utils.card;
 import com.google.gson.Gson;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.Objects;
 /**
  * Represents a Game Card (Gold Card and/or Resource Card) in the game.
  */
@@ -100,6 +99,7 @@ public class GameCard extends Card {
     public void setBLCorner(String cardId) {
         this.corners[2] = cardId;
     }
+
     /**
      * Retrieves the bottom-right corner of the card.
      *
@@ -126,6 +126,7 @@ public class GameCard extends Card {
     public String[] getCorners() {
         return this.corners;
     }
+
     /**
      * Sets the corners of the card.
      *
@@ -134,6 +135,7 @@ public class GameCard extends Card {
     public void setCorners(String[] corners) {
         this.corners = corners;
     }
+
     /**
      * Retrieves the top-left corner of the card.
      *
@@ -151,6 +153,7 @@ public class GameCard extends Card {
     public void setTLCorner(String cardId) {
         this.corners[0] = cardId;
     }
+
     /**
      * Retrieves the top-right corner of the card.
      *
@@ -168,6 +171,7 @@ public class GameCard extends Card {
     public void setTRCorner(String cardId) {
         this.corners[1] = cardId;
     }
+
     /**
      * Retrieves the seed of the card.
      *
@@ -196,6 +200,7 @@ public class GameCard extends Card {
         String[] parts = this.position.split("\\|");
         return Integer.parseInt(parts[1]);
     }
+
     /**
      * Sets the flip status of the card.
      *
@@ -204,11 +209,6 @@ public class GameCard extends Card {
     public void setFlip(boolean flip) {
         this.isFlipped = flip;
     }
-    @Override
-    public boolean equals(Object o) {
-        if (o == null || getClass() != o.getClass()) return false;
-        GameCard gameCard = (GameCard) o;
-        return Objects.equals(id, gameCard.id);
-    }
+
 }
 

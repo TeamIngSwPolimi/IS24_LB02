@@ -2,8 +2,8 @@ package it.polimi.ingsw.server.model.utils.mission;
 
 import com.google.gson.Gson;
 import it.polimi.ingsw.server.model.CodexNaturalis;
-import org.jetbrains.annotations.NotNull;
 import it.polimi.ingsw.server.model.utils.card.GameCard;
+import org.jetbrains.annotations.NotNull;
 
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -59,6 +59,7 @@ public class HardPositionMission extends Mission implements Serializable {
      * @param codex The CodexNaturalis containing the game state.
      * @return The calculated points for the mission.
      */
+    @Override
     public int getPoints(@NotNull CodexNaturalis codex) {
         int missionPointsTop = 0;
         int missionPointsBottom = 0;
@@ -73,13 +74,14 @@ public class HardPositionMission extends Mission implements Serializable {
         }
         return Math.max(missionPointsBottom, missionPointsTop);
     }
+
     /**
      * Helper method to calculate points based on certain conditions.
      *
-     * @param codex          The CodexNaturalis object containing game cards.
-     * @param missionPoints  The current mission points.
-     * @param usedPositions  The list of used positions.
-     * @param gameCard       The game card to check for conditions.
+     * @param codex         The CodexNaturalis object containing game cards.
+     * @param missionPoints The current mission points.
+     * @param usedPositions The list of used positions.
+     * @param gameCard      The game card to check for conditions.
      * @return The updated mission points.
      */
     private int getPointsHelper(@NotNull CodexNaturalis codex, int missionPoints, ArrayList<String> usedPositions, @NotNull GameCard gameCard) {
@@ -136,6 +138,7 @@ public class HardPositionMission extends Mission implements Serializable {
             return this.y;
         }
     }
+
     /**
      * Retrieves the first requirement type.
      *
@@ -144,6 +147,7 @@ public class HardPositionMission extends Mission implements Serializable {
     public Character getFirstRequirementType() {
         return this.firstRequirementType;
     }
+
     /**
      * Retrieves the middle character.
      *
@@ -152,6 +156,7 @@ public class HardPositionMission extends Mission implements Serializable {
     public Character getMiddle() {
         return this.middle;
     }
+
     /**
      * Retrieves the second requirement type.
      *
@@ -160,6 +165,7 @@ public class HardPositionMission extends Mission implements Serializable {
     public Character getSecondRequirementType() {
         return this.secondRequirementType;
     }
+
     /**
      * Retrieves the x-coordinate of the first requirement position.
      *
@@ -168,6 +174,7 @@ public class HardPositionMission extends Mission implements Serializable {
     public int getXFirstRequirementPosition() {
         return this.firstRequirementPosition.x();
     }
+
     /**
      * Retrieves the x-coordinate of the second requirement position.
      *

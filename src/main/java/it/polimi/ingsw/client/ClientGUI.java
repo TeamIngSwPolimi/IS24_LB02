@@ -45,7 +45,7 @@ public class ClientGUI extends Client implements Runnable {
         GUIApplication.main(args);
     }
 
-
+    @Override
     public void handleResponse(@NotNull List<Object> streamObjects) {
         switch (streamObjects.getFirst().toString()) {
             case "PING":
@@ -108,10 +108,12 @@ public class ClientGUI extends Client implements Runnable {
         }
     }
 
+    @Override
     public void endGame() {
         Platform.runLater(() -> mainGameController.guideLabel.setText("CALCULATING OBJECTIVE POINTS..."));
     }
 
+    @Override
     public void goToResultScreen() {
         GUIApplication.setClient(this);
         Platform.runLater(() -> {
@@ -133,6 +135,7 @@ public class ClientGUI extends Client implements Runnable {
     /**
      * gui updates after card drawn
      */
+    @Override
     public void drawCard() {
         mainGameController.handPane.setDisable(true);
         mainGameController.drawDecksPane.setDisable(false);
@@ -246,6 +249,7 @@ public class ClientGUI extends Client implements Runnable {
         }
     }
 
+    @Override
     public void updateLobby(Lobby lobbyParam) {
         lobby = lobbyParam;
         GUIApplication.setClient(this);

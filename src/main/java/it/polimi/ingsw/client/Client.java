@@ -88,7 +88,7 @@ public abstract class Client {
     /**
      * verify that server is not closed
      */
-    public void serverStillOnline() {
+    private void serverStillOnline() {
         Timer timer = new Timer();
         timer.schedule(new TimerTask() {
             @Override
@@ -134,7 +134,7 @@ public abstract class Client {
 
     //  public abstract void showAlert();
 
-    // public abstract void updateLobby() throws IOException, ClassNotFoundException;
+    public abstract void updateLobby(Lobby lobbyParam);
 
     // public abstract void startTurn();
 

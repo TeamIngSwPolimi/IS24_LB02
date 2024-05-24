@@ -39,6 +39,7 @@ public class ClientCLI extends Client implements Runnable {
         CLIApplication.main();
     }
 
+    @Override
     public void handleResponse(@NotNull List<Object> streamObjects) throws IOException, ClassNotFoundException, InterruptedException {
 
         //// IF "QUIT" anytime => player disconnects
@@ -160,14 +161,17 @@ public class ClientCLI extends Client implements Runnable {
         cliApplication.drawStatisticsBoard(lobby.getAllHands(), lobby.getAllResources(), lobby.getPlayersUsernames(), lobby.getAllSecretsBack());
     }
 
+    @Override
     public void drawCard() {
         // TODO
     }
 
+    @Override
     public void endGame() {
         System.out.println("CALCULATING OBJECTIVE POINTS...");
     }
 
+    @Override
     public void goToResultScreen() {
         CLIApplication.setClient(this);
         System.out.println("GAME ENDED");
@@ -175,7 +179,8 @@ public class ClientCLI extends Client implements Runnable {
         // aspetto il comando da decidere per andare in result screen
     }
 
-    public void updateLobby(Lobby lobbyParam) throws IOException, ClassNotFoundException {
+    @Override
+    public void updateLobby(Lobby lobbyParam) {
         lobby = lobbyParam;
     }
 
