@@ -9,15 +9,18 @@ import it.polimi.ingsw.server.model.Game;
 import it.polimi.ingsw.server.model.Lobby;
 import it.polimi.ingsw.server.model.User;
 import it.polimi.ingsw.server.model.utils.Board;
-import org.jetbrains.annotations.NotNull;
 import it.polimi.ingsw.server.model.utils.card.GameCard;
 import it.polimi.ingsw.server.model.utils.card.ObjectiveCard;
 import it.polimi.ingsw.server.model.utils.card.TerrainCard;
+import org.jetbrains.annotations.NotNull;
 
 import java.io.*;
 import java.lang.reflect.Type;
 import java.text.SimpleDateFormat;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.Date;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 /**
@@ -162,7 +165,8 @@ public class GameController {
         player.checkHandRequirements(); // Check your hand to see if you can place each card
         player.getCodex().updateAvailablePositions();  // Check your CodexNaturalis to see all the available spaces
         player.setStartTurnToken(true); // Turn started
-        saveGame(false);
+        if (!this.game.isEnding())
+            saveGame(false);
     }
 
     // SECRET OBJECTIVES SELECTION
@@ -217,11 +221,13 @@ public class GameController {
     public void drawCard(@NotNull GameCard card, @NotNull ArrayList<GameCard> deck) {
         User player = this.game.getLobby().getPlayers().get(currentPlayer);
         Board board = this.game.getBoard();
-        if (card.isFlipped())
-            handleFlippedCardDraw(card, deck, player, board);
-        else
-            handleRegularCardDraw(deck, player);
-        turnManager();
+        if (!deck.isEmpty()) {
+            if (card.isFlipped())
+                handleFlippedCardDraw(card, deck, player, board);
+            else
+                handleRegularCardDraw(deck, player);
+            turnManager();
+        }
     }
 
     public void handleFlippedCardDraw(@NotNull GameCard card, @NotNull ArrayList<GameCard> deck, @NotNull User player, Board board) {
@@ -229,15 +235,24 @@ public class GameController {
         card.flip();
         player.drawCard(card);
         GameCard addingCard;
+        ArrayList<GameCard> baseDeck;
         if (card.getType() == 'g') {
-            addingCard = board.getGoldDeck().getFirst();
-            board.removeFirstGold();
+            baseDeck = board.getGoldDeck();
+            if (!baseDeck.isEmpty()) {
+                addingCard = baseDeck.getFirst();
+                board.removeFirstGold();
+                addingCard.setFlip(true);
+                deck.add(addingCard);
+            }
         } else {
-            addingCard = board.getResourceDeck().getFirst();
-            board.removeFirstResource();
+            baseDeck = board.getResourceDeck();
+            if (!baseDeck.isEmpty()) {
+                board.removeFirstResource();
+                addingCard = baseDeck.getFirst();
+                addingCard.setFlip(true);
+                deck.add(addingCard);
+            }
         }
-        addingCard.setFlip(true);
-        deck.add(addingCard);
     }
 
 
@@ -269,7 +284,8 @@ public class GameController {
             };
             player.setScore(player.getScore() + pointsToAdd);
         }
-        saveGame(false);
+        if (!this.game.isEnding())
+            saveGame(false);
     }
 
     /**

@@ -1,18 +1,27 @@
 package it.polimi.ingsw.client.view;
 
 import it.polimi.ingsw.client.ClientCLI;
+
 import it.polimi.ingsw.server.model.utils.card.ObjectiveCard;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import it.polimi.ingsw.server.model.CodexNaturalis;
+import it.polimi.ingsw.server.model.Lobby;
 import it.polimi.ingsw.server.model.utils.card.Card;
 import it.polimi.ingsw.server.model.utils.card.GameCard;
+import it.polimi.ingsw.server.model.utils.card.ObjectiveCard;
 import it.polimi.ingsw.server.model.utils.card.TerrainCard;
 import it.polimi.ingsw.server.model.utils.mission.HardPositionMission;
 import it.polimi.ingsw.server.model.utils.mission.ObjectMission;
+import org.jetbrains.annotations.Contract;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
-import java.io.*;
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
 import java.util.*;
 import java.util.stream.IntStream;
 
@@ -80,44 +89,68 @@ public class CLIApplication implements View {
     public CLIApplication() {
     }
 
+    public static void main() throws IOException, InterruptedException {
+        start();
+    }
+
     /**
      * Launches the CLI application.
      * Displays the starting page and handles user input for various commands like PLAY, QUIT and SAVE.
      */
-    public static void start(String[] args) throws IOException {
-        System.out.println("sOs");
-        client.sendMessages("ASKIFEMPTYLOBBY");
+    public static void start() throws IOException, InterruptedException {
         printContent(getStartingFile());
+        client.sendMessages("ASKIFEMPTYLOBBY");
+        String[] userInputs = getUserInputs();
+        client.sendMessages("JOINLOBBY", userInputs[0], userInputs[1], Integer.parseInt(userInputs[2]));
+        client.sendMessages("PRINTLOBBYREQUEST");
+    }
+
+    @Contract(" -> new")
+    private static String @NotNull [] getUserInputs() {
         String username = "user";
         String mode = "join";
-        boolean isValid;
-        int numberOfPlayer=2;
+        int numberOfPlayers = 2;
         Scanner scanner = new Scanner(System.in);
-        while (scanner.hasNextLine()) {  // PLAY + USERNAME
-            username = scanner.nextLine();
-
-            if (username.toLowerCase().startsWith("load")) {
-                username = username.substring(4);
+        while (scanner.hasNextLine()) {
+            String input = scanner.nextLine().trim();
+            if (input.toLowerCase().startsWith("load ")) {
                 mode = "load";
-            } else if (username.toLowerCase().startsWith("play"))
-                username = username.substring(4);
-            else if (username.toLowerCase().startsWith("quit"))
-                break; // message QUIT (?)
-
-            isValid = username.matches("^[a-zA-Z0-9_-]{3,12}$");
-            if (isValid) break;
-            else System.out.println("Please enter a valid username!");
+                username = input.substring(5);
+            } else if (input.toLowerCase().startsWith("play ")) {
+                mode = "join";
+                username = input.substring(5);
+            } else if (input.toLowerCase().startsWith("quit")) {
+                mode = "quit";
+                break;
+            } else
+                username = input;
+            if (!username.isEmpty() && Character.isDigit(username.charAt(username.length() - 1))) {
+                numberOfPlayers = Character.getNumericValue(username.charAt(username.length() - 1));
+                username = username.substring(0, username.length() - 1).trim();
+            }
+            if (numberOfPlayers < 2 || numberOfPlayers > 4) {
+                System.out.println("Please enter a valid Lobby dimension (2-4 players)!");
+                continue;
+            }
+            if (!username.matches("^[a-zA-Z0-9_-]{3,12}$"))
+                System.out.println("Please enter a valid username (3-12 characters, letters, digits, underscores, hyphens)!");
+            else break;
         }
-        scanner.close();
-        ////// IF this is the first User => send lobbyDraw creator message
-        System.out.println("SOS");
-        client.sendMessages("JOINLOBBY", username, mode, numberOfPlayer);
-        System.out.println("SOS2");
-        client.sendMessages("PRINTLOBBYREQUEST");
-        System.out.println("SOS69");
+        return new String[]{username, mode, String.valueOf(numberOfPlayers)};
     }
+
+
+    public void end(@NotNull Scanner scanner) { // TODO
+        scanner.close();
+    }
+  
     public static void main(String[] args) throws IOException {
         start(args);
+    }
+
+    public static void clearTerminal() throws IOException, InterruptedException {
+       for (int i = 0; i < 50; i++)
+                System.out.println();
     }
 
     /**
@@ -125,18 +158,20 @@ public class CLIApplication implements View {
      *
      * @param content the array of strings to print
      */
-    public static void printContent(String @NotNull [] content) {
+    public static void printContent(String @NotNull [] content) throws IOException, InterruptedException {
+        clearTerminal();
         for (String line : content)
             System.out.println(TextColorizer.colorizeString(line)); // Apply coloring before printing
     }
-
 
     /**
      * Prints the content of an ArrayList of StringBuilder to the console with colorization.
      *
      * @param content the ArrayList of StringBuilder to print
      */
-    public static void printContent(@NotNull ArrayList<StringBuilder> content) {
+    public static void printContent(@NotNull ArrayList<StringBuilder> content) throws IOException, InterruptedException {
+        clearTerminal();
+        System.out.println("sosz4");
         for (StringBuilder line : content)
             System.out.println(TextColorizer.colorizeString(line.toString())); // Apply coloring before printing
     }
@@ -192,7 +227,7 @@ public class CLIApplication implements View {
      *
      * @param codex the CodexNaturalis game instance
      */
-    public void drawCodexNaturalis(@NotNull CodexNaturalis codex) { // Draw CodexNaturalis
+    public void drawCodexNaturalis(@NotNull CodexNaturalis codex) throws IOException, InterruptedException { // Draw CodexNaturalis
         ArrayList<GameCard> orderedField = sortCardsField(codex.getField());
         ArrayList<StringBuilder> printingField = new ArrayList<>(7);
         ArrayList<Integer> indexEvenY = new ArrayList<>();
@@ -1222,6 +1257,7 @@ public class CLIApplication implements View {
      */
     public ArrayList<StringBuilder> drawLobby(int numPlayers, ArrayList<String> usernames) {
         ArrayList<StringBuilder> lobbyContent = new ArrayList<>();
+        System.out.println("sozfin");
         String lobbyFile;
         String LOBBY_2_FILE = "src/main/resources/cli/lobby2_page.txt";
         String LOBBY_3_FILE = "src/main/resources/cli/lobby3_page.txt";
@@ -1463,12 +1499,16 @@ public class CLIApplication implements View {
             System.out.println("IT'S YOUR TURN!");
     }
 
-    public void waitYourTurn(String username) {
+    public void waitYourTurn(@NotNull String username) {
         System.out.println("IT'S " + username.toUpperCase() + "'S TURN");
     }
 
     public static void setClient(ClientCLI clientParam) {
         client = clientParam;
+    }
+
+    public static Lobby getLobby() {
+        return client.getLobby();
     }
 
 }

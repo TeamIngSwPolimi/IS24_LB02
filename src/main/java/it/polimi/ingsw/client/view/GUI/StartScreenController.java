@@ -102,19 +102,8 @@ public class StartScreenController extends GUIController {
                     client.setWaitingRoomController(waitingRoomController);
 
                     stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-
-                    boolean isFullScreenBefore = stage.isFullScreen();
-
                     stage.fullScreenProperty().addListener((observable, oldValue, newValue) -> waitingRoomController.setFullScreenBefore(newValue));
-                    scene = new Scene(root);
-
-                    stage.setScene(scene);
-
-                    stage.setMinHeight(700);
-                    stage.setMinWidth(1200);
-                    stage.setFullScreen(isFullScreenBefore);
-
-                    stage.show();
+                    configureStage( stage, root, 950,1300, stage.isFullScreen());
 
                     client.sendMessages("JOINLOBBY", username, "join", numberOfPlayers.getValue());
                 } else {
@@ -149,6 +138,7 @@ public class StartScreenController extends GUIController {
 
         Optional<ButtonType> result = alert.showAndWait();
         if (result.isPresent() && result.get() == buttonTypeOK) {
+            client.sendMessages("STOPEXECUTIONREQUEST");
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             stage.close();
         }
@@ -190,6 +180,8 @@ public class StartScreenController extends GUIController {
                     stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
                     File selectedFile = fileChooser.showOpenDialog(stage);
 
+                    if (selectedFile == null) return;
+
                     FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/WaitingRoomScreen.fxml"));
                     Parent root = loader.load();
 
@@ -198,20 +190,12 @@ public class StartScreenController extends GUIController {
 
                     client.setWaitingRoomController(waitingRoomController);
 
-                    boolean isFullScreenBefore = stage.isFullScreen();
+
 
                     stage.fullScreenProperty().addListener((observable, oldValue, newValue) -> waitingRoomController.setFullScreenBefore(newValue));
-                    scene = new Scene(root);
+                    configureStage( stage, root, 950,1300, stage.isFullScreen());
 
-                    stage.setScene(scene);
-
-                    stage.setMinHeight(700);
-                    stage.setMinWidth(1200);
-                    stage.setFullScreen(isFullScreenBefore);
-
-                    stage.show();
-
-                    client.sendMessages("JOINLOBBY", username, "load", selectedFile != null ? selectedFile.getName() : "autosave.json");
+                    client.sendMessages("JOINLOBBY", username, "load", selectedFile.getName());
                 } else {
                     showAlert("This username is already been taken");
                 }

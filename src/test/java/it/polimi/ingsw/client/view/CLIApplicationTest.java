@@ -1,16 +1,16 @@
 package it.polimi.ingsw.client.view;
 
-import it.polimi.ingsw.server.model.CodexNaturalis;
-import it.polimi.ingsw.server.model.utils.Board;
-import it.polimi.ingsw.server.model.utils.card.ObjectiveCard;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
 import it.polimi.ingsw.server.GameController;
+import it.polimi.ingsw.server.model.CodexNaturalis;
 import it.polimi.ingsw.server.model.Game;
 import it.polimi.ingsw.server.model.Lobby;
 import it.polimi.ingsw.server.model.User;
+import it.polimi.ingsw.server.model.utils.Board;
 import it.polimi.ingsw.server.model.utils.card.GameCard;
+import it.polimi.ingsw.server.model.utils.card.ObjectiveCard;
 import it.polimi.ingsw.server.model.utils.card.TerrainCard;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -83,7 +83,7 @@ class CLIApplicationTest {
     }
 
     @Test
-    void drawStartingSecretObjectives() throws IOException {
+    void drawStartingSecretObjectives() throws IOException, InterruptedException {
         // OK
         ArrayList<ObjectiveCard> secrets = new ArrayList<>();
         players = new ArrayList<>();
@@ -100,7 +100,7 @@ class CLIApplicationTest {
     }
 
     @Test
-    void drawCodexNaturalis1Card() {
+    void drawCodexNaturalis1Card() throws IOException, InterruptedException {
         // OK
         System.out.println("1 Card:\n");
         codex.setTerrain(t2);
@@ -108,7 +108,7 @@ class CLIApplicationTest {
     }
 
     @Test
-    void drawCodexNaturalis2CardsTL() {
+    void drawCodexNaturalis2CardsTL() throws IOException, InterruptedException {
         // OK
         System.out.println("2 Cards TL:\n");
         codex.setTerrain(t1);
@@ -118,7 +118,7 @@ class CLIApplicationTest {
     }
 
     @Test
-    void drawCodexNaturalis2CardsTR() {
+    void drawCodexNaturalis2CardsTR() throws IOException, InterruptedException {
         // OK
         System.out.println("2 Cards TR:\n");
         codex.setTerrain(t2);
@@ -128,7 +128,7 @@ class CLIApplicationTest {
     }
 
     @Test
-    void drawCodexNaturalis2CardsBL() {
+    void drawCodexNaturalis2CardsBL() throws IOException, InterruptedException {
         // OK
         System.out.println("2 Cards BL:\n");
         codex.setTerrain(t2);
@@ -138,7 +138,7 @@ class CLIApplicationTest {
     }
 
     @Test
-    void drawCodexNaturalis2CardsBR() {
+    void drawCodexNaturalis2CardsBR() throws IOException, InterruptedException {
         // OK
         System.out.println("2 Cards BR:\n");
         codex.setTerrain(t2);
@@ -148,7 +148,7 @@ class CLIApplicationTest {
     }
 
     @Test
-    void drawCodexNaturalis3CardTop() {
+    void drawCodexNaturalis3CardTop() throws IOException, InterruptedException {
         // OK
         System.out.println("3 Cards Top:\n");
         codex.setTerrain(t2);
@@ -160,7 +160,7 @@ class CLIApplicationTest {
     }
 
     @Test
-    void drawCodexNaturalis3CardBottom1() {
+    void drawCodexNaturalis3CardBottom1() throws IOException, InterruptedException {
         // OK
         System.out.println("3 Cards Bottom A:\n");
         codex.setTerrain(t2);
@@ -172,7 +172,7 @@ class CLIApplicationTest {
     }
 
     @Test
-    void drawCodexNaturalis3CardBottom2() {
+    void drawCodexNaturalis3CardBottom2() throws IOException, InterruptedException {
         // OK
         System.out.println("3 Cards Bottom B:\n");
         codex.setTerrain(t2);
@@ -184,7 +184,7 @@ class CLIApplicationTest {
     }
 
     @Test
-    void drawCodexNaturalis4CardsTop1() {
+    void drawCodexNaturalis4CardsTop1() throws IOException, InterruptedException {
         //  OK
         System.out.println("4 Cards Top A:\n");
         codex.setTerrain(t2);
@@ -198,7 +198,7 @@ class CLIApplicationTest {
     }
 
     @Test
-    void drawCodexNaturalis4CardsTop2() {
+    void drawCodexNaturalis4CardsTop2() throws IOException, InterruptedException {
         //  OK
         System.out.println("4 Cards Top B:\n");
         codex.setTerrain(t2);
@@ -212,7 +212,7 @@ class CLIApplicationTest {
     }
 
     @Test
-    void drawCodexNaturalis4CardTop3() {
+    void drawCodexNaturalis4CardTop3() throws IOException, InterruptedException {
         // OK
         System.out.println("4 Cards Top C:\n");
         codex.setTerrain(t2);
@@ -226,7 +226,7 @@ class CLIApplicationTest {
     }
 
     @Test
-    void drawCodexNaturalis4CardsTL() {
+    void drawCodexNaturalis4CardsTL() throws IOException, InterruptedException {
         //  OK
         System.out.println("4 Cards TL:\n");
         codex.setTerrain(t2);
@@ -240,7 +240,7 @@ class CLIApplicationTest {
     }
 
     @Test
-    void drawCodexNaturalis4CardsTR() {
+    void drawCodexNaturalis4CardsTR() throws IOException, InterruptedException {
         //  OK
         System.out.println("4 Cards TR:\n");
         codex.setTerrain(t2);
@@ -254,7 +254,7 @@ class CLIApplicationTest {
     }
 
     @Test
-    void drawCodexNaturalis4CardsBL() {
+    void drawCodexNaturalis4CardsBL() throws IOException, InterruptedException {
         //  OK
         System.out.println("4 Cards BL:\n");
         codex.setTerrain(t2);
@@ -268,7 +268,7 @@ class CLIApplicationTest {
     }
 
     @Test
-    void drawCodexNaturalis4CardsBR() {
+    void drawCodexNaturalis4CardsBR() throws IOException, InterruptedException {
         //  OK
         System.out.println("4 Cards BR:\n");
         codex.setTerrain(t2);
@@ -282,7 +282,7 @@ class CLIApplicationTest {
     }
 
     @Test
-    void drawCodexNaturalis8Cards() {
+    void drawCodexNaturalis8Cards() throws IOException, InterruptedException {
         // OK
         System.out.println("8 Cards A:\n");
         codex.setTerrain(t2);
@@ -306,7 +306,7 @@ class CLIApplicationTest {
     }
 
     @Test
-    void drawCodexNaturalis13Cards() {
+    void drawCodexNaturalis13Cards() throws IOException, InterruptedException {
         // OK
         System.out.println("13 Cards:\n");
         codex.setTerrain(t2);
@@ -340,7 +340,7 @@ class CLIApplicationTest {
     }
 
     @Test
-    void drawCodexNaturalis13CardsDiagonal1() {
+    void drawCodexNaturalis13CardsDiagonal1() throws IOException, InterruptedException {
         // OK
         System.out.println("13 Cards Diagonal A:\n");
         codex.setTerrain(t2);
@@ -374,7 +374,7 @@ class CLIApplicationTest {
     }
 
     @Test
-    void drawCodexNaturalis13CardsDiagonal2() {
+    void drawCodexNaturalis13CardsDiagonal2() throws IOException, InterruptedException {
         // OK
         System.out.println("13 Cards Diagonal B:\n");
         codex.setTerrain(t2);
@@ -408,7 +408,7 @@ class CLIApplicationTest {
     }
 
     @Test
-    void drawCodexNaturalis13CardsDiagonal3() {
+    void drawCodexNaturalis13CardsDiagonal3() throws IOException, InterruptedException {
         // OK
         System.out.println("13 Cards Diagonal C:\n");
         codex.setTerrain(t2);
@@ -442,7 +442,7 @@ class CLIApplicationTest {
     }
 
     @Test
-    void drawCodexNaturalis13CardsDiagonal4() {
+    void drawCodexNaturalis13CardsDiagonal4() throws IOException, InterruptedException {
         // OK
         System.out.println("13 Cards Diagonal D:\n");
         codex.setTerrain(t2);
@@ -476,7 +476,7 @@ class CLIApplicationTest {
     }
 
     @Test
-    void drawDrawDecks() {
+    void drawDrawDecks() throws IOException, InterruptedException {
         // OK
         ArrayList<GameCard> resourceDeck = board.getResourceDeck();
         board.setFlippedResourceCards(resourceDeck);
@@ -488,7 +488,7 @@ class CLIApplicationTest {
     }
 
     @Test
-    void drawHandAndObjectives() {
+    void drawHandAndObjectives() throws IOException, InterruptedException {
         // OK
         board.setObjectives(new ObjectiveCard[]{board.getObjectiveDeck().getFirst(), board.getObjectiveDeck().getLast()});
         board.removeFirstObjective();
@@ -508,7 +508,7 @@ class CLIApplicationTest {
     }
 
     @Test
-    void drawStatisticsBoard() throws IOException {
+    void drawStatisticsBoard() throws IOException, InterruptedException {
         // OK
         ArrayList<ArrayList<GameCard>> playersHands = new ArrayList<>();
         ArrayList<ObjectiveCard> secrets = new ArrayList<>();
@@ -530,7 +530,7 @@ class CLIApplicationTest {
     }
 
     @Test
-    void drawLobby() {
+    void drawLobby() throws IOException, InterruptedException {
         // OK
         usernames.add(user1.getUsername());
         usernames.add(user2.getUsername());
@@ -538,7 +538,7 @@ class CLIApplicationTest {
     }
 
     @Test
-    void updateDrawLobby() {
+    void updateDrawLobby() throws IOException, InterruptedException {
         // OK
         usernames.add(user1.getUsername());
         usernames.add(user3.getUsername());
@@ -551,7 +551,7 @@ class CLIApplicationTest {
     }
 
     @Test
-    void drawEnd() throws IOException {
+    void drawEnd() throws IOException, InterruptedException {
         // OK
         GameController g = new GameController(game.getLobby());
         g.reorderPlayersByScore();

@@ -9,7 +9,9 @@ import it.polimi.ingsw.server.model.utils.card.GameCard;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.io.*;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 import java.net.Socket;
 import java.util.*;
 
@@ -60,14 +62,22 @@ public class ClientHandler implements Runnable {
                 throw new RuntimeException(e);
             }
         }
+
+        try {
+            in.close();
+            out.close();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     private void handleServerResponse(@NotNull List<Object> streamObjects) throws Exception {
-        GameController gameController = server.getGameController();
+        GameController gameController = this.server.getGameController();
         Game game = gameController.getGame();
         Board board = game.getBoard();
         Lobby lobby = game.getLobby();
         ArrayList<User> players = lobby.getPlayers();
+        System.out.println(streamObjects.getFirst().toString());
         switch (streamObjects.getFirst().toString()) {
             case "CONNECTION":
                 connection(lobby);
@@ -149,6 +159,9 @@ public class ClientHandler implements Runnable {
             case "STOPGAME":
                 stopGame(lobby, gameController);
                 break;
+            case "STOPEXECUTIONREQUEST":
+                sendObjects("STOPEXECUTION");
+                break;
             case "CLOSE":
                 close(lobby);
                 break;
@@ -171,7 +184,7 @@ public class ClientHandler implements Runnable {
             lobby.setIsInGame(false);
             lobby.setWaiting(false);
         }
-        this.server.broadcast("UPDATELOBBY", lobby);
+        this.server.broadcast("FINALUPDATELOBBY", lobby);
         sendObjects("GOBACKTOSTARTSCREEN");
     }
 
@@ -190,20 +203,22 @@ public class ClientHandler implements Runnable {
      */
     public void ping() {
         Timer timer = new Timer();
+        ClientHandler handler = this;
         timer.schedule(new TimerTask() {
             @Override
             public void run() {
-                if (pong) {
-                    pong = false;
-                    try {
-                        sendObjects("PING");
-                    } catch (IOException e) {
-                        throw new RuntimeException(e);
+                if(server.getClientList().contains(handler))
+                    if (pong) {
+                        pong = false;
+                        try {
+                            sendObjects("PING");
+                        } catch (IOException e) {
+                            throw new RuntimeException(e);
+                        }
+                    } else {
+                        System.out.println("Alert: Client disconnected");
+                        disconnection = true;
                     }
-                } else {
-                    System.out.println("Alert: Client disconnected");
-                    disconnection = true;
-                }
             }
         }, 10000);
     }
@@ -254,12 +269,14 @@ public class ClientHandler implements Runnable {
      * send lobby updated to all clients
      */
     public void removePlayerFromLobby(Lobby lobby) throws IOException {
-        this.server.resetLoadUsernames();
         if (this.player.getMaster()) {
             lobby.removeAllPlayers();
+            this.server.removeAllUsernames();
             this.server.broadcast("LOBBYCLOSED");
-        } else
+        } else {
             lobby.removePlayerFromLobby(this.player);
+            this.server.removeLoadUsername(this.player.getUsername());
+        }
         this.server.broadcast("UPDATELOBBY", lobby);
         this.player.setMaster(false);
         if (this.server.getClientList().contains(this))
@@ -280,7 +297,7 @@ public class ClientHandler implements Runnable {
             return;
         }
         this.player = new User(username);
-        lobbySize = Objects.equals(this.mode, "join") ? Integer.parseInt((String) thirdObject) : lobbySize;
+        lobbySize = Objects.equals(this.mode, "join") ? (thirdObject instanceof String ? Integer.parseInt((String) thirdObject) : (Integer) thirdObject) : lobbySize;
         addPlayerToLobbyAndNotifyAllClients(lobby, players, lobbySize);
     }
 
@@ -388,6 +405,8 @@ public class ClientHandler implements Runnable {
         this.server.getClientList().remove(this);
         if (!players.isEmpty() && players.contains(this.player))
             removePlayerFromLobby(lobby);
+        if (players.contains(this.player))
+            this.server.broadcast("GOTORESULTSCREEN");
         System.out.println("Client disconnected");
     }
 

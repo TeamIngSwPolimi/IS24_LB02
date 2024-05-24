@@ -1,6 +1,7 @@
 package it.polimi.ingsw.client.view.GUI;
 
 import it.polimi.ingsw.client.ClientGUI;
+import it.polimi.ingsw.client.view.View;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
@@ -13,13 +14,12 @@ import org.jetbrains.annotations.NotNull;
 
 import java.io.IOException;
 
-public class GUIApplication extends Application {
+public class GUIApplication extends Application implements View {
     protected static ClientGUI client;
 
     @Override
     public void start(@NotNull Stage stage) {
         try {
-
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/StartScreen.fxml"));
             Parent root = loader.load();
 
@@ -28,16 +28,19 @@ public class GUIApplication extends Application {
 
             client.sendMessages("ASKIFEMPTYLOBBY");
 
-            stage.setScene(new Scene(root));
-            stage.setMinHeight(950);
-            stage.setMinWidth(1100);
-            stage.show();
+            configureStage(stage, root, 950, 1300, false);
 
         } catch (IOException e) {
             throw new RuntimeException();
         }
     }
-
+    static void configureStage(@NotNull Stage stage, Parent root, double minHeight, double minWidth, boolean isFullScreen) {
+        stage.setScene(new Scene(root));
+        stage.setMinHeight(minHeight);
+        stage.setMinWidth(minWidth);
+        stage.setFullScreen(isFullScreen);
+        stage.show();
+    }
     public static void main(String[] args) {
         launch(args);
     }
@@ -64,4 +67,5 @@ public class GUIApplication extends Application {
             alert.showAndWait();
         });
     }
+
 }

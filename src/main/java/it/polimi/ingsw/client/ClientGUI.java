@@ -10,7 +10,9 @@ import javafx.application.Platform;
 import javafx.stage.Stage;
 import org.jetbrains.annotations.NotNull;
 
-import java.io.*;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 import java.net.Socket;
 import java.util.List;
 import java.util.Objects;
@@ -28,23 +30,18 @@ public class ClientGUI extends Client implements Runnable {
         ping = false;
     }
 
-    public static void launch(String[] args) {
+    public static void launch(String[] args) throws IOException {
         conn = new ConnectionUtil();
-        ClientGUI client;
-        try {
-            Socket socket = new Socket(conn.host, conn.port);
-            client = new ClientGUI(socket);
-            player.setMaster(false);
-            Thread thread = new Thread(client);
-            thread.start();
-            GUIApplication.setClient(client);
-            GUIApplication.main(args);
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
+        Socket socket = new Socket(conn.host, conn.port);
+        ClientGUI client = new ClientGUI(socket);
+        player.setMaster(false);
+        Thread thread = new Thread(client);
+        thread.start();
+        GUIApplication.setClient(client);
+        GUIApplication.main(args);
     }
 
-
+    @Override
     public void handleResponse(@NotNull List<Object> streamObjects) {
         switch (streamObjects.getFirst().toString()) {
             case "PING":
@@ -57,6 +54,9 @@ public class ClientGUI extends Client implements Runnable {
                 updateBoard((Board) streamObjects.get(1));
                 break;
             case "UPDATELOBBY":
+                updateLobbyChangeScene((Lobby) streamObjects.get(1));
+                break;
+            case "FINALUPDATELOBBY":
                 updateLobby((Lobby) streamObjects.get(1));
                 break;
             case "UPDATEPLAYER":
@@ -96,6 +96,10 @@ public class ClientGUI extends Client implements Runnable {
             case "GOBACKTOSTARTSCREEN":
                 GUIController.changeScene("/fxml/StartScreen.fxml", GUIController.stage, "/css/MainGameScreen.css");
                 break;
+            case "STOPEXECUTION":
+                sendMessages("CLOSE");
+                this.disconnection=true;
+                break;
             case "CLOSE":
                 close();
                 break;
@@ -104,10 +108,12 @@ public class ClientGUI extends Client implements Runnable {
         }
     }
 
+    @Override
     public void endGame() {
         Platform.runLater(() -> mainGameController.guideLabel.setText("CALCULATING OBJECTIVE POINTS..."));
     }
 
+    @Override
     public void goToResultScreen() {
         GUIApplication.setClient(this);
         Platform.runLater(() -> {
@@ -129,6 +135,7 @@ public class ClientGUI extends Client implements Runnable {
     /**
      * gui updates after card drawn
      */
+    @Override
     public void drawCard() {
         mainGameController.handPane.setDisable(true);
         mainGameController.drawDecksPane.setDisable(false);
@@ -173,7 +180,7 @@ public class ClientGUI extends Client implements Runnable {
                 startScreenController.newGameButton.setVisible(!lobbyAlreadyExists);
                 startScreenController.loadGameButton.setVisible(!lobbyAlreadyExists);
                 startScreenController.joinGameButton.setVisible(lobbyAlreadyExists);
-                startScreenController.joinGameButton.setText(lobbyAlreadyExists?"Join Game":" ");
+                startScreenController.joinGameButton.setText(lobbyAlreadyExists ? "Join Game" : " ");
             }
         });
     }
@@ -221,9 +228,9 @@ public class ClientGUI extends Client implements Runnable {
         return board;
     }
 
-    public void updateLobby(Lobby lobbyParam) {
-        lobby = lobbyParam;
-        GUIApplication.setClient(this);
+    @Override
+    public void updateLobbyChangeScene(Lobby lobby) {
+        updateLobby(lobby);
         if (waitingRoomController.playerOneNameLabel != null) {
             waitingRoomController.setWaitingRoomLabelText();
             waitingRoomController.startGameButton.setDisable(lobby.getNumOfPlayers() <= 1);
@@ -241,6 +248,12 @@ public class ClientGUI extends Client implements Runnable {
         }
     }
 
+    @Override
+    public void updateLobby(Lobby lobbyParam) {
+        lobby = lobbyParam;
+        GUIApplication.setClient(this);
+    }
+
     public void showLobbyClosedLabel() {
         if (waitingRoomController != null) {
             if (waitingRoomController.lobbyClosedLabel != null) {
@@ -256,6 +269,10 @@ public class ClientGUI extends Client implements Runnable {
 
     public void setPlayer(User playerParam) {
         player = playerParam;
+    }
+
+    public Stage getStage() {
+        return this.stage;
     }
 
     public void setStage(Stage stage) {

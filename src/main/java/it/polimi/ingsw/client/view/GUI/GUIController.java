@@ -3,6 +3,7 @@ package it.polimi.ingsw.client.view.GUI;
 
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
@@ -14,6 +15,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
+import javafx.stage.WindowEvent;
 import org.jetbrains.annotations.NotNull;
 
 import java.io.FileNotFoundException;
@@ -39,8 +41,7 @@ public class GUIController extends GUIApplication {
     public Button backButton;
     @FXML
     public Button fullScreenButton;
-    @FXML
-    public Button closeGameButton;
+    public Button scorePlateauButton;
     @FXML
     protected TextField usernameField;
     public boolean isFullScreen;
@@ -107,16 +108,8 @@ public class GUIController extends GUIApplication {
         client.sendMessages("ASKIFEMPTYLOBBY");
 
         stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-
-
-        boolean isFullScreenBefore = stage.isFullScreen();
-        Scene newScene = new Scene(root);
-        scene.getStylesheets().add("/css/StartScreen.css");
-        stage.setScene(newScene);
-        stage.setMinHeight(950);
-        stage.setMinWidth(1100);
-        stage.setFullScreen(isFullScreenBefore);
-        stage.show();
+        configureStage(stage, root, 950, 1300, stage.isFullScreen());
+        stage.getScene().getStylesheets().add("/css/StartScreen.css");
     }
 
     public static void changeScene(String fxmlFileName, Stage newStage, String style) {
@@ -149,12 +142,6 @@ public class GUIController extends GUIApplication {
                 throw new RuntimeException(e);
             }
         });
-    }
-
-
-    @FXML
-    public void exitApplication() {
-        Platform.exit();
     }
 
 }

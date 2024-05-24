@@ -84,6 +84,7 @@ public class Mission implements Serializable {
      * @param codex The CodexNaturalis object containing game cards.
      * @return The points associated with the mission.
      */
+
     public int getPoints(CodexNaturalis codex) {
         return this.points;
     }

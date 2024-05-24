@@ -1,7 +1,6 @@
 package it.polimi.ingsw.client;
 
 import it.polimi.ingsw.client.view.CLIApplication;
-
 import it.polimi.ingsw.server.ConnectionUtil;
 import it.polimi.ingsw.server.model.Lobby;
 import it.polimi.ingsw.server.model.User;
@@ -9,7 +8,9 @@ import it.polimi.ingsw.server.model.utils.Board;
 import it.polimi.ingsw.server.model.utils.card.GameCard;
 import org.jetbrains.annotations.NotNull;
 
-import java.io.*;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 import java.net.Socket;
 import java.util.List;
 import java.util.Objects;
@@ -27,19 +28,26 @@ public class ClientCLI extends Client implements Runnable {
         in = new ObjectInputStream(socket.getInputStream());
     }
 
-    public static void launch(String[] args) throws IOException {
+    public static void launch() throws IOException, InterruptedException {
         conn = new ConnectionUtil();
-        ClientCLI client;
         Socket socket = new Socket(conn.host, conn.port);
-        client = new ClientCLI(socket);
+        ClientCLI client = new ClientCLI(socket);
         player.setMaster(false);
         Thread thread = new Thread(client);
         thread.start();
         CLIApplication.setClient(client);
-        CLIApplication.main(args);
+        CLIApplication.main();
+
     }
 
-    public void handleResponse(@NotNull List<Object> streamObjects) throws IOException, ClassNotFoundException {
+    @Override
+    public void handleResponse(@NotNull List<Object> streamObjects) throws IOException, ClassNotFoundException, InterruptedException {
+
+        //// IF "QUIT" anytime => player disconnects
+        //// IF MASTER => QUIT/STOP will stop the game
+        //// IF SAVE anytime => will create a JSON with the state of the game
+        ////// ELSE => LOBBY
+
         switch (streamObjects.getFirst().toString()) {
             case "PING":
                 pongServer();
@@ -51,9 +59,13 @@ public class ClientCLI extends Client implements Runnable {
                 updateBoard((Board) streamObjects.get(1));
                 break;
             case "UPDATELOBBY":
+                updateLobbyChangeScene((Lobby) streamObjects.get(1));
+                break;
+            case "FINALUPDATELOBBY":
                 updateLobby((Lobby) streamObjects.get(1));
                 break;
             case "PRINTLOBBY":
+                System.out.println("sosz2");
                 printLobby();
                 break;
             case "PRINTSTATISTICS":
@@ -91,25 +103,22 @@ public class ClientCLI extends Client implements Runnable {
             case "CLOSE":
                 close();
                 break;
-
             default:
                 break;
         }
     }
 
-    private void responseLobbyEmpty(boolean lobbyAlreadyExists){
-        if (lobbyAlreadyExists)
-            System.out.println("JOIN GAME");
-        else
-            System.out.println("A LOBBY DOESN'T EXIST YET");
-        {
-            //// IF "QUIT" anytime => player disconnects
-            //// IF MASTER => QUIT/STOP will stop the game
+    @Override
+    public void updateLobbyChangeScene(Lobby lobby) {
+        updateLobby(lobby);
+    }
 
-            //// IF SAVE anytime => will create a JSON with the state of the game
-
-            ////// ELSE => LOBBY
-        }
+    private void responseLobbyEmpty(boolean lobbyAlreadyExists) {
+        if (!lobby.getPlayers().contains(player))
+            if (lobbyAlreadyExists)
+                System.out.println("A lobby already exists, join one!\n");
+            else
+                System.out.println("A lobby doesn't exist yet, create one!\n");
     }
 
     /**
@@ -147,22 +156,26 @@ public class ClientCLI extends Client implements Runnable {
         //mainGameController.handPlayerPreparation();
     }
 
-    public void printLobby() {
-        cliApplication.drawLobby(lobby.getLobbySize(), lobby.getPlayersUsernames());
+    public void printLobby() throws IOException, InterruptedException {
+        System.out.println("sosz3");
+        CLIApplication.printContent(cliApplication.drawLobby(lobby.getLobbySize(), lobby.getPlayersUsernames()));
     }
 
     public void printStatistics() {
         cliApplication.drawStatisticsBoard(lobby.getAllHands(), lobby.getAllResources(), lobby.getPlayersUsernames(), lobby.getAllSecretsBack());
     }
 
+    @Override
     public void drawCard() {
         // TODO
     }
 
+    @Override
     public void endGame() {
         System.out.println("CALCULATING OBJECTIVE POINTS...");
     }
 
+    @Override
     public void goToResultScreen() {
         CLIApplication.setClient(this);
         System.out.println("GAME ENDED");
@@ -170,7 +183,8 @@ public class ClientCLI extends Client implements Runnable {
         // aspetto il comando da decidere per andare in result screen
     }
 
-    public void updateLobby(Lobby lobbyParam) throws IOException, ClassNotFoundException {
+    @Override
+    public void updateLobby(Lobby lobbyParam) {
         lobby = lobbyParam;
     }
 
@@ -183,4 +197,23 @@ public class ClientCLI extends Client implements Runnable {
         //cliApplication.drawDrawDecks(board.getResourceDeck(),board.getFlippedResourceCards(),board.getGoldDeck(),board.getFlippedGoldCards());
     }
 
+    public Lobby getLobby() {
+        return lobby;
+    }
+
+    public void setLobby(Lobby lobbyParam) {
+        lobby = lobbyParam;
+    }
+
+    public Board getBoard() {
+        return board;
+    }
+
+    public User getPlayer() {
+        return player;
+    }
+
+    public void setPlayer(User playerParam) {
+        player = playerParam;
+    }
 }

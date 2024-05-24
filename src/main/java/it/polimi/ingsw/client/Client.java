@@ -1,6 +1,7 @@
 package it.polimi.ingsw.client;
 
 import it.polimi.ingsw.client.view.GUI.MainGameController;
+import it.polimi.ingsw.client.view.GUI.PlateauScreenController;
 import it.polimi.ingsw.client.view.GUI.StartScreenController;
 import it.polimi.ingsw.client.view.GUI.WaitingRoomController;
 import it.polimi.ingsw.server.ConnectionUtil;
@@ -26,6 +27,7 @@ public abstract class Client {
     protected static StartScreenController startScreenController;
     protected static WaitingRoomController waitingRoomController;
     protected static MainGameController mainGameController;
+    protected static PlateauScreenController plateauScreenController;
     protected static ConnectionUtil conn;
     protected Socket socket;
     protected boolean ping;
@@ -43,16 +45,26 @@ public abstract class Client {
                 if (streamObjects.getFirst().toString() == null)
                     streamObjects.set(0, "CLOSE");
                 handleResponse(streamObjects);
-            } catch (ClassNotFoundException | IOException e) {
+                if(disconnection)
+                    break;
+            } catch (ClassNotFoundException | IOException | InterruptedException e) {
                 System.out.println("Server closed");
                 disconnection = true;
             } catch (ClassCastException e) {
                 // check if it is possible to modify "default case" in order to manage this
             }
         }
+
+        try {
+            in.close();
+            out.close();
+            socket.close();
+        } catch (IOException e) {
+            System.out.println("\n");
+        }
     }
 
-    public abstract void handleResponse(@NotNull List<Object> streamObjects) throws IOException, ClassNotFoundException;
+    public abstract void handleResponse(@NotNull List<Object> streamObjects) throws IOException, ClassNotFoundException, InterruptedException;
 
     public @NotNull List<Object> readObjects(@NotNull ObjectInputStream in) throws IOException, ClassNotFoundException {
         return getObjects(in);
@@ -86,7 +98,7 @@ public abstract class Client {
     /**
      * verify that server is not closed
      */
-    public void serverStillOnline() {
+    private void serverStillOnline() {
         Timer timer = new Timer();
         timer.schedule(new TimerTask() {
             @Override
@@ -132,8 +144,9 @@ public abstract class Client {
 
     //  public abstract void showAlert();
 
-    // public abstract void updateLobby() throws IOException, ClassNotFoundException;
+    public abstract void updateLobby(Lobby lobbyParam);
 
+    public abstract void updateLobbyChangeScene(Lobby lobby);
     // public abstract void startTurn();
 
     // public abstract void handCardFlippedResponse();
