@@ -109,7 +109,7 @@ public class CLIApplication implements View {
                 username = input.substring(5);
             } else if (input.toLowerCase().startsWith("quit")) {
                 mode = "quit";
-                break; // Exit the loop if the command is quit
+                break; // TODO
             } else
                 username = input;
             if (!username.isEmpty() && Character.isDigit(username.charAt(username.length() - 1))) { // Extract the last character to check for number of players
@@ -141,12 +141,9 @@ public class CLIApplication implements View {
     }
 
     private static boolean hasPermission() throws IOException {
-        Process process = new ProcessBuilder("id", "-u").start();
-        BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()));
-        String userId = reader.readLine();
-        int uid = Integer.parseInt(userId.trim());
-        return uid == 0;
+        return Integer.parseInt(new BufferedReader(new InputStreamReader(new ProcessBuilder("id", "-u").start().getInputStream())).readLine().trim()) == 0;
     }
+
 
     private static void clear() throws IOException, InterruptedException {
         if (System.getProperty("os.name").contains("Windows"))
