@@ -66,9 +66,6 @@ public class ClientCLI extends Client implements Runnable {
             case "FINALUPDATELOBBY":
                 updateLobby((Lobby) streamObjects.get(1));
                 break;
-            case "PRINTLOBBY":
-                printLobby();
-                break;
             case "PRINTSTATISTICS":
                 printStatistics();
                 break;
@@ -145,9 +142,9 @@ public class ClientCLI extends Client implements Runnable {
         if (lobby.getPlayers().contains(player)) {
             sendMessages("UPDATEPLAYERONCLIENTHANDLER", player);
             cliApplication.drawPlayers();
-            for(int i=0;i<5;i++)
+            for (int i = 0; i < 5; i++)
                 System.out.println();
-            CLIApplication.printContent(cliApplication.drawDrawDecks(board.getResourceDeck(),board.getFlippedResourceCards(),board.getGoldDeck(),board.getFlippedGoldCards()));
+            CLIApplication.printContent(cliApplication.drawDrawDecks(board.getResourceDeck(), board.getFlippedResourceCards(), board.getGoldDeck(), board.getFlippedGoldCards()));
             cliApplication.drawCodexNaturalis(player.getCodex());
             //cliApplication.drawHandAndObjectives(board.getObjectiveCards(), player.getHand(),null); TODO case no secreat objective
         }
@@ -203,13 +200,10 @@ public class ClientCLI extends Client implements Runnable {
             if (printedLobby != null) {
                 cliApplication.updateLobbyFile(printedLobby, lobby.getNumOfPlayers(), lobby.getPlayersUsernames());
                 CLIApplication.printContent(printedLobby);
-            } else
-                printLobby();
-    }
-
-    public void printLobby() throws IOException, InterruptedException {
-        printedLobby = cliApplication.drawLobby(lobby.getLobbySize(), lobby.getPlayersUsernames());
-        CLIApplication.printContent(printedLobby);
+            } else {
+                printedLobby = cliApplication.drawLobby(lobby.getLobbySize(), lobby.getPlayersUsernames());
+                CLIApplication.printContent(printedLobby);
+            }
     }
 
     public void updatePlayer(User playerParam) {

@@ -77,6 +77,7 @@ public class ClientHandler implements Runnable {
         Board board = game.getBoard();
         Lobby lobby = game.getLobby();
         ArrayList<User> players = lobby.getPlayers();
+        System.out.println(streamObjects.getFirst().toString());
         switch (streamObjects.getFirst().toString()) {
             case "CONNECTION":
                 connection(lobby);
@@ -85,9 +86,7 @@ public class ClientHandler implements Runnable {
                 this.pong = true;
                 break;
             case "ASKIFEMPTYLOBBY":
-                System.out.println("SOS");
                 lobby.setWaiting(false);
-                System.out.println(lobby.getNumOfPlayers() > 0);
                 this.server.broadcast("RESPONSELOBBYEMPTY", lobby.getNumOfPlayers() > 0);
                 break;
             case "UPDATEPLAYERREQUEST":
@@ -105,10 +104,6 @@ public class ClientHandler implements Runnable {
                     this.mode = (String) streamObjects.get(2);
                 if (lobby.getPlayers().isEmpty()) this.persistentMode = this.mode;
                 joinLobby(lobby, lobby.getPlayers(), (String) streamObjects.get(1), streamObjects.get(3));
-                break;
-            case "PRINTLOBBYREQUEST":
-                this.server.broadcast("UPDATELOBBY", lobby);
-                sendObjects("PRINTLOBBY");
                 break;
             case "REMOVEPLAYERFROMLOBBY":
                 removePlayerFromLobby(lobby);
@@ -260,7 +255,7 @@ public class ClientHandler implements Runnable {
         gameController.placeCard(handCardSelected, position);
         this.player = updatePlayerFromLobby(this.player, players);
         sendObjects("UPDATEPLAYER", this.player);
-        if(board.getResourceDeck().isEmpty() && board.getGoldDeck().isEmpty() && board.getFlippedResourceCards().isEmpty() && board.getFlippedGoldCards().isEmpty())
+        if (board.getResourceDeck().isEmpty() && board.getGoldDeck().isEmpty() && board.getFlippedResourceCards().isEmpty() && board.getFlippedGoldCards().isEmpty())
             endGame(gameController, lobby);
         else {
             this.server.broadcast("UPDATELOBBY", lobby);
@@ -269,9 +264,9 @@ public class ClientHandler implements Runnable {
     }
 
     private void checkDeckSize(@NotNull Board board) throws IOException {
-        if(board.getResourceDeck().isEmpty())
+        if (board.getResourceDeck().isEmpty())
             server.broadcast("RESOURCEDECKEMPTY");
-        if(board.getGoldDeck().isEmpty())
+        if (board.getGoldDeck().isEmpty())
             server.broadcast("GOLDDECKEMPTY");
     }
 

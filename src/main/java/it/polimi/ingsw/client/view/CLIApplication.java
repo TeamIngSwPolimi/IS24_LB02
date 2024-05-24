@@ -94,7 +94,6 @@ public class CLIApplication implements View {
         client.sendMessages("ASKIFEMPTYLOBBY");
         String[] userInputs = getUserInputs();
         client.sendMessages("JOINLOBBY", userInputs[0], userInputs[1], Integer.parseInt(userInputs[2]));
-        client.sendMessages("PRINTLOBBYREQUEST");
     }
 
     @Contract(" -> new")
