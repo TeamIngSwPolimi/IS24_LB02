@@ -53,7 +53,6 @@ public class MainGameController extends GUIController  {
     public AnchorPane handPane;
     public Label guideLabel;
     public Button confirmButton;
-    public Button scorePlateauButton;
     public Button aboutGameButton;
     public GridPane gridPlayerOne;
     public GridPane gridPlayerTwo;
@@ -637,7 +636,6 @@ public class MainGameController extends GUIController  {
         stage.setMaxWidth(400);
 
         stage.show();
-      //  configureStage( stage, root, 950,1300, stage.isFullScreen()); TODO
     }
 
     public void setUpSpyEye(@NotNull ImageView spyEye, String username) {
