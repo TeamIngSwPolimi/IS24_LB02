@@ -1,25 +1,18 @@
 package it.polimi.ingsw.client.view.GUI;
 
 
-import javafx.animation.FadeTransition;
-import javafx.animation.RotateTransition;
-import javafx.animation.TranslateTransition;
+import it.polimi.ingsw.server.model.User;
 import javafx.event.ActionEvent;
 import javafx.event.Event;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.geometry.HPos;
 import javafx.scene.Node;
 import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.input.KeyCode;
-import javafx.scene.layout.GridPane;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
-import it.polimi.ingsw.server.model.User;
-import javafx.util.Duration;
 import org.jetbrains.annotations.NotNull;
 
 import java.io.File;
@@ -120,11 +113,11 @@ public class StartScreenController extends GUIController {
 
                     stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
                     stage.fullScreenProperty().addListener((observable, oldValue, newValue) -> waitingRoomController.setFullScreenBefore(newValue));
-                    configureStage( stage, root, 950,1300, stage.isFullScreen());
+                    configureStage(stage, root, 950, 1300, stage.isFullScreen());
 
                     client.sendMessages("JOINLOBBY", username, "join", numberOfPlayers.getValue());
                 } else {
-                    showAlert("This username is already been taken");
+                    showAlert("The username: " + username + " has already been taken");
                 }
 
             } else {
@@ -206,11 +199,11 @@ public class StartScreenController extends GUIController {
                     client.setWaitingRoomController(waitingRoomController);
 
                     stage.fullScreenProperty().addListener((observable, oldValue, newValue) -> waitingRoomController.setFullScreenBefore(newValue));
-                    configureStage( stage, root, 950,1300, stage.isFullScreen());
+                    configureStage(stage, root, 950, 1300, stage.isFullScreen());
 
                     client.sendMessages("JOINLOBBY", username, "load", selectedFile.getName());
                 } else {
-                    showAlert("This username is already been taken");
+                    showAlert("The username: " + username + " has already been taken");
                 }
 
             } else {

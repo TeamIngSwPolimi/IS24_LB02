@@ -152,6 +152,7 @@ public class ClientCLI extends Client implements Runnable {
 
     private void responseLobbyEmpty(boolean lobbyAlreadyExists) throws IOException, InterruptedException {
         if (!lobby.getPlayers().contains(player)) {
+            CLIApplication.clearTerminal();
             printContent(getStartingFile());
             if (lobbyAlreadyExists)
                 System.out.println("A lobby already exists, join one!\n");
@@ -230,12 +231,11 @@ public class ClientCLI extends Client implements Runnable {
                 printedLobby = cliApplication.updateLobbyFile(printedLobby, lobby.getNumOfPlayers(), lobby.getPlayersUsernames());
                 printContent(printedLobby);
                 printedLobby = null;
-                waitingInput();
             } else {
                 printedLobby = cliApplication.drawLobby(lobby.getLobbySize(), lobby.getPlayersUsernames());
                 printContent(printedLobby);
-                waitingInput();
             }
+            waitingInput();
         }
     }
 
