@@ -6,6 +6,7 @@ import javafx.animation.RotateTransition;
 import javafx.animation.TranslateTransition;
 import javafx.event.ActionEvent;
 import javafx.event.Event;
+import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.HPos;
@@ -72,21 +73,19 @@ public class StartScreenController extends GUIController {
                 joinGameButton.setDisable(newValue.isEmpty() || !isValid);
                 usernameWarning.setVisible(!isValid);
 
-                newGameButton.setOnAction(event -> {
+                EventHandler<ActionEvent> switchToWaitingRoomHandler = event -> {
                     try {
                         switchToWaitingRoomScreen(event);
                     } catch (IOException e) {
                         e.printStackTrace();
                     }
-                });
+                };
+
+                newGameButton.setOnAction(switchToWaitingRoomHandler);
 
                 usernameField.setOnKeyPressed(event -> {
                     if (event.getCode() == KeyCode.ENTER) {
-                        try {
-                            switchToWaitingRoomScreen(event);
-                        } catch (IOException e) {
-                            e.printStackTrace();
-                        }
+                        switchToWaitingRoomHandler.handle(new ActionEvent(usernameField, null));
                     }
                 });
             }

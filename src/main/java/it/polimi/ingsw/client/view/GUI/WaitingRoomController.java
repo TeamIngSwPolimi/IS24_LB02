@@ -2,14 +2,23 @@ package it.polimi.ingsw.client.view.GUI;
 
 import it.polimi.ingsw.server.model.Lobby;
 import javafx.application.Platform;
+import javafx.event.ActionEvent;
+import javafx.event.Event;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
+import javafx.stage.Stage;
 import org.jetbrains.annotations.NotNull;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 
@@ -55,6 +64,42 @@ public class WaitingRoomController extends GUIController {
         originalPlayerNameLabelWidth = playerOneNameLabel.getPrefWidth();
         originalPlayerNameLabelHeight = playerOneNameLabel.getPrefHeight();
         playersLabel = new ArrayList<>(Arrays.asList(playerOneNameLabel, playerTwoNameLabel, playerThreeNameLabel, playerFourNameLabel));
+
+        backButton.setOnAction(event -> {
+            try {
+                switchBackToStartScreen(event);
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        });
+
+        backButton.setOnKeyPressed(event -> {
+            if (event.getCode() == KeyCode.BACK_SPACE) {
+                try {
+                    switchBackToStartScreen(new ActionEvent(backButton, null));
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+            }
+        });
+
+        startGameButton.sceneProperty().addListener((observable, oldValue, newValue) -> {
+            if (newValue != null) {
+                newValue.addEventFilter(KeyEvent.KEY_PRESSED, event -> {
+                    if (event.getCode() == KeyCode.ENTER) {
+                        if (client.getPlayer().isMaster() && client.getLobby().getNumOfPlayers()>=2) {
+                            event.consume();
+                            startGame();
+                        }else if (!client.getPlayer().isMaster()){
+                            event.consume();
+                        }else {
+                            event.consume();
+                        }
+                    }
+                });
+            }
+        });
+
     }
 
     /**
@@ -141,4 +186,27 @@ public class WaitingRoomController extends GUIController {
         client.sendMessages("READYTOPLAY");
     }
 
+
+    /**
+     * Method triggered when "< Back" button is clicked
+     * Switches back to the previous screen from present screen.
+     *
+     * @param event the event that triggers this method is the button "< Back"
+     * @throws IOException if an I/O exception occurs while loading the StartScreen.fxml file
+     */
+    public void switchBackToStartScreen(@NotNull Event event) throws IOException {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/StartScreen.fxml"));
+        Parent root = loader.load();
+
+        StartScreenController startScreenController = loader.getController();
+        client.setStartScreenController(startScreenController);
+
+        if (client.getLobby().getNumOfPlayers() > 0)
+            client.sendMessages("REMOVEPLAYERFROMLOBBY");
+        client.sendMessages("ASKIFEMPTYLOBBY");
+
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        configureStage(stage, root, 950, 1300, stage.isFullScreen());
+        stage.getScene().getStylesheets().add("/css/StartScreen.css");
+    }
 }
