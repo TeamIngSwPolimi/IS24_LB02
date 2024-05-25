@@ -338,6 +338,12 @@ public class LobbyTest {
         lobby.setPlayers(users);
         assertFalse(lobby.isPreGameEnded());
     }
+    /**
+     * Tests the {@code setPlayer} method of the {@code Lobby} class.
+     * Verifies that a player can be set at a specific position in the lobby.
+     *
+     * @throws Exception if an error occurs while setting the player
+     */
     @Test
     void setPlayer() throws Exception {
         ArrayList<User> users = new ArrayList<>();
@@ -348,11 +354,21 @@ public class LobbyTest {
         lobby.setPlayer(player2,1);
         assertEquals(player2,lobby.getPlayers().get(1));
     }
+    /**
+     * Tests the {@code resetPreGameEnded} method of the {@code Lobby} class.
+     * Verifies that the pre-game ended status is reset.
+     */
     @Test
     void resetPreGameEnded(){
         lobby.resetPreGameEnded();
         assertTrue(lobby.isPreGameEnded());
     }
+    /**
+     * Tests the {@code getRanking} method of the {@code Lobby} class.
+     * Verifies that the ranking of players in the lobby is returned correctly.
+     *
+     * @throws Exception if an error occurs while setting the ranking
+     */
     @Test
     void getRanking() throws Exception {
         lobby.setLobbySize(2);

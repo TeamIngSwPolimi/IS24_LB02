@@ -226,4 +226,13 @@ public class GameControllerTest {
         gameController.handleFlippedCardDraw(card1, board.getResourceDeck(), gameController.getCurrentPlayer(), board);
         assertTrue(gameController.getCurrentPlayer().getHand().contains(card1));
     }
+    /**
+     * Tests the {@code isEnded()}
+     * This test verifies that the game is not ended when the {@code isEnded()} method is called.
+     * The {@code assertFalse} assertion is used to ensure that the {@code isEnded()} method
+     */
+    @Test
+    void isEnded(){
+        assertFalse(gameController.isEnded());
+    }
 }

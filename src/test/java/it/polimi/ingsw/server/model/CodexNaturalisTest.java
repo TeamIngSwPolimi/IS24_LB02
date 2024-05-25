@@ -197,8 +197,11 @@ class CodexNaturalisTest {
         assertEquals(0, user.getCodex().getObjectivePoints());
         assertEquals(0, user.getCodex().getSecretObjectivePoints());
     }
+    /**
+    * Tests the {@code deserialize} method with valid JSON input.
+    */
     @Test
-    void testDeserialize() {
+    void Deserialize() {
         String json = "{"
                 + "\"field\":[],"
                 + "\"objectivePoints\":10,"
