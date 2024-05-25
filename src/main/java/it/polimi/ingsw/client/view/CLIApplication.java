@@ -92,42 +92,8 @@ public class CLIApplication implements View {
     public static void start() throws IOException, InterruptedException {
         printContent(getStartingFile());
         client.sendMessages("ASKIFEMPTYLOBBY");
-        String[] userInputs = startingInputs();
+        String[] userInputs = client.startingInputs();
         client.sendMessages("JOINLOBBY", userInputs[0], userInputs[1], Integer.parseInt(userInputs[2]));
-    }
-
-    @Contract(" -> new")
-    private static String @NotNull [] startingInputs() {
-        String username = "user";
-        String mode = "join";
-        int numberOfPlayers = 2;
-        Scanner scanner = new Scanner(System.in);
-        while (scanner.hasNextLine()) {
-            String input = scanner.nextLine().trim();
-            if (input.toLowerCase().startsWith("load ")) {
-                mode = "load";
-                username = input.substring(5);
-            } else if (input.toLowerCase().startsWith("play ")) {
-                mode = "join";
-                username = input.substring(5);
-            } else if (input.toLowerCase().startsWith("quit")) {
-                mode = "quit";
-                break;
-            } else
-                username = input;
-            if (!username.isEmpty() && Character.isDigit(username.charAt(username.length() - 1))) {
-                numberOfPlayers = Character.getNumericValue(username.charAt(username.length() - 1));
-                username = username.substring(0, username.length() - 1).trim();
-            }
-            if (numberOfPlayers < 2 || numberOfPlayers > 4) {
-                System.out.println("Please enter a valid Lobby dimension (2-4 players)!");
-                continue;
-            }
-            if (!username.matches("^[a-zA-Z0-9_-]{3,12}$"))
-                System.out.println("Please enter a valid username (3-12 characters, letters, digits, underscores, hyphens)!");
-            else break;
-        }
-        return new String[]{username, mode, String.valueOf(numberOfPlayers)};
     }
 
 
