@@ -114,9 +114,6 @@ public class ClientHandler implements Runnable {
             case "READYTOPLAY":
                 readyToPlay(lobby);
                 break;
-            case "GAMEREADY":
-                sendObjects("STARTGAME", lobby.isInGame());
-                break;
             case "TURNREQUEST":
                 sendObjects("STARTTURN", gameController.getCurrentPlayer().getUsername(), game.isEnding());
                 break;
@@ -304,16 +301,17 @@ public class ClientHandler implements Runnable {
 
 
     public void joinLobby(Lobby lobby, ArrayList<User> players, String username, Object thirdObject) throws Exception {
+        if (usernameTaken(username, players)) {
+            sendObjects("SHOWALERT", "The username: " + username + " has already been taken, retry");
+            sendObjects("USERNAMETAKEN");
+            return;
+        }
         int lobbySize = 2;
         if (Objects.equals(this.mode, "load")) {
             persistentMode = "load";
             assert thirdObject instanceof String;
             this.fileName = (String) thirdObject;
             lobbySize = lobbyTracker(this.fileName).getNumOfPlayers();
-        }
-        if (usernameTaken(username, players)) {
-            sendObjects("SHOWALERT", "The username: " + username + " has already been taken");
-            return;
         }
         this.player = new User(username);
         lobbySize = Objects.equals(this.mode, "join") ? (thirdObject instanceof String ? Integer.parseInt((String) thirdObject) : (Integer) thirdObject) : lobbySize;
@@ -370,11 +368,10 @@ public class ClientHandler implements Runnable {
         Board board = game.getBoard();
         lobby = game.getLobby();
         ArrayList<User> players = lobby.getPlayers();
-        if (Objects.equals(this.persistentMode, "load")) {
+        if (Objects.equals(this.persistentMode, "load"))
             for (int userIndex = 0; userIndex < players.size(); userIndex++)
                 players.get(userIndex).setUsername(this.server.getLoadUsernames().get(userIndex));
-            this.server.removeAllUsernames();
-        }
+        this.server.removeAllUsernames();
         this.server.broadcast("UPDATELOBBY", lobby);
         this.server.broadcast("UPDATEBOARD", board);
         for (int i = 0; i < players.size(); i++)
@@ -424,10 +421,16 @@ public class ClientHandler implements Runnable {
         ArrayList<User> players = lobby.getPlayers();
         this.disconnection = true;
         this.server.getClientList().remove(this);
-        if (!players.isEmpty() && players.contains(this.player))
+        if (!players.isEmpty() && players.contains(this.player)) {
+            if(lobby.isInGame()) {
+                lobby.setIsInGame(false);
+            }
             removePlayerFromLobby(lobby);
-        if (players.contains(this.player))
-            this.server.broadcast("GOTORESULTSCREEN");
+        }
+        if (players.contains(this.player)) {
+            this.server.broadcast("SHOWALERT", player.getUsername() + " disconnected. The game is interrupted.");
+            this.server.broadcast("DISABLEALL");
+        }
         System.out.println("Client disconnected");
     }
 

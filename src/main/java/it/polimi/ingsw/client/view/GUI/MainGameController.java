@@ -573,7 +573,7 @@ public class MainGameController extends GUIController {
                 System.err.println("File not found: " + fileName);
             }
         } catch (Exception e) {
-            e.printStackTrace();
+            throw new RuntimeException(e);
         }
     }
 
