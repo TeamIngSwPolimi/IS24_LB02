@@ -81,7 +81,6 @@ public class GUIController extends GUIApplication {
                     StartScreenController startScreenController = loader.getController();
                     client.setStartScreenController(startScreenController);
                 }
-                client.sendMessages("ASKIFEMPTYLOBBY");
                 newStage.setScene(scene); // Set the new scene on the stage
                 newStage.setFullScreen(isFullScreenBefore);
                 newStage.setMinWidth(1300);

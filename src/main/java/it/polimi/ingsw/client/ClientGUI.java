@@ -104,6 +104,10 @@ public class ClientGUI extends Client implements Runnable {
             case "ENDGAME":
                 endGame();
                 break;
+            case "DISABLEALL":
+                if(mainGameController != null)
+                    disableAll();
+                break;
             case "GOTORESULTSCREEN":
                 goToResultScreen();
                 break;
@@ -121,6 +125,14 @@ public class ClientGUI extends Client implements Runnable {
                 break;
         }
     }
+
+    public void disableAll() {
+        mainGameController.handPane.setDisable(true);
+        mainGameController.menuPane.setDisable(true);
+        mainGameController.gameScreenPane.setDisable(true);
+        mainGameController.gameScrollPane.setDisable(true);
+    }
+
 
     public void flippedCardVisibleManagement(int index, @NotNull ArrayList<ImageView> flippedCards) {
         Platform.runLater(() -> {
