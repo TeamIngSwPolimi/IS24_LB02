@@ -17,7 +17,10 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.NoSuchElementException;
+import java.util.Objects;
 import java.util.stream.IntStream;
 
 @SuppressWarnings("SpellCheckingInspection")
@@ -79,7 +82,7 @@ public class CLIApplication implements View {
             "G   ",
             "════"};
     String nullNoCard = "                 ";
-    static ClientCLI client;
+    private static ClientCLI client;
 
     public CLIApplication() {
     }
@@ -90,22 +93,17 @@ public class CLIApplication implements View {
      * Displays the starting page and handles user input for various commands like PLAY, QUIT and SAVE.
      */
     public static void start() throws IOException, InterruptedException {
-        printContent(getStartingFile());
         client.sendMessages("ASKIFEMPTYLOBBY");
         String[] userInputs = client.startingInputs();
         client.sendMessages("JOINLOBBY", userInputs[0], userInputs[1], Integer.parseInt(userInputs[2]));
     }
 
 
-    public void end(@NotNull Scanner scanner) { // TODO
-        scanner.close();
-    }
-
     public static void main(String[] args) throws IOException, InterruptedException {
         start();
     }
 
-    public static void clearTerminal() throws IOException, InterruptedException {
+    public synchronized static void clearTerminal() throws IOException, InterruptedException {
         for (int i = 0; i < 50; i++)
             System.out.println();
     }
@@ -135,7 +133,7 @@ public class CLIApplication implements View {
      *
      * @return a String array containing the content of the starting page file
      */
-    private static String @NotNull [] getStartingFile() {
+    public static String @NotNull [] getStartingFile() {
         List<String> content = new ArrayList<>();
         try (BufferedReader br = new BufferedReader(new InputStreamReader(Objects.requireNonNull(ClassLoader.getSystemResourceAsStream("cli/starting_page.txt"))))) {
             String line;

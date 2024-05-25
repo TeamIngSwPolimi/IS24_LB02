@@ -86,7 +86,6 @@ public class ClientHandler implements Runnable {
                 this.pong = true;
                 break;
             case "ASKIFEMPTYLOBBY":
-                lobby.setWaiting(false);
                 this.server.broadcast("RESPONSELOBBYEMPTY", lobby.getNumOfPlayers() > 0);
                 break;
             case "UPDATEPLAYERREQUEST":
@@ -196,6 +195,7 @@ public class ClientHandler implements Runnable {
     public void connection(Lobby lobby) throws IOException {
         new Thread(this::ping).start();
         sendObjects("UPDATELOBBY", lobby);
+        sendObjects("CONNECTIONRESPONSE");
     }
 
     /**
@@ -422,9 +422,8 @@ public class ClientHandler implements Runnable {
         this.disconnection = true;
         this.server.getClientList().remove(this);
         if (!players.isEmpty() && players.contains(this.player)) {
-            if(lobby.isInGame()) {
+            if (lobby.isInGame())
                 lobby.setIsInGame(false);
-            }
             removePlayerFromLobby(lobby);
         }
         if (players.contains(this.player)) {
@@ -447,5 +446,4 @@ public class ClientHandler implements Runnable {
     public @NotNull List<Object> readObjects(@NotNull ObjectInputStream in) throws IOException, ClassNotFoundException {
         return getObjects(in);
     }
-
 }

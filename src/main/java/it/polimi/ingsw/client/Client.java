@@ -1,9 +1,5 @@
 package it.polimi.ingsw.client;
 
-import it.polimi.ingsw.client.view.GUI.MainGameController;
-import it.polimi.ingsw.client.view.GUI.PlateauScreenController;
-import it.polimi.ingsw.client.view.GUI.StartScreenController;
-import it.polimi.ingsw.client.view.GUI.WaitingRoomController;
 import it.polimi.ingsw.server.ConnectionUtil;
 import it.polimi.ingsw.server.model.Lobby;
 import it.polimi.ingsw.server.model.User;
@@ -24,21 +20,16 @@ public abstract class Client {
     protected static Lobby lobby;
     protected static User player;
     protected static Board board;
-    protected static StartScreenController startScreenController;
-    protected static WaitingRoomController waitingRoomController;
-    protected static MainGameController mainGameController;
-    protected static PlateauScreenController plateauScreenController;
+
     protected static ConnectionUtil conn;
     protected Socket socket;
     protected boolean ping;
     protected boolean disconnection;
     protected Stage stage;
-    protected ArrayList<String> loadUsernames;
 
 
     public void run() {
         System.out.println("Client started");
-        sendMessages("CONNECTION");
         while (!disconnection) {
             try {
                 List<Object> streamObjects = readObjects(in);

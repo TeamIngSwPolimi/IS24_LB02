@@ -18,6 +18,9 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Scanner;
 
+import static it.polimi.ingsw.client.view.CLIApplication.getStartingFile;
+import static it.polimi.ingsw.client.view.CLIApplication.printContent;
+
 
 public class ClientCLI extends Client implements Runnable {
     private final CLIApplication cliApplication;
@@ -37,7 +40,7 @@ public class ClientCLI extends Client implements Runnable {
         conn = new ConnectionUtil();
         Socket socket = new Socket(conn.host, conn.port);
         ClientCLI client = new ClientCLI(socket);
-        player.setMaster(false);
+        client.sendMessages("CONNECTION");
         Thread thread = new Thread(client);
         thread.start();
         CLIApplication.setClient(client);
@@ -51,7 +54,7 @@ public class ClientCLI extends Client implements Runnable {
         //// IF MASTER => QUIT/STOP will stop the game
         //// IF SAVE anytime => will create a JSON with the state of the game
         ////// ELSE => LOBBY
-        System.out.println(streamObjects.getFirst().toString());
+        // System.out.println(streamObjects.getFirst().toString());
         switch (streamObjects.getFirst().toString()) {
             case "PING":
                 pongServer();
@@ -143,17 +146,18 @@ public class ClientCLI extends Client implements Runnable {
 
     private void showLobbyClosed() throws IOException, InterruptedException {
         sendMessages("UPDATELOBBYREQUEST");
-        CLIApplication.start();
         System.out.println("The lobby has been closed by the master");
     }
 
 
-    private void responseLobbyEmpty(boolean lobbyAlreadyExists) {
-        if (!lobby.getPlayers().contains(player))
+    private void responseLobbyEmpty(boolean lobbyAlreadyExists) throws IOException, InterruptedException {
+        if (!lobby.getPlayers().contains(player)) {
+            printContent(getStartingFile());
             if (lobbyAlreadyExists)
                 System.out.println("A lobby already exists, join one!\n");
             else
                 System.out.println("A lobby doesn't exist yet, create one!\n");
+        }
     }
 
     /**
@@ -169,7 +173,7 @@ public class ClientCLI extends Client implements Runnable {
         cliApplication.drawPlayers();
         for (int i = 0; i < 5; i++)
             System.out.println();
-        CLIApplication.printContent(cliApplication.drawDrawDecks(board.getResourceDeck(), board.getFlippedResourceCards(), board.getGoldDeck(), board.getFlippedGoldCards()));
+        printContent(cliApplication.drawDrawDecks(board.getResourceDeck(), board.getFlippedResourceCards(), board.getGoldDeck(), board.getFlippedGoldCards()));
         cliApplication.drawCodexNaturalis(player.getCodex());
         //cliApplication.drawHandAndObjectives(board.getObjectiveCards(), player.getHand(),null); TODO case no secreat objective
 
@@ -224,12 +228,12 @@ public class ClientCLI extends Client implements Runnable {
             CLIApplication.clearTerminal();
             if (printedLobby != null) {
                 printedLobby = cliApplication.updateLobbyFile(printedLobby, lobby.getNumOfPlayers(), lobby.getPlayersUsernames());
-                CLIApplication.printContent(printedLobby);
+                printContent(printedLobby);
                 printedLobby = null;
                 waitingInput();
             } else {
                 printedLobby = cliApplication.drawLobby(lobby.getLobbySize(), lobby.getPlayersUsernames());
-                CLIApplication.printContent(printedLobby);
+                printContent(printedLobby);
                 waitingInput();
             }
         }

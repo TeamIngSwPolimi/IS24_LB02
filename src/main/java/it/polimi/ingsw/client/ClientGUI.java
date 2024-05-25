@@ -21,6 +21,10 @@ import java.util.Objects;
 
 @SuppressWarnings("SpellCheckingInspection")
 public class ClientGUI extends Client implements Runnable {
+    protected static StartScreenController startScreenController;
+    protected static WaitingRoomController waitingRoomController;
+    protected static MainGameController mainGameController;
+    protected static PlateauScreenController plateauScreenController; // live update TODO
 
     public ClientGUI(@NotNull Socket socket) throws IOException {
         waitingRoomController = new WaitingRoomController();
@@ -36,7 +40,7 @@ public class ClientGUI extends Client implements Runnable {
         conn = new ConnectionUtil();
         Socket socket = new Socket(conn.host, conn.port);
         ClientGUI client = new ClientGUI(socket);
-        player.setMaster(false);
+        client.sendMessages("CONNECTION");
         Thread thread = new Thread(client);
         thread.start();
         GUIApplication.setClient(client);
@@ -105,7 +109,7 @@ public class ClientGUI extends Client implements Runnable {
                 endGame();
                 break;
             case "DISABLEALL":
-                if(mainGameController != null)
+                if (mainGameController != null)
                     disableAll();
                 break;
             case "GOTORESULTSCREEN":

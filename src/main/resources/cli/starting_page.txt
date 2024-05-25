@@ -39,6 +39,6 @@
                                         &         &     &     &&  &    &&          &      &     &       &&&
                                         .         ,%.   .     .        /           ,%.    ,,   .#  ,.&&&&&*
 
-Type  "PLAY" and insert a username and the lobby size (2-4 players) if you want to start a game or join one.
+Type  "play" and insert a username and the lobby size (2-4 players) if you want to start a game or join one.
 * Name must be alphanumerical (3-12 characters, letters, digits, underscores, hyphens).
- ex.    PLAY john-doe1_0- 3
+ ex.    play john-doe1_0- 3
