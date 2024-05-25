@@ -127,8 +127,11 @@ class GameTest {
         game.setIsEnding(true);
         assertTrue(game.isEnding());
     }
+    /**
+    * Tests the {@code deserialize} method with valid JSON input.
+    */
     @Test
-    void testDeserialize() {
+    void Deserialize() {
         Lobby mockLobby = new Lobby();
         ArrayList<User> mockPlayers = new ArrayList<>();
         mockPlayers.add(new User("player1"));

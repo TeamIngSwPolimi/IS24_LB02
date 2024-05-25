@@ -32,14 +32,24 @@ public class GameController {
     private int currentPlayer;
     private boolean isEnded;
     private boolean endToken;
-
+    /**
+     * Constructs a new {@code GameController} with a given {@code Lobby}.
+     * Initializes a new {@code Game}.
+     *
+     * @param lobby the lobby from which the game is created
+     * @throws IOException if an I/O error occurs
+     */
     public GameController(Lobby lobby) throws IOException {
         this.game = new Game(lobby);
         endToken = false;
         isEnded = false;
         currentPlayer = 0;
     }
-
+    /**
+     * Constructs a new {@code GameController} by loading a game state from a file.
+     *
+     * @param fileName the name of the file containing the saved game state
+     */
     public GameController(String fileName) {
         loadGame(fileName);
     }
@@ -63,30 +73,50 @@ public class GameController {
         this.game.getLobby().getPlayers().get(currentPlayer).setTurnToken(true);
         startTurn();
     }
-
+    /**
+     * Shuffles all the decks in the game.
+     *
+     * @param board the game board containing the decks to shuffle
+     */
     private void shuffleDecks(@NotNull Board board) {
         board.setResourceDeck(board.shuffleDeck(board.getResourceDeck()));
         board.setGoldDeck(board.shuffleDeck(board.getGoldDeck()));
         board.setObjectiveDeck(board.shuffleDeck(board.getObjectiveDeck()));
         board.setTerrainDeck(board.shuffleDeck(board.getTerrainDeck()));
     }
-
+    /**
+     * Draws and flips cards from the resource and gold decks.
+     *
+     * @param board the game board from which to draw and flip cards
+     */
     private void drawAndFlipCards(@NotNull Board board) {
         board.setFlippedResourceCards(board.createFlippedCardsBoard(board.getResourceDeck()));
         board.setFlippedGoldCards(board.createFlippedCardsBoard(board.getGoldDeck()));
     }
-
+    /**
+     * Gives initial cards to all players.
+     *
+     * @param board the game board containing the decks
+     */
     public void giveCardsToPlayers(Board board) {
         for (User player : game.getPlayers())
             player.firstDraw(board.getResourceDeck(), board.getGoldDeck());
     }
-
+    /**
+     * Sets the objective cards for the game.
+     *
+     * @param board the game board containing the objective deck
+     */
     private void giveObjectivesToGame(@NotNull Board board) {
         board.setObjectives(new ObjectiveCard[]{board.getObjectiveDeck().getFirst(), board.getObjectiveDeck().getLast()});
         board.removeFirstObjective();
         board.removeLastObjective();
     }
-
+    /**
+     * Gives secret objectives to each player.
+     *
+     * @param board the game board containing the objective deck
+     */
     private void giveSecretObjectivesToPlayers(Board board) {
         for (User player : this.game.getPlayers()) {
             ArrayList<ObjectiveCard> secretObjectives = new ArrayList<>(2);
@@ -97,7 +127,11 @@ public class GameController {
             player.getCodex().setSecretObjectives(secretObjectives);
         }
     }
-
+    /**
+     * Gives terrain cards to each player.
+     *
+     * @param board the game board containing the terrain deck
+     */
     public void giveTerrainToPlayers(Board board) {
         for (User player : this.game.getPlayers()) {
             player.getCodex().setTerrain(board.getTerrainDeck().getFirst());
@@ -117,7 +151,11 @@ public class GameController {
         deserializeJSON(fileName);
         turnOnLoadManager();
     }
-
+    /**
+     * Deserializes the game state from a JSON file.
+     *
+     * @param fileName Path to the JSON file.
+     */
     private void deserializeJSON(String fileName) {
         Gson gson = new Gson();
         Type gameType = new TypeToken<Game>() {
@@ -182,7 +220,12 @@ public class GameController {
         player.selectSecretObjectiveCard(position);
         this.game.getLobby().preGameEnded();
     }
-
+    /**
+     * Flips a terrain card for the player if certain conditions are met.
+     *
+     * @param isFlipped indicates if the terrain card is flipped
+     * @param player the player flipping the terrain card
+     */
     //// FLIP A CARD
     // IF FLIP THE TERRAIN
     public void flipTerrain(boolean isFlipped, @NotNull User player) {
@@ -229,7 +272,13 @@ public class GameController {
             turnManager();
         }
     }
-
+    /**
+     * Handles the drawing of a flipped card by a player.
+     *
+     * @param card   The card to be drawn.
+     * @param deck   The deck from which the card is drawn.
+     * @param player The player drawing the card.
+     */
     public void handleFlippedCardDraw(@NotNull GameCard card, @NotNull ArrayList<GameCard> deck, @NotNull User player, Board board) {
         deck.remove(card);
         card.flip();
@@ -255,7 +304,12 @@ public class GameController {
         }
     }
 
-
+    /**
+     * Handles the drawing of a regular card by a player.
+     *
+     * @param deck   The deck from which the card is drawn.
+     * @param player The player drawing the card.
+     */
     private void handleRegularCardDraw(ArrayList<GameCard> deck, @NotNull User player) {
         player.drawCard(deck);
         deck.removeFirst();
@@ -320,7 +374,11 @@ public class GameController {
             filePath = savesDirectory + "autosave.json"; // Path to existing "autosave" file
         serializeJSON(filePath);
     }
-
+    /**
+     * Serializes the game state to a JSON file.
+     *
+     * @param filePath Path to the JSON file.
+     */
     private void serializeJSON(String filePath) {
         Gson gson = new GsonBuilder().setPrettyPrinting().create();
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath, false))) { // Pass false to FileWriter to overwrite existing file
@@ -364,23 +422,44 @@ public class GameController {
                         .collect(Collectors.toCollection(ArrayList::new))
         );
     }
-
+    /**
+     * Gets the current player.
+     *
+     * @return the current player
+     */
     public User getCurrentPlayer() {
         return this.game.getLobby().getPlayers().get(currentPlayer);
     }
-
+    /**
+     * Gets the game instance.
+     *
+     * @return the game instance
+     */
     public Game getGame() {
         return this.game;
     }
 
+    /**
+     * Gets the ordered list of players.
+     *
+     * @return the ordered list of players
+     */
     public ArrayList<User> getOrderedPlayers() {
         return this.game.getLobby().getPlayers();
     }
-
+    /**
+     * Sets the ordered list of players.
+     *
+     * @param users the new list of players
+     */
     public void setOrderedPlayers(ArrayList<User> users) {
         this.game.getLobby().setPlayers(users);
     }
-
+    /**
+     * Checks if the game has ended.
+     *
+     * @return true if the game has ended, false otherwise
+     */
     public boolean isEnded() {
         return this.isEnded;
     }

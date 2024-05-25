@@ -173,20 +173,31 @@ public class Lobby implements Serializable {
                 .map(User::getUsername)
                 .collect(Collectors.toCollection(ArrayList::new));
     }
-
+    /**
+     * Checks if the pre-game phase has ended for all players.
+     *
+     * @return true if the pre-game phase has ended for all players, false otherwise
+     */
     public boolean isPreGameEnded() {
         return this.isPreGameEnded == this.players.size();
     }
-
+    /**
+     * Signals that the pre-game phase has ended for a player.
+     */
     public void preGameEnded() {
         this.isPreGameEnded++;
     }
-
-
+    /**
+     * Resets the counter for tracking pre-game phase completion.
+     */
     public void resetPreGameEnded() {
         this.isPreGameEnded = 0;
     }
-
+    /**
+     * Retrieves the hands of all players.
+     *
+     * @return an ArrayList containing the hands of all players
+     */
     public ArrayList<ArrayList<GameCard>> getAllHands() {
         ArrayList<ArrayList<GameCard>> hands = new ArrayList<>();
         for (User player : this.players) {
@@ -194,7 +205,11 @@ public class Lobby implements Serializable {
         }
         return hands;
     }
-
+    /**
+     * Retrieves the resources of all players.
+     *
+     * @return an ArrayList containing the resources of all players
+     */
     public ArrayList<int[]> getAllResources() {
         ArrayList<int[]> resources = new ArrayList<>();
         for (User player : this.players) {
@@ -202,7 +217,11 @@ public class Lobby implements Serializable {
         }
         return resources;
     }
-
+    /**
+     * Retrieves the secret objectives of all players.
+     *
+     * @return an ArrayList containing the secret objectives of all players
+     */
     public ArrayList<ObjectiveCard> getAllSecretsBack() {
         ArrayList<ObjectiveCard> allSecretsBack = new ArrayList<>();
         for (User player : this.players) {
@@ -210,27 +229,52 @@ public class Lobby implements Serializable {
         }
         return allSecretsBack;
     }
-
+    /**
+     * Checks if the game is currently in a waiting state.
+     *
+     * @return true if the game is waiting, false otherwise
+     */
     public boolean isWaiting() {
         return this.isWaiting;
     }
-
+    /**
+     * Sets the waiting state of the game.
+     *
+     * @param waiting true to set the game as waiting, false otherwise
+     */
     public void setWaiting(boolean waiting) {
         this.isWaiting = waiting;
     }
-
+    /**
+     * Checks if the game is currently in progress.
+     *
+     * @return true if the game is in progress, false otherwise
+     */
     public boolean isInGame() {
         return this.isInGame;
     }
-
+    /**
+     * Sets the in-game status of the game.
+     *
+     * @param isInGame true to set the game as in progress, false otherwise
+     */
     public void setIsInGame(boolean isInGame) {
         this.isInGame = isInGame;
     }
-
+    /**
+     * Retrieves the ranking of players.
+     *
+     * @return an ArrayList containing the ranking of players
+     */
     public ArrayList<User> getRanking() {
         return this.ranking;
     }
 
+    /**
+     * Sets the ranking of players.
+     *
+     * @param ranking an ArrayList containing the ranking of players
+     */
     public void setRanking(ArrayList<User> ranking) {
         this.ranking = ranking;
     }
