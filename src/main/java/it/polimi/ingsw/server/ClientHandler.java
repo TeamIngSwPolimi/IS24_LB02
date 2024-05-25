@@ -312,7 +312,7 @@ public class ClientHandler implements Runnable {
             lobbySize = lobbyTracker(this.fileName).getNumOfPlayers();
         }
         if (usernameTaken(username, players)) {
-            System.out.println("The username: " + username + " has already been taken");
+            sendObjects("SHOWALERT", "The username: " + username + " has already been taken");
             return;
         }
         this.player = new User(username);

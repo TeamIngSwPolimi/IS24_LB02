@@ -79,7 +79,7 @@ public class ClientCLI extends Client implements Runnable {
                 updatePlayerFromLobby((Lobby) streamObjects.get(1));
                 break;
             case "SHOWALERT":
-                showAlert();
+                showAlert((String) streamObjects.get(1));
                 break;
             case "STARTGAME":
                 startGame();
@@ -137,14 +137,9 @@ public class ClientCLI extends Client implements Runnable {
     /**
      * show alert into TUI
      */
-    public void showAlert() {
-        try {
-            String alert = (String) in.readObject();
-            if (!(Objects.equals(alert, "a lobby has just been created") && player.isMaster()))
-                System.out.println(alert);
-        } catch (IOException | ClassNotFoundException e) {
-            throw new RuntimeException(e);
-        }
+    public void showAlert(String alert) {
+        if (!(Objects.equals(alert, "a lobby has just been created") && player.isMaster()))
+            System.out.println(alert);
     }
 
     public void startGame() throws IOException, InterruptedException {
