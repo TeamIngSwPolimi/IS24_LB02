@@ -105,7 +105,8 @@ public class ClientGUI extends Client implements Runnable {
                 endGame();
                 break;
             case "GOTORESULTSCREEN":
-                goToResultScreen();
+                if (mainGameController != null)
+                    goToResultScreen();
                 break;
             case "GOBACKTOSTARTSCREEN":
                 GUIController.changeScene("/fxml/StartScreen.fxml", GUIController.stage, "/css/MainGameScreen.css");

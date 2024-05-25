@@ -196,7 +196,8 @@ public class ClientCLI extends Client implements Runnable {
     @Override
     public void updateLobbyChangeScene(Lobby lobby) throws IOException, InterruptedException {
         updateLobby(lobby);
-        if (lobby.getPlayers().contains(player) && lobby.isWaiting())
+        if (lobby.getPlayers().contains(player) && lobby.isWaiting()) {
+            CLIApplication.clearTerminal();
             if (printedLobby != null) {
                 cliApplication.updateLobbyFile(printedLobby, lobby.getNumOfPlayers(), lobby.getPlayersUsernames());
                 CLIApplication.printContent(printedLobby);
@@ -204,6 +205,7 @@ public class ClientCLI extends Client implements Runnable {
                 printedLobby = cliApplication.drawLobby(lobby.getLobbySize(), lobby.getPlayersUsernames());
                 CLIApplication.printContent(printedLobby);
             }
+        }
     }
 
     public void updatePlayer(User playerParam) {
