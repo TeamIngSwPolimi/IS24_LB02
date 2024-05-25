@@ -8,6 +8,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
 import javafx.stage.Stage;
 import it.polimi.ingsw.server.model.Lobby;
 import org.jetbrains.annotations.NotNull;
@@ -64,7 +65,15 @@ public class GUIApplication extends Application implements View {
             Alert alert = new Alert(Alert.AlertType.INFORMATION);
             alert.setHeaderText(null);
             alert.setContentText(textAlert);
-            alert.showAndWait();
+
+            if(textAlert.contains("The game is interrupted")) {
+                ButtonType goToStartScreen = new ButtonType("GO TO START SCREEN");
+                alert.getButtonTypes().setAll(goToStartScreen);
+                alert.showAndWait().ifPresent(response -> {
+                    GUIController.changeScene("/fxml/StartScreen.fxml", GUIController.stage, "/css/StartScreen.css");
+                });
+            } else
+                alert.showAndWait();
         });
     }
 
