@@ -18,7 +18,6 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.util.ArrayList;
-import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Objects;
 import java.util.stream.IntStream;
@@ -94,55 +93,13 @@ public class CLIApplication implements View {
      */
     public static void start() throws IOException, InterruptedException {
         client.sendMessages("ASKIFEMPTYLOBBY");
-        String[] userInputs = client.startingInputs();
+        String[] userInputs = ClientCLI.startingInputs();
         client.sendMessages("JOINLOBBY", userInputs[0], userInputs[1], Integer.parseInt(userInputs[2]));
     }
 
 
     public static void main(String[] args) throws IOException, InterruptedException {
         start();
-    }
-
-    public synchronized static void clearTerminal() throws IOException, InterruptedException {
-        for (int i = 0; i < 50; i++)
-            System.out.println();
-    }
-
-    /**
-     * Prints the content of a String array to the console with colorization.
-     *
-     * @param content the array of strings to print
-     */
-    public static void printContent(String @NotNull [] content) throws IOException, InterruptedException {
-        for (String line : content)
-            System.out.println(TextColorizer.colorizeString(line)); // Apply coloring before printing
-    }
-
-    /**
-     * Prints the content of an ArrayList of StringBuilder to the console with colorization.
-     *
-     * @param content the ArrayList of StringBuilder to print
-     */
-    public static void printContent(@NotNull ArrayList<StringBuilder> content) throws IOException, InterruptedException {
-        for (StringBuilder line : content)
-            System.out.println(TextColorizer.colorizeString(line.toString())); // Apply coloring before printing
-    }
-
-    /**
-     * Reads the starting page file and returns its content as a String array.
-     *
-     * @return a String array containing the content of the starting page file
-     */
-    public static String @NotNull [] getStartingFile() {
-        List<String> content = new ArrayList<>();
-        try (BufferedReader br = new BufferedReader(new InputStreamReader(Objects.requireNonNull(ClassLoader.getSystemResourceAsStream("cli/starting_page.txt"))))) {
-            String line;
-            while ((line = br.readLine()) != null)
-                content.add(line);
-        } catch (IOException e) {
-            System.err.println("Error reading the file: " + e.getMessage());
-        }
-        return content.toArray(new String[0]);
     }
 
 
@@ -220,7 +177,7 @@ public class CLIApplication implements View {
         }
         if (lastBottomNeeded) // LAST BOTTOM
             lastBottomDraw(codex, orderedField, printingField, minX, maxX, orderedField.getLast().getY(), maxY);
-        printContent(printingField);
+        ClientCLI.printContent(printingField);
     }
 
     /**
@@ -1341,6 +1298,10 @@ public class CLIApplication implements View {
         } catch (IOException e) {
             System.err.println("Error reading file: " + fileName + ", " + e.getMessage());
         }
+    }
+
+    public ClientCLI getClient() {
+        return client;
     }
 
 

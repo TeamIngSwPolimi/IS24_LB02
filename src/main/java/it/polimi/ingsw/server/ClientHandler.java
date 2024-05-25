@@ -50,7 +50,6 @@ public class ClientHandler implements Runnable {
                 if (streamObjects.getFirst().toString() == null)
                     streamObjects.set(0, "CLOSE");
                 handleServerResponse(streamObjects);
-
             } catch (IOException | ClassNotFoundException e) {
                 this.disconnection = true;
                 try {
@@ -62,7 +61,6 @@ public class ClientHandler implements Runnable {
                 throw new RuntimeException(e);
             }
         }
-
         try {
             in.close();
             out.close();

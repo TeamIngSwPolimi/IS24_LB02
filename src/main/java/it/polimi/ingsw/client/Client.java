@@ -27,7 +27,6 @@ public abstract class Client {
     protected boolean disconnection;
     protected Stage stage;
 
-
     public void run() {
         System.out.println("Client started");
         while (!disconnection) {
@@ -41,11 +40,8 @@ public abstract class Client {
             } catch (ClassNotFoundException | IOException | InterruptedException e) {
                 System.out.println("Server closed");
                 disconnection = true;
-            } catch (ClassCastException e) {
-                // check if it is possible to modify "default case" in order to manage this
             }
         }
-
         try {
             in.close();
             out.close();

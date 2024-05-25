@@ -1,5 +1,6 @@
 package it.polimi.ingsw.client.view;
 
+import it.polimi.ingsw.client.ClientCLI;
 import it.polimi.ingsw.server.GameController;
 import it.polimi.ingsw.server.model.CodexNaturalis;
 import it.polimi.ingsw.server.model.Game;
@@ -81,11 +82,12 @@ class CLIApplicationTest {
         card12 = board.getGoldDeck().get(12);
 
     }
+
     /**
      * Tests the method for drawing the starting secret objective cards.
      *
-     * @throws IOException            if an I/O error occurs
-     * @throws InterruptedException   if the current thread is interrupted while waiting
+     * @throws IOException          if an I/O error occurs
+     * @throws InterruptedException if the current thread is interrupted while waiting
      */
     @Test
     void drawStartingSecretObjectives() throws IOException, InterruptedException {
@@ -101,13 +103,14 @@ class CLIApplicationTest {
         controller.newGame();
         for (int playerIndex = 0; playerIndex < controller.getGame().getLobby().getLobbySize(); playerIndex++)
             secrets.add(controller.getGame().getPlayers().get(playerIndex).getCodex().getSecretObjectiveCards().getFirst());
-        CLIApplication.printContent(cli.drawStartingSecretObjectives(secrets));
+        ClientCLI.printContent(cli.drawStartingSecretObjectives(secrets));
     }
+
     /**
      * Tests the method for drawing the Codex Naturalis card with one card.
      *
-     * @throws IOException            if an I/O error occurs
-     * @throws InterruptedException   if the current thread is interrupted while waiting
+     * @throws IOException          if an I/O error occurs
+     * @throws InterruptedException if the current thread is interrupted while waiting
      */
     @Test
     void drawCodexNaturalis1Card() throws IOException, InterruptedException {
@@ -116,11 +119,12 @@ class CLIApplicationTest {
         codex.setTerrain(t2);
         cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex());
     }
+
     /**
      * Tests the method for drawing the Codex Naturalis card with two cards in the top left position.
      *
-     * @throws IOException            if an I/O error occurs
-     * @throws InterruptedException   if the current thread is interrupted while waiting
+     * @throws IOException          if an I/O error occurs
+     * @throws InterruptedException if the current thread is interrupted while waiting
      */
     @Test
     void drawCodexNaturalis2CardsTL() throws IOException, InterruptedException {
@@ -131,11 +135,12 @@ class CLIApplicationTest {
         codex.updateCorners("#-1|1", card3);
         cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex());
     }
+
     /**
      * Tests the method for drawing the Codex Naturalis card with two cards in the top right position.
      *
-     * @throws IOException            if an I/O error occurs
-     * @throws InterruptedException   if the current thread is interrupted while waiting
+     * @throws IOException          if an I/O error occurs
+     * @throws InterruptedException if the current thread is interrupted while waiting
      */
     @Test
     void drawCodexNaturalis2CardsTR() throws IOException, InterruptedException {
@@ -146,11 +151,12 @@ class CLIApplicationTest {
         codex.updateCorners("#1|1", card4);
         cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex());
     }
+
     /**
      * Tests the method for drawing the Codex Naturalis card with two cards in the bottom left position.
      *
-     * @throws IOException            if an I/O error occurs
-     * @throws InterruptedException   if the current thread is interrupted while waiting
+     * @throws IOException          if an I/O error occurs
+     * @throws InterruptedException if the current thread is interrupted while waiting
      */
     @Test
     void drawCodexNaturalis2CardsBL() throws IOException, InterruptedException {
@@ -165,8 +171,8 @@ class CLIApplicationTest {
     /**
      * Tests the method for drawing the Codex Naturalis card with two cards in the bottom right position.
      *
-     * @throws IOException            if an I/O error occurs
-     * @throws InterruptedException   if the current thread is interrupted while waiting
+     * @throws IOException          if an I/O error occurs
+     * @throws InterruptedException if the current thread is interrupted while waiting
      */
     @Test
     void drawCodexNaturalis2CardsBR() throws IOException, InterruptedException {
@@ -177,11 +183,12 @@ class CLIApplicationTest {
         codex.updateCorners("#1|-1", card3);
         cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex());
     }
+
     /**
      * Tests the method for drawing the Codex Naturalis card with three cards in the top position.
      *
-     * @throws IOException            if an I/O error occurs
-     * @throws InterruptedException   if the current thread is interrupted while waiting
+     * @throws IOException          if an I/O error occurs
+     * @throws InterruptedException if the current thread is interrupted while waiting
      */
     @Test
     void drawCodexNaturalis3CardTop() throws IOException, InterruptedException {
@@ -194,11 +201,12 @@ class CLIApplicationTest {
         codex.updateCorners("#-1|1", card8);
         cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex());
     }
+
     /**
      * Tests the method for drawing the Codex Naturalis card with three cards in the bottom position (variant 1).
      *
-     * @throws IOException            if an I/O error occurs
-     * @throws InterruptedException   if the current thread is interrupted while waiting
+     * @throws IOException          if an I/O error occurs
+     * @throws InterruptedException if the current thread is interrupted while waiting
      */
     @Test
     void drawCodexNaturalis3CardBottom1() throws IOException, InterruptedException {
@@ -211,11 +219,12 @@ class CLIApplicationTest {
         codex.updateCorners("#-1|-1", card2);
         cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex());
     }
+
     /**
      * Tests the method for drawing the Codex Naturalis card with three cards in the bottom position (variant 2).
      *
-     * @throws IOException            if an I/O error occurs
-     * @throws InterruptedException   if the current thread is interrupted while waiting
+     * @throws IOException          if an I/O error occurs
+     * @throws InterruptedException if the current thread is interrupted while waiting
      */
     @Test
     void drawCodexNaturalis3CardBottom2() throws IOException, InterruptedException {
@@ -228,11 +237,12 @@ class CLIApplicationTest {
         codex.updateCorners("#2|0", card1);
         cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex());
     }
+
     /**
      * Tests the method for drawing the Codex Naturalis card with four cards in the top position (variant 1).
      *
-     * @throws IOException            if an I/O error occurs
-     * @throws InterruptedException   if the current thread is interrupted while waiting
+     * @throws IOException          if an I/O error occurs
+     * @throws InterruptedException if the current thread is interrupted while waiting
      */
     @Test
     void drawCodexNaturalis4CardsTop1() throws IOException, InterruptedException {
@@ -247,11 +257,12 @@ class CLIApplicationTest {
         codex.updateCorners("#2|0", card1);
         cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex());
     }
+
     /**
      * Tests the method for drawing the Codex Naturalis card with four cards in the top position (variant 2).
      *
-     * @throws IOException            if an I/O error occurs
-     * @throws InterruptedException   if the current thread is interrupted while waiting
+     * @throws IOException          if an I/O error occurs
+     * @throws InterruptedException if the current thread is interrupted while waiting
      */
     @Test
     void drawCodexNaturalis4CardsTop2() throws IOException, InterruptedException {
@@ -266,11 +277,12 @@ class CLIApplicationTest {
         codex.updateCorners("#-2|0", card1);
         cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex());
     }
+
     /**
      * Tests the method for drawing the Codex Naturalis card with four cards in the top position (variant 3).
      *
-     * @throws IOException            if an I/O error occurs
-     * @throws InterruptedException   if the current thread is interrupted while waiting
+     * @throws IOException          if an I/O error occurs
+     * @throws InterruptedException if the current thread is interrupted while waiting
      */
     @Test
     void drawCodexNaturalis4CardTop3() throws IOException, InterruptedException {
@@ -285,11 +297,12 @@ class CLIApplicationTest {
         codex.updateCorners("#-2|0", card9);
         cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex());
     }
+
     /**
      * Tests the method for drawing the Codex Naturalis card with four cards in the top left position.
      *
-     * @throws IOException            if an I/O error occurs
-     * @throws InterruptedException   if the current thread is interrupted while waiting
+     * @throws IOException          if an I/O error occurs
+     * @throws InterruptedException if the current thread is interrupted while waiting
      */
     @Test
     void drawCodexNaturalis4CardsTL() throws IOException, InterruptedException {
@@ -304,11 +317,12 @@ class CLIApplicationTest {
         codex.updateCorners("#1|1", t1);
         cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex());
     }
+
     /**
      * Tests the method for drawing the Codex Naturalis card with four cards in the top right position.
      *
-     * @throws IOException            if an I/O error occurs
-     * @throws InterruptedException   if the current thread is interrupted while waiting
+     * @throws IOException          if an I/O error occurs
+     * @throws InterruptedException if the current thread is interrupted while waiting
      */
     @Test
     void drawCodexNaturalis4CardsTR() throws IOException, InterruptedException {
@@ -323,11 +337,12 @@ class CLIApplicationTest {
         codex.updateCorners("#-1|1", t1);
         cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex());
     }
+
     /**
      * Tests the method for drawing the Codex Naturalis card with four cards in the bottom left position.
      *
-     * @throws IOException            if an I/O error occurs
-     * @throws InterruptedException   if the current thread is interrupted while waiting
+     * @throws IOException          if an I/O error occurs
+     * @throws InterruptedException if the current thread is interrupted while waiting
      */
     @Test
     void drawCodexNaturalis4CardsBL() throws IOException, InterruptedException {
@@ -342,11 +357,12 @@ class CLIApplicationTest {
         codex.updateCorners("#-1|1", t1);
         cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex());
     }
+
     /**
      * Tests the method for drawing the Codex Naturalis card with four cards in the bottom right position.
      *
-     * @throws IOException            if an I/O error occurs
-     * @throws InterruptedException   if the current thread is interrupted while waiting
+     * @throws IOException          if an I/O error occurs
+     * @throws InterruptedException if the current thread is interrupted while waiting
      */
     @Test
     void drawCodexNaturalis4CardsBR() throws IOException, InterruptedException {
@@ -365,8 +381,8 @@ class CLIApplicationTest {
     /**
      * Tests the method for drawing the Codex Naturalis card with eight cards.
      *
-     * @throws IOException            if an I/O error occurs
-     * @throws InterruptedException   if the current thread is interrupted while waiting
+     * @throws IOException          if an I/O error occurs
+     * @throws InterruptedException if the current thread is interrupted while waiting
      */
     @Test
     void drawCodexNaturalis8Cards() throws IOException, InterruptedException {
@@ -391,11 +407,12 @@ class CLIApplicationTest {
         codex.updateCorners("#-1|1", card7);
         cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex());
     }
+
     /**
      * Tests the method for drawing the Codex Naturalis card with thirteen cards.
      *
-     * @throws IOException            if an I/O error occurs
-     * @throws InterruptedException   if the current thread is interrupted while waiting
+     * @throws IOException          if an I/O error occurs
+     * @throws InterruptedException if the current thread is interrupted while waiting
      */
     @Test
     void drawCodexNaturalis13Cards() throws IOException, InterruptedException {
@@ -430,11 +447,12 @@ class CLIApplicationTest {
         codex.updateCorners("#-1|-3", card11);
         cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex());
     }
+
     /**
      * Tests the method for drawing the Codex Naturalis card with thirteen cards in a diagonal pattern (variant 1).
      *
-     * @throws IOException            if an I/O error occurs
-     * @throws InterruptedException   if the current thread is interrupted while waiting
+     * @throws IOException          if an I/O error occurs
+     * @throws InterruptedException if the current thread is interrupted while waiting
      */
     @Test
     void drawCodexNaturalis13CardsDiagonal1() throws IOException, InterruptedException {
@@ -469,11 +487,12 @@ class CLIApplicationTest {
         codex.updateCorners("#13|13", card11);
         cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex());
     }
+
     /**
      * Tests the method for drawing the Codex Naturalis card with thirteen cards in a diagonal pattern (variant 2).
      *
-     * @throws IOException            if an I/O error occurs
-     * @throws InterruptedException   if the current thread is interrupted while waiting
+     * @throws IOException          if an I/O error occurs
+     * @throws InterruptedException if the current thread is interrupted while waiting
      */
     @Test
     void drawCodexNaturalis13CardsDiagonal2() throws IOException, InterruptedException {
@@ -508,11 +527,12 @@ class CLIApplicationTest {
         codex.updateCorners("#-13|-13", card11);
         cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex());
     }
+
     /**
      * Tests the method for drawing the Codex Naturalis card with thirteen cards in a diagonal pattern (variant 3).
      *
-     * @throws IOException            if an I/O error occurs
-     * @throws InterruptedException   if the current thread is interrupted while waiting
+     * @throws IOException          if an I/O error occurs
+     * @throws InterruptedException if the current thread is interrupted while waiting
      */
     @Test
     void drawCodexNaturalis13CardsDiagonal3() throws IOException, InterruptedException {
@@ -547,11 +567,12 @@ class CLIApplicationTest {
         codex.updateCorners("#-13|13", card11);
         cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex());
     }
+
     /**
      * Tests the method for drawing the Codex Naturalis card with thirteen cards in a diagonal pattern (variant 4).
      *
-     * @throws IOException            if an I/O error occurs
-     * @throws InterruptedException   if the current thread is interrupted while waiting
+     * @throws IOException          if an I/O error occurs
+     * @throws InterruptedException if the current thread is interrupted while waiting
      */
     @Test
     void drawCodexNaturalis13CardsDiagonal4() throws IOException, InterruptedException {
@@ -586,11 +607,12 @@ class CLIApplicationTest {
         codex.updateCorners("#13|-13", card11);
         cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex());
     }
+
     /**
      * Tests the method for drawing the draw decks.
      *
-     * @throws IOException            if an I/O error occurs
-     * @throws InterruptedException   if the current thread is interrupted while waiting
+     * @throws IOException          if an I/O error occurs
+     * @throws InterruptedException if the current thread is interrupted while waiting
      */
     @Test
     void drawDrawDecks() throws IOException, InterruptedException {
@@ -601,13 +623,14 @@ class CLIApplicationTest {
         ArrayList<GameCard> goldDeck = board.getGoldDeck();
         board.setFlippedGoldCards(goldDeck);
         ArrayList<GameCard> flippedGoldDeck = board.getFlippedGoldCards();
-        CLIApplication.printContent(cli.drawDrawDecks(resourceDeck, flippedesourceDeck, goldDeck, flippedGoldDeck));
+        ClientCLI.printContent(cli.drawDrawDecks(resourceDeck, flippedesourceDeck, goldDeck, flippedGoldDeck));
     }
+
     /**
      * Tests the method for drawing the hand and objectives.
      *
-     * @throws IOException            if an I/O error occurs
-     * @throws InterruptedException   if the current thread is interrupted while waiting
+     * @throws IOException          if an I/O error occurs
+     * @throws InterruptedException if the current thread is interrupted while waiting
      */
     @Test
     void drawHandAndObjectives() throws IOException, InterruptedException {
@@ -626,13 +649,14 @@ class CLIApplicationTest {
         game.getPlayers().getFirst().getCodex().setSecretObjectives(secretObjectives);
         game.getPlayers().getFirst().getCodex().setSecretObjective(0);
         ObjectiveCard secretObjective = game.getPlayers().getFirst().getCodex().getSecretObjective();
-        CLIApplication.printContent(cli.drawHandAndObjectives(objectiveCards, playerHand, secretObjective));
+        ClientCLI.printContent(cli.drawHandAndObjectives(objectiveCards, playerHand, secretObjective));
     }
+
     /**
      * Tests the method for drawing the statistics board.
      *
-     * @throws IOException            if an I/O error occurs
-     * @throws InterruptedException   if the current thread is interrupted while waiting
+     * @throws IOException          if an I/O error occurs
+     * @throws InterruptedException if the current thread is interrupted while waiting
      */
     @Test
     void drawStatisticsBoard() throws IOException, InterruptedException {
@@ -653,26 +677,28 @@ class CLIApplicationTest {
             resources.add(controller.getGame().getPlayers().get(playerIndex).getCodex().getResources());
             secrets.add(controller.getGame().getPlayers().get(playerIndex).getCodex().getSecretObjectiveCards().getFirst());
         }
-        CLIApplication.printContent(cli.drawStatisticsBoard(playersHands, resources, controller.getGame().getLobby().getPlayersUsernames(), secrets));
+        ClientCLI.printContent(cli.drawStatisticsBoard(playersHands, resources, controller.getGame().getLobby().getPlayersUsernames(), secrets));
     }
+
     /**
      * Tests the method for drawing the lobby.
      *
-     * @throws IOException            if an I/O error occurs
-     * @throws InterruptedException   if the current thread is interrupted while waiting
+     * @throws IOException          if an I/O error occurs
+     * @throws InterruptedException if the current thread is interrupted while waiting
      */
     @Test
     void drawLobby() throws IOException, InterruptedException {
         // OK
         usernames.add(user1.getUsername());
         usernames.add(user2.getUsername());
-        CLIApplication.printContent(cli.drawLobby(4, usernames));
+        ClientCLI.printContent(cli.drawLobby(4, usernames));
     }
+
     /**
      * Tests the method for updating the lobby.
      *
-     * @throws IOException            if an I/O error occurs
-     * @throws InterruptedException   if the current thread is interrupted while waiting
+     * @throws IOException          if an I/O error occurs
+     * @throws InterruptedException if the current thread is interrupted while waiting
      */
     @Test
     void updateDrawLobby() throws IOException, InterruptedException {
@@ -680,17 +706,18 @@ class CLIApplicationTest {
         usernames.add(user1.getUsername());
         usernames.add(user3.getUsername());
         ArrayList<StringBuilder> printedLobby = cli.drawLobby(3, usernames);
-        CLIApplication.printContent(printedLobby);
+        ClientCLI.printContent(printedLobby);
         usernames.add(user2.getUsername());
         cli.updateLobbyFile(printedLobby, 3, usernames);
         System.out.println("----------------------");
-        CLIApplication.printContent(printedLobby);
+        ClientCLI.printContent(printedLobby);
     }
+
     /**
      * Tests the method for drawing the end of the game.
      *
-     * @throws IOException            if an I/O error occurs
-     * @throws InterruptedException   if the current thread is interrupted while waiting
+     * @throws IOException          if an I/O error occurs
+     * @throws InterruptedException if the current thread is interrupted while waiting
      */
     @Test
     void drawEnd() throws IOException, InterruptedException {
@@ -705,7 +732,7 @@ class CLIApplicationTest {
         usernames.add(g.getOrderedPlayers().get(1).getUsername());
         usernames.add(g.getOrderedPlayers().get(2).getUsername());
         usernames.add(g.getOrderedPlayers().get(3).getUsername());
-        CLIApplication.printContent(cli.drawEnd(4, usernames, scores));
+        ClientCLI.printContent(cli.drawEnd(4, usernames, scores));
     }
 
 
