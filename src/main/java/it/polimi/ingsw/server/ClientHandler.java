@@ -230,7 +230,6 @@ public class ClientHandler implements Runnable {
 
     public void endGame(@NotNull GameController gameController, Lobby lobby) {
         this.persistentMode = "join";
-        this.server.removeAllUsernames();
         this.server.broadcast("ENDGAME");
         gameController.endGame();
         this.server.broadcast("UPDATELOBBY", lobby);
@@ -368,9 +367,11 @@ public class ClientHandler implements Runnable {
         Board board = game.getBoard();
         lobby = game.getLobby();
         ArrayList<User> players = lobby.getPlayers();
-        if (Objects.equals(this.persistentMode, "load"))
+        if (Objects.equals(this.persistentMode, "load")) {
             for (int userIndex = 0; userIndex < players.size(); userIndex++)
                 players.get(userIndex).setUsername(this.server.getLoadUsernames().get(userIndex));
+            this.server.removeAllUsernames();
+        }
         this.server.broadcast("UPDATELOBBY", lobby);
         this.server.broadcast("UPDATEBOARD", board);
         for (int i = 0; i < players.size(); i++)
