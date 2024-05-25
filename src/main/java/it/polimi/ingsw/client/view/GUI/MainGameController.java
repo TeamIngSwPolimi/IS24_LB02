@@ -1,6 +1,5 @@
 package it.polimi.ingsw.client.view.GUI;
 
-import it.polimi.ingsw.client.view.View;
 import it.polimi.ingsw.server.model.CodexNaturalis;
 import it.polimi.ingsw.server.model.User;
 import it.polimi.ingsw.server.model.utils.card.GameCard;
@@ -15,9 +14,6 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.ScrollPane;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseButton;
@@ -32,15 +28,11 @@ import javafx.stage.Stage;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 
-import java.awt.*;
-import java.io.File;
 import java.io.IOException;
-import java.net.URISyntaxException;
 import java.net.URL;
 import java.util.*;
-import java.util.List;
 
-public class MainGameController extends GUIController  {
+public class MainGameController extends GUIController {
 
     private static final double CARD_FIT_WIDTH = 150; // 993 px
     private static final double CARD_FIT_HEIGHT = 100; // 662 px
@@ -218,12 +210,12 @@ public class MainGameController extends GUIController  {
 
         spyEyes = new ArrayList<>(Arrays.asList(spyEyePlayerOne, spyEyePlayerTwo, spyEyePlayerThree, spyEyePlayerFour));
 
-        for (int i=0; i<client.getLobby().getNumOfPlayers(); i++)
+        for (int i = 0; i < client.getLobby().getNumOfPlayers(); i++)
             setUpSpyEye(spyEyes.get(i), client.getLobby().getPlayers().get(i).getUsername());
 
 
-        for(int i=0; i<client.getLobby().getNumOfPlayers(); i++)
-            if(Objects.equals(client.getLobby().getPlayers().get(i).getUsername(), client.getPlayer().getUsername())) {
+        for (int i = 0; i < client.getLobby().getNumOfPlayers(); i++)
+            if (Objects.equals(client.getLobby().getPlayers().get(i).getUsername(), client.getPlayer().getUsername())) {
                 spyEyes.get(i).setDisable(true);
                 spyEyes.get(i).setOpacity(0.3);
             }
@@ -261,12 +253,11 @@ public class MainGameController extends GUIController  {
                 ArrayList<GameCard> gameCard;
                 if (Objects.equals(request, "GOLDCARDDRAWN")) {
                     gameCard = client.getBoard().getFlippedGoldCards();
-                    if(client.getBoard().getGoldDeck().isEmpty())
+                    if (client.getBoard().getGoldDeck().isEmpty())
                         client.sendMessages("FLIPPEDGOLDCARDINVISIBLE", finalI);
-                }
-                else {
+                } else {
                     gameCard = client.getBoard().getFlippedResourceCards();
-                    if(client.getBoard().getResourceDeck().isEmpty()) {
+                    if (client.getBoard().getResourceDeck().isEmpty()) {
                         client.sendMessages("FLIPPEDRESOURCECARDINVISIBLE", finalI);
                         /*arrayList.get(finalI).setDisable(true);
                         arrayList.get(finalI).setVisible(false);*/
@@ -381,11 +372,11 @@ public class MainGameController extends GUIController  {
     public void deckPreparation() {
         ArrayList<GameCard> resourceGameDeck = client.getBoard().getResourceDeck();
         ArrayList<GameCard> goldGameDeck = client.getBoard().getGoldDeck();
-        if(!resourceGameDeck.isEmpty()) {
+        if (!resourceGameDeck.isEmpty()) {
             Image backResourceDeck = new Image(resourceGameDeck.getFirst().getBackUrl());
             resourceDeck.setImage(backResourceDeck);
         }
-        if(!goldGameDeck.isEmpty()) {
+        if (!goldGameDeck.isEmpty()) {
             Image backGoldDeck = new Image(goldGameDeck.getFirst().getBackUrl());
             goldDeck.setImage(backGoldDeck);
         }
@@ -535,9 +526,9 @@ public class MainGameController extends GUIController  {
         alert.setTitle("Quit Game");
         alert.setContentText("Do you want to quit the game?");
         ButtonType buttonTypeStartScreen = new ButtonType("Quit and go to Start screen");
-        ButtonType buttonTypeResultScreen = new ButtonType("Quit and go to Result screen");
+        ButtonType buttonTypeResultScreen = new ButtonType("Quit and end the Game");
         ButtonType buttonTypeCancel = new ButtonType("Cancel");
-        alert.getButtonTypes().setAll( buttonTypeStartScreen, buttonTypeResultScreen, buttonTypeCancel);
+        alert.getButtonTypes().setAll(buttonTypeStartScreen, buttonTypeResultScreen, buttonTypeCancel);
         Optional<ButtonType> result = alert.showAndWait();
         if (result.isPresent())
             if (result.get() == buttonTypeStartScreen)
@@ -545,6 +536,7 @@ public class MainGameController extends GUIController  {
             else if (result.get() == buttonTypeResultScreen)
                 goToResultScreen();
     }
+
     private void goToResultScreen() {
         client.sendMessages("STOPGAME");
     }
@@ -590,7 +582,7 @@ public class MainGameController extends GUIController  {
         client.sendMessages("QUIT", client.getPlayer());
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         Parent root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("/fxml/StartScreen.fxml")));
-        configureStage( stage, root, 950,1300, stage.isFullScreen());
+        configureStage(stage, root, 950, 1300, stage.isFullScreen());
     }
 
 
@@ -634,7 +626,7 @@ public class MainGameController extends GUIController  {
         spyEye.setOpacity(1.0); // Initial state is open
         spyEye.setOnMouseClicked(event -> {
             System.out.println(client.getPlayer().getTurnStartToken());
-            if(client.getPlayer().getTurnStartToken())
+            if (client.getPlayer().getTurnStartToken())
                 handPane.setDisable(!Objects.equals(username, client.getPlayer().getUsername()));
             else
                 handPane.setDisable(true);
@@ -643,8 +635,8 @@ public class MainGameController extends GUIController  {
                 closeAllSpyEyes();
                 spyEye.setDisable(true);
                 spyEye.setOpacity(0.3);
-                for(User user: client.getLobby().getPlayers())
-                    if(Objects.equals(user.getUsername(), username))
+                for (User user : client.getLobby().getPlayers())
+                    if (Objects.equals(user.getUsername(), username))
                         drawCodexNaturalis(user.getCodex());
             } else {
                 spyEye.setOpacity(1.0);
