@@ -92,12 +92,12 @@ public class CLIApplication implements View {
     public static void start() throws IOException, InterruptedException {
         printContent(getStartingFile());
         client.sendMessages("ASKIFEMPTYLOBBY");
-        String[] userInputs = getUserInputs();
+        String[] userInputs = startingInputs();
         client.sendMessages("JOINLOBBY", userInputs[0], userInputs[1], Integer.parseInt(userInputs[2]));
     }
 
     @Contract(" -> new")
-    private static String @NotNull [] getUserInputs() {
+    private static String @NotNull [] startingInputs() {
         String username = "user";
         String mode = "join";
         int numberOfPlayers = 2;
@@ -1301,7 +1301,7 @@ public class CLIApplication implements View {
      * @param numPlayers   the number of players
      * @param usernames    the list of usernames
      */
-    public void updateLobbyFile(@NotNull ArrayList<StringBuilder> printedLobby, int numPlayers, ArrayList<String> usernames) {     // Method to update lobbyDraw file with current usernames
+    public ArrayList<StringBuilder> updateLobbyFile(@NotNull ArrayList<StringBuilder> printedLobby, int numPlayers, ArrayList<String> usernames) {     // Method to update lobbyDraw file with current usernames
         if (getUsername(usernames, 0) != null)
             centerText(printedLobby.get(21), "Player 1", getUsername(usernames, 0));
         if (getUsername(usernames, 1) != null)
@@ -1310,6 +1310,7 @@ public class CLIApplication implements View {
             centerText(printedLobby.get(42), "Player 3", getUsername(usernames, 2));
         if (numPlayers == 4 && getUsername(usernames, 3) != null)
             centerText(printedLobby.get(42), "Player 4", getUsername(usernames, 3));
+        return printedLobby;
     }
 
     /**

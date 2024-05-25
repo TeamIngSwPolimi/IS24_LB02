@@ -63,6 +63,9 @@ public class ClientCLI extends Client implements Runnable {
             case "UPDATELOBBY":
                 updateLobbyChangeScene((Lobby) streamObjects.get(1));
                 break;
+            case "LOBBYCLOSED":
+                showLobbyClosed();
+                break;
             case "FINALUPDATELOBBY":
                 updateLobby((Lobby) streamObjects.get(1));
                 break;
@@ -114,6 +117,12 @@ public class ClientCLI extends Client implements Runnable {
             default:
                 break;
         }
+    }
+
+    private void showLobbyClosed() throws IOException, InterruptedException {
+        sendMessages("UPDATELOBBYREQUEST");
+        CLIApplication.start();
+        System.out.println("The lobby has been closed by the master");
     }
 
 
@@ -199,8 +208,9 @@ public class ClientCLI extends Client implements Runnable {
         if (lobby.getPlayers().contains(player) && lobby.isWaiting()) {
             CLIApplication.clearTerminal();
             if (printedLobby != null) {
-                cliApplication.updateLobbyFile(printedLobby, lobby.getNumOfPlayers(), lobby.getPlayersUsernames());
+                printedLobby = cliApplication.updateLobbyFile(printedLobby, lobby.getNumOfPlayers(), lobby.getPlayersUsernames());
                 CLIApplication.printContent(printedLobby);
+                printedLobby = null;
             } else {
                 printedLobby = cliApplication.drawLobby(lobby.getLobbySize(), lobby.getPlayersUsernames());
                 CLIApplication.printContent(printedLobby);

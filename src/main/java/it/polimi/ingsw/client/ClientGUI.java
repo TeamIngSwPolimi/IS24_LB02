@@ -71,7 +71,7 @@ public class ClientGUI extends Client implements Runnable {
                 showAlert((String) streamObjects.get(1));
                 break;
             case "LOBBYCLOSED":
-                showLobbyClosedLabel();
+                showLobbyClosed();
                 break;
             case "STARTGAME":
                 startGame();
@@ -292,7 +292,7 @@ public class ClientGUI extends Client implements Runnable {
         GUIApplication.setClient(this);
     }
 
-    public void showLobbyClosedLabel() {
+    public void showLobbyClosed() {
         if (waitingRoomController != null) {
             if (waitingRoomController.lobbyClosedLabel != null) {
                 waitingRoomController.lobbyClosedLabel.setVisible(true);

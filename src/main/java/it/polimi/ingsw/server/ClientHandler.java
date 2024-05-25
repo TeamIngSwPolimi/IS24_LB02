@@ -99,6 +99,9 @@ public class ClientHandler implements Runnable {
                 updateLobbyOnClientHandler(lobby, players, (GameCard) streamObjects.get(1), gameController);
                 this.server.broadcast("UPDATELOBBY", lobby);
                 break;
+            case "UPDATELOBBYREQUEST":
+                this.server.broadcast("UPDATELOBBY", lobby);
+                break;
             case "JOINLOBBY":
                 if (streamObjects.get(2) != null)
                     this.mode = (String) streamObjects.get(2);
