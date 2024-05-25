@@ -62,30 +62,6 @@ public class GUIController extends GUIApplication {
         }
     }
 
-    /**
-     * Method triggered when "< Back" button is clicked
-     * Switches back to the previous screen from present screen.
-     *
-     * @param event the event that triggers this method is the button "< Back"
-     * @throws IOException if an I/O exception occurs while loading the StartScreen.fxml file
-     */
-    public void switchBackToStartScreen(@NotNull ActionEvent event) throws IOException {
-
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/StartScreen.fxml"));
-        Parent root = loader.load();
-
-        StartScreenController startScreenController = loader.getController();
-        client.setStartScreenController(startScreenController);
-
-        if (client.getLobby().getNumOfPlayers() > 0)
-            client.sendMessages("REMOVEPLAYERFROMLOBBY");
-        client.sendMessages("ASKIFEMPTYLOBBY");
-
-        stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-        configureStage(stage, root, 950, 1300, stage.isFullScreen());
-        stage.getScene().getStylesheets().add("/css/StartScreen.css");
-    }
-
     public static void changeScene(String fxmlFileName, Stage newStage, String style) {
         Platform.runLater(() -> {
             try {
@@ -103,7 +79,6 @@ public class GUIController extends GUIApplication {
                     System.err.println("CSS style not found");
                 if(fxmlFileName.equals("/fxml/StartScreen.fxml")) {
                     StartScreenController startScreenController = loader.getController();
-                    //startScreenController.setFullScreenButtonText(fullScreenButton.getText()); TODO
                     client.setStartScreenController(startScreenController);
                 }
                 client.sendMessages("ASKIFEMPTYLOBBY");
