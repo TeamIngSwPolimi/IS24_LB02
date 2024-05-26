@@ -330,6 +330,7 @@ public class ClientCLI extends Client implements Runnable {
                 username = input.substring(5);
             } else if (input.toLowerCase().startsWith("quit")) {
                 mode = "quit";
+                waitingAnInput = false; // TODO
                 break;
             } else
                 username = input;
@@ -348,10 +349,10 @@ public class ClientCLI extends Client implements Runnable {
                 terminal.putString("Please enter a valid username (3-12 characters, letters, digits, underscores, hyphens)!");
                 terminal.flush();
             } else {
+                waitingAnInput = false;
                 break;
             }
         }
-        waitingAnInput = false;
         return new String[]{username, mode, String.valueOf(numberOfPlayers)};
     }
 
@@ -394,20 +395,22 @@ public class ClientCLI extends Client implements Runnable {
                 if (lobby.getNumOfPlayers() > 0)
                     sendMessages("REMOVEPLAYERFROMLOBBY");
                 CLIApplication.start();
+                waitingAnInput = false;
                 break;
             } else if (input.equalsIgnoreCase("start")) {
                 if (player.isMaster()) {
                     sendMessages("READYTOPLAY");
+                    waitingAnInput = false;
                     break;
                 }
             } else if (input.toLowerCase().startsWith("quit")) {
                 // TODO: Inserisci il codice necessario per gestire l'uscita
+                waitingAnInput = false;
                 break;
             }
             printContent(cliApplication.drawLobby(lobby.getLobbySize(), lobby.getPlayersUsernames()));
             textGraphics.putString(0, 0, "Invalid command, retry (quit/back" + (player.isMaster() ? "/start)" : ")"));
         }
-        waitingAnInput = false;
     }
 
 
