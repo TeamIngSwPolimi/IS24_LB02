@@ -78,7 +78,7 @@ public class StartScreenController extends GUIController {
                 newGameButton.setOnAction(switchToWaitingRoomHandler);
 
                 usernameField.setOnKeyPressed(event -> {
-                    if (event.getCode() == KeyCode.ENTER) {
+                    if (event.getCode() == KeyCode.ENTER && isValid) {
                         switchToWaitingRoomHandler.handle(new ActionEvent(usernameField, null));
                     }
                 });
