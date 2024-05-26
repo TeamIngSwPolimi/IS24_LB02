@@ -7,6 +7,7 @@ import it.polimi.ingsw.server.model.utils.Board;
 import javafx.stage.Stage;
 import org.jetbrains.annotations.NotNull;
 
+import java.io.EOFException;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
@@ -37,6 +38,9 @@ public abstract class Client {
                 handleResponse(streamObjects);
                 if (disconnection)
                     break;
+            } catch (EOFException e) {
+                System.out.println("Disconnected from server");
+                disconnection = true;
             } catch (ClassNotFoundException | IOException | InterruptedException e) {
                 System.out.println("Server closed");
                 disconnection = true;
@@ -93,7 +97,7 @@ public abstract class Client {
                 if (ping) {
                     ping = false;
                 } else {
-                    System.out.println("Server closed");
+                    System.out.println("Alert: Server closed");
                 }
             }
         }, 10000);

@@ -91,15 +91,8 @@ public class CLIApplication implements View {
      * Launches the CLI application.
      * Displays the starting page and handles user input for various commands like PLAY, QUIT and SAVE.
      */
-    public static void start() throws IOException, InterruptedException {
+    public static void main(String[] args) {
         client.sendMessages("ASKIFEMPTYLOBBY");
-        String[] userInputs = ClientCLI.startingInputs();
-        client.sendMessages("JOINLOBBY", userInputs[0], userInputs[1], Integer.parseInt(userInputs[2]));
-    }
-
-
-    public static void main(String[] args) throws IOException, InterruptedException {
-        start();
     }
 
 
