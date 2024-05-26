@@ -2,6 +2,7 @@ package it.polimi.ingsw.client.view.GUI;
 
 
 import it.polimi.ingsw.server.model.User;
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.event.Event;
 import javafx.event.EventHandler;
@@ -83,6 +84,13 @@ public class StartScreenController extends GUIController {
                 });
             }
         });
+
+        exitGameButton.setOnAction(this::exitGame);
+        Platform.runLater(() -> {
+            Stage primaryStage = (Stage) exitGameButton.getScene().getWindow();
+            primaryStage.setOnCloseRequest(this::exitGame);
+        });
+
     }
 
     /**
