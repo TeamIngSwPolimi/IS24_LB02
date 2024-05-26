@@ -20,15 +20,18 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.Scanner;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
 
-
+@SuppressWarnings("SpellCheckingInspection")
 public class ClientCLI extends Client implements Runnable {
     private static Terminal terminal;
     private static Screen screen;
     private static TextGraphics textGraphics;
     private final CLIApplication cliApplication;
-    private ArrayList<StringBuilder> printedLobby;
     private boolean isLobbyClosed;
+    private static ArrayList<StringBuilder> content;
 
     public ClientCLI(@NotNull Socket socket) throws IOException {
         this.cliApplication = new CLIApplication();
@@ -37,7 +40,6 @@ public class ClientCLI extends Client implements Runnable {
         this.socket = socket;
         out = new ObjectOutputStream(socket.getOutputStream());
         in = new ObjectInputStream(socket.getInputStream());
-        printedLobby = null;
         isLobbyClosed = false;
     }
 
@@ -54,7 +56,7 @@ public class ClientCLI extends Client implements Runnable {
     }
 
     @Override
-    public void handleResponse(@NotNull List<Object> streamObjects) throws IOException, ClassNotFoundException, InterruptedException {
+    public void handleResponse(@NotNull List<Object> streamObjects) throws IOException, InterruptedException {
 
         //// IF "QUIT" anytime => player disconnects
         //// IF MASTER => QUIT/STOP will stop the game
@@ -153,9 +155,25 @@ public class ClientCLI extends Client implements Runnable {
         }
     }
 
-    private void showLobbyClosed() throws IOException, InterruptedException {
-        sendMessages("UPDATELOBBYREQUEST");
+    private void showLobbyClosed() {
         isLobbyClosed = true;
+        sendMessages("UPDATELOBBYREQUEST");
+    }
+
+    /**
+     * Prints the content of an ArrayList of StringBuilder to the console with colorization.
+     *
+     * @param contentParam the ArrayList of StringBuilder to print
+     */
+    public static void printContent(@NotNull ArrayList<StringBuilder> contentParam) throws IOException, InterruptedException {
+        content = contentParam;
+        screen.clear(); // Clear the screen before printing new content
+        int y = 0; // Start drawing at the top of the screen
+        for (StringBuilder line : content) { //  CLIApplication.TextColorizer.colorizeString(line.toString())
+            textGraphics.putString(0, y, line.toString()); // Apply coloring and print each line
+            y++;
+        }
+        screen.refresh(); // Refresh the screen to show changes
     }
 
     public static void initializeTerminal() throws IOException {
@@ -164,15 +182,17 @@ public class ClientCLI extends Client implements Runnable {
         screen = terminalFactory.createScreen();
         screen.startScreen();
         textGraphics = screen.newTextGraphics();
-        terminal.addResizeListener((terminal, newSize) -> {
-            screen.doResizeIfNecessary();
+        ScheduledExecutorService scheduler = Executors.newScheduledThreadPool(1);
+        terminal.addResizeListener((terminal, terminalSize) -> scheduler.schedule(() -> { // change
             try {
-                screen.refresh();
-            } catch (IOException e) {
+                screen.doResizeIfNecessary();
+                printContent(content); // Reprint content
+            } catch (IOException | InterruptedException e) {
                 throw new RuntimeException(e);
             }
-        });
+        }, 250, TimeUnit.MILLISECONDS));
     }
+
 
     public void closeTerminal() throws IOException {
         if (screen != null)
@@ -182,25 +202,19 @@ public class ClientCLI extends Client implements Runnable {
     }
 
     private void responseLobbyEmpty(boolean lobbyAlreadyExists) throws IOException, InterruptedException {
-
-        screen.clear(); // Clear the screen
-
         if (!lobby.getPlayers().contains(player)) {
-
             printContent(getStartingFile()); // Print content
-
-            if (lobbyAlreadyExists) {   // Print messages
+            if (lobbyAlreadyExists)    // Print messages
                 textGraphics.putString(0, 0, "A lobby already exists, join it!");
-            } else if (isLobbyClosed && lobby.getPlayers().contains(player)) {
-                textGraphics.putString(0, 0, "The lobby has been closed by the master, create a new lobby!");
+            else if (isLobbyClosed && lobby.getPlayers().contains(player)) {
                 isLobbyClosed = false;
-            } else {
+                if (!player.isMaster())
+                    textGraphics.putString(0, 0, "The lobby has been closed by the master, create a new lobby!");
+                else
+                    textGraphics.putString(0, 0, "You closed the lobby, create a new lobby!");
+            } else
                 textGraphics.putString(0, 0, "A lobby doesn't exist yet, create one!");
-            }
         }
-
-
-        screen.refresh();    // Refresh the screen to show changes
     }
 
     /**
@@ -268,15 +282,7 @@ public class ClientCLI extends Client implements Runnable {
     public void updateLobbyChangeScene(Lobby lobby) throws IOException, InterruptedException {
         updateLobby(lobby);
         if (lobby.isWaiting() && lobby.getPlayers().contains(player)) {
-            screen.clear(); // Clear the screen using Lanterna
-            if (printedLobby != null) {  // Print the content using Lanterna
-                printContent(cliApplication.updateLobbyFile(printedLobby, lobby.getNumOfPlayers(), lobby.getPlayersUsernames()));
-                printedLobby = null;
-            } else {
-                printedLobby = cliApplication.drawLobby(lobby.getLobbySize(), lobby.getPlayersUsernames());
-                printContent(printedLobby);
-            }
-            screen.refresh();  // Refresh the screen to show changes
+            printContent(cliApplication.drawLobby(lobby.getLobbySize(), lobby.getPlayersUsernames()));
             waitingRoomInputs();
         }
     }
@@ -368,18 +374,27 @@ public class ClientCLI extends Client implements Runnable {
     }
 
     public void waitingRoomInputs() throws IOException, InterruptedException {
+        ScheduledExecutorService scheduler = Executors.newScheduledThreadPool(1);
         while (true) {
             terminal.clearScreen();
             terminal.setCursorPosition(0, 0);
             terminal.flush();
-            terminal.putString("Possible actions:\n-back\n-quit" + (player.isMaster() ? "\n-start" : ""));
-
-
+            terminal.putString("Possible actions:");
+            terminal.putString(" back/");
+            terminal.putString("quit");
+            terminal.putString((player.isMaster() ? "/start   " : "   "));
+            scheduler.schedule(() -> {
+                try {
+                    sendMessages("UPDATELOBBYREQUEST");
+                    printContent(cliApplication.drawLobby(lobby.getLobbySize(), lobby.getPlayersUsernames()));
+                } catch (IOException | InterruptedException e) {
+                    throw new RuntimeException(e);
+                }
+            }, 50, TimeUnit.MILLISECONDS);
             String input = lanternaInputManager();
             if (input.equalsIgnoreCase("back")) {
                 if (lobby.getNumOfPlayers() > 0)
                     sendMessages("REMOVEPLAYERFROMLOBBY");
-                sendMessages("ASKIFEMPTYLOBBY");
                 CLIApplication.start();
                 break;
             } else if (input.equalsIgnoreCase("start")) {
@@ -391,57 +406,27 @@ public class ClientCLI extends Client implements Runnable {
                 // TODO: Inserisci il codice necessario per gestire l'uscita
                 break;
             }
-            terminal.setCursorPosition(0, 2);
-            terminal.putString("Invalid command, retry (quit/back" + (player.isMaster() ? "/start" : "") + ")");
-            terminal.flush();
+            printContent(cliApplication.drawLobby(lobby.getLobbySize(), lobby.getPlayersUsernames()));
+            textGraphics.putString(0, 0, "Invalid command, retry (quit/back" + (player.isMaster() ? "/start)" : ")"));
         }
     }
 
-    /**
-     * Prints the content of a String array to the console with colorization.
-     *
-     * @param content the array of strings to print
-     */
-    public static void printContent(String @NotNull [] content) throws IOException, InterruptedException {
-        screen.clear(); // Clear the screen before printing new content
-        int y = 0; // Start drawing at the top of the screen
-        for (String line : content) {// CLIApplication.TextColorizer.colorizeString(line)
-            textGraphics.putString(0, y, line); // Apply coloring and print each line
-            y++;
-        }
-        screen.refresh(); // Refresh the screen to show changes
-    }
 
     /**
-     * Prints the content of an ArrayList of StringBuilder to the console with colorization.
+     * Reads the starting page file and returns its content as an ArrayList of StringBuilders.
      *
-     * @param content the ArrayList of StringBuilder to print
+     * @return an ArrayList containing the content of the starting page file as StringBuilders
      */
-    public static void printContent(@NotNull ArrayList<StringBuilder> content) throws IOException, InterruptedException {
-        screen.clear(); // Clear the screen before printing new content
-        int y = 0; // Start drawing at the top of the screen
-        for (StringBuilder line : content) { //  CLIApplication.TextColorizer.colorizeString(line.toString())
-            textGraphics.putString(0, y, line.toString()); // Apply coloring and print each line
-            y++;
-        }
-        screen.refresh(); // Refresh the screen to show changes
-    }
-
-    /**
-     * Reads the starting page file and returns its content as a String array.
-     *
-     * @return a String array containing the content of the starting page file
-     */
-    public static String @NotNull [] getStartingFile() {
-        List<String> content = new ArrayList<>();
+    public static @NotNull ArrayList<StringBuilder> getStartingFile() {
+        ArrayList<StringBuilder> content = new ArrayList<>();
         try (BufferedReader br = new BufferedReader(new InputStreamReader(Objects.requireNonNull(ClassLoader.getSystemResourceAsStream("cli/starting_page.txt"))))) {
             String line;
             while ((line = br.readLine()) != null)
-                content.add(line);
+                content.add(new StringBuilder(line));
         } catch (IOException e) {
             System.err.println("Error reading the file: " + e.getMessage());
         }
-        return content.toArray(new String[0]);
+        return content;
     }
 
     public void setLobby(Lobby lobbyParam) {

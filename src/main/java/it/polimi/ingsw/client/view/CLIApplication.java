@@ -1222,7 +1222,7 @@ public class CLIApplication implements View {
      * @param numPlayers   the number of players
      * @param usernames    the list of usernames
      */
-    public ArrayList<StringBuilder> updateLobbyFile(@NotNull ArrayList<StringBuilder> printedLobby, int numPlayers, ArrayList<String> usernames) {     // Method to update lobbyDraw file with current usernames
+    private void updateLobbyFile(@NotNull ArrayList<StringBuilder> printedLobby, int numPlayers, ArrayList<String> usernames) {     // Method to update lobbyDraw file with current usernames
         if (getUsername(usernames, 0) != null)
             centerText(printedLobby.get(21), "Player 1", getUsername(usernames, 0));
         if (getUsername(usernames, 1) != null)
@@ -1231,7 +1231,6 @@ public class CLIApplication implements View {
             centerText(printedLobby.get(42), "Player 3", getUsername(usernames, 2));
         if (numPlayers == 4 && getUsername(usernames, 3) != null)
             centerText(printedLobby.get(42), "Player 4", getUsername(usernames, 3));
-        return printedLobby;
     }
 
     /**
