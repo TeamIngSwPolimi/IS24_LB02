@@ -8,16 +8,20 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
+import javafx.stage.WindowEvent;
 import org.jetbrains.annotations.NotNull;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.net.URL;
+import java.util.Optional;
 
 
 /**
@@ -90,6 +94,42 @@ public class GUIController extends GUIApplication {
                 throw new RuntimeException(e);
             }
         });
+    }
+
+    public void exitGame(@NotNull ActionEvent actionEvent) {
+        handleExitGame(actionEvent, null);
+    }
+
+    public void exitGame(WindowEvent windowEvent) {
+        handleExitGame(null, windowEvent);
+    }
+
+    public void handleExitGame(ActionEvent actionEvent, WindowEvent windowEvent) {
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setHeaderText("EXIT");
+        alert.setTitle("Exit Game");
+        alert.setContentText("Are you sure you want to exit the game?");
+
+        ButtonType buttonTypeOK = new ButtonType("Yes");
+        ButtonType buttonTypeCancel = new ButtonType("Cancel");
+
+        alert.getButtonTypes().setAll(buttonTypeOK, buttonTypeCancel);
+
+        Optional<ButtonType> result = alert.showAndWait();
+        if (result.isPresent() && result.get() == buttonTypeOK) {
+            client.sendMessages("STOPEXECUTIONREQUEST");
+            if (actionEvent != null) {
+                stage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
+            } else {
+                stage = (Stage) windowEvent.getSource();
+            }
+            stage.close();
+            System.exit(0);
+        } else {
+            if (windowEvent != null) {
+                windowEvent.consume();
+            }
+        }
     }
 
 }
