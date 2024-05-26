@@ -103,7 +103,7 @@ class CLIApplicationTest {
         controller.newGame();
         for (int playerIndex = 0; playerIndex < controller.getGame().getLobby().getLobbySize(); playerIndex++)
             secrets.add(controller.getGame().getPlayers().get(playerIndex).getCodex().getSecretObjectiveCards().getFirst());
-        ClientCLI.printContent(cli.drawStartingSecretObjectives(secrets));
+        ClientCLI.printContent(cli.drawStartingSecretObjectives(secrets), "");
     }
 
     /**
@@ -623,7 +623,7 @@ class CLIApplicationTest {
         ArrayList<GameCard> goldDeck = board.getGoldDeck();
         board.setFlippedGoldCards(goldDeck);
         ArrayList<GameCard> flippedGoldDeck = board.getFlippedGoldCards();
-        ClientCLI.printContent(cli.drawDrawDecks(resourceDeck, flippedesourceDeck, goldDeck, flippedGoldDeck));
+        ClientCLI.printContent(cli.drawDrawDecks(resourceDeck, flippedesourceDeck, goldDeck, flippedGoldDeck), "");
     }
 
     /**
@@ -649,7 +649,7 @@ class CLIApplicationTest {
         game.getPlayers().getFirst().getCodex().setSecretObjectives(secretObjectives);
         game.getPlayers().getFirst().getCodex().setSecretObjective(0);
         ObjectiveCard secretObjective = game.getPlayers().getFirst().getCodex().getSecretObjective();
-        ClientCLI.printContent(cli.drawHandAndObjectives(objectiveCards, playerHand, secretObjective));
+        ClientCLI.printContent(cli.drawHandAndObjectives(objectiveCards, playerHand, secretObjective), "");
     }
 
     /**
@@ -677,7 +677,7 @@ class CLIApplicationTest {
             resources.add(controller.getGame().getPlayers().get(playerIndex).getCodex().getResources());
             secrets.add(controller.getGame().getPlayers().get(playerIndex).getCodex().getSecretObjectiveCards().getFirst());
         }
-        ClientCLI.printContent(cli.drawStatisticsBoard(playersHands, resources, controller.getGame().getLobby().getPlayersUsernames(), secrets));
+        ClientCLI.printContent(cli.drawStatisticsBoard(playersHands, resources, controller.getGame().getLobby().getPlayersUsernames(), secrets), "");
     }
 
     /**
@@ -691,7 +691,7 @@ class CLIApplicationTest {
         // OK
         usernames.add(user1.getUsername());
         usernames.add(user2.getUsername());
-        ClientCLI.printContent(cli.drawLobby(4, usernames));
+        ClientCLI.printContent(cli.drawLobby(4, usernames), "");
     }
 
     /**
@@ -706,11 +706,11 @@ class CLIApplicationTest {
         usernames.add(user1.getUsername());
         usernames.add(user3.getUsername());
         ArrayList<StringBuilder> printedLobby = cli.drawLobby(3, usernames);
-        ClientCLI.printContent(printedLobby);
+        ClientCLI.printContent(printedLobby, "");
         usernames.add(user2.getUsername());
-        cli.updateLobbyFile(printedLobby, 3, usernames);
         System.out.println("----------------------");
-        ClientCLI.printContent(printedLobby);
+        printedLobby = cli.drawLobby(3, usernames);
+        ClientCLI.printContent(printedLobby, "");
     }
 
     /**
@@ -732,7 +732,7 @@ class CLIApplicationTest {
         usernames.add(g.getOrderedPlayers().get(1).getUsername());
         usernames.add(g.getOrderedPlayers().get(2).getUsername());
         usernames.add(g.getOrderedPlayers().get(3).getUsername());
-        ClientCLI.printContent(cli.drawEnd(4, usernames, scores));
+        ClientCLI.printContent(cli.drawEnd(4, usernames, scores), "");
     }
 
 

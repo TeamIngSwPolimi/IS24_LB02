@@ -32,6 +32,7 @@ public class ClientCLI extends Client implements Runnable {
     private boolean isLobbyClosed;
     private static ArrayList<StringBuilder> content;
     private static boolean waitingAnInput;
+    private static String text;
 
     public ClientCLI(@NotNull Socket socket) throws IOException {
         this.cliApplication = new CLIApplication();
@@ -167,9 +168,10 @@ public class ClientCLI extends Client implements Runnable {
      *
      * @param contentParam the ArrayList of StringBuilder to print
      */
-    public static void printContent(@NotNull ArrayList<StringBuilder> contentParam) throws IOException, InterruptedException {
+    public static void printContent(@NotNull ArrayList<StringBuilder> contentParam, String text) throws IOException, InterruptedException {
         content = contentParam;
         screen.clear(); // Clear the screen before printing new content
+        textGraphics.putString(0, 0, text);
         int y = 0; // Start drawing at the top of the screen
         for (StringBuilder line : content) { //  CLIApplication.TextColorizer.colorizeString(line.toString())
             textGraphics.putString(0, y, line.toString()); // Apply coloring and print each line
@@ -188,7 +190,7 @@ public class ClientCLI extends Client implements Runnable {
         terminal.addResizeListener((terminal, terminalSize) -> scheduler.schedule(() -> { // change
             try {
                 screen.doResizeIfNecessary();
-                printContent(content); // Reprint content
+                printContent(content, text); // Reprint content
             } catch (IOException | InterruptedException e) {
                 throw new RuntimeException(e);
             }
@@ -205,17 +207,17 @@ public class ClientCLI extends Client implements Runnable {
 
     private void responseLobbyEmpty(boolean lobbyAlreadyExists) throws IOException, InterruptedException {
         if (!lobby.getPlayers().contains(player)) {
-            printContent(getStartingFile()); // Print content
             if (lobbyAlreadyExists)    // Print messages
-                textGraphics.putString(0, 0, "A lobby already exists, join it!");
+                text = "A lobby already exists, join it!";
             else if (isLobbyClosed && lobby.getPlayers().contains(player)) {
                 isLobbyClosed = false;
                 if (!player.isMaster())
-                    textGraphics.putString(0, 0, "The lobby has been closed by the master, create a new lobby!");
+                    text = "The lobby has been closed by the master, create a new lobby!";
                 else
-                    textGraphics.putString(0, 0, "You closed the lobby, create a new lobby!");
+                    text = "You closed the lobby, create a new lobby!";
             } else
-                textGraphics.putString(0, 0, "A lobby doesn't exist yet, create one!");
+                text = "A lobby doesn't exist yet, create one!";
+            printContent(getStartingFile(), text); // Print content
         }
     }
 
@@ -232,7 +234,7 @@ public class ClientCLI extends Client implements Runnable {
         cliApplication.drawPlayers();
         for (int i = 0; i < 5; i++)
             System.out.println();
-        printContent(cliApplication.drawDrawDecks(board.getResourceDeck(), board.getFlippedResourceCards(), board.getGoldDeck(), board.getFlippedGoldCards()));
+        printContent(cliApplication.drawDrawDecks(board.getResourceDeck(), board.getFlippedResourceCards(), board.getGoldDeck(), board.getFlippedGoldCards()), "");
         cliApplication.drawCodexNaturalis(player.getCodex());
         //cliApplication.drawHandAndObjectives(board.getObjectiveCards(), player.getHand(),null); TODO case no secret objective
 
@@ -284,7 +286,7 @@ public class ClientCLI extends Client implements Runnable {
     public void updateLobbyChangeScene(Lobby lobby) throws IOException, InterruptedException {
         updateLobby(lobby);
         if (lobby.isWaiting() && lobby.getPlayers().contains(player)) {
-            printContent(cliApplication.drawLobby(lobby.getLobbySize(), lobby.getPlayersUsernames()));
+            printContent(cliApplication.drawLobby(lobby.getLobbySize(), lobby.getPlayersUsernames()), text);
             if (!waitingAnInput) {
                 waitingAnInput = true;
                 waitingRoomInputs();
@@ -380,7 +382,6 @@ public class ClientCLI extends Client implements Runnable {
     }
 
     public void waitingRoomInputs() throws IOException, InterruptedException {
-        ScheduledExecutorService scheduler = Executors.newScheduledThreadPool(1);
         while (waitingAnInput) {
             terminal.clearScreen();
             terminal.setCursorPosition(0, 0);
@@ -408,8 +409,7 @@ public class ClientCLI extends Client implements Runnable {
                 waitingAnInput = false;
                 break;
             }
-            printContent(cliApplication.drawLobby(lobby.getLobbySize(), lobby.getPlayersUsernames()));
-            textGraphics.putString(0, 0, "Invalid command, retry (quit/back" + (player.isMaster() ? "/start)" : ")"));
+            printContent(cliApplication.drawLobby(lobby.getLobbySize(), lobby.getPlayersUsernames()), "Invalid command, retry (quit/back" + (player.isMaster() ? "/start)" : ")"));
         }
     }
 

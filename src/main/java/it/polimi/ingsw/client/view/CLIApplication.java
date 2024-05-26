@@ -177,7 +177,7 @@ public class CLIApplication implements View {
         }
         if (lastBottomNeeded) // LAST BOTTOM
             lastBottomDraw(codex, orderedField, printingField, minX, maxX, orderedField.getLast().getY(), maxY);
-        ClientCLI.printContent(printingField);
+        ClientCLI.printContent(printingField, "");
     }
 
     /**
