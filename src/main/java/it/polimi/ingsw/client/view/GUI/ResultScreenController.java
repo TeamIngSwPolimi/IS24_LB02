@@ -4,13 +4,19 @@ package it.polimi.ingsw.client.view.GUI;
 import it.polimi.ingsw.server.model.Lobby;
 import it.polimi.ingsw.server.model.User;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.input.MouseEvent;
+import javafx.stage.Stage;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
+import java.util.Objects;
 
 
 public class ResultScreenController extends GUIController {

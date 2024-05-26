@@ -38,6 +38,7 @@ public class ClientGUI extends Client implements Runnable {
 
     public static void launch(String[] args) throws IOException {
         conn = new ConnectionUtil();
+        //conn.setHost(indirizzo passato come parametro)
         Socket socket = new Socket(conn.host, conn.port);
         ClientGUI client = new ClientGUI(socket);
         client.sendMessages("CONNECTION");
@@ -78,42 +79,54 @@ public class ClientGUI extends Client implements Runnable {
                 showLobbyClosed();
                 break;
             case "STARTGAME":
-                startGame();
+                if(lobby.getPlayers().contains(player))
+                    startGame();
                 break;
             case "SHOWBACKSECRETOBJECTIVE":
-                if (mainGameController != null)
-                    mainGameController.showBackSecretObjectives();
+                if(lobby.getPlayers().contains(player))
+                    if (mainGameController != null)
+                        mainGameController.showBackSecretObjectives();
                 break;
             case "STARTTURN":
-                startTurn((String) streamObjects.get(1), (boolean) streamObjects.get(2));
+                if(lobby.getPlayers().contains(player))
+                    startTurn((String) streamObjects.get(1), (boolean) streamObjects.get(2));
                 break;
             case "HANDCARDFLIPPEDRESPONSE":
-                handCardFlippedResponse((GameCard) streamObjects.get(1), (int) streamObjects.get(2));
+                if(lobby.getPlayers().contains(player))
+                    handCardFlippedResponse((GameCard) streamObjects.get(1), (int) streamObjects.get(2));
                 break;
             case "DRAWCARD":
-                drawCard();
+                if(lobby.getPlayers().contains(player))
+                    drawCard();
                 break;
             case "RESOURCEDECKEMPTY":
-                resourceDeckEmpty();
+                if(lobby.getPlayers().contains(player))
+                    resourceDeckEmpty();
                 break;
             case "GOLDDECKEMPTY":
-                goldDeckEmpty();
+                if(lobby.getPlayers().contains(player))
+                    goldDeckEmpty();
                 break;
             case "MAKEFLIPPEDRESOURCECARDINVISIBLE":
-                flippedCardVisibleManagement((int) streamObjects.get(1), mainGameController.getFlippedResourceCards());
+                if(lobby.getPlayers().contains(player))
+                    flippedCardVisibleManagement((int) streamObjects.get(1), mainGameController.getFlippedResourceCards());
                 break;
             case "MAKEFLIPPEDGOLDCARDINVISIBLE":
-                flippedCardVisibleManagement((int) streamObjects.get(1), mainGameController.getFlippedGoldCards());
+                if(lobby.getPlayers().contains(player))
+                    flippedCardVisibleManagement((int) streamObjects.get(1), mainGameController.getFlippedGoldCards());
                 break;
             case "ENDGAME":
-                endGame();
+                if(lobby.getPlayers().contains(player))
+                    endGame();
                 break;
             case "DISABLEALL":
-                if (mainGameController != null)
-                    disableAll();
+                if(lobby.getPlayers().contains(player))
+                    if (mainGameController != null)
+                        disableAll();
                 break;
             case "GOTORESULTSCREEN":
-                goToResultScreen();
+                if(lobby.getPlayers().contains(player))
+                    goToResultScreen();
                 break;
             case "GOBACKTOSTARTSCREEN":
                 GUIController.changeScene("/fxml/StartScreen.fxml", GUIController.stage, "/css/MainGameScreen.css");
@@ -229,6 +242,7 @@ public class ClientGUI extends Client implements Runnable {
      * change start screen menu based on server response about if lobby is empty or not
      */
     public void responseLobbyEmpty(boolean lobbyAlreadyExists) {
+        System.out.println(lobbyAlreadyExists);
         Platform.runLater(() -> {
             if (startScreenController != null) {
                 startScreenController.numberOfPlayers.setVisible(!lobbyAlreadyExists);
