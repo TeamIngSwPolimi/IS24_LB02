@@ -19,7 +19,6 @@ import java.net.Socket;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
-import java.util.Scanner;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
@@ -32,6 +31,7 @@ public class ClientCLI extends Client implements Runnable {
     private final CLIApplication cliApplication;
     private boolean isLobbyClosed;
     private static ArrayList<StringBuilder> content;
+    private static boolean waitingAnInput;
 
     public ClientCLI(@NotNull Socket socket) throws IOException {
         this.cliApplication = new CLIApplication();
@@ -40,7 +40,8 @@ public class ClientCLI extends Client implements Runnable {
         this.socket = socket;
         out = new ObjectOutputStream(socket.getOutputStream());
         in = new ObjectInputStream(socket.getInputStream());
-        isLobbyClosed = false;
+        this.isLobbyClosed = false;
+        waitingAnInput = true;
     }
 
     public static void launch(String[] args) throws IOException, InterruptedException {
@@ -79,10 +80,11 @@ public class ClientCLI extends Client implements Runnable {
                 updateLobbyChangeScene((Lobby) streamObjects.get(1));
                 break;
             case "USERNAMETAKEN":
-                Scanner scanner = new Scanner(System.in);
-                String[] userInputs = startingInputs();
-                scanner.close();
-                sendMessages("JOINLOBBY", userInputs[0], userInputs[1], Integer.parseInt(userInputs[2]));
+                if (!waitingAnInput) {
+                    waitingAnInput = true;
+                    String[] userInputs = startingInputs();
+                    sendMessages("JOINLOBBY", userInputs[0], userInputs[1], Integer.parseInt(userInputs[2]));
+                }
                 break;
             case "LOBBYCLOSED":
                 showLobbyClosed();
@@ -283,7 +285,10 @@ public class ClientCLI extends Client implements Runnable {
         updateLobby(lobby);
         if (lobby.isWaiting() && lobby.getPlayers().contains(player)) {
             printContent(cliApplication.drawLobby(lobby.getLobbySize(), lobby.getPlayersUsernames()));
-            waitingRoomInputs();
+            if (!waitingAnInput) {
+                waitingAnInput = true;
+                waitingRoomInputs();
+            }
         }
     }
 
@@ -302,7 +307,7 @@ public class ClientCLI extends Client implements Runnable {
         String mode = "join";
         int numberOfPlayers = 2;
 
-        while (true) {
+        while (waitingAnInput) {
             terminal.clearScreen();
             terminal.setCursorPosition(0, 0);
             terminal.flush();
@@ -346,7 +351,7 @@ public class ClientCLI extends Client implements Runnable {
                 break;
             }
         }
-
+        waitingAnInput = false;
         return new String[]{username, mode, String.valueOf(numberOfPlayers)};
     }
 
@@ -355,7 +360,7 @@ public class ClientCLI extends Client implements Runnable {
         StringBuilder inputBuffer = new StringBuilder();
         while (true) {
             KeyStroke key = terminal.readInput();
-            if (key != null) {
+            if (key.getCharacter() != null) {
                 char c = key.getCharacter();
                 if (c == '\n')
                     break;
@@ -375,7 +380,7 @@ public class ClientCLI extends Client implements Runnable {
 
     public void waitingRoomInputs() throws IOException, InterruptedException {
         ScheduledExecutorService scheduler = Executors.newScheduledThreadPool(1);
-        while (true) {
+        while (waitingAnInput) {
             terminal.clearScreen();
             terminal.setCursorPosition(0, 0);
             terminal.flush();
@@ -383,14 +388,7 @@ public class ClientCLI extends Client implements Runnable {
             terminal.putString(" back/");
             terminal.putString("quit");
             terminal.putString((player.isMaster() ? "/start   " : "   "));
-            scheduler.schedule(() -> {
-                try {
-                    sendMessages("UPDATELOBBYREQUEST");
-                    printContent(cliApplication.drawLobby(lobby.getLobbySize(), lobby.getPlayersUsernames()));
-                } catch (IOException | InterruptedException e) {
-                    throw new RuntimeException(e);
-                }
-            }, 50, TimeUnit.MILLISECONDS);
+
             String input = lanternaInputManager();
             if (input.equalsIgnoreCase("back")) {
                 if (lobby.getNumOfPlayers() > 0)
@@ -409,6 +407,7 @@ public class ClientCLI extends Client implements Runnable {
             printContent(cliApplication.drawLobby(lobby.getLobbySize(), lobby.getPlayersUsernames()));
             textGraphics.putString(0, 0, "Invalid command, retry (quit/back" + (player.isMaster() ? "/start)" : ")"));
         }
+        waitingAnInput = false;
     }
 
 
