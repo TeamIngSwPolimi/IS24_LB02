@@ -99,6 +99,9 @@ public class ClientHandler implements Runnable {
             case "UPDATELOBBYREQUEST":
                 this.server.broadcast("UPDATELOBBY", lobby);
                 break;
+            case "CHANGESCENEREQUEST":
+                sendObjects("CHANGESCENE", streamObjects.get(1));
+                break;
             case "JOINLOBBY":
                 if (streamObjects.get(2) != null)
                     this.mode = (String) streamObjects.get(2);
@@ -182,6 +185,7 @@ public class ClientHandler implements Runnable {
             lobby.setWaiting(false);
         }
         this.server.broadcast("FINALUPDATELOBBY", lobby);
+        this.server.broadcast("RESPONSELOBBYEMPTY", lobby.getNumOfPlayers() > 0);
         sendObjects("GOBACKTOSTARTSCREEN");
     }
 
@@ -193,7 +197,6 @@ public class ClientHandler implements Runnable {
     public void connection(Lobby lobby) throws IOException {
         new Thread(this::ping).start();
         sendObjects("UPDATELOBBY", lobby);
-        sendObjects("CONNECTIONRESPONSE");
     }
 
     /**
