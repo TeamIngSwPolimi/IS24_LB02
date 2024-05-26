@@ -1,6 +1,7 @@
 package it.polimi.ingsw.client;
 
 import it.polimi.ingsw.server.ConnectionUtil;
+import it.polimi.ingsw.server.exceptions.TooManyPlayerException;
 import it.polimi.ingsw.server.model.Lobby;
 import it.polimi.ingsw.server.model.User;
 import it.polimi.ingsw.server.model.utils.Board;
@@ -41,7 +42,7 @@ public abstract class Client {
             } catch (EOFException e) {
                 System.out.println("Disconnected from server");
                 disconnection = true;
-            } catch (ClassNotFoundException | IOException | InterruptedException e) {
+            } catch (ClassNotFoundException | IOException | TooManyPlayerException | InterruptedException e) {
                 System.out.println("Server closed");
                 disconnection = true;
             }
@@ -55,7 +56,7 @@ public abstract class Client {
         }
     }
 
-    public abstract void handleResponse(@NotNull List<Object> streamObjects) throws IOException, ClassNotFoundException, InterruptedException;
+    public abstract void handleResponse(@NotNull List<Object> streamObjects) throws IOException, ClassNotFoundException, InterruptedException, TooManyPlayerException;
 
     public @NotNull List<Object> readObjects(@NotNull ObjectInputStream in) throws IOException, ClassNotFoundException {
         return getObjects(in);
@@ -137,7 +138,7 @@ public abstract class Client {
 
     public abstract void updateLobby(Lobby lobbyParam);
 
-    public abstract void updateLobbyChangeScene(Lobby lobby) throws IOException, InterruptedException;
+    public abstract void updateLobbyChangeScene(Lobby lobby) throws IOException, InterruptedException, TooManyPlayerException;
     // public abstract void startTurn();
 
     // public abstract void handCardFlippedResponse();

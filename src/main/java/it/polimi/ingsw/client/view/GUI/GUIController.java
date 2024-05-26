@@ -74,17 +74,18 @@ public class GUIController extends GUIApplication {
                     throw new FileNotFoundException("FXML file not found: " + fxmlFileName);
                 FXMLLoader loader = new FXMLLoader(fxmlUrl); // Load the FXML file
                 Parent root = loader.load();
-                boolean isFullScreenBefore = newStage.isFullScreen();
+                boolean isFullScreenBefore = newStage != null && newStage.isFullScreen();
                 Scene scene = new Scene(root);
                 URL cssUrl = GUIApplication.class.getResource(style); // Add the CSS style
                 if (cssUrl != null)
                     scene.getStylesheets().add(cssUrl.toExternalForm());
                 else
                     System.err.println("CSS style not found");
-                if(fxmlFileName.equals("/fxml/StartScreen.fxml")) {
+                if (fxmlFileName.equals("/fxml/StartScreen.fxml")) {
                     StartScreenController startScreenController = loader.getController();
                     client.setStartScreenController(startScreenController);
                 }
+                assert newStage != null;
                 newStage.setScene(scene); // Set the new scene on the stage
                 newStage.setFullScreen(isFullScreenBefore);
                 newStage.setMinWidth(1300);
