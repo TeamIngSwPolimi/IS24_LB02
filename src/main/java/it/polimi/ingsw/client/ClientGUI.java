@@ -79,53 +79,53 @@ public class ClientGUI extends Client implements Runnable {
                 showLobbyClosed();
                 break;
             case "STARTGAME":
-                if(lobby.getPlayers().contains(player))
+                if (lobby.getPlayers().contains(player))
                     startGame();
                 break;
             case "SHOWBACKSECRETOBJECTIVE":
-                if(lobby.getPlayers().contains(player))
+                if (lobby.getPlayers().contains(player))
                     if (mainGameController != null)
                         mainGameController.showBackSecretObjectives();
                 break;
             case "STARTTURN":
-                if(lobby.getPlayers().contains(player))
+                if (lobby.getPlayers().contains(player))
                     startTurn((String) streamObjects.get(1), (boolean) streamObjects.get(2));
                 break;
             case "HANDCARDFLIPPEDRESPONSE":
-                if(lobby.getPlayers().contains(player))
+                if (lobby.getPlayers().contains(player))
                     handCardFlippedResponse((GameCard) streamObjects.get(1), (int) streamObjects.get(2));
                 break;
             case "DRAWCARD":
-                if(lobby.getPlayers().contains(player))
+                if (lobby.getPlayers().contains(player))
                     drawCard();
                 break;
             case "RESOURCEDECKEMPTY":
-                if(lobby.getPlayers().contains(player))
+                if (lobby.getPlayers().contains(player))
                     resourceDeckEmpty();
                 break;
             case "GOLDDECKEMPTY":
-                if(lobby.getPlayers().contains(player))
+                if (lobby.getPlayers().contains(player))
                     goldDeckEmpty();
                 break;
             case "MAKEFLIPPEDRESOURCECARDINVISIBLE":
-                if(lobby.getPlayers().contains(player))
+                if (lobby.getPlayers().contains(player))
                     flippedCardVisibleManagement((int) streamObjects.get(1), mainGameController.getFlippedResourceCards());
                 break;
             case "MAKEFLIPPEDGOLDCARDINVISIBLE":
-                if(lobby.getPlayers().contains(player))
+                if (lobby.getPlayers().contains(player))
                     flippedCardVisibleManagement((int) streamObjects.get(1), mainGameController.getFlippedGoldCards());
                 break;
             case "ENDGAME":
-                if(lobby.getPlayers().contains(player))
+                if (lobby.getPlayers().contains(player))
                     endGame();
                 break;
             case "DISABLEALL":
-                if(lobby.getPlayers().contains(player))
+                if (lobby.getPlayers().contains(player))
                     if (mainGameController != null)
                         disableAll();
                 break;
             case "GOTORESULTSCREEN":
-                if(lobby.getPlayers().contains(player))
+                if (lobby.getPlayers().contains(player))
                     goToResultScreen();
                 break;
             case "GOBACKTOSTARTSCREEN":

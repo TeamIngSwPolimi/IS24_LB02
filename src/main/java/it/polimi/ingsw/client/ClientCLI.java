@@ -33,7 +33,7 @@ public class ClientCLI extends Client implements Runnable {
     private static ArrayList<StringBuilder> content;
     private static String text;
     private String scene;
-    private boolean isJustStarted; // change
+    private boolean sceneToken; // change
 
     public ClientCLI(@NotNull Socket socket) throws IOException {
         this.cliApplication = new CLIApplication();
@@ -44,7 +44,7 @@ public class ClientCLI extends Client implements Runnable {
         in = new ObjectInputStream(socket.getInputStream());
         this.isLobbyClosed = false;
         this.scene = "startScreen";
-        this.isJustStarted = true;
+        this.sceneToken = true;
         text = "";
     }
 
@@ -248,8 +248,8 @@ public class ClientCLI extends Client implements Runnable {
     private void responseLobbyEmpty(boolean lobbyAlreadyExists) throws IOException, InterruptedException, TooManyPlayerException {
         if (!lobby.getPlayers().contains(player)) {
             textManager(lobbyAlreadyExists);
-            changeScene(this.isJustStarted);
-            this.isJustStarted = false;
+            changeScene(this.sceneToken);
+            this.sceneToken = false;
         }
     }
 
@@ -324,7 +324,7 @@ public class ClientCLI extends Client implements Runnable {
     @Override
     public void updateLobbyChangeScene(Lobby lobbyParam) throws IOException, InterruptedException, TooManyPlayerException {
         lobby = lobbyParam;
-        changeScene(false);
+        changeScene(this.sceneToken);
     }
 
     public void updatePlayer(User playerParam) {
@@ -392,6 +392,7 @@ public class ClientCLI extends Client implements Runnable {
                 terminal.flush();
             } else {
                 sendMessages("CHANGESCENEREQUEST", "waitingRoom");
+                this.sceneToken = true;
                 break;
             }
         }
@@ -416,6 +417,7 @@ public class ClientCLI extends Client implements Runnable {
             } while (lanternaInputManager(inputBuffer));
             String input = inputBuffer.toString().trim();
             if (input.equalsIgnoreCase("back")) {
+                this.sceneToken = true;
                 if (lobby.getNumOfPlayers() > 0)
                     sendMessages("REMOVEPLAYERFROMLOBBY");
                 sendMessages("ASKIFEMPTYLOBBY");
@@ -423,6 +425,7 @@ public class ClientCLI extends Client implements Runnable {
                 break;
             } else if (input.equalsIgnoreCase("start")) {
                 if (player.isMaster()) {
+                    this.sceneToken = true;
                     sendMessages("READYTOPLAY");
                     sendMessages("CHANGESCENEREQUEST", "mainGame");
                     break;

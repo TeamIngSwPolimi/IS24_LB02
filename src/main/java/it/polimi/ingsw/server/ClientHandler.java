@@ -29,6 +29,7 @@ public class ClientHandler implements Runnable {
     private String mode;
     private String persistentMode;
     private String fileName;
+    private String scene;
 
     public ClientHandler(@NotNull Server server, @NotNull Socket socket) throws IOException {
         this.disconnection = false;
@@ -39,6 +40,7 @@ public class ClientHandler implements Runnable {
         this.in = new ObjectInputStream(socket.getInputStream());
         this.out = new ObjectOutputStream(socket.getOutputStream());
         this.server.setGameController(new GameController(this.server.getLobby()));
+        this.scene = "startScreen";
     }
 
     @Override
@@ -100,7 +102,7 @@ public class ClientHandler implements Runnable {
                 this.server.broadcast("UPDATELOBBY", lobby);
                 break;
             case "CHANGESCENEREQUEST":
-                sendObjects("CHANGESCENE", streamObjects.get(1));
+                this.scene = (String) streamObjects.get(1);
                 break;
             case "JOINLOBBY":
                 if (streamObjects.get(2) != null)
@@ -294,10 +296,11 @@ public class ClientHandler implements Runnable {
             lobby.removePlayerFromLobby(this.player);
             this.server.removeLoadUsername(this.player.getUsername());
         }
-        this.server.broadcast("UPDATELOBBY", lobby);
+        this.server.broadcast("UPDATELOBBY", lobby, true);
         this.player.setMaster(false);
         if (this.server.getClientList().contains(this))
             sendObjects("UPDATEPLAYER", this.player);
+        sendObjects("CHANGESCENE", this.scene);
     }
 
 
@@ -341,6 +344,7 @@ public class ClientHandler implements Runnable {
         lobby.addPlayerToLobby(this.player);
         this.server.addLoadUsernames(this.player.getUsername());
         this.server.broadcast("UPDATELOBBY", lobby);
+        sendObjects("CHANGESCENE", this.scene);
     }
 
     /**
