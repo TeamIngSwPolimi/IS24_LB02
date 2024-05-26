@@ -84,7 +84,6 @@ public class ClientHandler implements Runnable {
                 this.pong = true;
                 break;
             case "ASKIFEMPTYLOBBY":
-                System.out.println("ask: " + lobby.getNumOfPlayers());
                 this.server.broadcast("RESPONSELOBBYEMPTY", lobby.getNumOfPlayers() > 0);
                 break;
             case "UPDATEPLAYERREQUEST":
@@ -180,12 +179,11 @@ public class ClientHandler implements Runnable {
     }
 
     private void quit(@NotNull Lobby lobby, User user) throws IOException {
-        System.out.println(lobby.getNumOfPlayers());
         lobby.removePlayerFromLobby(user);
-        this.server.setLobby(lobby);
-        System.out.println(lobby.getNumOfPlayers());
-        if (lobby.getNumOfPlayers() == 0)
-            lobby = new Lobby();
+        if (lobby.getNumOfPlayers() == 0) {
+            lobby.setIsInGame(false);
+            lobby.setWaiting(false);
+        }
         this.server.broadcast("FINALUPDATELOBBY", lobby);
         this.server.broadcast("RESPONSELOBBYEMPTY", lobby.getNumOfPlayers() > 0);
         sendObjects("GOBACKTOSTARTSCREEN");
@@ -196,11 +194,9 @@ public class ClientHandler implements Runnable {
      * send game status updated to all clients
      * send lobby updated to all clients
      */
-    public void connection(@NotNull Lobby lobby) throws IOException {
+    public void connection(Lobby lobby) throws IOException {
         new Thread(this::ping).start();
-        System.out.println(lobby.getNumOfPlayers());
         sendObjects("UPDATELOBBY", lobby);
-        sendObjects("CONNECTIONRESPONSE");
     }
 
     /**

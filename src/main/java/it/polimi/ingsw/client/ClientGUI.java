@@ -36,9 +36,9 @@ public class ClientGUI extends Client implements Runnable {
         ping = false;
     }
 
-    public static void launch(String[] args) throws IOException {
+    public static void launch(String[] args, String ipAddress) throws IOException {
         conn = new ConnectionUtil();
-        //conn.setHost(indirizzo passato come parametro)
+        conn.setHost(ipAddress);
         Socket socket = new Socket(conn.host, conn.port);
         ClientGUI client = new ClientGUI(socket);
         client.sendMessages("CONNECTION");
@@ -242,7 +242,6 @@ public class ClientGUI extends Client implements Runnable {
      * change start screen menu based on server response about if lobby is empty or not
      */
     public void responseLobbyEmpty(boolean lobbyAlreadyExists) {
-        System.out.println(lobbyAlreadyExists);
         Platform.runLater(() -> {
             if (startScreenController != null) {
                 startScreenController.numberOfPlayers.setVisible(!lobbyAlreadyExists);

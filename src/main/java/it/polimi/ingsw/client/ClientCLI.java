@@ -44,8 +44,9 @@ public class ClientCLI extends Client implements Runnable {
         this.scene = "startScreen";
     }
 
-    public static void launch(String[] args) throws IOException {
+    public static void launch(String[] args, String ipAddress) throws IOException {
         conn = new ConnectionUtil();
+        conn.setHost(ipAddress);
         Socket socket = new Socket(conn.host, conn.port);
         ClientCLI client = new ClientCLI(socket);
         client.sendMessages("CONNECTION");
