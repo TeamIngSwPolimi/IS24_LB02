@@ -19,7 +19,7 @@ import java.util.*;
 public abstract class Client {
     protected static ObjectOutputStream out;
     protected static ObjectInputStream in;
-    protected static Lobby lobby;
+    protected Lobby lobby;
     protected static User player;
     protected static Board board;
 
@@ -34,9 +34,12 @@ public abstract class Client {
         while (!disconnection) {
             try {
                 List<Object> streamObjects = readObjects(in);
-                if (streamObjects.getFirst().toString() == null)
-                    streamObjects.set(0, "CLOSE");
-                handleResponse(streamObjects);
+                System.out.println(streamObjects.getFirst());
+                if (!streamObjects.isEmpty()) {
+                    if (streamObjects.getFirst().toString() == null)
+                        streamObjects.set(0, "CLOSE");
+                    handleResponse(streamObjects);
+                }
                 if (disconnection)
                     break;
             } catch (EOFException e) {
@@ -149,11 +152,6 @@ public abstract class Client {
 
     public abstract void goToResultScreen();
 
-    // public abstract void updatePlayer();
-    public Lobby getLobby() {
-        return lobby;
-    }
-
     /**
      * update player with the relative player into lobby sent by client handler
      */
@@ -162,5 +160,27 @@ public abstract class Client {
         for (User user : lobby.getPlayers())
             if (Objects.equals(user.getUsername(), player.getUsername()))
                 player = user;
+    }
+
+    // public abstract void updatePlayer();
+    public Lobby getLobby() {
+        return lobby;
+    }
+
+    public void setLobby(Lobby lobbyParam) {
+        lobby = lobbyParam;
+    }
+
+
+    public Board getBoard() {
+        return board;
+    }
+
+    public User getPlayer() {
+        return player;
+    }
+
+    public void setPlayer(User playerParam) {
+        player = playerParam;
     }
 }

@@ -287,14 +287,6 @@ public class ClientGUI extends Client implements Runnable {
     }
 
 
-    public void setLobby(Lobby lobbyParam) {
-        lobby = lobbyParam;
-    }
-
-    public Board getBoard() {
-        return board;
-    }
-
     @Override
     public void updateLobbyChangeScene(Lobby lobby) {
         updateLobby(lobby);
@@ -328,18 +320,6 @@ public class ClientGUI extends Client implements Runnable {
                 waitingRoomController.waitingRoomVBox.setVisible(false);
             }
         }
-    }
-
-    public User getPlayer() {
-        return player;
-    }
-
-    public void setPlayer(User playerParam) {
-        player = playerParam;
-    }
-
-    public Stage getStage() {
-        return this.stage;
     }
 
     public void setStage(Stage stage) {

@@ -8,7 +8,6 @@ import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
 import com.googlecode.lanterna.terminal.Terminal;
 import it.polimi.ingsw.client.view.CLIApplication;
 import it.polimi.ingsw.server.ConnectionUtil;
-import it.polimi.ingsw.server.exceptions.TooManyPlayerException;
 import it.polimi.ingsw.server.model.Lobby;
 import it.polimi.ingsw.server.model.User;
 import it.polimi.ingsw.server.model.utils.Board;
@@ -114,7 +113,7 @@ public class ClientCLI extends Client implements Runnable {
     }
 
     @Override
-    public void handleResponse(@NotNull List<Object> streamObjects) throws IOException, InterruptedException, TooManyPlayerException {
+    public void handleResponse(@NotNull List<Object> streamObjects) throws IOException, InterruptedException {
         //// IF "QUIT" anytime => player disconnects
         //// IF SAVE anytime => will create a JSON with the state of the game
         System.out.println(streamObjects.getFirst().toString());
@@ -131,6 +130,7 @@ public class ClientCLI extends Client implements Runnable {
                     updateBoard((Board) streamObjects.get(1));
                 break;
             case "UPDATELOBBY":
+                System.out.println(((Lobby) streamObjects.get(1)).getNumOfPlayers());
                 updateLobbyChangeScene((Lobby) streamObjects.get(1));
                 break;
             case "USERNAMETAKEN":
@@ -160,7 +160,7 @@ public class ClientCLI extends Client implements Runnable {
                 if (lobby.getPlayers().contains(player))
                     startGame();
             case "SHOWBACKSECRETOBJECTIVE":
-                changeScene();
+                changeScene(); // check
                 break;
             case "STARTTURN":
                 if (lobby.getPlayers().contains(player))
@@ -284,7 +284,7 @@ public class ClientCLI extends Client implements Runnable {
             terminal.close();
     }
 
-    private void responseLobbyEmpty(boolean lobbyAlreadyExists) throws IOException, InterruptedException, TooManyPlayerException {
+    private void responseLobbyEmpty(boolean lobbyAlreadyExists) throws IOException, InterruptedException {
         if (Objects.equals(this.scene, "startScreen")) { // TODO check !lobby.getPlayers().contains(player) &&
             textManager(lobbyAlreadyExists);
             changeScene();
@@ -309,12 +309,11 @@ public class ClientCLI extends Client implements Runnable {
     public void startGame() throws IOException, InterruptedException {
         sendMessages("UPDATEPLAYERONCLIENTHANDLER", player);
         ArrayList<StringBuilder> startingField = Stream.of(cliApplication.drawDrawDecks(board.getResourceDeck(), board.getFlippedResourceCards(), board.getGoldDeck(), board.getFlippedGoldCards()), cliApplication.drawCodexNaturalis(player.getCodex()), cliApplication.drawHandAndObjectives(null, player.getHand(), null)).flatMap(ArrayList::stream).collect(Collectors.toCollection(ArrayList::new));
-        boolean isChoosing = true;
-        isChoosing = terrainFlipChoosing(startingField, isChoosing);
+        boolean isChoosing = terrainFlipChoosing(startingField);
         if (!isChoosing)
             return;
         startingField.addAll(cliApplication.drawStartingSecretObjectives(player.getCodex().getSecretObjectiveCards()));
-        secretCardChoosing(startingField, isChoosing);
+        secretCardChoosing(startingField);
     }
 
 
@@ -430,7 +429,7 @@ public class ClientCLI extends Client implements Runnable {
             String input = lanternaInputManager();
             if (input.equalsIgnoreCase("back")) {
                 this.scene = "startScreen";
-                if (lobby.getNumOfPlayers() > 0)
+                if (getLobby().getNumOfPlayers() > 0)
                     sendMessages("REMOVEPLAYERFROMLOBBY");
                 sendMessages("ASKIFEMPTYLOBBY");
                 break;
@@ -454,7 +453,8 @@ public class ClientCLI extends Client implements Runnable {
         }
     }
 
-    private synchronized boolean terrainFlipChoosing(ArrayList<StringBuilder> startingField, boolean isChoosing) throws IOException, InterruptedException {
+    private synchronized boolean terrainFlipChoosing(ArrayList<StringBuilder> startingField) throws IOException, InterruptedException {
+        boolean isChoosing = true;
         text = "Decide if you want to flip you terrain (flip/place/quit)";
         while (true) {
             printContent(startingField, text);
@@ -487,7 +487,8 @@ public class ClientCLI extends Client implements Runnable {
         return isChoosing;
     }
 
-    private synchronized void secretCardChoosing(ArrayList<StringBuilder> startingField, boolean isChoosing) throws IOException, InterruptedException {
+    private synchronized void secretCardChoosing(ArrayList<StringBuilder> startingField) throws IOException, InterruptedException {
+        boolean isChoosing = true;
         text = "Now choose a secret objective (0/1)";
         while (true) {
             printContent(startingField, text);
@@ -630,19 +631,5 @@ public class ClientCLI extends Client implements Runnable {
         return content;
     }
 
-    public void setLobby(Lobby lobbyParam) {
-        lobby = lobbyParam;
-    }
 
-    public Board getBoard() {
-        return board;
-    }
-
-    public User getPlayer() {
-        return player;
-    }
-
-    public void setPlayer(User playerParam) {
-        player = playerParam;
-    }
 }

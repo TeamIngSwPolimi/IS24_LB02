@@ -29,7 +29,6 @@ public class ClientHandler implements Runnable {
     private String mode;
     private String persistentMode;
     private String fileName;
-    private String scene;
 
     public ClientHandler(@NotNull Server server, @NotNull Socket socket) throws IOException {
         this.disconnection = false;
@@ -40,7 +39,6 @@ public class ClientHandler implements Runnable {
         this.in = new ObjectInputStream(socket.getInputStream());
         this.out = new ObjectOutputStream(socket.getOutputStream());
         this.server.setGameController(new GameController(this.server.getLobby()));
-        this.scene = "startScreen";
     }
 
     @Override
@@ -49,9 +47,11 @@ public class ClientHandler implements Runnable {
         while (!this.disconnection) {
             try {
                 List<Object> streamObjects = readObjects(in);
-                if (streamObjects.getFirst().toString() == null)
-                    streamObjects.set(0, "CLOSE");
-                handleServerResponse(streamObjects);
+                if (!streamObjects.isEmpty()) {
+                    if (streamObjects.getFirst().toString() == null)
+                        streamObjects.set(0, "CLOSE");
+                    handleServerResponse(streamObjects);
+                }
             } catch (IOException | ClassNotFoundException e) {
                 this.disconnection = true;
                 try {
@@ -77,7 +77,7 @@ public class ClientHandler implements Runnable {
         Board board = game.getBoard();
         Lobby lobby = game.getLobby();
         ArrayList<User> players = lobby.getPlayers();
-        //System.out.println(streamObjects.getFirst().toString());
+        System.out.println(streamObjects.getFirst().toString());
         switch (streamObjects.getFirst().toString()) {
             case "CONNECTION":
                 connection(lobby);
@@ -90,7 +90,7 @@ public class ClientHandler implements Runnable {
                 this.server.broadcast("RESPONSELOBBYEMPTY", lobby.getNumOfPlayers() > 0);
                 break;
             case "ISABLETOPLAY":
-                player.setIsAbleToPlay((boolean)streamObjects.get(1));
+                player.setIsAbleToPlay((boolean) streamObjects.get(1));
                 sendObjects("UPDATEPLAYER", player);
                 break;
             case "UPDATEPLAYERREQUEST":
@@ -105,9 +105,6 @@ public class ClientHandler implements Runnable {
                 break;
             case "UPDATELOBBYREQUEST":
                 this.server.broadcast("UPDATELOBBY", lobby);
-                break;
-            case "CHANGESCENEREQUEST":
-                this.scene = (String) streamObjects.get(1);
                 break;
             case "JOINLOBBY":
                 if (streamObjects.get(2) != null)
@@ -305,7 +302,6 @@ public class ClientHandler implements Runnable {
         this.player.setMaster(false);
         if (this.server.getClientList().contains(this))
             sendObjects("UPDATEPLAYER", this.player);
-        //sendObjects("CHANGESCENE", this.scene);
     }
 
 
@@ -349,7 +345,6 @@ public class ClientHandler implements Runnable {
         lobby.addPlayerToLobby(this.player);
         this.server.addLoadUsernames(this.player.getUsername());
         this.server.broadcast("UPDATELOBBY", lobby);
-        sendObjects("CHANGESCENE", this.scene);
     }
 
     /**
