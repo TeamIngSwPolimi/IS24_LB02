@@ -206,7 +206,7 @@ public class WaitingRoomController extends GUIController {
         client.sendMessages("ASKIFEMPTYLOBBY");
 
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-        configureStage(stage, root, 950, 1300, stage.isFullScreen());
+        configureStage(stage, root, 775, 1000, stage.isFullScreen());
         stage.getScene().getStylesheets().add("/css/StartScreen.css");
     }
 }
