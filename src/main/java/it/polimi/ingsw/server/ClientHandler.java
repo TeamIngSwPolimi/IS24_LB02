@@ -77,7 +77,6 @@ public class ClientHandler implements Runnable {
         Board board = game.getBoard();
         Lobby lobby = game.getLobby();
         ArrayList<User> players = lobby.getPlayers();
-        //System.out.println(streamObjects.getFirst().toString());
         switch (streamObjects.getFirst().toString()) {
             case "CONNECTION":
                 connection(lobby);
@@ -91,6 +90,7 @@ public class ClientHandler implements Runnable {
                 break;
             case "ISABLETOPLAY":
                 player.setIsAbleToPlay((boolean)streamObjects.get(1));
+                player.setSpiedPlayer((User)streamObjects.get(2));
                 sendObjects("UPDATEPLAYER", player);
                 break;
             case "UPDATEPLAYERREQUEST":
@@ -228,7 +228,7 @@ public class ClientHandler implements Runnable {
                         disconnection = true;
                     }
             }
-        }, 1000);
+        }, 10000);
     }
 
     public void handCardFlipped(GameCard handCard, int index, @NotNull GameController gameController) throws IOException {
