@@ -129,7 +129,7 @@ public class CLIApplication implements View {
      *
      * @param codex the CodexNaturalis game instance
      */
-    public void drawCodexNaturalis(@NotNull CodexNaturalis codex) throws IOException, InterruptedException { // Draw CodexNaturalis
+    public ArrayList<StringBuilder> drawCodexNaturalis(@NotNull CodexNaturalis codex) throws IOException, InterruptedException { // Draw CodexNaturalis
         ArrayList<GameCard> orderedField = sortCardsField(codex.getField());
         ArrayList<StringBuilder> printingField = new ArrayList<>(7);
         ArrayList<Integer> indexEvenY = new ArrayList<>();
@@ -171,6 +171,7 @@ public class CLIApplication implements View {
         if (lastBottomNeeded) // LAST BOTTOM
             lastBottomDraw(codex, orderedField, printingField, minX, maxX, orderedField.getLast().getY(), maxY);
         ClientCLI.printContent(printingField, "");
+        return printingField;
     }
 
     /**
@@ -875,24 +876,27 @@ public class CLIApplication implements View {
      * @param printIndex  the current print index
      * @param card        the card to print
      */
-    public void objectiveHelper(@NotNull StringBuilder printingRow, int printIndex, @NotNull Card card) {
-        switch (printIndex) {
-            case 1:
-                printingRow.append(objectiveCard[1].replace("S", String.valueOf(card.getMission().getPoints())));
-                break;
-            case 3:
-                printFirstRequirement(printingRow, card);
-                break;
-            case 4:
-                printMiddle(printingRow, card);
-                break;
-            case 5:
-                printSecondRequirement(printingRow, card);
-                break;
-            default:
-                printingRow.append(objectiveCard[printIndex]);
-                break;
-        }
+    public void objectiveHelper(@NotNull StringBuilder printingRow, int printIndex, Card card) {
+        if (card == null)
+            printingRow.append(nullNoCard);
+        else
+            switch (printIndex) {
+                case 1:
+                    printingRow.append(objectiveCard[1].replace("S", (String.valueOf(card.getMission().getPoints()))));
+                    break;
+                case 3:
+                    printFirstRequirement(printingRow, card);
+                    break;
+                case 4:
+                    printMiddle(printingRow, card);
+                    break;
+                case 5:
+                    printSecondRequirement(printingRow, card);
+                    break;
+                default:
+                    printingRow.append(objectiveCard[printIndex]);
+                    break;
+            }
     }
 
     /**

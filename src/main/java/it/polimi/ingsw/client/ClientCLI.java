@@ -24,6 +24,8 @@ import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 @SuppressWarnings("SpellCheckingInspection")
 public class ClientCLI extends Client implements Runnable {
@@ -39,8 +41,8 @@ public class ClientCLI extends Client implements Runnable {
     private static CountDownLatch initializationLatch;
 
     // TODO cursor at thebottom of the printed file
+    // TODO add some missing refresh
     // TODO fix quit
-
 
     public ClientCLI(@NotNull Socket socket) throws IOException {
         player = new User();
@@ -302,12 +304,23 @@ public class ClientCLI extends Client implements Runnable {
 
     public void startGame() throws IOException, InterruptedException {
         sendMessages("UPDATEPLAYERONCLIENTHANDLER", player);
+        boolean isChoosingTerrainflip = true;
+        // TODO text change
         cliApplication.drawPlayers();
-        for (int i = 0; i < 5; i++)
-            System.out.println();
-        printContent(cliApplication.drawDrawDecks(board.getResourceDeck(), board.getFlippedResourceCards(), board.getGoldDeck(), board.getFlippedGoldCards()), "");
-        cliApplication.drawCodexNaturalis(player.getCodex());
-        //cliApplication.drawHandAndObjectives(board.getObjectiveCards(), player.getHand(),null); TODO case no secret objective
+        printContent(Stream.of(cliApplication.drawDrawDecks(board.getResourceDeck(), board.getFlippedResourceCards(), board.getGoldDeck(), board.getFlippedGoldCards()), cliApplication.drawCodexNaturalis(player.getCodex()), cliApplication.drawHandAndObjectives(board.getObjectiveCards(), player.getHand(), null)).flatMap(ArrayList::stream).collect(Collectors.toCollection(ArrayList::new)), "Decide if you want to flip you terrain (flip)");
+        while (isChoosingTerrainflip) {
+            terminal.clearScreen();
+            String input = lanternaInputManager();
+            if (input.equalsIgnoreCase("flip")) {
+                // TODO flip
+                isChoosingTerrainflip = false;
+                break;
+            } else if (input.equalsIgnoreCase("quit")) {
+                sendMessages("STOPEXECUTIONREQUEST");
+                return;
+            }
+            printContent(cliApplication.drawLobby(lobby.getLobbySize(), lobby.getPlayersUsernames()), text = "Invalid command, retry (quit/back" + (player.isMaster() ? "/start)" : ")"));
+        }
     }
 
     public void startTurn(String currentPlayerUsername, boolean isEnding) {
@@ -355,7 +368,9 @@ public class ClientCLI extends Client implements Runnable {
     @Override
     public void updateLobbyChangeScene(Lobby lobbyParam) throws IOException, InterruptedException {
         lobby = lobbyParam;
-        if (!Objects.equals(text, ""))
+        if (!Objects.equals(text, "") && Objects.equals(this.scene, "startScreen"))
+            changeScene();
+        else if (!Objects.equals(this.scene, "startScreen"))
             changeScene();
     }
 
@@ -413,7 +428,7 @@ public class ClientCLI extends Client implements Runnable {
     }
 
     public synchronized void waitingRoomInputs() throws IOException, InterruptedException {
-
+        String numPlayerException = "";
         while (Objects.equals(this.scene, "waitingRoom")) {
             terminal.clearScreen();
 
@@ -426,17 +441,20 @@ public class ClientCLI extends Client implements Runnable {
                 sendMessages("CHANGESCENEREQUEST", "startScreen");
                 break;
             } else if (input.equalsIgnoreCase("start")) {
-                if (player.isMaster()) {
+                if (player.isMaster()) { //TODO add  && lobby.getNumOfPlayers() > 1
                     sendMessages("READYTOPLAY");
                     this.scene = "mainGame";
                     sendMessages("CHANGESCENEREQUEST", "mainGame");
                     break;
+                } else if (lobby.getNumOfPlayers() < 2 || lobby.getNumOfPlayers() > 2) {
+                    numPlayerException = "Invalid number of players";
                 }
             } else if (input.equalsIgnoreCase("quit")) {
                 sendMessages("STOPEXECUTIONREQUEST");
                 return;
             }
-            printContent(cliApplication.drawLobby(lobby.getLobbySize(), lobby.getPlayersUsernames()), text = "Invalid command, retry (quit/back" + (player.isMaster() ? "/start)" : ")"));
+            printContent(cliApplication.drawLobby(lobby.getLobbySize(), lobby.getPlayersUsernames()), text = (!numPlayerException.isEmpty() ? numPlayerException : "Invalid command") + ", retry (quit/back" + (player.isMaster() ? "/start)" : ")"));
+            numPlayerException = "";
         }
         text = "";
     }
