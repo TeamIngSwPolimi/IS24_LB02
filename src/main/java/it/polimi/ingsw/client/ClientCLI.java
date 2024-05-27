@@ -33,6 +33,7 @@ public class ClientCLI extends Client implements Runnable {
     private static ArrayList<StringBuilder> content;
     private static String text;
     private String scene;
+    private static Thread lanternaThread;
 
     public ClientCLI(@NotNull Socket socket) throws IOException {
         player = new User();
@@ -53,11 +54,34 @@ public class ClientCLI extends Client implements Runnable {
         Socket socket = new Socket(conn.host, conn.port);
         ClientCLI client = new ClientCLI(socket);
         client.sendMessages("CONNECTION");
-        initializeTerminal();
+        startLanternaThread();
         Thread thread = new Thread(client);
         thread.start();
         CLIApplication.setClient(client);
         CLIApplication.main(args);
+    }
+
+    public static void startLanternaThread() {
+        lanternaThread = new Thread(() -> {
+            try {
+                initializeTerminal();
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        });
+        lanternaThread.start();
+    }
+
+    public void stopLanternaThread() throws IOException {
+        if (lanternaThread != null && lanternaThread.isAlive()) {
+            lanternaThread.interrupt();
+            closeTerminal();
+            try {
+                lanternaThread.join();
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        }
     }
 
     @Override
@@ -151,11 +175,11 @@ public class ClientCLI extends Client implements Runnable {
                     goToResultScreen();
                 break;
             case "CLOSE":
-                closeTerminal();
+                stopLanternaThread();
                 close();
                 break;
             case "STOPEXECUTION":
-                closeTerminal();
+                stopLanternaThread();
                 sendMessages("CLOSE");
             default:
                 break;
