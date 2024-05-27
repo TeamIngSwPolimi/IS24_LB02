@@ -49,9 +49,11 @@ public class ClientHandler implements Runnable {
         while (!this.disconnection) {
             try {
                 List<Object> streamObjects = readObjects(in);
-                if (streamObjects.getFirst().toString() == null)
-                    streamObjects.set(0, "CLOSE");
-                handleServerResponse(streamObjects);
+                if (!streamObjects.isEmpty()) {
+                    if (streamObjects.getFirst().toString() == null)
+                        streamObjects.set(0, "CLOSE");
+                    handleServerResponse(streamObjects);
+                }
             } catch (IOException | ClassNotFoundException e) {
                 this.disconnection = true;
                 try {
@@ -82,7 +84,7 @@ public class ClientHandler implements Runnable {
                 connection(lobby);
                 break;
             case "PONG":
-                new Thread(this::ping).start();
+                System.out.println("PONG");
                 this.pong = true;
                 break;
             case "ASKIFEMPTYLOBBY":
@@ -105,9 +107,6 @@ public class ClientHandler implements Runnable {
                 break;
             case "UPDATELOBBYREQUEST":
                 this.server.broadcast("UPDATELOBBY", lobby);
-                break;
-            case "CHANGESCENEREQUEST":
-                this.scene = (String) streamObjects.get(1);
                 break;
             case "JOINLOBBY":
                 if (streamObjects.get(2) != null)
@@ -202,6 +201,7 @@ public class ClientHandler implements Runnable {
      * send lobby updated to all clients
      */
     public void connection(Lobby lobby) throws IOException {
+        System.out.println("ok");
         new Thread(this::ping).start();
         sendObjects("UPDATELOBBY", lobby);
     }
@@ -212,10 +212,11 @@ public class ClientHandler implements Runnable {
     public void ping() {
         Timer timer = new Timer();
         ClientHandler handler = this;
-        timer.schedule(new TimerTask() {
+
+        TimerTask task = new TimerTask() {
             @Override
             public void run() {
-                if (server.getClientList().contains(handler))
+                if (server.getClientList().contains(handler)) {
                     if (pong) {
                         pong = false;
                         try {
@@ -226,9 +227,27 @@ public class ClientHandler implements Runnable {
                     } else {
                         System.out.println("Alert: Client disconnected");
                         disconnection = true;
+                        timer.cancel();
                     }
+                } else {
+                    disconnection = true;
+                    timer.cancel();
+                }
             }
-        }, 10000);
+        };
+
+        // Schedula il task per eseguire ogni 10 secondi
+        timer.scheduleAtFixedRate(task, 1000, 10000);
+
+        // Controlla periodicamente lo stato di disconnessione
+        while (!disconnection) {
+            try {
+                Thread.sleep(1000); // Dorme per un secondo
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                break;
+            }
+        }
     }
 
     public void handCardFlipped(GameCard handCard, int index, @NotNull GameController gameController) throws IOException {
@@ -305,7 +324,6 @@ public class ClientHandler implements Runnable {
         this.player.setMaster(false);
         if (this.server.getClientList().contains(this))
             sendObjects("UPDATEPLAYER", this.player);
-        //sendObjects("CHANGESCENE", this.scene);
     }
 
 
@@ -349,7 +367,6 @@ public class ClientHandler implements Runnable {
         lobby.addPlayerToLobby(this.player);
         this.server.addLoadUsernames(this.player.getUsername());
         this.server.broadcast("UPDATELOBBY", lobby);
-        sendObjects("CHANGESCENE", this.scene);
     }
 
     /**
