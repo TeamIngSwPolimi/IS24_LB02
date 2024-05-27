@@ -62,9 +62,9 @@ public class ClientCLI extends Client implements Runnable {
         Socket socket = new Socket(conn.host, conn.port);
         ClientCLI client = new ClientCLI(socket);
         client.sendMessages("CONNECTION");
-        startLanternaThread();
         Thread thread = new Thread(client);
         thread.start();
+        startLanternaThread();
         CLIApplication.setClient(client);
         CLIApplication.main(args);
     }
@@ -98,7 +98,7 @@ public class ClientCLI extends Client implements Runnable {
         lanternaThread.start();
     }
 
-    public static void stopLanternaThread() {
+    public void stopLanternaThread() {
         if (lanternaThread != null && lanternaThread.isAlive()) {
             lanternaThread.interrupt();
             try {
@@ -208,44 +208,59 @@ public class ClientCLI extends Client implements Runnable {
 
     private void changeScene() throws IOException, InterruptedException {
         System.out.println(this.scene);
-        String[] userInputs;
         switch (this.scene) {
             case "startScreen":
-                printContent(getStartingFile(), text);
-                if ((userInputs = startingInputs()) != null)
-                    sendMessages("JOINLOBBY", userInputs[0], userInputs[1], Integer.parseInt(userInputs[2]));
+                startScreenScene();
                 break;
             case "waitingRoom":
-                text = "Possible actions: back/quit" + (player.isMaster() ? "/start   " : "   ");
-                printContent(cliApplication.drawLobby(lobby.getLobbySize(), lobby.getPlayersUsernames()), text);
-                waitingRoomInputs();
+                waitingRoomScene();
                 break;
             case "mainGame":
-                if (lobby.isPreGameEnded()) {
-                    ArrayList<StringBuilder> userField = Stream.of(cliApplication.drawDrawDecks(board.getResourceDeck(), board.getFlippedResourceCards(), board.getGoldDeck(), board.getFlippedGoldCards()), cliApplication.drawCodexNaturalis(player.getCodex()), cliApplication.drawHandAndObjectives(board.getObjectives(), player.getHand(), player.getCodex().getSecretObjective())).flatMap(ArrayList::stream).collect(Collectors.toCollection(ArrayList::new));
-                    printContent(userField, text);
-                    if ((userInputs = gameInputs(userField)) != null) {
-
-                        //PLACE
-                        // TODO
-                        sendMessages();
-                        // TODO check if position given is in position available of codex
-
-
-                        //DRAW
-                        // TODO
-                        sendMessages();
-                    }
-                }
+                if (lobby.isPreGameEnded())
+                    mainGameScene();
                 break;
             case "resultScreen":
-                      /*  printContent(getStartingFile(), text); // Print content
-                        userInputs = startingInputs();
-                        if (userInputs != null)
-                            sendMessages("JOINLOBBY", userInputs[0], userInputs[1], Integer.parseInt(userInputs[2]));
-                       */
+                resultScreenScene();
                 break;
         }
+    }
+
+    private void resultScreenScene() {
+            /*  printContent(getStartingFile(), text); // Print content
+            userInputs = startingInputs();
+             if (userInputs != null)
+                sendMessages("JOINLOBBY", userInputs[0], userInputs[1], Integer.parseInt(userInputs[2]));*/
+    }
+
+    private void mainGameScene() throws IOException, InterruptedException {
+        ArrayList<StringBuilder> userField = Stream.of(cliApplication.drawDrawDecks(board.getResourceDeck(), board.getFlippedResourceCards(), board.getGoldDeck(), board.getFlippedGoldCards()), cliApplication.drawCodexNaturalis(player.getCodex()), cliApplication.drawHandAndObjectives(board.getObjectives(), player.getHand(), player.getCodex().getSecretObjective())).flatMap(ArrayList::stream).collect(Collectors.toCollection(ArrayList::new));
+        String[] userInputs = gameInputs(userField);
+        printContent(userField, text);
+        if (userInputs != null) {
+
+            //PLACE
+            // TODO
+            sendMessages();
+            // TODO check if position given is in position available of codex
+
+
+            //DRAW
+            // TODO
+            sendMessages();
+        }
+    }
+
+    private void waitingRoomScene() throws IOException, InterruptedException {
+        text = "Possible actions: back/quit" + (player.isMaster() ? "/start   " : "   ");
+        printContent(cliApplication.drawLobby(lobby.getLobbySize(), lobby.getPlayersUsernames()), text);
+        waitingRoomInputs();
+    }
+
+    private void startScreenScene() throws IOException, InterruptedException {
+        String[] userInputs;
+        printContent(getStartingFile(), text);
+        if ((userInputs = startingInputs()) != null)
+            sendMessages("JOINLOBBY", userInputs[0], userInputs[1], Integer.parseInt(userInputs[2]));
     }
 
 
@@ -259,7 +274,7 @@ public class ClientCLI extends Client implements Runnable {
      *
      * @param contentParam the ArrayList of StringBuilder to print
      */
-    public static synchronized void printContent(@NotNull ArrayList<StringBuilder> contentParam, String text) throws IOException, InterruptedException {
+    public static void printContent(@NotNull ArrayList<StringBuilder> contentParam, String text) throws IOException, InterruptedException {
         if (initializationLatch != null)
             initializationLatch.await();
         Thread.sleep(100);
@@ -277,7 +292,7 @@ public class ClientCLI extends Client implements Runnable {
     }
 
 
-    public static void closeTerminal() throws IOException {
+    public void closeTerminal() throws IOException {
         if (screen != null)
             screen.stopScreen();
         if (terminal != null)
@@ -291,7 +306,7 @@ public class ClientCLI extends Client implements Runnable {
         }
     }
 
-    private synchronized void textManager(boolean lobbyAlreadyExists) {
+    private void textManager(boolean lobbyAlreadyExists) {
         if (Objects.equals(this.scene, "startScreen")) {
             if (lobbyAlreadyExists)    // Print messages
                 text = "A lobby already exists, join it!";
@@ -380,7 +395,7 @@ public class ClientCLI extends Client implements Runnable {
         //cliApplication.drawDrawDecks(board.getResourceDeck(),board.getFlippedResourceCards(),board.getGoldDeck(),board.getFlippedGoldCards());
     }
 
-    public synchronized String[] startingInputs() throws IOException, InterruptedException {
+    public String[] startingInputs() throws IOException, InterruptedException {
         String username = "";
         String mode = "join";
         int numberOfPlayers = 2;
@@ -423,37 +438,41 @@ public class ClientCLI extends Client implements Runnable {
         return new String[]{username, mode, String.valueOf(numberOfPlayers)};
     }
 
-    public synchronized void waitingRoomInputs() throws IOException, InterruptedException {
+    public void waitingRoomInputs() throws IOException, InterruptedException {
         String numPlayerException = "";
         while (Objects.equals(this.scene, "waitingRoom")) {
             String input = lanternaInputManager();
-            if (input.equalsIgnoreCase("back")) {
-                this.scene = "startScreen";
-                if (getLobby().getNumOfPlayers() > 0)
-                    sendMessages("REMOVEPLAYERFROMLOBBY");
-                sendMessages("ASKIFEMPTYLOBBY");
-                break;
-            } else if (input.equalsIgnoreCase("start")) {
-                if (player.isMaster()) {
-                    if (lobby.getNumOfPlayers() < 2 || lobby.getNumOfPlayers() > 2)
-                        numPlayerException = "Invalid number of players (wait until the lobby has at least 2 players)";
-                    else {
-                        sendMessages("READYTOPLAY");
-                        this.scene = "mainGame";
-                        break;
+            switch (input.toLowerCase()) {
+                case "back":
+                    this.scene = "startScreen";
+                    if (getLobby().getNumOfPlayers() > 0)
+                        sendMessages("REMOVEPLAYERFROMLOBBY");
+                    sendMessages("ASKIFEMPTYLOBBY");
+                    break;
+                case "start":
+                    if (player.isMaster()) {
+                        int numOfPlayers = lobby.getNumOfPlayers();
+                        if (numOfPlayers < 2 || numOfPlayers > 4)
+                            numPlayerException = "Invalid number of players (wait until the lobby has at least 2 players)";
+                        else {
+                            this.scene = "mainGame";
+                            sendMessages("READYTOPLAY");
+                        }
                     }
-                }
-            } else if (input.equalsIgnoreCase("quit")) {
-                text = "Exiting the game";
-                sendMessages("STOPEXECUTIONREQUEST");
-                return;
+                    break;
+                case "quit":
+                    text = "Exiting the game";
+                    sendMessages("STOPEXECUTIONREQUEST");
+                    return;
+                default:
+                    numPlayerException = "Invalid command";
+                    break;
             }
-            printContent(cliApplication.drawLobby(lobby.getLobbySize(), lobby.getPlayersUsernames()), text = (!numPlayerException.isEmpty() ? numPlayerException : "Invalid command") + ", retry (quit/back" + (player.isMaster() ? "/start)" : ")"));
-            numPlayerException = "";
+            printContent(cliApplication.drawLobby(lobby.getLobbySize(), lobby.getPlayersUsernames()), text = numPlayerException + ", retry (quit/back" + (player.isMaster() ? "/start)" : ")"));
         }
     }
 
-    private synchronized boolean terrainFlipChoosing(ArrayList<StringBuilder> startingField) throws IOException, InterruptedException {
+    private boolean terrainFlipChoosing(ArrayList<StringBuilder> startingField) throws IOException, InterruptedException {
         boolean isChoosing = true;
         text = "Decide if you want to flip you terrain (flip/place/quit)";
         while (true) {
@@ -487,63 +506,85 @@ public class ClientCLI extends Client implements Runnable {
         return isChoosing;
     }
 
-    private synchronized void secretCardChoosing(ArrayList<StringBuilder> startingField) throws IOException, InterruptedException {
+    private void secretCardChoosing(ArrayList<StringBuilder> startingField) throws IOException, InterruptedException {
         boolean isChoosing = true;
         text = "Now choose a secret objective (0/1)";
         while (true) {
             printContent(startingField, text);
             String input = lanternaInputManager();
-            if (!isChoosing) {
-                if (input.equalsIgnoreCase("yes")) {
-                    // TODO flip
-                    break;
-                } else if (input.equalsIgnoreCase("no"))
-                    isChoosing = true;
-                else
-                    text = "Invalid command, retry (yes/no)";
-            } else {
-                if (input.equalsIgnoreCase("0")) {
-                    text = "Are you sure? (yes/no)";
-                    isChoosing = false;
-                    // TODO choose
-                } else if (input.equalsIgnoreCase("1")) {
-                    text = "Are you sure? (yes/no)";
-                    isChoosing = false;
-                    // TODO choose
-                } else if (input.equalsIgnoreCase("quit")) {
-                    // TODO quit
-                    return; // change
-                } else
-                    text = "Invalid command, retry (0/1)";
+            if (!isChoosing)
+                switch (input.toLowerCase()) {
+                    case "yes":
+                        // TODO flip
+                        break;
+                    case "no":
+                        isChoosing = true;
+                        break;
+                    default:
+                        text = "Comando non valido, riprova (yes/no)";
+                        break;
+                }
+            else {
+                switch (input.toLowerCase()) {
+                    case "0":
+                    case "1":
+                        text = "Are you sure? (yes/no)";
+                        isChoosing = false;
+                        // TODO choose
+                        break;
+                    case "quit":
+                        text = "Exiting the game";
+                        sendMessages("STOPEXECUTIONREQUEST");
+                        return; // change
+                    default:
+                        text = "Invalid command, retry (0/1)";
+                        break;
+                }
+
             }
         }
     }
 
-    private synchronized String @Nullable [] gameInputs(ArrayList<StringBuilder> userField) throws IOException, InterruptedException {
-        while (Objects.equals(this.scene, "mainGame")) {
+    private String @Nullable [] gameInputs(ArrayList<StringBuilder> userField) throws IOException, InterruptedException {
+        while (Objects.equals(this.scene, "mainGame")) { // check
             String input = lanternaInputManager();
-            if (input.equalsIgnoreCase("save"))
-                text = "Game saved!";
-            else if (input.toLowerCase().startsWith("place")) {
-                if (player.getHand().size() == 3) {
-                    if (handleDrawInput(input) != null) return handlePlaceInput(input);
-                } else text = "You are in drawing phase!";
-            } else if (input.toLowerCase().startsWith("draw")) {
-                if (player.getHand().size() < 3) {
-                    if (handleDrawInput(input) != null) return handleDrawInput(input);
-                } else text = "You are in placing phase!";
-            } else if (input.equalsIgnoreCase("quit")) {
-                text = "Exiting the game";
-                sendMessages("STOPEXECUTIONREQUEST"); // TODO needs fixing
-                break;
-            } else
-                text = "Invalid command, retry (" + (player.getHand().size() == 3 ? "place *cardIndex(0-1-2)* *x* *y*" : "draw *deckStringType(gold/resource)* *deckIndex(0-1-2)*") + ")";
+            switch (input.toLowerCase().split(" ")[0]) {
+                case "place":
+                    if (player.getHand().size() == 3) {
+                        String[] placeInput = handlePlaceInput(input);
+                        if (placeInput != null)
+                            return placeInput;
+                    } else
+                        text = "You are in drawing phase!";
+                    break;
+                case "draw":
+                    if (player.getHand().size() < 3) {
+                        String[] drawInput = handleDrawInput(input);
+                        if (drawInput != null)
+                            return drawInput;
+                    } else
+                        text = "You are in placing phase!";
+                    break;
+                case "spy":
+                    // TODO
+                    break;
+                default:
+                    if (input.equalsIgnoreCase("save"))
+                        text = "Game saved!";
+                    else if (input.equalsIgnoreCase("quit")) {
+                        text = "Exiting the game";
+                        sendMessages("STOPEXECUTIONREQUEST"); // TODO needs fixing
+                        break;
+                    } else
+                        text = "Invalid command, retry (" + (player.getHand().size() == 3 ? "place *cardIndex(0-1-2)* *x* *y*" : "draw *deckStringType(gold/resource)* *deckIndex(0-1-2)*") + ")";
+                    break;
+            }
             printContent(userField, text);
         }
         return null;
     }
 
-    private static String @Nullable [] handlePlaceInput(@NotNull String input) {
+    private String @Nullable [] handlePlaceInput(@NotNull String input) {
         String[] parts = input.split(" ");
         if (parts.length != 4) {
             text = "Invalid command, retry (place *cardIndex(0-1-2)* *x* *y*)";
@@ -564,7 +605,7 @@ public class ClientCLI extends Client implements Runnable {
         }
     }
 
-    private static String @Nullable [] handleDrawInput(@NotNull String input) {
+    private String @Nullable [] handleDrawInput(@NotNull String input) {
         String[] parts = input.split(" ");
         if (parts.length != 3) {
             text = "Invalid command, retry (draw *deckStringType(gold/resource)* *deckIndex(0-1-2)*)";
@@ -588,7 +629,7 @@ public class ClientCLI extends Client implements Runnable {
         }
     }
 
-    private static @NotNull String lanternaInputManager() throws IOException {
+    private @NotNull String lanternaInputManager() throws IOException {
         StringBuilder inputBuffer = new StringBuilder();
         while (true) {
             KeyStroke key = terminal.readInput();
@@ -619,7 +660,7 @@ public class ClientCLI extends Client implements Runnable {
      *
      * @return an ArrayList containing the content of the starting page file as StringBuilders
      */
-    public static @NotNull ArrayList<StringBuilder> getStartingFile() {
+    public @NotNull ArrayList<StringBuilder> getStartingFile() {
         ArrayList<StringBuilder> content = new ArrayList<>();
         try (BufferedReader br = new BufferedReader(new InputStreamReader(Objects.requireNonNull(ClassLoader.getSystemResourceAsStream("cli/starting_page.txt"))))) {
             String line;
@@ -630,6 +671,4 @@ public class ClientCLI extends Client implements Runnable {
         }
         return content;
     }
-
-
 }
