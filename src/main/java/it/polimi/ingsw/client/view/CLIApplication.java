@@ -664,7 +664,8 @@ public class CLIApplication implements View {
      * Draws the draw decks for the top part.
      */
     public @NotNull ArrayList<StringBuilder> drawDrawDecks(@NotNull ArrayList<GameCard> resourcesDeck, @NotNull ArrayList<GameCard> flippedResources, @NotNull ArrayList<GameCard> goldDeck, @NotNull ArrayList<GameCard> flippedGolds) {
-        ArrayList<StringBuilder> drawDecks = new ArrayList<>(7);
+        ArrayList<StringBuilder> drawDecks = new ArrayList<>(8);
+        drawDecks.add(new StringBuilder());
         ArrayList<GameCard> drawCardDecks = createDrawCardDecks(resourcesDeck, flippedResources, goldDeck, flippedGolds);
         drawTop(drawDecks, drawCardDecks);
         drawMiddle(drawDecks, drawCardDecks);
@@ -975,13 +976,13 @@ public class CLIApplication implements View {
         int maxUsernameLength = findMaxUsernameLength(usernames);
         int columnPadding = calculateColumnPadding(maxUsernameLength);
         addAlignedUsernames(statistics, maxUsernameLength, columnPadding, usernames);
-        addEmptyLine(statistics);
+        statistics.add(new StringBuilder());
         addResourcesLabels(statistics, maxUsernameLength, columnPadding, usernames.size());
         addResourceStatistics(statistics, maxUsernameLength, columnPadding, resourcesList);
-        addEmptyLine(statistics);
+        statistics.add(new StringBuilder());
         addHandLabels(statistics, maxUsernameLength, columnPadding, usernames.size());
         addPlayerHands(statistics, hands, maxUsernameLength, columnPadding);
-        addEmptyLine(statistics);
+        statistics.add(new StringBuilder());
         addSecretLabels(statistics, maxUsernameLength, columnPadding, usernames.size());
         addSecretBacks(statistics, secrets, maxUsernameLength, columnPadding);
         return statistics;
@@ -1022,15 +1023,6 @@ public class CLIApplication implements View {
         for (String username : usernames)
             headerRow.append(String.format("%-" + (maxUsernameLength + columnPadding + 2) + "s", username));
         statistics.add(headerRow);
-    }
-
-    /**
-     * Adds an empty line to the statistics board.
-     *
-     * @param statistics the list of strings representing the statistics board
-     */
-    private void addEmptyLine(@NotNull ArrayList<StringBuilder> statistics) {
-        statistics.add(new StringBuilder());
     }
 
     /**
