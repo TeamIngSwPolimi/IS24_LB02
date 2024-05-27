@@ -83,6 +83,7 @@ public class ClientHandler implements Runnable {
                 connection(lobby);
                 break;
             case "PONG":
+                new Thread(this::ping).start();
                 this.pong = true;
                 break;
             case "ASKIFEMPTYLOBBY":
@@ -223,7 +224,7 @@ public class ClientHandler implements Runnable {
                         disconnection = true;
                     }
             }
-        }, 10000);
+        }, 1000);
     }
 
     public void handCardFlipped(GameCard handCard, int index, @NotNull GameController gameController) throws IOException {
@@ -296,11 +297,11 @@ public class ClientHandler implements Runnable {
             lobby.removePlayerFromLobby(this.player);
             this.server.removeLoadUsername(this.player.getUsername());
         }
-        this.server.broadcast("UPDATELOBBY", lobby, true);
+        this.server.broadcast("UPDATELOBBY", lobby);
         this.player.setMaster(false);
         if (this.server.getClientList().contains(this))
             sendObjects("UPDATEPLAYER", this.player);
-        sendObjects("CHANGESCENE", this.scene);
+        //sendObjects("CHANGESCENE", this.scene);
     }
 
 
@@ -426,14 +427,14 @@ public class ClientHandler implements Runnable {
         ArrayList<User> players = lobby.getPlayers();
         this.disconnection = true;
         this.server.getClientList().remove(this);
+        if (players.contains(this.player)) {
+            this.server.broadcast("SHOWALERT", player.getUsername() + " disconnected. The game is interrupted.");
+            this.server.broadcast("DISABLEALL");
+        }
         if (!players.isEmpty() && players.contains(this.player)) {
             if (lobby.isInGame())
                 lobby.setIsInGame(false);
             removePlayerFromLobby(lobby);
-        }
-        if (players.contains(this.player)) {
-            this.server.broadcast("SHOWALERT", player.getUsername() + " disconnected. The game is interrupted.");
-            this.server.broadcast("DISABLEALL");
         }
         System.out.println("Client disconnected");
     }

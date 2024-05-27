@@ -101,7 +101,7 @@ public abstract class Client {
                     System.out.println("Alert: Server closed");
                 }
             }
-        }, 10000);
+        }, 1000);
     }
 
     public void sendMessages(Object @NotNull ... messages) {
