@@ -232,14 +232,17 @@ public class ClientCLI extends Client implements Runnable {
     public static void printContent(@NotNull ArrayList<StringBuilder> contentParam, String text) throws IOException, InterruptedException {
         Thread.sleep(100);
         content = contentParam;
-        screen.clear(); // Clear the screen before printing new content
-        textGraphics.putString(0, 0, text);
+        if(screen!=null)
+            screen.clear(); // Clear the screen before printing new content
+        if(textGraphics!=null)
+            textGraphics.putString(0, 0, text);
 
         //  CLIApplication.TextColorizer.colorizeString(line.toString())
-
-        for (int y = 1; y < content.size(); y++) // Start drawing at the top of the screen
-            textGraphics.putString(0, y, content.get(y).toString()); // Apply coloring and print each line
-        screen.refresh(); // Refresh the screen to show changes
+        if(textGraphics!=null && content!=null)
+            for (int y = 1; y < content.size(); y++) // Start drawing at the top of the screen
+                textGraphics.putString(0, y, content.get(y).toString()); // Apply coloring and print each line
+        if(screen!=null)
+            screen.refresh(); // Refresh the screen to show changes
     }
 
     public static void initializeTerminal() throws IOException {
