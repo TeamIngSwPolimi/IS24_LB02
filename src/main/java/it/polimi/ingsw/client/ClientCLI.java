@@ -73,6 +73,7 @@ public class ClientCLI extends Client implements Runnable {
                 pongServer();
                 break;
             case "RESPONSELOBBYEMPTY":
+                printContent(getStartingFile(), text); // TODO remove after testing
                 if (lobby != null)
                     responseLobbyEmpty((boolean) streamObjects.get(1));
                 break;
