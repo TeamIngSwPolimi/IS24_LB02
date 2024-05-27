@@ -298,21 +298,31 @@ public class ClientGUI extends Client implements Runnable {
     @Override
     public void updateLobbyChangeScene(Lobby lobby) {
         updateLobby(lobby);
-        if (waitingRoomController.playerOneNameLabel != null) {
-            waitingRoomController.setWaitingRoomLabelText();
-            waitingRoomController.startGameButton.setDisable(lobby.getNumOfPlayers() <= 1);
-        }
-        if (mainGameController != null) {
-            mainGameController.addPointsToPlayer();
-            boolean go = true;
-            for (User user : lobby.getPlayers())
-                if (user.getHand().size() < 3) {
-                    go = false;
-                    break;
+        Platform.runLater(() -> {
+            if (waitingRoomController.playerOneNameLabel != null) {
+                waitingRoomController.setWaitingRoomLabelText();
+                waitingRoomController.startGameButton.setDisable(lobby.getNumOfPlayers() <= 1);
+            }
+            if (mainGameController != null) {
+                mainGameController.addPointsToPlayer();
+                boolean go = true;
+                for (User user : lobby.getPlayers())
+                    if (user.getHand().size() < 3) {
+                        go = false;
+                        break;
+                    }
+                if (go)
+                    mainGameController.backCardsPreparation();
+                User spiedPlayer = player.getSpiedPlayer();
+                if(!Objects.equals(spiedPlayer.getUsername(), player.getUsername())) {
+                    for(User user: lobby.getPlayers())
+                        if(Objects.equals(spiedPlayer.getUsername(), user.getUsername()))
+                            player.setSpiedPlayer(user);
+                    mainGameController.gameScreenPane.getChildren().clear();
+                    mainGameController.drawCodexNaturalis(player.getSpiedPlayer().getCodex());
                 }
-            if (go)
-                mainGameController.backCardsPreparation();
-        }
+            }
+        });
     }
 
     @Override

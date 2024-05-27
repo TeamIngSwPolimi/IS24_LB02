@@ -24,6 +24,7 @@ public class User implements Serializable {
     private boolean isInGame;
     private boolean isMaster;
     private boolean isAbleToPlace;
+    private User spiedPlayer;
 
     /**
      * Constructs a User object with default settings.
@@ -36,6 +37,7 @@ public class User implements Serializable {
         this.codex = new CodexNaturalis();
         this.isMaster = false;
         this.isAbleToPlace = true;
+        spiedPlayer = this;
     }
 
     /**
@@ -51,6 +53,7 @@ public class User implements Serializable {
         this.codex = new CodexNaturalis();
         this.isMaster = false;
         this.isAbleToPlace = true;
+        spiedPlayer = this;
     }
 
     /**
@@ -341,6 +344,14 @@ public class User implements Serializable {
 
     public void setIsAbleToPlay(boolean isAbleToPlace) {
         this.isAbleToPlace = isAbleToPlace;
+    }
+
+    public User getSpiedPlayer() {
+        return this.spiedPlayer;
+    }
+
+    public void setSpiedPlayer(User spiedPlayer) {
+        this.spiedPlayer = spiedPlayer;
     }
 
 }
