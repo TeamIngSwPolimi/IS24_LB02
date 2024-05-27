@@ -108,7 +108,7 @@ public abstract class Client {
         try {
             for (Object obj : messages) {
                 out.writeObject(obj);
-                out.reset();
+                out.flush();
             }
             out.writeObject(null);
             out.reset();

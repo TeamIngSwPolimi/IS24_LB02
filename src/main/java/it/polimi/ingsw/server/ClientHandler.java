@@ -77,7 +77,7 @@ public class ClientHandler implements Runnable {
         Board board = game.getBoard();
         Lobby lobby = game.getLobby();
         ArrayList<User> players = lobby.getPlayers();
-        System.out.println(streamObjects.getFirst().toString());
+        //System.out.println(streamObjects.getFirst().toString());
         switch (streamObjects.getFirst().toString()) {
             case "CONNECTION":
                 connection(lobby);
@@ -88,6 +88,10 @@ public class ClientHandler implements Runnable {
                 break;
             case "ASKIFEMPTYLOBBY":
                 this.server.broadcast("RESPONSELOBBYEMPTY", lobby.getNumOfPlayers() > 0);
+                break;
+            case "ISABLETOPLAY":
+                player.setIsAbleToPlay((boolean)streamObjects.get(1));
+                sendObjects("UPDATEPLAYER", player);
                 break;
             case "UPDATEPLAYERREQUEST":
                 updatePlayerRequest((Board) streamObjects.get(1), gameController);
@@ -442,7 +446,7 @@ public class ClientHandler implements Runnable {
     public void sendObjects(Object @NotNull ... objects) throws IOException {
         for (Object obj : objects) {
             out.writeObject(obj);
-            out.reset();
+            out.flush();
         }
         out.writeObject(null);
         out.reset();
