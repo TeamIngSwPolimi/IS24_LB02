@@ -1,9 +1,8 @@
 package it.polimi.ingsw.server.model.utils;
 
 
-import java.io.*;
-import java.util.ArrayList;
-
+import com.google.gson.Gson;
+import com.google.gson.reflect.TypeToken;
 import it.polimi.ingsw.server.model.CodexNaturalis;
 import it.polimi.ingsw.server.model.utils.card.Card;
 import it.polimi.ingsw.server.model.utils.card.GameCard;
@@ -11,11 +10,11 @@ import it.polimi.ingsw.server.model.utils.card.ObjectiveCard;
 import it.polimi.ingsw.server.model.utils.card.TerrainCard;
 import org.jetbrains.annotations.NotNull;
 
-import com.google.gson.Gson;
-import com.google.gson.reflect.TypeToken;
-
-
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.Serializable;
 import java.lang.reflect.Type;
+import java.util.ArrayList;
 import java.util.Objects;
 
 /**
@@ -219,6 +218,7 @@ public class Board implements Serializable {
     public ArrayList<GameCard> getGoldDeck() {
         return this.goldDeck;
     }
+
     /**
      * Sets the gold deck for the game.
      *
@@ -228,14 +228,6 @@ public class Board implements Serializable {
         this.goldDeck = goldDeck;
     }
 
-    /**
-     * Retrieves the objective cards.
-     *
-     * @return The objective cards.
-     */
-    public ObjectiveCard[] getObjectiveCards() {
-        return objectives;
-    }
 
     /**
      * Retrieves the objective deck.
@@ -245,6 +237,7 @@ public class Board implements Serializable {
     public ArrayList<ObjectiveCard> getObjectiveDeck() {
         return this.objectiveDeck;
     }
+
     /**
      * Sets the objective deck for the game.
      *
@@ -271,6 +264,7 @@ public class Board implements Serializable {
     public ArrayList<GameCard> getResourceDeck() {
         return this.resourceDeck;
     }
+
     /**
      * Sets the resource deck for the game.
      *
@@ -288,6 +282,7 @@ public class Board implements Serializable {
     public ArrayList<TerrainCard> getTerrainDeck() {
         return this.terrainDeck;
     }
+
     /**
      * Sets the objectives array for the player.
      *
@@ -296,6 +291,7 @@ public class Board implements Serializable {
     public void setObjectives(ObjectiveCard[] objectives) {
         this.objectives = objectives;
     }
+
     /**
      * Sets the terrain deck for the game.
      *

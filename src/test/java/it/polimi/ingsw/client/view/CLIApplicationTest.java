@@ -638,7 +638,7 @@ class CLIApplicationTest {
         board.setObjectives(new ObjectiveCard[]{board.getObjectiveDeck().getFirst(), board.getObjectiveDeck().getLast()});
         board.removeFirstObjective();
         board.removeLastObjective();
-        ObjectiveCard[] objectiveCards = board.getObjectiveCards();
+        ObjectiveCard[] objectiveCards = board.getObjectives();
         game.getPlayers().getFirst().firstDraw(board.getResourceDeck(), board.getGoldDeck());
         ArrayList<GameCard> playerHand = game.getPlayers().getFirst().getHand();
         ArrayList<ObjectiveCard> secretObjectives = new ArrayList<>(2);

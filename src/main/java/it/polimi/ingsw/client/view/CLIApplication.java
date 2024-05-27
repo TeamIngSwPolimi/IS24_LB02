@@ -1296,6 +1296,7 @@ public class CLIApplication implements View {
         }
     }
 
+
     public ClientCLI getClient() {
         return client;
     }
@@ -1397,16 +1398,6 @@ public class CLIApplication implements View {
         }
     }
 
-    public void myTurn(boolean isEnding) {
-        if (isEnding)
-            System.out.println("IT'S YOUR TURN! (LAST TURN)");
-        else
-            System.out.println("IT'S YOUR TURN!");
-    }
-
-    public void waitYourTurn(@NotNull String username) {
-        System.out.println("IT'S " + username.toUpperCase() + "'S TURN");
-    }
 
     public static void setClient(ClientCLI clientParam) {
         client = clientParam;

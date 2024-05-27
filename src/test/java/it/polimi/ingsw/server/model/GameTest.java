@@ -1,10 +1,10 @@
 package it.polimi.ingsw.server.model;
 
 import it.polimi.ingsw.server.model.utils.Board;
+import it.polimi.ingsw.server.model.utils.card.GameCard;
 import it.polimi.ingsw.server.model.utils.card.ObjectiveCard;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import it.polimi.ingsw.server.model.utils.card.GameCard;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -49,8 +49,8 @@ class GameTest {
     @Test
     void getBoard() {
         game.getBoard().setObjectives(new ObjectiveCard[]{objectiveCard1, objectiveCard2});
-        assertEquals(objectiveCard1, game.getBoard().getObjectiveCards()[0]);
-        assertEquals(objectiveCard2, game.getBoard().getObjectiveCards()[1]);
+        assertEquals(objectiveCard1, game.getBoard().getObjectives()[0]);
+        assertEquals(objectiveCard2, game.getBoard().getObjectives()[1]);
 
     }
 
@@ -65,8 +65,8 @@ class GameTest {
         Board board1 = new Board();
         board1.setObjectives(new ObjectiveCard[]{objectiveCard2, objectiveCard1});
         game.setBoard(board1);
-        assertEquals(objectiveCard2, game.getBoard().getObjectiveCards()[0]);
-        assertEquals(objectiveCard1, game.getBoard().getObjectiveCards()[1]);
+        assertEquals(objectiveCard2, game.getBoard().getObjectives()[0]);
+        assertEquals(objectiveCard1, game.getBoard().getObjectives()[1]);
     }
 
     /**
@@ -127,9 +127,10 @@ class GameTest {
         game.setIsEnding(true);
         assertTrue(game.isEnding());
     }
+
     /**
-    * Tests the {@code deserialize} method with valid JSON input.
-    */
+     * Tests the {@code deserialize} method with valid JSON input.
+     */
     @Test
     void Deserialize() {
         Lobby mockLobby = new Lobby();
