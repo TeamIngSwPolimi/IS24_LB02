@@ -982,9 +982,11 @@ public class CLIApplication implements View {
         statistics.add(new StringBuilder());
         addHandLabels(statistics, maxUsernameLength, columnPadding, usernames.size());
         addPlayerHands(statistics, hands, maxUsernameLength, columnPadding);
-        statistics.add(new StringBuilder());
-        addSecretLabels(statistics, maxUsernameLength, columnPadding, usernames.size());
-        addSecretBacks(statistics, secrets, maxUsernameLength, columnPadding);
+        if (client.getLobby().isPreGameEnded()) {
+            statistics.add(new StringBuilder());
+            addSecretLabels(statistics, maxUsernameLength, columnPadding, usernames.size());
+            addSecretBacks(statistics, secrets, maxUsernameLength, columnPadding);
+        }
         return statistics;
     }
 
