@@ -33,18 +33,17 @@ public class ClientCLI extends Client implements Runnable {
     private static ArrayList<StringBuilder> content;
     private static String text;
     private String scene;
-    private boolean sceneToken; // change
 
     public ClientCLI(@NotNull Socket socket) throws IOException {
-        this.cliApplication = new CLIApplication();
-        this.disconnection = false;
         player = new User();
-        this.socket = socket;
         out = new ObjectOutputStream(socket.getOutputStream());
         in = new ObjectInputStream(socket.getInputStream());
+        text = "";
+        this.cliApplication = new CLIApplication();
+        this.disconnection = false;
         this.isLobbyClosed = false;
         this.scene = "startScreen";
-        this.sceneToken = true;
+        this.socket = socket;
         text = "";
     }
 
@@ -85,11 +84,10 @@ public class ClientCLI extends Client implements Runnable {
                 updateLobbyChangeScene((Lobby) streamObjects.get(1));
                 break;
             case "USERNAMETAKEN":
-                // TODO
+                changeScene(); // check
                 break;
             case "CHANGESCENE":
-                this.scene = (String) streamObjects.get(1);
-                changeScene(true);
+                changeScene();
                 break;
             case "LOBBYCLOSED":
                 showLobbyClosed();
@@ -109,8 +107,7 @@ public class ClientCLI extends Client implements Runnable {
                 updatePlayerFromLobby((Lobby) streamObjects.get(1));
                 break;
             case "SHOWALERT":
-                if (lobby.getPlayers().contains(player))
-                    text = (String) streamObjects.get(1);
+                text = (String) streamObjects.get(1);
                 break;
             case "STARTGAME":
                 if (lobby.getPlayers().contains(player))
@@ -157,28 +154,28 @@ public class ClientCLI extends Client implements Runnable {
                 close();
                 break;
             case "STOPEXECUTION":
+                closeTerminal();
                 sendMessages("CLOSE");
-                terminal.close();
-                screen.close();
             default:
                 break;
         }
     }
 
-    private void changeScene(boolean isInputNeeded) throws IOException, InterruptedException, TooManyPlayerException {
+    private void changeScene() throws IOException, InterruptedException, TooManyPlayerException {
         switch (this.scene) {
             case "startScreen":
-                printContent(getStartingFile(), text); // Print content
-                if (isInputNeeded) {
+                if (!Objects.equals(text, "")) {
+                    printContent(getStartingFile(), text); // Print content
+
                     String[] userInputs = startingInputs();
                     if (userInputs != null)
                         sendMessages("JOINLOBBY", userInputs[0], userInputs[1], Integer.parseInt(userInputs[2]));
+
                 }
                 break;
             case "waitingRoom":
                 printContent(cliApplication.drawLobby(lobby.getLobbySize(), lobby.getPlayersUsernames()), "");
-                if (isInputNeeded)
-                    waitingRoomInputs();
+                waitingRoomInputs();
                 break;
             case "mainGame":
                       /*  printContent(getStartingFile(), text); // Print content
@@ -227,7 +224,7 @@ public class ClientCLI extends Client implements Runnable {
         screen.startScreen();
         textGraphics = screen.newTextGraphics();
         ScheduledExecutorService scheduler = Executors.newScheduledThreadPool(1);
-        terminal.addResizeListener((terminal, terminalSize) -> scheduler.schedule(() -> { // change
+        terminal.addResizeListener((terminal, terminalSize) -> scheduler.schedule(() -> {
             try {
                 screen.doResizeIfNecessary();
                 printContent(content, text); // Reprint content
@@ -248,8 +245,8 @@ public class ClientCLI extends Client implements Runnable {
     private void responseLobbyEmpty(boolean lobbyAlreadyExists) throws IOException, InterruptedException, TooManyPlayerException {
         if (!lobby.getPlayers().contains(player)) {
             textManager(lobbyAlreadyExists);
-            changeScene(this.sceneToken);
-            this.sceneToken = false;
+            //  changeScene(this.sceneToken);
+            //  this.sceneToken = false;
         }
     }
 
@@ -265,7 +262,7 @@ public class ClientCLI extends Client implements Runnable {
                     text = "You closed the lobby, create a new lobby!";
             } else
                 text = "A lobby doesn't exist yet, create one!";
-        } else text = "";
+        } else text = ""; // check
     }
 
     public void startGame() throws IOException, InterruptedException {
@@ -276,7 +273,6 @@ public class ClientCLI extends Client implements Runnable {
         printContent(cliApplication.drawDrawDecks(board.getResourceDeck(), board.getFlippedResourceCards(), board.getGoldDeck(), board.getFlippedGoldCards()), "");
         cliApplication.drawCodexNaturalis(player.getCodex());
         //cliApplication.drawHandAndObjectives(board.getObjectiveCards(), player.getHand(),null); TODO case no secret objective
-
     }
 
     public void startTurn(String currentPlayerUsername, boolean isEnding) {
@@ -324,7 +320,7 @@ public class ClientCLI extends Client implements Runnable {
     @Override
     public void updateLobbyChangeScene(Lobby lobbyParam) throws IOException, InterruptedException, TooManyPlayerException {
         lobby = lobbyParam;
-        changeScene(this.sceneToken);
+        changeScene();
     }
 
     public void updatePlayer(User playerParam) {
@@ -391,8 +387,9 @@ public class ClientCLI extends Client implements Runnable {
                 terminal.putString("Please enter a valid username (3-12 characters, letters, digits, underscores, hyphens)!");
                 terminal.flush();
             } else {
+                System.out.println("esco");
+                this.scene = "waitingRoom";
                 sendMessages("CHANGESCENEREQUEST", "waitingRoom");
-                this.sceneToken = true;
                 break;
             }
         }
@@ -413,32 +410,34 @@ public class ClientCLI extends Client implements Runnable {
 
             StringBuilder inputBuffer = new StringBuilder();
             do {
-                printContent(cliApplication.drawLobby(lobby.getLobbySize(), lobby.getPlayersUsernames()), "");
+                printContent(cliApplication.drawLobby(lobby.getLobbySize(), lobby.getPlayersUsernames()), text);
             } while (lanternaInputManager(inputBuffer));
             String input = inputBuffer.toString().trim();
             if (input.equalsIgnoreCase("back")) {
-                this.sceneToken = true;
                 if (lobby.getNumOfPlayers() > 0)
                     sendMessages("REMOVEPLAYERFROMLOBBY");
                 sendMessages("ASKIFEMPTYLOBBY");
+                this.scene = "startScreen";
                 sendMessages("CHANGESCENEREQUEST", "startScreen");
                 break;
             } else if (input.equalsIgnoreCase("start")) {
                 if (player.isMaster()) {
-                    this.sceneToken = true;
                     sendMessages("READYTOPLAY");
+                    this.scene = "mainGame";
                     sendMessages("CHANGESCENEREQUEST", "mainGame");
                     break;
                 }
             } else if (input.equalsIgnoreCase("quit")) {
+                System.out.println("zio?");
                 sendMessages("STOPEXECUTIONREQUEST");
                 return;
             }
-            printContent(cliApplication.drawLobby(lobby.getLobbySize(), lobby.getPlayersUsernames()), "Invalid command, retry (quit/back" + (player.isMaster() ? "/start)" : ")"));
+            printContent(cliApplication.drawLobby(lobby.getLobbySize(), lobby.getPlayersUsernames()), text = "Invalid command, retry (quit/back" + (player.isMaster() ? "/start)" : ")"));
         }
+        text = "";
     }
 
-    private boolean lanternaInputManager(StringBuilder inputBuffer) throws IOException {
+    private static boolean lanternaInputManager(StringBuilder inputBuffer) throws IOException {
         KeyStroke key = terminal.readInput();
         if (key.getCharacter() != null) {
             char c = key.getCharacter();
