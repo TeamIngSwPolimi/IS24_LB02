@@ -23,6 +23,7 @@ public class User implements Serializable {
     private boolean turnStartToken;
     private boolean isInGame;
     private boolean isMaster;
+    private boolean isAbleToPlace;
 
     /**
      * Constructs a User object with default settings.
@@ -34,6 +35,7 @@ public class User implements Serializable {
         this.hand = new ArrayList<>();
         this.codex = new CodexNaturalis();
         this.isMaster = false;
+        this.isAbleToPlace = true;
     }
 
     /**
@@ -48,6 +50,7 @@ public class User implements Serializable {
         this.hand = new ArrayList<>();
         this.codex = new CodexNaturalis();
         this.isMaster = false;
+        this.isAbleToPlace = true;
     }
 
     /**
@@ -332,5 +335,12 @@ public class User implements Serializable {
         this.turnStartToken = tokenValue;
     }
 
+    public boolean getIsAbleToPlace() {
+        return this.isAbleToPlace;
+    }
+
+    public void setIsAbleToPlay(boolean isAbleToPlace) {
+        this.isAbleToPlace = isAbleToPlace;
+    }
 
 }

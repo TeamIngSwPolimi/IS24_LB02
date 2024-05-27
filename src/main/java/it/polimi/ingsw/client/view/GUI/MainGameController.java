@@ -440,8 +440,10 @@ public class MainGameController extends GUIController {
             else
                 guideLabel.setText("IT'S YOUR TURN!");
             if (client.getPlayer().getHand().size() >= 3) {
+                System.out.println(client.getPlayer().getIsAbleToPlace());
+                if(client.getPlayer().getIsAbleToPlace())
+                    handPane.setDisable(false);
                 drawDecksPane.setDisable(true);
-                handPane.setDisable(false);
             } else {
                 drawDecksPane.setDisable(false);
                 handPane.setDisable(true);
@@ -618,11 +620,14 @@ public class MainGameController extends GUIController {
     public void setUpSpyEye(@NotNull ImageView spyEye, String username) {
         spyEye.setOpacity(1.0); // Initial state is open
         spyEye.setOnMouseClicked(event -> {
-            System.out.println(client.getPlayer().getTurnStartToken());
-            if (client.getPlayer().getTurnStartToken())
+            if (client.getPlayer().getTurnStartToken()) {
                 handPane.setDisable(!Objects.equals(username, client.getPlayer().getUsername()));
-            else
+                client.sendMessages("ISABLETOPLAY", Objects.equals(username, client.getPlayer().getUsername()));
+            }
+            else {
                 handPane.setDisable(true);
+                client.sendMessages("ISABLETOPLAY", false);
+            }
             gameScreenPane.getChildren().clear();
             if (spyEye.getOpacity() == 1.0) {
                 closeAllSpyEyes();
