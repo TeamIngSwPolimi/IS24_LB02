@@ -304,23 +304,71 @@ public class ClientCLI extends Client implements Runnable {
 
     public void startGame() throws IOException, InterruptedException {
         sendMessages("UPDATEPLAYERONCLIENTHANDLER", player);
-        boolean isChoosingTerrainflip = true;
-        // TODO text change
-        cliApplication.drawPlayers();
-        printContent(Stream.of(cliApplication.drawDrawDecks(board.getResourceDeck(), board.getFlippedResourceCards(), board.getGoldDeck(), board.getFlippedGoldCards()), cliApplication.drawCodexNaturalis(player.getCodex()), cliApplication.drawHandAndObjectives(board.getObjectiveCards(), player.getHand(), null)).flatMap(ArrayList::stream).collect(Collectors.toCollection(ArrayList::new)), "Decide if you want to flip you terrain (flip)");
-        while (isChoosingTerrainflip) {
+        ArrayList<StringBuilder> startingField = Stream.of(cliApplication.drawDrawDecks(board.getResourceDeck(), board.getFlippedResourceCards(), board.getGoldDeck(), board.getFlippedGoldCards()), cliApplication.drawCodexNaturalis(player.getCodex()), cliApplication.drawHandAndObjectives(null, player.getHand(), null)).flatMap(ArrayList::stream).collect(Collectors.toCollection(ArrayList::new));
+        boolean isChoosing = true;
+        text = "Decide if you want to flip you terrain (flip/place/quit)";
+        while (true) {
+            printContent(startingField, text);
             terminal.clearScreen();
             String input = lanternaInputManager();
-            if (input.equalsIgnoreCase("flip")) {
-                // TODO flip
-                isChoosingTerrainflip = false;
-                break;
-            } else if (input.equalsIgnoreCase("quit")) {
-                sendMessages("STOPEXECUTIONREQUEST");
-                return;
+            if (!isChoosing) {
+                if (input.equalsIgnoreCase("yes")) {
+                    isChoosing = true;
+                    // TODO flip
+                    break;
+                } else if (input.equalsIgnoreCase("no")) {
+                    isChoosing = true;
+                    text = "Decide if you want to flip you terrain (flip/place/quit)";
+                } else
+                    text = "Invalid command, retry (yes/no)";
+            } else {
+                if (input.equalsIgnoreCase("flip")) {
+                    text = "Decide if you want to flip you terrain (flip/place/quit)";
+                    // TODO flip
+                } else if (input.equalsIgnoreCase("quit")) {
+                    sendMessages("STOPEXECUTIONREQUEST");
+                    return;
+                } else if (input.equalsIgnoreCase("place")) {
+                    text = "Are you sure? (yes/no)";
+                    isChoosing = false;
+                    // TODO place
+                } else
+                    text = "Invalid command, retry (flip/place/quit)";
             }
-            printContent(cliApplication.drawLobby(lobby.getLobbySize(), lobby.getPlayersUsernames()), text = "Invalid command, retry (quit/back" + (player.isMaster() ? "/start)" : ")"));
         }
+        text = "Now choose a secret objective (0/1)";
+        startingField.addAll(cliApplication.drawStartingSecretObjectives(player.getCodex().getSecretObjectiveCards()));
+
+        while (true) {
+            printContent(startingField, text);
+            terminal.clearScreen();
+            String input = lanternaInputManager();
+            if (!isChoosing) {
+                if (input.equalsIgnoreCase("yes")) {
+                    // TODO flip
+                    break;
+                } else if (input.equalsIgnoreCase("no")) {
+                    isChoosing = true;
+                    text = "Decide if you want to flip you terrain (flip/place/quit)";
+                } else
+                    text = "Invalid command, retry (yes/no)";
+            } else {
+                if (input.equalsIgnoreCase("0")) {
+                    text = "Are you sure? (yes/no)";
+                    isChoosing = false;
+                    // TODO choose
+                } else if (input.equalsIgnoreCase("1")) {
+                    text = "Are you sure? (yes/no)";
+                    isChoosing = false;
+                    // TODO choose
+                } else if (input.equalsIgnoreCase("quit")) {
+                    // TODO quit
+                    break;
+                } else
+                    text = "Invalid command, retry (0/1)";
+            }
+        }
+
     }
 
     public void startTurn(String currentPlayerUsername, boolean isEnding) {
@@ -417,7 +465,6 @@ public class ClientCLI extends Client implements Runnable {
             if (!username.matches("^[a-zA-Z0-9_-]{3,12}$")) {
                 text = "Please enter a valid username (3-12 characters, letters, digits, underscores, hyphens)!";
             } else {
-                System.out.println("esco");
                 this.scene = "waitingRoom";
                 sendMessages("CHANGESCENEREQUEST", "waitingRoom");
                 break;

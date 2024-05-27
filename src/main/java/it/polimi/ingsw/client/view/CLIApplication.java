@@ -818,12 +818,12 @@ public class CLIApplication implements View {
      * @param secretObjective the secret objective card
      * @return the list of strings representing the drawn hand and objectives
      */
-    public @NotNull ArrayList<StringBuilder> drawHandAndObjectives(ObjectiveCard @NotNull [] objectives, @NotNull ArrayList<GameCard> hand, ObjectiveCard secretObjective) {
+    public @NotNull ArrayList<StringBuilder> drawHandAndObjectives(ObjectiveCard[] objectives, @NotNull ArrayList<GameCard> hand, ObjectiveCard secretObjective) {
         ArrayList<StringBuilder> handAndObjectives = new ArrayList<>(7);
         StringBuilder printingRow;
         ArrayList<Card> drawCardDecks = new ArrayList<>() {{
-            add(objectives[0]);
-            add(objectives[1]);
+            add(objectives != null ? objectives[0] : null);
+            add(objectives != null ? objectives[1] : null);
             add(hand.get(0));
             add(hand.get(1));
             add(hand.getLast());
@@ -1395,10 +1395,6 @@ public class CLIApplication implements View {
             str = str.replace("©", DARK_GRAY + "©" + RESET);
             return str;
         }
-    }
-
-    public void drawPlayers() {
-        //TODO
     }
 
     public void myTurn(boolean isEnding) {
