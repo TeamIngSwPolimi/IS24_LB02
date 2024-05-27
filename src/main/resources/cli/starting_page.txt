@@ -38,3 +38,8 @@
                          .             &&. /&&*,&&&   &&&% .&&&&#&&%* %&&&/   /&&*,&&& ,&&&/  &&&,     *&
                                         &         &     &     &&  &    &&          &      &     &       &&&
                                         .         ,%.   .     .        /           ,%.    ,,   .#  ,.&&&&&*
+
+                         Type "PLAY" and insert a username if you want to start a game or join one
+                         * Name must be alphanumerical (or scores - and _ ) and between 3-12 characters
+                         ex.    PLAY john-doe1_0-
+
