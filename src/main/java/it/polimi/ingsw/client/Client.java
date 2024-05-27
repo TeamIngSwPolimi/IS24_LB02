@@ -34,7 +34,6 @@ public abstract class Client {
         while (!disconnection) {
             try {
                 List<Object> streamObjects = readObjects(in);
-                System.out.println(streamObjects.getFirst());
                 if (!streamObjects.isEmpty()) {
                     if (streamObjects.getFirst().toString() == null)
                         streamObjects.set(0, "CLOSE");
