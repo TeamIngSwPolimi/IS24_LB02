@@ -24,6 +24,7 @@ import java.util.stream.IntStream;
 
 @SuppressWarnings("SpellCheckingInspection")
 public class CLIApplication implements View {
+    private static ClientCLI client;
     String[] cornerNotNullTL = {
             "╔═══╤═══",
             "║ R │   ",
@@ -81,7 +82,6 @@ public class CLIApplication implements View {
             "G   ",
             "════"};
     String nullNoCard = "                 ";
-    private static ClientCLI client;
 
     public CLIApplication() {
     }
@@ -95,6 +95,9 @@ public class CLIApplication implements View {
         client.sendMessages("ASKIFEMPTYLOBBY");
     }
 
+    public static Lobby getLobby() {
+        return client.getLobby();
+    }
 
     /**
      * Draws the starting secret objectives and returns their string representation.
@@ -663,7 +666,7 @@ public class CLIApplication implements View {
     /**
      * Draws the draw decks for the top part.
      */
-    public @NotNull ArrayList<StringBuilder> drawDrawDecks(@NotNull ArrayList<GameCard> resourcesDeck, @NotNull ArrayList<GameCard> flippedResources, @NotNull ArrayList<GameCard> goldDeck, @NotNull ArrayList<GameCard> flippedGolds) {
+    public @NotNull ArrayList<StringBuilder> drawDrawDecks(ArrayList<GameCard> resourcesDeck, ArrayList<GameCard> flippedResources, ArrayList<GameCard> goldDeck, ArrayList<GameCard> flippedGolds) {
         ArrayList<StringBuilder> drawDecks = new ArrayList<>(8);
         drawDecks.add(new StringBuilder());
         ArrayList<GameCard> drawCardDecks = createDrawCardDecks(resourcesDeck, flippedResources, goldDeck, flippedGolds);
@@ -703,10 +706,10 @@ public class CLIApplication implements View {
     private void drawTop(ArrayList<StringBuilder> drawDecks, ArrayList<GameCard> drawCardDecks) {
         for (int printIndex = 0; printIndex < 3; printIndex++) {
             StringBuilder printingRow = new StringBuilder();
-            deckCardDraw(cornerNotNullTL, cornerNotNullTR, printingRow, printIndex, "S");
+            deckCardDraw(drawCardDecks.get(printIndex), cornerNotNullTL, cornerNotNullTR, printingRow, printIndex, "S");
             drawTopCards(printingRow, drawCardDecks, printIndex, 1, 3);
             printingRow.append(nullNoCard).append(nullNoCard);
-            deckCardDraw(cornerNotNullTL, cornerNotNullTR, printingRow, printIndex, "S");
+            deckCardDraw(drawCardDecks.get(printIndex), cornerNotNullTL, cornerNotNullTR, printingRow, printIndex, "S");
             drawTopCards(printingRow, drawCardDecks, printIndex, 4, 6);
             drawDecks.add(printingRow);
         }
@@ -724,8 +727,10 @@ public class CLIApplication implements View {
     private void drawTopCards(StringBuilder printingRow, ArrayList<GameCard> drawCardDecks, int printIndex, int start, int end) {
         for (int cardIndex = start; cardIndex < end; cardIndex++) {
             GameCard card = drawCardDecks.get(cardIndex);
-            cardDrawerLeft(card.getTLCorner(), printingRow, printIndex, cornerNullTL, cornerNotNullTL);
-            cardDrawerRight(drawCardDecks, card.getTRCorner(), printingRow, printIndex, cardIndex, cornerNullTR, cornerNotNullTR);
+            if (card != null) {
+                cardDrawerLeft(card.getTLCorner(), printingRow, printIndex, cornerNullTL, cornerNotNullTL);
+                cardDrawerRight(drawCardDecks, card.getTRCorner(), printingRow, printIndex, cardIndex, cornerNullTR, cornerNotNullTR);
+            } else printingRow.append(nullNoCard);
         }
     }
 
@@ -752,8 +757,12 @@ public class CLIApplication implements View {
      * @param end           the ending index for drawing cards
      */
     private void drawMiddleCards(StringBuilder printingRow, ArrayList<GameCard> drawCardDecks, int start, int end) {
-        for (int cardIndex = start; cardIndex < end; cardIndex++)
-            printingRow.append("║  x:- ").append(drawCardDecks.get(cardIndex).getType()).append("¦").append(drawCardDecks.get(cardIndex).getSeed()).append(" y:-  ║");
+        for (int cardIndex = start; cardIndex < end; cardIndex++) {
+            GameCard card = drawCardDecks.get(cardIndex);
+            if (card != null)
+                printingRow.append("║  x:- ").append(card.getType()).append("¦").append(card.getSeed()).append(" y:-  ║");
+            else printingRow.append(nullNoCard);
+        }
     }
 
     /**
@@ -765,10 +774,10 @@ public class CLIApplication implements View {
     private void drawBottom(ArrayList<StringBuilder> drawDecks, ArrayList<GameCard> drawCardDecks) {
         for (int printIndex = 0; printIndex < 3; printIndex++) {
             StringBuilder printingRow = new StringBuilder();
-            deckCardDraw(cornerNotNullBL, cornerNotNullBR, printingRow, printIndex, "G");
+            deckCardDraw(drawCardDecks.get(printIndex), cornerNotNullBL, cornerNotNullBR, printingRow, printIndex, "G");
             drawBottomCards(printingRow, drawCardDecks, printIndex, 1, 3);
             printingRow.append(nullNoCard).append(nullNoCard);
-            deckCardDraw(cornerNotNullBL, cornerNotNullBR, printingRow, printIndex, "G");
+            deckCardDraw(drawCardDecks.get(printIndex), cornerNotNullBL, cornerNotNullBR, printingRow, printIndex, "G");
             drawBottomCards(printingRow, drawCardDecks, printIndex, 4, 6);
             drawDecks.add(printingRow);
         }
@@ -786,8 +795,10 @@ public class CLIApplication implements View {
     private void drawBottomCards(StringBuilder printingRow, ArrayList<GameCard> drawCardDecks, int printIndex, int start, int end) {
         for (int cardIndex = start; cardIndex < end; cardIndex++) {
             GameCard card = drawCardDecks.get(cardIndex);
-            cardDrawerLeft(card.getBLCorner(), printingRow, printIndex, cornerNullBL, cornerNotNullBL);
-            cardDrawerRight(drawCardDecks, card.getBRCorner(), printingRow, printIndex, cardIndex, cornerNullBR, cornerNotNullBR);
+            if (card != null) {
+                cardDrawerLeft(card.getBLCorner(), printingRow, printIndex, cornerNullBL, cornerNotNullBL);
+                cardDrawerRight(drawCardDecks, card.getBRCorner(), printingRow, printIndex, cardIndex, cornerNullBR, cornerNotNullBR);
+            } else printingRow.append(nullNoCard);
         }
     }
 
@@ -800,15 +811,17 @@ public class CLIApplication implements View {
      * @param printIndex         the current print index
      * @param target             the target string
      */
-    private void deckCardDraw(String[] cornerLeftNotNull, String[] cornerRightNotNull, StringBuilder printingRow, int printIndex, String target) {
-        if (printIndex == 1)
-            printingRow.append(cornerLeftNotNull[printIndex].replace("R", " "));
-        else
-            printingRow.append(cornerLeftNotNull[printIndex]);
-        if (printIndex == 1)
-            printingRow.append(cornerRightNotNull[printIndex].replace("R", " ").replace(target, " "));
-        else
-            printingRow.append(cornerRightNotNull[printIndex]);
+    private void deckCardDraw(GameCard card, String[] cornerLeftNotNull, String[] cornerRightNotNull, StringBuilder printingRow, int printIndex, String target) {
+        if (card != null) {
+            if (printIndex == 1)
+                printingRow.append(cornerLeftNotNull[printIndex].replace("R", " "));
+            else
+                printingRow.append(cornerLeftNotNull[printIndex]);
+            if (printIndex == 1)
+                printingRow.append(cornerRightNotNull[printIndex].replace("R", " ").replace(target, " "));
+            else
+                printingRow.append(cornerRightNotNull[printIndex]);
+        } else printingRow.append(nullNoCard);
     }
 
     /**
@@ -1290,11 +1303,13 @@ public class CLIApplication implements View {
         }
     }
 
-
     public ClientCLI getClient() {
         return client;
     }
 
+    public static void setClient(ClientCLI clientParam) {
+        client = clientParam;
+    }
 
     public static class TextColorizer {
         private static final String RESET = "\u001B[0m";
@@ -1390,15 +1405,6 @@ public class CLIApplication implements View {
             str = str.replace("©", DARK_GRAY + "©" + RESET);
             return str;
         }
-    }
-
-
-    public static void setClient(ClientCLI clientParam) {
-        client = clientParam;
-    }
-
-    public static Lobby getLobby() {
-        return client.getLobby();
     }
 
 }

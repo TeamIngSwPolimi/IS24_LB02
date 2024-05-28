@@ -19,6 +19,7 @@ import org.jetbrains.annotations.Nullable;
 import java.io.*;
 import java.net.Socket;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.CountDownLatch;
@@ -41,7 +42,6 @@ public class ClientCLI extends Client implements Runnable {
     private boolean isLobbyClosed;
     private String scene;
 
-    // TODO cursor at thebottom of the printed file
     // TODO fix quit
 
     public ClientCLI(@NotNull Socket socket) throws IOException {
@@ -99,6 +99,29 @@ public class ClientCLI extends Client implements Runnable {
         lanternaThread.start();
     }
 
+    /**
+     * Prints the content of an ArrayList of StringBuilder to the console with colorization.
+     *
+     * @param contentParam the ArrayList of StringBuilder to print
+     */
+    public static void printContent(@NotNull ArrayList<StringBuilder> contentParam, String text) throws IOException, InterruptedException {
+        if (initializationLatch != null)
+            initializationLatch.await();
+        Thread.sleep(100);
+        content = contentParam;
+        int y = 1;
+        if (screen != null)
+            screen.clear(); // Clear the screen before printing new content
+        if (textGraphics != null && content != null) {
+            for (; y < content.size(); y++)  // Print each line from the content
+                textGraphics.putString(0, y, content.get(y).toString()); // Print each line
+            textGraphics.putString(0, y, text);   // Print the additional text at the end
+        }
+        if (screen != null)
+            screen.refresh(); // Refresh the screen to show changes
+        if (textGraphics != null) Objects.requireNonNull(screen).setCursorPosition(new TerminalPosition(0, y + 1));
+    }
+
     public void stopLanternaThread() {
         if (lanternaThread != null && lanternaThread.isAlive()) {
             lanternaThread.interrupt();
@@ -115,8 +138,6 @@ public class ClientCLI extends Client implements Runnable {
 
     @Override
     public void handleResponse(@NotNull List<Object> streamObjects) throws IOException, InterruptedException {
-        //// IF "QUIT" anytime => player disconnects
-        //// IF SAVE anytime => will create a JSON with the state of the game
         System.out.println(streamObjects.getFirst().toString());
         switch (streamObjects.getFirst().toString()) {
             case "PING":
@@ -131,7 +152,7 @@ public class ClientCLI extends Client implements Runnable {
                     updateBoard((Board) streamObjects.get(1));
                 break;
             case "UPDATELOBBY":
-                System.out.println(((Lobby) streamObjects.get(1)).getNumOfPlayers());
+                System.out.println("lobby: " + ((Lobby) streamObjects.get(1)).getNumOfPlayers());
                 updateLobbyChangeScene((Lobby) streamObjects.get(1));
                 break;
             case "USERNAMETAKEN":
@@ -208,7 +229,6 @@ public class ClientCLI extends Client implements Runnable {
     }
 
     private void changeScene() throws IOException, InterruptedException {
-        System.out.println(this.scene);
         switch (this.scene) {
             case "startScreen":
                 startScreenScene();
@@ -234,7 +254,17 @@ public class ClientCLI extends Client implements Runnable {
     }
 
     private void mainGameScene() throws IOException, InterruptedException {
-        ArrayList<StringBuilder> userField = Stream.of(cliApplication.drawDrawDecks(board.getResourceDeck(), board.getFlippedResourceCards(), board.getGoldDeck(), board.getFlippedGoldCards()), cliApplication.drawCodexNaturalis(player.getCodex()), cliApplication.drawHandAndObjectives(board.getObjectives(), player.getHand(), player.getCodex().getSecretObjective())).flatMap(ArrayList::stream).collect(Collectors.toCollection(ArrayList::new));
+        ArrayList<StringBuilder> userField = Stream.of(
+                cliApplication.drawDrawDecks(
+                        board.getResourceDeck().isEmpty() ? board.getResourceDeck() : null,
+                        board.getFlippedResourceCards().getFirst() != null && board.getFlippedResourceCards().size() > 1 ? board.getFlippedResourceCards() : board.getFlippedResourceCards().isEmpty() ? null : new ArrayList<>(Arrays.asList(board.getFlippedResourceCards().getFirst(), null)),
+                        board.getGoldDeck().isEmpty() ? board.getGoldDeck() : null,
+                        board.getFlippedGoldCards().getFirst() != null && board.getFlippedGoldCards().size() > 1 ? board.getFlippedGoldCards() : board.getFlippedGoldCards().isEmpty() ? null : new ArrayList<>(Arrays.asList(board.getFlippedGoldCards().getFirst(), null))
+                ),
+                cliApplication.drawCodexNaturalis(player.getCodex()),
+                cliApplication.drawHandAndObjectives(board.getObjectives(), player.getHand(), player.getCodex().getSecretObjective()) // TODO add statistics
+        ).flatMap(ArrayList::stream).collect(Collectors.toCollection(ArrayList::new)); // check
+
         String[] userInputs = gameInputs(userField);
         printContent(userField, text);
         if (userInputs != null) {
@@ -264,36 +294,10 @@ public class ClientCLI extends Client implements Runnable {
             sendMessages("JOINLOBBY", userInputs[0], userInputs[1], Integer.parseInt(userInputs[2]));
     }
 
-
     private void showLobbyClosed() {
         isLobbyClosed = true;
         sendMessages("UPDATELOBBYREQUEST");
     }
-
-    /**
-     * Prints the content of an ArrayList of StringBuilder to the console with colorization.
-     *
-     * @param contentParam the ArrayList of StringBuilder to print
-     */
-    public static void printContent(@NotNull ArrayList<StringBuilder> contentParam, String text) throws IOException, InterruptedException {
-        if (initializationLatch != null)
-            initializationLatch.await();
-        Thread.sleep(100);
-        content = contentParam;
-        int y = 1;
-        if (screen != null)
-            screen.clear(); // Clear the screen before printing new content
-        if (textGraphics != null && content != null) {
-            for (; y < content.size(); y++)  // Print each line from the content
-                textGraphics.putString(0, y, content.get(y).toString()); // Print each line
-            textGraphics.putString(0, y, text);   // Print the additional text at the end
-        }
-        if (screen != null)
-            screen.refresh(); // Refresh the screen to show changes
-        if (textGraphics != null) Objects.requireNonNull(screen).setCursorPosition(new TerminalPosition(0, y + 1));
-    }
-
-
 
     public void closeTerminal() throws IOException {
         if (screen != null)
