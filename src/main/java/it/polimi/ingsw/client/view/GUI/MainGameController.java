@@ -38,6 +38,7 @@ public class MainGameController extends GUIController {
     private static final double CARD_FIT_HEIGHT = 100; // 662 px
     public AnchorPane gameScreenPane;
     public AnchorPane menuPane;
+    public GridPane drawDecksPane;
     public Button saveGameButton;
     public Button quitGameButton;
     public ScrollPane gameScrollPane;
@@ -117,7 +118,6 @@ public class MainGameController extends GUIController {
     public Label playerFourGoldenJarPoints;
     public Label playerFourGoldenPaperPoints;
     public Label playerFourGoldenFeatherPoints;
-    public GridPane drawDecksPane;
     public ImageView spyEyePlayerOne;
     public ImageView spyEyePlayerTwo;
     public ImageView spyEyePlayerThree;
