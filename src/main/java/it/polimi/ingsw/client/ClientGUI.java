@@ -120,9 +120,10 @@ public class ClientGUI extends Client implements Runnable {
                     endGame();
                 break;
             case "DISABLEALL":
+                String username = (String) streamObjects.get(1);
                 if (lobby.getPlayers().contains(player))
                     if (mainGameController != null)
-                        disableAll();
+                        disableAll(username);
                 break;
             case "GOTORESULTSCREEN":
                 if (lobby.getPlayers().contains(player))
@@ -143,11 +144,15 @@ public class ClientGUI extends Client implements Runnable {
         }
     }
 
-    public void disableAll() {
-        mainGameController.handPane.setDisable(true);
-        mainGameController.menuPane.setDisable(true);
-        mainGameController.gameScreenPane.setDisable(true);
-        mainGameController.gameScrollPane.setDisable(true);
+    public void disableAll(String username) {
+        Platform.runLater(() -> {
+            mainGameController.guideLabel.setText(username + " DISCONNECTED FROM THE GAME");
+            mainGameController.handPane.setDisable(true);
+            mainGameController.saveGameButton.setDisable(true);
+            mainGameController.confirmButton.setDisable(true);
+            mainGameController.gameScreenPane.setDisable(true);
+            mainGameController.gameScrollPane.setDisable(true);
+        });
     }
 
 
