@@ -1,6 +1,7 @@
 package it.polimi.ingsw.client.view.GUI;
 
 import it.polimi.ingsw.server.model.Lobby;
+import it.polimi.ingsw.server.model.User;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.event.Event;
@@ -124,7 +125,7 @@ public class WaitingRoomController extends GUIController {
      * @param height   The desired height of the label.
      * @param fontSize The desired font size of the label's text.
      */
-    public synchronized void setLabelProperties(@NotNull Label label, double width, double height, double fontSize) {
+    public void setLabelProperties(@NotNull Label label, double width, double height, double fontSize) {   //synchronized TODO
         label.setPrefWidth(width);
         label.setPrefHeight(height);
         label.setFont(Font.font(label.getFont().getFamily(), FontWeight.BOLD, fontSize));
@@ -140,14 +141,15 @@ public class WaitingRoomController extends GUIController {
             setButtonProperties(backButton, 150.0, 80.0, 30);
             setButtonProperties(startGameButton, 250.0, 80.0, 30);
             setLabelProperties(waitingRoomLabel, 500.0, 100.0, 42);
-            setAllPlayerLabelsProperties(600.0, 80.0, 38);
+            setAllPlayerLabelsProperties(620.0, 80.0, 29);
         } else {
             setButtonProperties(backButton, originalBackButtonWidth, originalBackButtonHeight, 30);
             setButtonProperties(startGameButton, originalStartButtonWidth, originalStartButtonHeight, 30);
             setLabelProperties(waitingRoomLabel, originalWaitingRoomLabelWidth, originalWaitingRoomLabelHeight, 35);
-            setAllPlayerLabelsProperties(originalPlayerNameLabelWidth, originalPlayerNameLabelHeight, 35);
+            setAllPlayerLabelsProperties(originalPlayerNameLabelWidth, originalPlayerNameLabelHeight, 26);
         }
     }
+
 
     /**
      * Sets the properties for all player name labels.
@@ -168,16 +170,26 @@ public class WaitingRoomController extends GUIController {
         Lobby lobby = client.getLobby();
         int lobbySize = lobby.getLobbySize();
         int numPlayers = lobby.getNumOfPlayers();
+        String currentUsername = client.getPlayer().getUsername();
+
         Platform.runLater(() -> {
             for (int i = 0; i < lobbySize; i++) {
-                if (i < numPlayers)
-                    playersLabel.get(i).setText("Player " + (i + 1) + ": " + lobby.getPlayers().get(i).getUsername());
-                else
+                if (i < numPlayers) {
+                    User player = lobby.getPlayers().get(i);
+                    String username = player.getUsername();
+                    if (username.equals(currentUsername)) {
+                        playersLabel.get(i).setText("Player " + (i + 1) + ": " + username + " (You)");
+                    } else {
+                        playersLabel.get(i).setText("Player " + (i + 1) + ": " + username);
+                    }
+                } else {
                     playersLabel.get(i).setText("Waiting Player " + (i + 1) + "...");
+                }
                 playersLabel.get(i).setVisible(true);
             }
         });
     }
+
 
     /**
      * Sends a message to the server indicating that the player is ready to start the game.
