@@ -453,14 +453,13 @@ public class ClientHandler implements Runnable {
         ArrayList<User> players = lobby.getPlayers();
         this.disconnection = true;
         this.server.getClientList().remove(this);
-        boolean wasInLobby=players.contains(this.player);
-        boolean wasInGame=lobby.isInGame();
-        if (!players.isEmpty() && wasInLobby)
-            removePlayerFromLobby(lobby);
-        if (wasInLobby && wasInGame)
-            this.server.broadcast("DISABLEALL", player.getUsername());
         if (players.contains(this.player))
-            this.server.broadcast("GOTORESULTSCREEN");
+            this.server.broadcast("DISABLEALL", this.player.getUsername());
+        if (!players.isEmpty() && players.contains(this.player)) {
+            if (lobby.isInGame())
+                lobby.setIsInGame(false);
+            removePlayerFromLobby(lobby);
+        }
         System.out.println("Client disconnected");
     }
 
