@@ -27,8 +27,8 @@
             </columnConstraints>
             <rowConstraints>
                 <RowConstraints maxHeight="352.0" minHeight="10.0" prefHeight="352.0" vgrow="SOMETIMES" />
-                <RowConstraints maxHeight="364.0" minHeight="10.0" prefHeight="319.0" />
-                <RowConstraints maxHeight="1.7976931348623157E308" minHeight="10.0" prefHeight="150.0" vgrow="SOMETIMES" />
+                <RowConstraints maxHeight="1.7976931348623157E308" minHeight="10.0" prefHeight="319.0" />
+                <RowConstraints maxHeight="300.0" minHeight="10.0" prefHeight="150.0" vgrow="SOMETIMES" />
             </rowConstraints>
             <children>
                 <ImageView fx:id="imageView" fitHeight="294.0" fitWidth="308.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="TOP" GridPane.vgrow="ALWAYS">

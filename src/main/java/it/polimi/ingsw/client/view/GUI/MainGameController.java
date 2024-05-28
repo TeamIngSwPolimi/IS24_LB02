@@ -133,6 +133,7 @@ public class MainGameController extends GUIController {
     private ArrayList<ImageView> flippedResourceCards;
     private ArrayList<ImageView> flippedGoldCards;
     private ArrayList<ImageView> secretObjectiveCards;
+    private ArrayList<ImageView> handCards;
     private GameCard cardHandSelected;
     private ImageView selectedCard = null;
 
@@ -164,6 +165,7 @@ public class MainGameController extends GUIController {
         goldDeck.setOnMouseClicked(event -> randomCardSelected("GOLDDECKCARDDRAWN", client.getBoard().getGoldDeck().getFirst()));
         resourceDeck.setOnMouseClicked(event -> randomCardSelected("RESOURCEDECKCARDDRAWN", client.getBoard().getResourceDeck().getFirst()));
         hand = new ArrayList<>(List.of(handCard0, handCard1, handCard2));
+        handCards = new ArrayList<>(List.of(handCard0, handCard1, handCard2, commonObjectiveOne, commonObjectiveTwo, secretObjectiveCard));
 
 
         for (ImageView handCard : hand)
@@ -216,6 +218,25 @@ public class MainGameController extends GUIController {
                 spyEyes.get(i).setDisable(true);
                 spyEyes.get(i).setOpacity(0.3);
             }
+
+        if (stage != null) {
+            stage.fullScreenProperty().addListener((obs, wasFullScreen, isNowFullScreen) -> {
+                if (isNowFullScreen) {
+                    scaleHandCards(handCards, 1.5); // Increase size by 50%
+
+                } else {
+                    scaleHandCards(handCards, 1.0); // Reset to original size
+                }
+            });
+        }
+    }
+
+
+    private void scaleHandCards(List<ImageView> cards, double scale) {
+        for (ImageView card : cards) {
+            card.setScaleX(scale);
+            card.setScaleY(scale);
+        }
     }
 
     public void handCardClicked(@NotNull ImageView card, @NotNull MouseEvent event) {
@@ -325,7 +346,8 @@ public class MainGameController extends GUIController {
         if (!Objects.equals(guideLabel.getText(), "GAME ENDED")) {
             confirmButton.setVisible(false);
             confirmButton.setDisable(true);
-            handPane.setVisible(true);
+            commonObjectiveOne.setVisible(true);
+            commonObjectiveTwo.setVisible(true);
             terrainCard.setOpacity(0.5);
             double cardWidth = CARD_FIT_WIDTH * 2;
             double cardHeight = CARD_FIT_HEIGHT * 2;

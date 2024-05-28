@@ -42,14 +42,14 @@
                             <children>
                                 <HBox prefHeight="30.0" prefWidth="933.0" spacing="5.0" AnchorPane.bottomAnchor="21.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                                     <children>
-                              <ImageView fx:id="fullScreenButton" fitHeight="35.0" fitWidth="80.0" onMouseClicked="#toggleFullScreen" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../images/fullScreenIcon.png" />
-                                 </image>
-                                 <cursor>
-                                    <Cursor fx:constant="CLOSED_HAND" />
-                                 </cursor>
-                              </ImageView>
+                                        <ImageView fx:id="fullScreenButton" fitHeight="35.0" fitWidth="80.0" onMouseClicked="#toggleFullScreen" pickOnBounds="true" preserveRatio="true">
+                                            <image>
+                                                <Image url="@../images/fullScreenIcon.png" />
+                                            </image>
+                                            <cursor>
+                                                <Cursor fx:constant="CLOSED_HAND" />
+                                            </cursor>
+                                        </ImageView>
                                         <Button fx:id="aboutGameButton" mnemonicParsing="false" onAction="#aboutGame" text="About" textFill="#cfc395">
                                             <font>
                                                 <Font name="Comfortaa Medium" size="15.0" />
@@ -127,7 +127,7 @@
                         </ScrollPane>
                     </children>
                 </AnchorPane>
-                <AnchorPane fx:id="handPane" disable="true" prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #F0E68C;" visible="false" GridPane.rowIndex="1">
+                <AnchorPane fx:id="handPane" disable="true" prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #F0E68C;" GridPane.rowIndex="1">
                     <children>
                         <GridPane prefHeight="175.0" prefWidth="842.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                             <columnConstraints>
@@ -144,7 +144,7 @@
                                 <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                             </rowConstraints>
                             <children>
-                                <ImageView fx:id="commonObjectiveOne" fitHeight="115.0" fitWidth="135.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+                                <ImageView fx:id="commonObjectiveOne" fitHeight="115.0" fitWidth="135.0" pickOnBounds="true" visible="false" preserveRatio="true" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
                                     <image>
                                         <Image url="@../images/cards/objective/ob5.png" />
                                     </image>
@@ -152,7 +152,7 @@
                                         <Cursor fx:constant="DEFAULT" />
                                     </cursor>
                                 </ImageView>
-                                <ImageView fx:id="commonObjectiveTwo" fitHeight="115.0" fitWidth="135.0" layoutX="16.0" layoutY="54.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+                                <ImageView fx:id="commonObjectiveTwo" fitHeight="115.0" fitWidth="135.0" layoutX="16.0" layoutY="54.0" pickOnBounds="true" visible="false" preserveRatio="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
                                     <image>
                                         <Image url="@../images/cards/objective/ob11.png" />
                                     </image>
