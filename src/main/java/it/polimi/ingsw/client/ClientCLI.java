@@ -1,12 +1,5 @@
 package it.polimi.ingsw.client;
 
-import com.googlecode.lanterna.TerminalPosition;
-import com.googlecode.lanterna.graphics.TextGraphics;
-import com.googlecode.lanterna.input.KeyStroke;
-import com.googlecode.lanterna.screen.Screen;
-import com.googlecode.lanterna.screen.TerminalScreen;
-import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
-import com.googlecode.lanterna.terminal.Terminal;
 import it.polimi.ingsw.client.view.CLIApplication;
 import it.polimi.ingsw.server.ConnectionUtil;
 import it.polimi.ingsw.server.model.Lobby;
@@ -18,26 +11,13 @@ import org.jetbrains.annotations.Nullable;
 
 import java.io.*;
 import java.net.Socket;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Objects;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.TimeUnit;
+import java.util.*;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 @SuppressWarnings("SpellCheckingInspection")
 public class ClientCLI extends Client implements Runnable {
-    private static Terminal terminal;
-    private static Screen screen;
-    private static TextGraphics textGraphics;
-    private static ArrayList<StringBuilder> content;
     private static String text;
-    private static Thread lanternaThread;
-    private static CountDownLatch initializationLatch;
     private final CLIApplication cliApplication;
     private boolean isLobbyClosed;
     private String scene;
@@ -50,7 +30,7 @@ public class ClientCLI extends Client implements Runnable {
         out = new ObjectOutputStream(socket.getOutputStream());
         in = new ObjectInputStream(socket.getInputStream());
         text = "";
-        initializationLatch = new CountDownLatch(1);
+        this.scanner = new Scanner(System.in);
         this.cliApplication = new CLIApplication();
         this.disconnection = false;
         this.isLobbyClosed = false;
@@ -66,75 +46,15 @@ public class ClientCLI extends Client implements Runnable {
         client.sendMessages("CONNECTION");
         Thread thread = new Thread(client);
         thread.start();
-        startLanternaThread();
         CLIApplication.setClient(client);
         CLIApplication.main(args);
     }
 
-    public static void initializeTerminal() throws IOException {
-        DefaultTerminalFactory terminalFactory = new DefaultTerminalFactory();
-        terminal = terminalFactory.createTerminal();
-        screen = new TerminalScreen(terminal);
-        screen.startScreen();
-        textGraphics = screen.newTextGraphics();
-        initializationLatch.countDown();
-        ScheduledExecutorService scheduler = Executors.newScheduledThreadPool(1);
-        terminal.addResizeListener((terminal, terminalSize) -> scheduler.schedule(() -> {
-            try {
-                screen.doResizeIfNecessary();
-                printContent(content, text); // Reprint content
-            } catch (IOException | InterruptedException e) {
-                throw new RuntimeException(e);
-            }
-        }, 250, TimeUnit.MILLISECONDS));
-    }
 
-    public static void startLanternaThread() {
-        lanternaThread = new Thread(() -> {
-            try {
-                initializeTerminal();
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            }
-        });
-        lanternaThread.start();
-    }
-
-    /**
-     * Prints the content of an ArrayList of StringBuilder to the console with colorization.
-     *
-     * @param contentParam the ArrayList of StringBuilder to print
-     */
-    public static void printContent(@NotNull ArrayList<StringBuilder> contentParam, String text) throws IOException, InterruptedException {
-        if (initializationLatch != null)
-            initializationLatch.await();
-        Thread.sleep(100);
-        content = contentParam;
-        int y = 1;
-        if (screen != null)
-            screen.clear(); // Clear the screen before printing new content
-        if (textGraphics != null && content != null) {
-            for (; y < content.size(); y++)  // Print each line from the content
-                textGraphics.putString(0, y, content.get(y).toString()); // Print each line
-            textGraphics.putString(0, y, text);   // Print the additional text at the end
-        }
-        if (screen != null)
-            screen.refresh(); // Refresh the screen to show changes
-        if (textGraphics != null) Objects.requireNonNull(screen).setCursorPosition(new TerminalPosition(0, y + 1));
-    }
-
-    public void stopLanternaThread() {
-        if (lanternaThread != null && lanternaThread.isAlive()) {
-            lanternaThread.interrupt();
-            try {
-                lanternaThread.join();
-                closeTerminal();
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            }
-        }
+    public static void printContent(@NotNull ArrayList<StringBuilder> contentParam, String text) {  // Method to print content of ArrayList of StringBuilder
+        for (StringBuilder line : contentParam)
+            System.out.println(CLIApplication.TextColorizer.colorizeString(line.toString())); // Apply coloring before printing
+        System.out.println(text);
     }
 
     @Override
@@ -165,10 +85,6 @@ public class ClientCLI extends Client implements Runnable {
             case "FINALUPDATELOBBY":
                 //  if (lobby.getPlayers().contains(player))
                 updateLobby((Lobby) streamObjects.get(1));
-                break;
-            case "PRINTSTATISTICS":
-                if (lobby.getPlayers().contains(player))
-                    printStatistics();
                 break;
             case "UPDATEPLAYER":
                 updatePlayer((User) streamObjects.get(1));
@@ -218,11 +134,9 @@ public class ClientCLI extends Client implements Runnable {
                     goToResultScreen();
                 break;
             case "CLOSE":
-                stopLanternaThread();
                 close();
                 break;
             case "STOPEXECUTION":
-                stopLanternaThread();
                 sendMessages("CLOSE");
             default:
                 break;
@@ -264,26 +178,32 @@ public class ClientCLI extends Client implements Runnable {
                 ),
                 cliApplication.drawCodexNaturalis(player.getCodex()),
                 cliApplication.drawHandAndObjectives(board.getObjectives(), player.getHand(), player.getCodex().getSecretObjective()),
-                cliApplication.drawStatisticsBoard(lobby.getAllHands(), lobby.getAllResources(), lobby.getPlayersUsernames(), lobby.getAllSecretsBack())
+                cliApplication.drawStatisticsBoard(lobby.getAllHands(), lobby.getAllResources(), lobby.getPlayersUsernames(), lobby.getAllSecretsBack(), lobby.isPreGameEnded())
         ).flatMap(ArrayList::stream).collect(Collectors.toCollection(ArrayList::new)); // check
 
         String[] userInputs = gameInputs(userField);
         printContent(userField, text);
         if (userInputs != null) {
-            // CHECK IF YOUR TURN
+            // TODO CHECK IF YOUR TURN
 
             //PLACE
             // TODO
-            sendMessages();
+            //  sendMessages("CARDPLACED", cardHandSelected, position);
             // TODO check if position given is in position available of codex
 
             //DRAW
             // TODO
-            sendMessages();
+            /*
+               sendMessages("GOLDDECKCARDDRAWN", client.getBoard().getGoldDeck().getFirst());
+               sendMessages("RESOURCEDECKCARDDRAWN", client.getBoard().getResourceDeck().getFirst());
+               // flipped
+               sendMessages(flippedResourceCards, "RESOURCECARDDRAWN");
+                 sendMessages(flippedGoldCards, "GOLDCARDDRAWN");
+             */
 
-            //FLIP sendMessages("HANDCARDFLIPPED", cardHandSelected, index);
+            //FLIP
             // TODO
-            sendMessages();
+            //  sendMessages("HANDCARDFLIPPED", cardHandSelected, index);
 
             //SPY
             // TODO
@@ -291,13 +211,13 @@ public class ClientCLI extends Client implements Runnable {
         }
     }
 
-    private void waitingRoomScene() throws IOException, InterruptedException {
+    private void waitingRoomScene() {
         text = "Possible actions: back/quit" + (player.isMaster() ? "/start   " : "   ");
         printContent(cliApplication.drawLobby(lobby.getLobbySize(), lobby.getPlayersUsernames()), text);
         waitingRoomInputs();
     }
 
-    private void startScreenScene() throws IOException, InterruptedException {
+    private void startScreenScene() {
         String[] userInputs;
         printContent(getStartingFile(), text);
         if ((userInputs = startingInputs()) != null)
@@ -309,12 +229,6 @@ public class ClientCLI extends Client implements Runnable {
         sendMessages("UPDATELOBBYREQUEST");
     }
 
-    public void closeTerminal() throws IOException {
-        if (screen != null)
-            screen.stopScreen();
-        if (terminal != null)
-            terminal.close();
-    }
 
     private void responseLobbyEmpty(boolean lobbyAlreadyExists) throws IOException, InterruptedException {
         if (Objects.equals(this.scene, "startScreen")) {
@@ -365,10 +279,6 @@ public class ClientCLI extends Client implements Runnable {
     }
 
 
-    public void printStatistics() {
-        cliApplication.drawStatisticsBoard(lobby.getAllHands(), lobby.getAllResources(), lobby.getPlayersUsernames(), lobby.getAllSecretsBack());
-    }
-
     @Override
     public void drawCard() {
         // TODO
@@ -409,12 +319,12 @@ public class ClientCLI extends Client implements Runnable {
         //cliApplication.drawDrawDecks(board.getResourceDeck(),board.getFlippedResourceCards(),board.getGoldDeck(),board.getFlippedGoldCards());
     }
 
-    public String[] startingInputs() throws IOException, InterruptedException {
+    public String[] startingInputs() {
         String username = "";
         String mode = "join";
         int numberOfPlayers = 2;
         while (Objects.equals(this.scene, "startScreen")) {
-            String input = lanternaInputManager();
+            String input = scanner.nextLine();
             switch (input.toLowerCase()) {
                 case String s when s.startsWith("load "):
                     mode = "load";
@@ -452,10 +362,10 @@ public class ClientCLI extends Client implements Runnable {
         return new String[]{username, mode, String.valueOf(numberOfPlayers)};
     }
 
-    public void waitingRoomInputs() throws IOException, InterruptedException {
+    public void waitingRoomInputs() {
         String numPlayerException = "";
         while (Objects.equals(this.scene, "waitingRoom")) {
-            String input = lanternaInputManager();
+            String input = scanner.nextLine();
             switch (input.toLowerCase()) {
                 case "back":
                     this.scene = "startScreen";
@@ -465,10 +375,10 @@ public class ClientCLI extends Client implements Runnable {
                     break;
                 case "start":
                     if (player.isMaster()) {
-                       /* this.scene = "mainGame"; // cancel, used to test
+                        this.scene = "mainGame"; // cancel, used to test
                         sendMessages("READYTOPLAY");
 
-                        */
+
                         int numOfPlayers = lobby.getNumOfPlayers();
                         if (numOfPlayers < 2 || numOfPlayers > 4)
                             numPlayerException = "Invalid number of players (wait until the lobby has at least 2 players)";
@@ -490,12 +400,12 @@ public class ClientCLI extends Client implements Runnable {
         }
     }
 
-    private boolean terrainFlipChoosing(ArrayList<StringBuilder> startingField) throws IOException, InterruptedException {
+    private boolean terrainFlipChoosing(ArrayList<StringBuilder> startingField) {
         boolean isChoosing = true;
         text = "Decide if you want to flip you terrain (flip/place/quit)";
         while (true) {
             printContent(startingField, text);
-            String input = lanternaInputManager();
+            String input = scanner.nextLine();
             if (!isChoosing) {
                 if (input.equalsIgnoreCase("yes")) {
                     sendMessages("TERRAINCARDPLACED", getPlayer(), getPlayer().getCodex().getTerrain().isFlipped());
@@ -523,13 +433,13 @@ public class ClientCLI extends Client implements Runnable {
         return isChoosing;
     }
 
-    private void secretCardChoosing(ArrayList<StringBuilder> startingField) throws IOException, InterruptedException {
+    private void secretCardChoosing(ArrayList<StringBuilder> startingField) {
         boolean isChoosing = true;
         int secretIndex = 0;
         text = "Now choose a secret objective (0/1)";
         while (true) {
             printContent(startingField, text);
-            String input = lanternaInputManager();
+            String input = scanner.nextLine();
             if (!isChoosing)
                 switch (input.toLowerCase()) {
                     case "yes":
@@ -561,9 +471,9 @@ public class ClientCLI extends Client implements Runnable {
         }
     }
 
-    private String @Nullable [] gameInputs(ArrayList<StringBuilder> userField) throws IOException, InterruptedException {
+    private String @Nullable [] gameInputs(ArrayList<StringBuilder> userField) {
         while (Objects.equals(this.scene, "mainGame")) { // check
-            String input = lanternaInputManager();
+            String input = scanner.nextLine();
             switch (input.toLowerCase().split(" ")[0]) {
                 case "place":
                     if (player.getHand().size() == 3) {
@@ -672,31 +582,6 @@ public class ClientCLI extends Client implements Runnable {
         }
     }
 
-    private @NotNull String lanternaInputManager() throws IOException {
-        StringBuilder inputBuffer = new StringBuilder();
-        while (true) {
-            KeyStroke key = terminal.readInput();
-            if (key.getCharacter() != null) {
-                char c = key.getCharacter();
-                if (c == '\n')
-                    break;
-                else if (c == '\b') {
-                    if (!inputBuffer.isEmpty()) {
-                        inputBuffer.deleteCharAt(inputBuffer.length() - 1);
-                        terminal.setCursorPosition(terminal.getCursorPosition().withRelativeColumn(-1));
-                        terminal.putCharacter(' '); // Clear the character visually
-                        terminal.setCursorPosition(terminal.getCursorPosition().withRelativeColumn(-1));
-                        terminal.flush();
-                    }
-                } else if (Character.isDefined(c)) {
-                    inputBuffer.append(c);
-                    terminal.putCharacter(c);
-                    terminal.flush();
-                }
-            }
-        }
-        return inputBuffer.toString().trim();
-    }
 
     /**
      * Reads the starting page file and returns its content as an ArrayList of StringBuilders.

@@ -677,7 +677,7 @@ class CLIApplicationTest {
             resources.add(controller.getGame().getPlayers().get(playerIndex).getCodex().getResources());
             secrets.add(controller.getGame().getPlayers().get(playerIndex).getCodex().getSecretObjectiveCards().getFirst());
         }
-        ClientCLI.printContent(cli.drawStatisticsBoard(playersHands, resources, controller.getGame().getLobby().getPlayersUsernames(), secrets), "");
+        ClientCLI.printContent(cli.drawStatisticsBoard(playersHands, resources, controller.getGame().getLobby().getPlayersUsernames(), secrets, true), "");
     }
 
     /**

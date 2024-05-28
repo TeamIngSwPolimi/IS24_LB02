@@ -25,6 +25,7 @@ public abstract class Client {
     protected Socket socket;
     protected boolean ping;
     protected boolean disconnection;
+    protected Scanner scanner;
 
     @NotNull
     public static List<Object> getObjects(@NotNull ObjectInputStream in) throws IOException, ClassNotFoundException {
@@ -124,6 +125,8 @@ public abstract class Client {
     public void close() {
         disconnection = true;
         try {
+            System.out.println("Au revoir mon ami");
+            scanner.close();
             socket.close();
         } catch (IOException e) {
             throw new RuntimeException(e);

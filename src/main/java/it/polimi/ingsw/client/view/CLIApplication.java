@@ -984,7 +984,7 @@ public class CLIApplication implements View {
      * @param secrets       the list of secret objectives for each player
      * @return the list of strings representing the drawn statistics board
      */
-    public @NotNull ArrayList<StringBuilder> drawStatisticsBoard(ArrayList<ArrayList<GameCard>> hands, ArrayList<int[]> resourcesList, @NotNull ArrayList<String> usernames, ArrayList<ObjectiveCard> secrets) {
+    public @NotNull ArrayList<StringBuilder> drawStatisticsBoard(ArrayList<ArrayList<GameCard>> hands, ArrayList<int[]> resourcesList, @NotNull ArrayList<String> usernames, ArrayList<ObjectiveCard> secrets, boolean isPreGameEnded) {
         ArrayList<StringBuilder> statistics = new ArrayList<>();
         int maxUsernameLength = findMaxUsernameLength(usernames);
         int columnPadding = calculateColumnPadding(maxUsernameLength);
@@ -995,7 +995,7 @@ public class CLIApplication implements View {
         statistics.add(new StringBuilder());
         addHandLabels(statistics, maxUsernameLength, columnPadding, usernames.size());
         addPlayerHands(statistics, hands, maxUsernameLength, columnPadding);
-        if (client.getLobby().isPreGameEnded()) {
+        if (isPreGameEnded) {
             statistics.add(new StringBuilder());
             addSecretLabels(statistics, maxUsernameLength, columnPadding, usernames.size());
             addSecretBacks(statistics, secrets, maxUsernameLength, columnPadding);

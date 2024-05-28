@@ -18,23 +18,25 @@ import java.net.Socket;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.Scanner;
 
 @SuppressWarnings("SpellCheckingInspection")
 public class ClientGUI extends Client implements Runnable {
     protected static StartScreenController startScreenController;
     protected static WaitingRoomController waitingRoomController;
     protected static MainGameController mainGameController;
-    protected static PlateauScreenController plateauScreenController; // live update TODO
+    protected static PlateauScreenController plateauScreenController; // TODO live update  plateauScreenController
     protected Stage stage;
 
     public ClientGUI(@NotNull Socket socket) throws IOException {
         waitingRoomController = new WaitingRoomController();
-        player = new User();
-        this.socket = socket;
         out = new ObjectOutputStream(socket.getOutputStream());
         in = new ObjectInputStream(socket.getInputStream());
-        this.disconnection = false;
+        player = new User();
         ping = false;
+        this.scanner = new Scanner(System.in);
+        this.socket = socket;
+        this.disconnection = false;
     }
 
     public static void launch(String[] args, String ipAddress) throws IOException {
