@@ -85,12 +85,13 @@ public class GUIController extends GUIApplication {
                     StartScreenController startScreenController = loader.getController();
                     client.setStartScreenController(startScreenController);
                 }
-                assert newStage != null;
-                newStage.setScene(scene); // Set the new scene on the stage
-                newStage.setFullScreen(isFullScreenBefore);
-                newStage.setMinWidth(1000);
-                newStage.setMinHeight(775);
-                newStage.show();
+                if(newStage != null) {
+                    newStage.setScene(scene); // Set the new scene on the stage
+                    newStage.setFullScreen(isFullScreenBefore);
+                    newStage.setMinWidth(1000);
+                    newStage.setMinHeight(775);
+                    newStage.show();
+                }
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }

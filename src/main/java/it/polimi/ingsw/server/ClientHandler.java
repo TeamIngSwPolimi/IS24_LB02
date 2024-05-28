@@ -157,6 +157,12 @@ public class ClientHandler implements Runnable {
             case "SAVEGAME":
                 gameController.saveGame(true);
                 break;
+            case "RESETLOBBY":
+                lobby.removeAllPlayers();
+                lobby.setIsInGame(false);
+                server.broadcast("RESETLOBBY");
+                server.broadcast("GAMECLOSED");
+                break;
             case "QUIT":
                 quit(lobby, (User) streamObjects.get(1));
                 break;
@@ -399,7 +405,9 @@ public class ClientHandler implements Runnable {
         this.server.broadcast("UPDATELOBBY", lobby);
         this.server.broadcast("UPDATEBOARD", board);
         for (int i = 0; i < players.size(); i++)
-            this.server.getClientList().get(i).sendObjects("UPDATEPLAYER", players.get(i));
+            for(int j=i; j < server.getClientList().size(); j++)
+                if(players.contains(this.server.getClientList().get(j).player))
+                    this.server.getClientList().get(j).sendObjects("UPDATEPLAYER", players.get(i));
         this.server.broadcast("STARTGAME", lobby.isInGame());
     }
 
