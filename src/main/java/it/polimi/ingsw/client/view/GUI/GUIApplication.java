@@ -18,6 +18,7 @@ import java.io.IOException;
  * The GUIApplication class extends the JavaFX Application and implements the View interface.
  * It serves as the main entry point for the GUI application, configuring and displaying the initial stage.
  */
+@SuppressWarnings("ALL")
 public class GUIApplication extends Application implements View {
     
     protected static ClientGUI client;
