@@ -1,5 +1,6 @@
 package it.polimi.ingsw.client;
 
+import com.googlecode.lanterna.TerminalPosition;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.screen.Screen;
@@ -289,7 +290,9 @@ public class ClientCLI extends Client implements Runnable {
         }
         if (screen != null)
             screen.refresh(); // Refresh the screen to show changes
+        if (textGraphics != null) Objects.requireNonNull(screen).setCursorPosition(new TerminalPosition(0, y + 1));
     }
+
 
 
     public void closeTerminal() throws IOException {
