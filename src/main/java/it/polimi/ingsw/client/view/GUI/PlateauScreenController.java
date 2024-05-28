@@ -13,9 +13,14 @@ import javafx.stage.Stage;
 import javafx.util.Pair;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Unmodifiable;
-
 import java.util.*;
 
+
+/**
+ * Controller class for the plateau score screen.
+ * Extends {@link GUIController}, which provides basic functionality for game-related views.
+ * This controller handles user interactions and data manipulation specific to the plateau score screen.
+ */
 public class PlateauScreenController extends GUIController {
 
     @FXML
@@ -26,17 +31,15 @@ public class PlateauScreenController extends GUIController {
     private ImageView greenPawn;
     @FXML
     private ImageView yellowPawn;
-
     private  List<ImageView> pawnPlayers;
     public Map<Integer, Pair<Integer, Integer>> scorePositions;
-
     private static final double X_OFFSET = 2;
     private static final double Y_OFFSET = 2;
 
-    public PlateauScreenController() {
-        scorePositions = initializeScorePositions();
-    }
 
+    /**
+     * Initializes the PlateauScreenController by preparing the player pawns and setting their positions.
+     */
     @FXML
     public void initialize() {
         pawnPlayers = List.of(redPawn, greenPawn, yellowPawn, bluePawn);
@@ -44,21 +47,24 @@ public class PlateauScreenController extends GUIController {
         movePlayerPawns();
     }
 
+
+    public PlateauScreenController() {
+        scorePositions = initializeScorePositions();
+    }
+
+
+    /**
+     * Initializes the positions on the board for each possible score.
+     *
+     * @return an unmodifiable map of score positions
+     */
     private @Unmodifiable Map<Integer, Pair<Integer, Integer>> initializeScorePositions() {
         return Map.ofEntries(Map.entry(1, new Pair<>(9, 3)), Map.entry(2, new Pair<>(9, 5)), Map.entry(3, new Pair<>(8, 6)), Map.entry(4, new Pair<>(8, 4)), Map.entry(5, new Pair<>(8, 2)), Map.entry(6, new Pair<>(8, 0)), Map.entry(7, new Pair<>(7, 0)), Map.entry(8, new Pair<>(7, 2)), Map.entry(9, new Pair<>(7, 4)), Map.entry(10, new Pair<>(7, 6)), Map.entry(11, new Pair<>(6, 6)), Map.entry(12, new Pair<>(6, 4)), Map.entry(13, new Pair<>(6, 2)), Map.entry(14, new Pair<>(6, 0)), Map.entry(15, new Pair<>(5, 0)), Map.entry(16, new Pair<>(5, 2)), Map.entry(17, new Pair<>(5, 4)), Map.entry(18, new Pair<>(5, 6)), Map.entry(19, new Pair<>(4, 6)), Map.entry(20, new Pair<>(3, 3)), Map.entry(21, new Pair<>(4, 0)), Map.entry(22, new Pair<>(2, 0)), Map.entry(23, new Pair<>(1, 0)), Map.entry(24, new Pair<>(0, 1)), Map.entry(25, new Pair<>(0, 3)), Map.entry(26, new Pair<>(0, 5)), Map.entry(27, new Pair<>(1, 6)), Map.entry(28, new Pair<>(2, 6)), Map.entry(29, new Pair<>(1, 3)));
     }
 
-    /**
-     * Closes the plateau window when the close button is clicked.
-     * @param event the action event triggered by clicking the close button
-     */
-    public void closePlateau(@NotNull ActionEvent event) {
-        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-        stage.close();
-    }
 
     /**
-     * Prepares the pawns for the players based on the number of players in the lobby.
+     * Method that prepares the pawns for the players based on the number of players in the lobby.
      * Makes the necessary player grids visible.
      */
     private void pawnsPlayersPreparation() {
@@ -68,8 +74,9 @@ public class PlateauScreenController extends GUIController {
         }
     }
 
+
     /**
-     * Moves the player pawns to their respective positions on the board based on their scores.
+     * Method that moves the player pawns to their respective positions on the board based on their scores.
      */
     public void movePlayerPawns() {
         Platform.runLater(() -> {
@@ -87,7 +94,6 @@ public class PlateauScreenController extends GUIController {
                     int rowIndex = position.getKey();
                     int columnIndex = position.getValue();
                     ImageView pawn = pawnPlayers.get(i);
-
                     GridPane.setRowIndex(pawn, rowIndex);
                     GridPane.setColumnIndex(pawn, columnIndex);
                     GridPane.setHalignment(pawn, HPos.CENTER);
@@ -97,6 +103,15 @@ public class PlateauScreenController extends GUIController {
                 }
             }
         });
+    }
 
+
+    /**
+     * Method that closes the plateau window when the close button is clicked.
+     * @param event the action event triggered by clicking the close button
+     */
+    public void closePlateau(@NotNull ActionEvent event) {
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        stage.close();
     }
 }

@@ -18,7 +18,6 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.stage.Stage;
 import org.jetbrains.annotations.NotNull;
-
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -29,6 +28,7 @@ import java.util.Arrays;
  * Extends {@link GUIController}, which provides basic functionality for game-related views.
  * This controller handles user interactions and data manipulation specific to the waiting room screen.
  */
+@SuppressWarnings("ALL")
 public class WaitingRoomController extends GUIController {
 
     public Button startGameButton;
@@ -37,9 +37,9 @@ public class WaitingRoomController extends GUIController {
     public Label playerTwoNameLabel;
     public Label playerThreeNameLabel;
     public Label playerFourNameLabel;
-    private ArrayList<Label> playersLabel;
     public Label waitingRoomLabel;
     public VBox waitingRoomVBox;
+    private ArrayList<Label> playersLabel;
     private double originalBackButtonWidth;
     private double originalBackButtonHeight;
     private double originalStartButtonWidth;
@@ -49,9 +49,12 @@ public class WaitingRoomController extends GUIController {
     private double originalPlayerNameLabelWidth;
     private double originalPlayerNameLabelHeight;
 
+
     /**
-     * Initializes the controller class. This method is automatically called
-     * after the FXML file has been loaded.
+     * Initializes the players in the lobby.
+     * Sets up key event handling for button actions:
+     * - Pressing the "Back" button or the Backspace key switches back to the start screen.
+     * - Pressing the 'ENTER' key starts the game if the player is the master and there are at least two players in the lobby.
      */
     @FXML
     public void initialize() {
@@ -100,8 +103,8 @@ public class WaitingRoomController extends GUIController {
                 });
             }
         });
-
     }
+
 
     /**
      * Sets the properties of a given button including its width, height, and font size.
@@ -109,13 +112,14 @@ public class WaitingRoomController extends GUIController {
      * @param button   The button to modify.
      * @param width    The desired width of the button.
      * @param height   The desired height of the button.
-     * @param fontSize The desired font size of the button's text.
+     * @param fontSize The desired font size of the text.
      */
     public void setButtonProperties(@NotNull Button button, double width, double height, double fontSize) {
         button.setPrefWidth(width);
         button.setPrefHeight(height);
         button.setFont(Font.font(button.getFont().getFamily(), FontWeight.BOLD, fontSize));
     }
+
 
     /**
      * Sets the properties of a given label including its width, height, and font size.
@@ -130,6 +134,7 @@ public class WaitingRoomController extends GUIController {
         label.setPrefHeight(height);
         label.setFont(Font.font(label.getFont().getFamily(), FontWeight.BOLD, fontSize));
     }
+
 
     /**
      * Adjusts the properties of UI elements based on whether the screen is in full screen mode.
@@ -163,8 +168,10 @@ public class WaitingRoomController extends GUIController {
             setLabelProperties(playerLabel, width, height, fontSize);
     }
 
+
     /**
-     * Updates the text of player name labels in the waiting room based on the number of players in the lobby.
+     * Updaets the waiting room based on the number of players in the lobby.
+     * Shows the player's username, and marks the current user with "(You)".
      */
     public void setWaitingRoomLabelText() {
         Lobby lobby = client.getLobby();
@@ -192,14 +199,6 @@ public class WaitingRoomController extends GUIController {
 
 
     /**
-     * Sends a message to the server indicating that the player is ready to start the game.
-     */
-    public void startGame() {
-        client.sendMessages("READYTOPLAY");
-    }
-
-
-    /**
      * Method triggered when "< Back" button is clicked
      * Switches back to the previous screen from present screen.
      *
@@ -220,5 +219,13 @@ public class WaitingRoomController extends GUIController {
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         configureStage(stage, root, 800, 1000, stage.isFullScreen());
         stage.getScene().getStylesheets().add("/css/StartScreen.css");
+    }
+
+
+    /**
+     * Sends a message to the server indicating that the client is ready to start the game.
+     */
+    public void startGame() {
+        client.sendMessages("READYTOPLAY");
     }
 }
