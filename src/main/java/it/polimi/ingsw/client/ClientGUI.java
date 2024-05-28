@@ -79,6 +79,7 @@ public class ClientGUI extends Client implements Runnable {
                 showLobbyClosed();
                 break;
             case "STARTGAME":
+                player.setGameClosed(false);
                 if (lobby.getPlayers().contains(player))
                     startGame();
                 break;
@@ -118,6 +119,13 @@ public class ClientGUI extends Client implements Runnable {
             case "ENDGAME":
                 if (lobby.getPlayers().contains(player))
                     endGame();
+                break;
+            case "RESETLOBBY":
+                lobby.removeAllPlayers();
+                lobby.setIsInGame(false);
+                break;
+            case "GAMECLOSED":
+                player.setGameClosed(true);
                 break;
             case "DISABLEALL":
                 String username = (String) streamObjects.get(1);

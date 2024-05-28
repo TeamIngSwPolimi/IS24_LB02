@@ -68,7 +68,7 @@ public abstract class Client {
     public static List<Object> getObjects(@NotNull ObjectInputStream in) throws IOException, ClassNotFoundException {
         List<Object> receivedObjects = new ArrayList<>();
         Object obj;
-        while ((obj = in.readObject()) != null)
+        while ((obj = in.readUnshared()) != null)
             if (obj.getClass().isArray())
                 for (int i = 0; i < Array.getLength(obj); i++)
                     receivedObjects.add(Array.get(obj, i));

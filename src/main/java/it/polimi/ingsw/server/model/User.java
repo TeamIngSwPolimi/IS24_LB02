@@ -25,6 +25,7 @@ public class User implements Serializable {
     private boolean isMaster;
     private boolean isAbleToPlace;
     private User spiedPlayer;
+    private boolean gameClosed;
 
     /**
      * Constructs a User object with default settings.
@@ -352,6 +353,14 @@ public class User implements Serializable {
 
     public void setSpiedPlayer(User spiedPlayer) {
         this.spiedPlayer = spiedPlayer;
+    }
+
+    public boolean getGameClosed() {
+        return this.gameClosed;
+    }
+
+    public void setGameClosed(boolean gameClosed) {
+        this.gameClosed = gameClosed;
     }
 
 }
