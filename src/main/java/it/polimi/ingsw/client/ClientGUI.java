@@ -59,7 +59,8 @@ public class ClientGUI extends Client implements Runnable {
                 responseLobbyEmpty((boolean) streamObjects.get(1));
                 break;
             case "UPDATEBOARD":
-                updateBoard((Board) streamObjects.get(1));
+                if (lobby.getPlayers().contains(player))
+                    updateBoard((Board) streamObjects.get(1));
                 break;
             case "UPDATELOBBY":
                 updateLobbyChangeScene((Lobby) streamObjects.get(1));
@@ -80,9 +81,10 @@ public class ClientGUI extends Client implements Runnable {
                 showLobbyClosed();
                 break;
             case "STARTGAME":
-                player.setGameClosed(false);
-                if (lobby.getPlayers().contains(player))
+                if (lobby.getPlayers().contains(player)) {
+                    player.setGameClosed(false);
                     startGame();
+                }
                 break;
             case "SHOWBACKSECRETOBJECTIVE":
                 if (lobby.getPlayers().contains(player))
@@ -126,7 +128,8 @@ public class ClientGUI extends Client implements Runnable {
                 lobby.setIsInGame(false);
                 break;
             case "GAMECLOSED":
-                player.setGameClosed(true);
+                if (lobby.getPlayers().contains(player))
+                    player.setGameClosed(true);
                 break;
             case "DISABLEALL":
                 String username = (String) streamObjects.get(1);
@@ -205,6 +208,8 @@ public class ClientGUI extends Client implements Runnable {
                 mainGameController.confirmButton.setText("go to result screen");
                 mainGameController.confirmButton.setDisable(false);
                 mainGameController.confirmButton.setVisible(true);
+                mainGameController.handPane.setDisable(true);
+                mainGameController.drawDecksPane.setDisable(true);
             });
     }
 
@@ -309,7 +314,7 @@ public class ClientGUI extends Client implements Runnable {
                 waitingRoomController.setWaitingRoomLabelText();
                 waitingRoomController.startGameButton.setDisable(lobby.getNumOfPlayers() <= 1);
             }
-            if (mainGameController != null) {
+            if (mainGameController != null && lobby.getPlayers().contains(player)) {
                 mainGameController.addPointsToPlayer();
                 boolean go = true;
                 for (User user : lobby.getPlayers())

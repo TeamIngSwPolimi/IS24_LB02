@@ -38,6 +38,7 @@ public class MainGameController extends GUIController {
     private static final double CARD_FIT_HEIGHT = 100; // 662 px
     public AnchorPane gameScreenPane;
     public AnchorPane menuPane;
+    public GridPane drawDecksPane;
     public Button saveGameButton;
     public Button quitGameButton;
     public ScrollPane gameScrollPane;
@@ -117,7 +118,6 @@ public class MainGameController extends GUIController {
     public Label playerFourGoldenJarPoints;
     public Label playerFourGoldenPaperPoints;
     public Label playerFourGoldenFeatherPoints;
-    public GridPane drawDecksPane;
     public ImageView spyEyePlayerOne;
     public ImageView spyEyePlayerTwo;
     public ImageView spyEyePlayerThree;
@@ -598,7 +598,7 @@ public class MainGameController extends GUIController {
         client.sendMessages("QUIT", client.getPlayer());
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         Parent root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("/fxml/StartScreen.fxml")));
-        configureStage(stage, root, 950, 1300, stage.isFullScreen());
+        configureStage(stage, root, 800, 1500, stage.isFullScreen());
     }
 
 
