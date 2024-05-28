@@ -324,12 +324,25 @@ public class MainGameController extends GUIController {
         drawDecksPane.setDisable(true);
     }
 
+
+    /**
+     * Updates the selected secret objective card image and sends a message to the client with the index of the selected card.
+     *
+     * @param secretObjective The ImageView representing the selected secret objective card.
+     * @param index           The index of the selected card.
+     */
     private void secretObjectiveCardSelected(@NotNull ImageView secretObjective, int index) {
         secretObjectiveCard.setImage(secretObjective.getImage());
         objectiveCardSelectedGraphicManagement();
         client.sendMessages("SECRETOBJECTIVESELECTED", index);
     }
 
+
+    /**
+     * Manages the graphic display after selecting an objective card.
+     * Hides the secret objective cards, displays the selected card, adjusts opacity of the terrain card,
+     * updates the guide label, and sends a message to indicate readiness to start the turn.
+     */
     private void objectiveCardSelectedGraphicManagement() {
         for (ImageView card : secretObjectiveCards)
             card.setVisible(false);
@@ -341,6 +354,12 @@ public class MainGameController extends GUIController {
         client.sendMessages("READYTOSTARTTURN");
     }
 
+
+    /**
+     * Updates the UI with the points scored by each player.
+     * Retrieves the players' scores and respective CodexNaturalis objects, then updates the UI components
+     * with the corresponding points for mushrooms, leaves, wolves, butterflies, inkwells, parchments, and quills.
+     */
     public void addPointsToPlayer() {
         Platform.runLater(() -> {
             ArrayList<User> players = client.getLobby().getPlayers();
@@ -358,6 +377,14 @@ public class MainGameController extends GUIController {
         });
     }
 
+
+    /**
+     * Handles the click event on the terrain card.
+     * If the confirmation button is not disabled, checks if the secondary mouse button is clicked.
+     * If so, toggles the display of the terrain card between its front and back images.
+     *
+     * @param event The MouseEvent representing the click event.
+     */
     private void terrainCardClick(MouseEvent event) {
         if (!confirmButton.isDisable()) {
             MouseButton button = event.getButton();
@@ -377,6 +404,20 @@ public class MainGameController extends GUIController {
         }
     }
 
+
+    /**
+     * Handles the click event on the confirm button.
+     * If the game has not ended, performs the following actions:
+     * - Hides and disables the confirm button.
+     * - Sets the visibility of the common objective cards to true.
+     * - Adjusts the opacity of the terrain card.
+     * - Sets properties and adds the random secret objective cards to the game screen pane.
+     * - Updates the guide label text to prompt the player to choose their secret objective.
+     * - Sends a message to the client indicating that the terrain card is placed.
+     * If the game has ended, changes the scene to the result screen.
+     *
+     * @param event The MouseEvent representing the click event on the confirm button.
+     */
     private void confirmButtonClick(MouseEvent event) {
         if (!Objects.equals(guideLabel.getText(), "GAME ENDED")) {
             confirmButton.setVisible(false);
@@ -395,6 +436,15 @@ public class MainGameController extends GUIController {
             changeScene("/fxml/ResultScreen.fxml", stage, "/css/MainGameScreen.css");
     }
 
+
+    /**
+     * Sets the properties of the specified ImageView card.
+     *
+     * @param card     The ImageView card to set the properties for.
+     * @param width    The width to set for the card.
+     * @param height   The height to set for the card.
+     * @param layoutX  The x-coordinate of the layout position for the card.
+     */
     private void setCardProperties(@NotNull ImageView card, double width, double height, double layoutX) {
         card.setFitWidth(width);
         card.setFitHeight(height);
@@ -404,6 +454,9 @@ public class MainGameController extends GUIController {
     }
 
 
+    /**
+     * Shows the back side of the secret objectives for all players in the lobby.
+     */
     public void showBackSecretObjectives() {
         for (int i = 0; i < client.getLobby().getPlayers().size(); i++) {
             playersGrid.get(i).secretObjectiveBack.setVisible(true);
@@ -412,6 +465,10 @@ public class MainGameController extends GUIController {
         }
     }
 
+
+    /**
+     * Prepares the flipped cards by populating the image views with the flipped resource and gold cards.
+     */
     public void flippedCardsPreparation() {
         flippedResourceCards = new ArrayList<>(Arrays.asList(randomResourceCard0, randomResourceCard1));
         ArrayList<GameCard> flippedGameResourceCards = client.getBoard().getFlippedResourceCards();
@@ -421,6 +478,10 @@ public class MainGameController extends GUIController {
         addImagesToImageViewArraylist(flippedGoldCards, flippedGameGoldCards);
     }
 
+
+    /**
+     * Prepares the decks by setting the images of the back of the top cards of the resource and gold decks.
+     */
     public void deckPreparation() {
         ArrayList<GameCard> resourceGameDeck = client.getBoard().getResourceDeck();
         ArrayList<GameCard> goldGameDeck = client.getBoard().getGoldDeck();
@@ -434,6 +495,10 @@ public class MainGameController extends GUIController {
         }
     }
 
+
+    /**
+     * Prepares the player's hand by setting the images of the cards in the hand.
+     */
     public void handPlayerPreparation() {
         for (int i = 0; i < client.getPlayer().getHand().size(); i++) {
             GameCard handCard = client.getPlayer().getHand().get(i);
@@ -445,6 +510,10 @@ public class MainGameController extends GUIController {
             hand.get(i).setVisible(false);
     }
 
+
+    /**
+     * Prepares the grid layout for displaying player information.
+     */
     public void gridPlayersPreparation() {
         ArrayList<GridPane> gridPlayers = new ArrayList<>(Arrays.asList(gridPlayerOne, gridPlayerTwo, gridPlayerThree, gridPlayerFour));
         ArrayList<Label> namePlayers = new ArrayList<>(Arrays.asList(namePlayerOne, namePlayerTwo, namePlayerThree, namePlayerFour));
@@ -454,6 +523,10 @@ public class MainGameController extends GUIController {
         }
     }
 
+
+    /**
+     * Prepares the common objective cards for display.
+     */
     public void commonObjectiveCardsPreparation() {
         ArrayList<ImageView> commonObjectives = new ArrayList<>();
         commonObjectives.add(commonObjectiveOne);
@@ -465,6 +538,10 @@ public class MainGameController extends GUIController {
         }
     }
 
+
+    /**
+     * Prepares the secret objective cards for display.
+     */
     public void secretObjectiveCardsPreparation() {
         ArrayList<ObjectiveCard> secretGameObjectiveCards = client.getPlayer().getCodex().getSecretObjectiveCards();
         for (int i = 0; i < secretGameObjectiveCards.size(); i++) {
@@ -473,6 +550,13 @@ public class MainGameController extends GUIController {
         }
     }
 
+
+    /**
+     * Adds images of game cards to the image views in the specified array list.
+     *
+     * @param arrayListImageView The array list of image views to which the images will be added.
+     * @param arrayListCards     The array list of game cards from which images will be retrieved.
+     */
     public void addImagesToImageViewArraylist(ArrayList<ImageView> arrayListImageView, @NotNull ArrayList<GameCard> arrayListCards) {
         for (int i = 0; i < arrayListCards.size(); i++) {
             Image goldCard = new Image(arrayListCards.get(i).getFrontUrl());
@@ -480,6 +564,10 @@ public class MainGameController extends GUIController {
         }
     }
 
+
+    /**
+     * Prepares the back side of cards for each player's hand and sets them on the corresponding image views.
+     */
     public void backCardsPreparation() {
         ArrayList<User> lobbyPlayers = client.getLobby().getPlayers();
         for (int i = 0; i < client.getLobby().getNumOfPlayers(); i++) {
@@ -490,6 +578,12 @@ public class MainGameController extends GUIController {
         }
     }
 
+
+    /**
+     * Updates the UI to indicate the player's turn and enables/disables the hand pane and draw decks pane accordingly.
+     *
+     * @param isEnding Indicates if it's the last turn.
+     */
     public void myTurn(boolean isEnding) {
         Platform.runLater(() -> {
             if (isEnding)
@@ -508,6 +602,12 @@ public class MainGameController extends GUIController {
         });
     }
 
+
+    /**
+     * Updates the UI to indicate that it's another player's turn and disables the hand pane and draw decks pane.
+     *
+     * @param username The username of the player whose turn it is.
+     */
     public void waitYourTurn(String username) {
         Platform.runLater(() -> {
             guideLabel.setText("IT'S " + username.toUpperCase() + "'S TURN");
@@ -516,6 +616,14 @@ public class MainGameController extends GUIController {
         });
     }
 
+
+    /**
+     * Calculates the layout coordinates based on the provided x and y positions.
+     *
+     * @param x The x position.
+     * @param y The y position.
+     * @return An array containing the calculated layout coordinates.
+     */
     @Contract(pure = true)
     private double @NotNull [] calculateLayout(int x, int y) {
         return new double[]{
