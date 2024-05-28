@@ -118,7 +118,7 @@ public class StartScreenController extends GUIController {
 
                     stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
                     stage.fullScreenProperty().addListener((observable, oldValue, newValue) -> waitingRoomController.setFullScreenBefore(newValue));
-                    configureStage(stage, root, 800, 1300, stage.isFullScreen());
+                    configureStage(stage, root, 800, 1500, stage.isFullScreen());
                     client.sendMessages("JOINLOBBY", username, "join", numberOfPlayers.getValue());
 
                 } else { showAlert("The username: " + username + " has already been taken"); }
@@ -169,7 +169,7 @@ public class StartScreenController extends GUIController {
                     client.setWaitingRoomController(waitingRoomController);
 
                     stage.fullScreenProperty().addListener((observable, oldValue, newValue) -> waitingRoomController.setFullScreenBefore(newValue));
-                    configureStage(stage, root, 800, 1300, stage.isFullScreen());
+                    configureStage(stage, root, 800, 1500, stage.isFullScreen());
                     client.sendMessages("JOINLOBBY", username, "load", selectedFile.getName());
 
                 } else { showAlert("The username: " + username + " has already been taken"); }
