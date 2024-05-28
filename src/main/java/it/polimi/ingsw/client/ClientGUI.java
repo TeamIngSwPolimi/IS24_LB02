@@ -25,6 +25,7 @@ public class ClientGUI extends Client implements Runnable {
     protected static WaitingRoomController waitingRoomController;
     protected static MainGameController mainGameController;
     protected static PlateauScreenController plateauScreenController; // live update TODO
+    protected Stage stage;
 
     public ClientGUI(@NotNull Socket socket) throws IOException {
         waitingRoomController = new WaitingRoomController();
@@ -319,9 +320,9 @@ public class ClientGUI extends Client implements Runnable {
                 if (go)
                     mainGameController.backCardsPreparation();
                 User spiedPlayer = player.getSpiedPlayer();
-                if(!Objects.equals(spiedPlayer.getUsername(), player.getUsername())) {
-                    for(User user: lobby.getPlayers())
-                        if(Objects.equals(spiedPlayer.getUsername(), user.getUsername()))
+                if (!Objects.equals(spiedPlayer.getUsername(), player.getUsername())) {
+                    for (User user : lobby.getPlayers())
+                        if (Objects.equals(spiedPlayer.getUsername(), user.getUsername()))
                             player.setSpiedPlayer(user);
                     mainGameController.gameScreenPane.getChildren().clear();
                     mainGameController.drawCodexNaturalis(player.getSpiedPlayer().getCodex());

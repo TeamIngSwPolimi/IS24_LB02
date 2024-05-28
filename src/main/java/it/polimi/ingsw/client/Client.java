@@ -5,7 +5,6 @@ import it.polimi.ingsw.server.exceptions.TooManyPlayerException;
 import it.polimi.ingsw.server.model.Lobby;
 import it.polimi.ingsw.server.model.User;
 import it.polimi.ingsw.server.model.utils.Board;
-import javafx.stage.Stage;
 import org.jetbrains.annotations.NotNull;
 
 import java.io.EOFException;
@@ -19,15 +18,26 @@ import java.util.*;
 public abstract class Client {
     protected static ObjectOutputStream out;
     protected static ObjectInputStream in;
-    protected Lobby lobby;
     protected static User player;
     protected static Board board;
-
     protected static ConnectionUtil conn;
+    protected Lobby lobby;
     protected Socket socket;
     protected boolean ping;
     protected boolean disconnection;
-    protected Stage stage;
+
+    @NotNull
+    public static List<Object> getObjects(@NotNull ObjectInputStream in) throws IOException, ClassNotFoundException {
+        List<Object> receivedObjects = new ArrayList<>();
+        Object obj;
+        while ((obj = in.readUnshared()) != null)
+            if (obj.getClass().isArray())
+                for (int i = 0; i < Array.getLength(obj); i++)
+                    receivedObjects.add(Array.get(obj, i));
+            else
+                receivedObjects.add(obj);
+        return receivedObjects;
+    }
 
     public void run() {
         System.out.println("Client started");
@@ -62,19 +72,6 @@ public abstract class Client {
 
     public @NotNull List<Object> readObjects(@NotNull ObjectInputStream in) throws IOException, ClassNotFoundException {
         return getObjects(in);
-    }
-
-    @NotNull
-    public static List<Object> getObjects(@NotNull ObjectInputStream in) throws IOException, ClassNotFoundException {
-        List<Object> receivedObjects = new ArrayList<>();
-        Object obj;
-        while ((obj = in.readUnshared()) != null)
-            if (obj.getClass().isArray())
-                for (int i = 0; i < Array.getLength(obj); i++)
-                    receivedObjects.add(Array.get(obj, i));
-            else
-                receivedObjects.add(obj);
-        return receivedObjects;
     }
 
     /**
