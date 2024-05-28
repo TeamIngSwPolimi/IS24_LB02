@@ -20,7 +20,7 @@
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="800.0" minWidth="1400.0" prefHeight="800.0" prefWidth="1500.0" style="-fx-background-color: #F5F5DC;" xmlns="http://javafx.com/javafx/21.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.polimi.ingsw.client.view.GUI.MainGameController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="800.0" minWidth="1700.0" prefHeight="800.0" prefWidth="1700.0" style="-fx-background-color: #F5F5DC;" xmlns="http://javafx.com/javafx/21.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.polimi.ingsw.client.view.GUI.MainGameController">
     <effect>
         <ColorAdjust />
     </effect>
@@ -29,7 +29,7 @@
             <columnConstraints>
                 <ColumnConstraints hgrow="ALWAYS" minWidth="10.0" prefWidth="862.0" />
                 <ColumnConstraints halignment="CENTER" hgrow="ALWAYS" maxWidth="220.0" minWidth="0.0" prefWidth="171.0" />
-                <ColumnConstraints halignment="CENTER" hgrow="ALWAYS" maxWidth="300.0" minWidth="10.0" />
+                <ColumnConstraints halignment="CENTER" hgrow="ALWAYS" maxWidth="370.0" minWidth="10.0" />
             </columnConstraints>
             <rowConstraints>
                 <RowConstraints minHeight="10.0" prefHeight="658.0" vgrow="ALWAYS" />
@@ -144,7 +144,7 @@
                                 <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                             </rowConstraints>
                             <children>
-                                <ImageView fx:id="commonObjectiveOne" visible="false" fitHeight="115.0" fitWidth="135.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+                                <ImageView fx:id="commonObjectiveOne" fitHeight="115.0" fitWidth="135.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
                                     <image>
                                         <Image url="@../images/cards/objective/ob5.png" />
                                     </image>
@@ -152,7 +152,7 @@
                                         <Cursor fx:constant="DEFAULT" />
                                     </cursor>
                                 </ImageView>
-                                <ImageView fx:id="commonObjectiveTwo" visible="false" fitHeight="115.0" fitWidth="135.0" layoutX="16.0" layoutY="54.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+                                <ImageView fx:id="commonObjectiveTwo" fitHeight="115.0" fitWidth="135.0" layoutX="16.0" layoutY="54.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
                                     <image>
                                         <Image url="@../images/cards/objective/ob11.png" />
                                     </image>
@@ -460,6 +460,9 @@
                                                     <HBox.margin>
                                                         <Insets left="10.0" />
                                                     </HBox.margin>
+                                       <font>
+                                          <Font size="10.0" />
+                                       </font>
                                                 </Label>
                                                 <Label fx:id="playerOneGameScore" text="score: 0" />
                                                 <ImageView fx:id="spyEyePlayerOne" fitHeight="20.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
@@ -610,6 +613,9 @@
                                                     <padding>
                                                         <Insets left="10.0" />
                                                     </padding>
+                                       <font>
+                                          <Font size="10.0" />
+                                       </font>
                                                 </Label>
                                                 <Label fx:id="playerTwoGameScore" text="score: 0" />
                                                 <ImageView fx:id="spyEyePlayerTwo" fitHeight="20.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
@@ -752,6 +758,9 @@
                                                     <padding>
                                                         <Insets left="10.0" />
                                                     </padding>
+                                       <font>
+                                          <Font size="10.0" />
+                                       </font>
                                                 </Label>
                                                 <Label fx:id="playerThreeGameScore" text="score: 0" />
                                                 <ImageView fx:id="spyEyePlayerThree" fitHeight="20.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
@@ -894,6 +903,9 @@
                                                     <padding>
                                                         <Insets left="10.0" />
                                                     </padding>
+                                       <font>
+                                          <Font size="10.0" />
+                                       </font>
                                                 </Label>
                                                 <Label fx:id="playerFourGameScore" text="score: 0" />
                                                 <ImageView fx:id="spyEyePlayerFour" fitHeight="20.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
@@ -917,9 +929,6 @@
                                     </children>
                                 </GridPane>
                             </children>
-                            <padding>
-                                <Insets left="20.0" />
-                            </padding>
                         </GridPane>
                     </children>
                 </AnchorPane>

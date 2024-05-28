@@ -88,7 +88,7 @@ public class GUIController extends GUIApplication {
                 if(newStage != null) {
                     newStage.setScene(scene); // Set the new scene on the stage
                     newStage.setFullScreen(isFullScreenBefore);
-                    newStage.setMinWidth(1400);
+                    newStage.setMinWidth(1600);
                     newStage.setMinHeight(800);
                     newStage.show();
                 }
