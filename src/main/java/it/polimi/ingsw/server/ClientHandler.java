@@ -160,8 +160,9 @@ public class ClientHandler implements Runnable {
             case "RESETLOBBY":
                 lobby.removeAllPlayers();
                 lobby.setIsInGame(false);
-                server.broadcast("RESETLOBBY");
                 server.broadcast("GAMECLOSED");
+                server.broadcast("RESETLOBBY");
+                server.broadcast("RESPONSELOBBYEMPTY", lobby.getNumOfPlayers() > 0);
                 break;
             case "QUIT":
                 quit(lobby, (User) streamObjects.get(1));
@@ -195,8 +196,8 @@ public class ClientHandler implements Runnable {
             lobby.setWaiting(false);
         }
         this.server.broadcast("FINALUPDATELOBBY", lobby);
-        this.server.broadcast("RESPONSELOBBYEMPTY", lobby.getNumOfPlayers() > 0);
         sendObjects("GOBACKTOSTARTSCREEN");
+        this.server.broadcast("RESPONSELOBBYEMPTY", lobby.getNumOfPlayers() > 0);
     }
 
     /**
@@ -239,13 +240,11 @@ public class ClientHandler implements Runnable {
             }
         };
 
-        // Schedula il task per eseguire ogni 10 secondi
         timer.scheduleAtFixedRate(task, 1000, 10000);
 
-        // Controlla periodicamente lo stato di disconnessione
         while (!disconnection) {
             try {
-                Thread.sleep(1000); // Dorme per un secondo
+                Thread.sleep(1000);
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
                 break;

@@ -49,7 +49,9 @@ public class ResultScreenController extends GUIController {
     private void closeGame(MouseEvent event) {
         if(!client.getPlayer().getGameClosed())
             client.sendMessages("RESETLOBBY");
-        else
+        else {
             GUIController.changeScene("/fxml/StartScreen.fxml", GUIController.stage, "/css/MainGameScreen.css");
+            client.sendMessages("ASKIFEMPTYLOBBY");
+        }
     }
 }
