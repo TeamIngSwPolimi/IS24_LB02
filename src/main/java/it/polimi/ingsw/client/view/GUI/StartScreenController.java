@@ -88,7 +88,8 @@ public class StartScreenController extends GUIController {
             Platform.runLater(() -> {
                 exitGameButton.setOnAction(this::exitGame);
                 Stage primaryStage = (Stage) exitGameButton.getScene().getWindow();
-                primaryStage.setOnCloseRequest(this::exitGame);
+                if(primaryStage != null)
+                    primaryStage.setOnCloseRequest(this::exitGame);
         });
 
     }
