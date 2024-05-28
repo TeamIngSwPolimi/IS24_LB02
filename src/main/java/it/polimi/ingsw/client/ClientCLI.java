@@ -43,6 +43,7 @@ public class ClientCLI extends Client implements Runnable {
     private String scene;
 
     // TODO fix quit
+    // TODO fix lobby
 
     public ClientCLI(@NotNull Socket socket) throws IOException {
         player = new User();
@@ -247,9 +248,9 @@ public class ClientCLI extends Client implements Runnable {
     }
 
     private void resultScreenScene() {
-            /*  printContent(getStartingFile(), text); // Print content
+        /*  printContent(getStartingFile(), text); // Print content
             userInputs = startingInputs();
-             if (userInputs != null)
+            if (userInputs != null)
                 sendMessages("JOINLOBBY", userInputs[0], userInputs[1], Integer.parseInt(userInputs[2]));*/
     }
 
@@ -262,20 +263,29 @@ public class ClientCLI extends Client implements Runnable {
                         board.getFlippedGoldCards().getFirst() != null && board.getFlippedGoldCards().size() > 1 ? board.getFlippedGoldCards() : board.getFlippedGoldCards().isEmpty() ? null : new ArrayList<>(Arrays.asList(board.getFlippedGoldCards().getFirst(), null))
                 ),
                 cliApplication.drawCodexNaturalis(player.getCodex()),
-                cliApplication.drawHandAndObjectives(board.getObjectives(), player.getHand(), player.getCodex().getSecretObjective()) // TODO add statistics
+                cliApplication.drawHandAndObjectives(board.getObjectives(), player.getHand(), player.getCodex().getSecretObjective()),
+                cliApplication.drawStatisticsBoard(lobby.getAllHands(), lobby.getAllResources(), lobby.getPlayersUsernames(), lobby.getAllSecretsBack())
         ).flatMap(ArrayList::stream).collect(Collectors.toCollection(ArrayList::new)); // check
 
         String[] userInputs = gameInputs(userField);
         printContent(userField, text);
         if (userInputs != null) {
+            // CHECK IF YOUR TURN
 
             //PLACE
             // TODO
             sendMessages();
             // TODO check if position given is in position available of codex
 
-
             //DRAW
+            // TODO
+            sendMessages();
+
+            //FLIP sendMessages("HANDCARDFLIPPED", cardHandSelected, index);
+            // TODO
+            sendMessages();
+
+            //SPY
             // TODO
             sendMessages();
         }
@@ -307,7 +317,7 @@ public class ClientCLI extends Client implements Runnable {
     }
 
     private void responseLobbyEmpty(boolean lobbyAlreadyExists) throws IOException, InterruptedException {
-        if (Objects.equals(this.scene, "startScreen")) { // TODO check !lobby.getPlayers().contains(player) &&
+        if (Objects.equals(this.scene, "startScreen")) {
             textManager(lobbyAlreadyExists);
             changeScene();
         }
@@ -315,7 +325,7 @@ public class ClientCLI extends Client implements Runnable {
 
     private void textManager(boolean lobbyAlreadyExists) {
         if (Objects.equals(this.scene, "startScreen")) {
-            if (lobbyAlreadyExists)    // Print messages
+            if (lobbyAlreadyExists)
                 text = "A lobby already exists, join it!";
             else if (isLobbyClosed && lobby.getPlayers().contains(player)) {
                 isLobbyClosed = false;
@@ -340,19 +350,18 @@ public class ClientCLI extends Client implements Runnable {
 
 
     public void startTurn(String currentPlayerUsername, boolean isEnding) throws IOException, InterruptedException {
-        if (Objects.equals(player.getUsername(), currentPlayerUsername)) {
+        if (Objects.equals(player.getUsername(), currentPlayerUsername))
             text = isEnding ? "IT'S YOUR TURN! (LAST TURN)" : "IT'S YOUR TURN!";
-            changeScene();
-        } else
+        else
             text = "IT'S " + currentPlayerUsername.toUpperCase() + "'S TURN";
+        changeScene();
     }
 
 
-    public void handCardFlippedResponse(@NotNull GameCard handCard, int index) {
+    public void handCardFlippedResponse(@NotNull GameCard handCard, int index) throws IOException, InterruptedException {
         player.getHand().get(index).setFlip(handCard.isFlipped());
         player.getHand().get(index).setPlaceable(handCard.isPlaceable());
-        // TODO
-        //mainGameController.handPlayerPreparation();
+        changeScene(); // TODO check
     }
 
 
@@ -367,15 +376,14 @@ public class ClientCLI extends Client implements Runnable {
 
     @Override
     public void endGame() {
-        System.out.println("CALCULATING OBJECTIVE POINTS...");
+        text = "CALCULATING OBJECTIVE POINTS...";
     }
 
     @Override
     public void goToResultScreen() {
         CLIApplication.setClient(this);
-        System.out.println("GAME ENDED");
-        System.out.println("go to result screen");
-        // aspetto il comando da decidere per andare in result screen
+        text = "GAME ENDED (go to result screen with command result)";
+        // TODO  result screen command manager
     }
 
     @Override
@@ -385,8 +393,7 @@ public class ClientCLI extends Client implements Runnable {
 
     @Override
     public void updateLobbyChangeScene(Lobby lobbyParam) throws IOException, InterruptedException {
-        lobby = lobbyParam; // problem
-        // check
+        lobby = lobbyParam; // TODO fix problem
         if (!Objects.equals(text, "") && Objects.equals(this.scene, "startScreen"))
             changeScene();
         else if (!Objects.equals(this.scene, "startScreen"))
@@ -458,6 +465,10 @@ public class ClientCLI extends Client implements Runnable {
                     break;
                 case "start":
                     if (player.isMaster()) {
+                       /* this.scene = "mainGame"; // cancel, used to test
+                        sendMessages("READYTOPLAY");
+
+                        */
                         int numOfPlayers = lobby.getNumOfPlayers();
                         if (numOfPlayers < 2 || numOfPlayers > 4)
                             numPlayerException = "Invalid number of players (wait until the lobby has at least 2 players)";
@@ -487,11 +498,11 @@ public class ClientCLI extends Client implements Runnable {
             String input = lanternaInputManager();
             if (!isChoosing) {
                 if (input.equalsIgnoreCase("yes")) {
-                    // TODO flip
+                    sendMessages("TERRAINCARDPLACED", getPlayer(), getPlayer().getCodex().getTerrain().isFlipped());
                     break;
                 } else if (input.equalsIgnoreCase("no")) {
                     isChoosing = true;
-                    text = "Decide if you want to flip you terrain (flip/place/quit)";
+                    text = "Decide if you want to flip your terrain card (flip/place/quit)";
                 } else
                     text = "Invalid command, retry (yes/no)";
             } else {
@@ -500,12 +511,11 @@ public class ClientCLI extends Client implements Runnable {
                     // TODO flip
                 } else if (input.equalsIgnoreCase("quit")) {
                     text = "Exiting the game";
-                    sendMessages("STOPEXECUTIONREQUEST");
+                    sendMessages("STOPEXECUTIONREQUEST"); // TODO fix quit
                     break;
                 } else if (input.equalsIgnoreCase("place")) {
                     text = "Are you sure? (yes/no)";
                     isChoosing = false;
-                    // TODO place
                 } else
                     text = "Invalid command, retry (flip/place/quit)";
             }
@@ -515,6 +525,7 @@ public class ClientCLI extends Client implements Runnable {
 
     private void secretCardChoosing(ArrayList<StringBuilder> startingField) throws IOException, InterruptedException {
         boolean isChoosing = true;
+        int secretIndex = 0;
         text = "Now choose a secret objective (0/1)";
         while (true) {
             printContent(startingField, text);
@@ -522,33 +533,31 @@ public class ClientCLI extends Client implements Runnable {
             if (!isChoosing)
                 switch (input.toLowerCase()) {
                     case "yes":
-                        // TODO flip
+                        sendMessages("SECRETOBJECTIVESELECTED", secretIndex); // TODO check
                         break;
                     case "no":
                         isChoosing = true;
                         break;
                     default:
-                        text = "Comando non valido, riprova (yes/no)";
+                        text = "Invalid command, retry (yes/no)";
                         break;
                 }
-            else {
+            else
                 switch (input.toLowerCase()) {
                     case "0":
                     case "1":
                         text = "Are you sure? (yes/no)";
+                        secretIndex = Integer.parseInt(input.toLowerCase());
                         isChoosing = false;
-                        // TODO choose
                         break;
                     case "quit":
                         text = "Exiting the game";
-                        sendMessages("STOPEXECUTIONREQUEST");
-                        return; // change
+                        sendMessages("STOPEXECUTIONREQUEST"); // TODO quit
+                        return;
                     default:
                         text = "Invalid command, retry (0/1)";
                         break;
                 }
-
-            }
         }
     }
 
@@ -575,6 +584,14 @@ public class ClientCLI extends Client implements Runnable {
                 case "spy":
                     // TODO
                     break;
+                case "flip":
+                    if (player.getHand().size() == 3) {
+                        String[] placeInput = handleFlipInput(input);
+                        if (placeInput != null)
+                            return placeInput;
+                    } else
+                        text = "You are in drawing phase!";
+                    break;
                 default:
                     if (input.equalsIgnoreCase("save"))
                         text = "Game saved!";
@@ -583,12 +600,31 @@ public class ClientCLI extends Client implements Runnable {
                         sendMessages("STOPEXECUTIONREQUEST"); // TODO needs fixing
                         break;
                     } else
-                        text = "Invalid command, retry (" + (player.getHand().size() == 3 ? "place *cardIndex(0-1-2)* *x* *y*" : "draw *deckStringType(gold/resource)* *deckIndex(0-1-2)*") + ")";
+                        text = "Invalid command, retry (" + (player.getHand().size() == 3 ? "place *cardIndex(0-1-2)* *x* *y* (or flip *cardIndex(0-1-2)*)" : "draw *deckStringType(gold/resource)* *deckIndex(0-1-2)*") + ")";
                     break;
             }
             printContent(userField, text);
         }
         return null;
+    }
+
+    private String @Nullable [] handleFlipInput(@NotNull String input) {
+        String[] parts = input.split(" ");
+        if (parts.length != 2) {
+            text = "Invalid command, retry (flip *deckIndex(0-1-2)*)";
+            return null;
+        }
+        try {
+            int drawingCardDeckIndex = Integer.parseInt(parts[1]);
+            if (drawingCardDeckIndex < 0 || drawingCardDeckIndex > 2) {
+                text = "*deckIndex* must be between 0 and 2";
+                return null;
+            }
+            return new String[]{"flip", parts[1]};
+        } catch (NumberFormatException e) {
+            text = "*deckIndex* must be an Integer! (0-1-2)";
+            return null;
+        }
     }
 
     private String @Nullable [] handlePlaceInput(@NotNull String input) {
@@ -619,7 +655,7 @@ public class ClientCLI extends Client implements Runnable {
             return null;
         }
         String subject = parts[1].toLowerCase();
-        if (!(subject.equals("gold") || subject.startsWith("g") || subject.equals("resource") || subject.startsWith("r"))) {
+        if (!(subject.equals("g") || subject.startsWith("gold") || subject.equals("r") || subject.startsWith("resource"))) {
             text = "*deckStringType* must be 'gold'/'g' if you want to draw from the gold deck or 'resource'/'r' if you want to draw from the resource deck";
             return null;
         }
