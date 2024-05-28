@@ -58,7 +58,7 @@
                         <Cursor fx:constant="CLOSED_HAND" />
                     </cursor>
                 </ChoiceBox>
-                <Label fx:id="usernameWarning" alignment="CENTER" contentDisplay="CENTER" prefHeight="89.0" prefWidth="248.0" style="-fx-background-color: FIREBRICK;" text="- Min 3 and max 12 characters&#10;- Alphanumeric characters&#10;- Allows &quot;-&quot; and &quot;_&quot;&#10;" textFill="WHITE" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.hgrow="NEVER" GridPane.rowIndex="1" GridPane.valignment="CENTER">
+                <Label fx:id="usernameWarningLabel" alignment="CENTER" contentDisplay="CENTER" prefHeight="89.0" prefWidth="248.0" style="-fx-background-color: FIREBRICK;" text="- Min 3 and max 12 characters&#10;- Alphanumeric characters&#10;- Allows &quot;-&quot; and &quot;_&quot;&#10;" textFill="WHITE" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.hgrow="NEVER" GridPane.rowIndex="1" GridPane.valignment="CENTER">
                     <font>
                         <Font name="Carlito Bold" size="16.0" />
                     </font>
