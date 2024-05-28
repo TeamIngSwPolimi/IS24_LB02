@@ -232,7 +232,7 @@ public class MainGameController extends GUIController {
     }
 
 
-    private void scaleHandCards(List<ImageView> cards, double scale) {
+    private void scaleHandCards(@NotNull List<ImageView> cards, double scale) {
         for (ImageView card : cards) {
             card.setScaleX(scale);
             card.setScaleY(scale);
