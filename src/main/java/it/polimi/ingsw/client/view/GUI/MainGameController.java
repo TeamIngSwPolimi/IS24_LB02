@@ -598,7 +598,7 @@ public class MainGameController extends GUIController {
         client.sendMessages("QUIT", client.getPlayer());
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         Parent root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("/fxml/StartScreen.fxml")));
-        configureStage(stage, root, 950, 1300, stage.isFullScreen());
+        configureStage(stage, root, 800, 1500, stage.isFullScreen());
     }
 
 
