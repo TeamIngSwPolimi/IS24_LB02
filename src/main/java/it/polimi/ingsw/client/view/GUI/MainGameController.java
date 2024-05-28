@@ -150,6 +150,8 @@ public class MainGameController extends GUIController {
             terrainCard.setOnMouseClicked(this::terrainCardClick);
             Image terrainCardImage = new Image(client.getPlayer().getCodex().getTerrain().getFrontUrl());
             terrainCard.setImage(terrainCardImage);
+            commonObjectiveOne.setVisible(false);
+            commonObjectiveTwo.setVisible(false);
         }
         confirmButton.setOnMouseClicked(this::confirmButtonClick);
         confirmButton.setVisible(true);
@@ -641,29 +643,37 @@ public class MainGameController extends GUIController {
     public void setUpSpyEye(@NotNull ImageView spyEye, String username) {
         spyEye.setOpacity(1.0); // Initial state is open
         User spiedPlayer = null;
-        for(User user: client.getLobby().getPlayers())
-            if(Objects.equals(user.getUsername(), username))
-                spiedPlayer = user;
-        User finalSpiedPlayer = spiedPlayer;
-        spyEye.setOnMouseClicked(event -> {
-            if (client.getPlayer().getTurnStartToken()) {
-                handPane.setDisable(!Objects.equals(username, client.getPlayer().getUsername()));
-                client.sendMessages("ISABLETOPLAY", Objects.equals(username, client.getPlayer().getUsername()), finalSpiedPlayer);
-            } else {
-                handPane.setDisable(true);
-                client.sendMessages("ISABLETOPLAY", false, finalSpiedPlayer);
+        ArrayList<User> players = client.getLobby().getPlayers();
+        int positionSpiedPlayerInLobby=0;
+        for(int i=0; i<players.size(); i++)
+            if(Objects.equals(players.get(i).getUsername(), username)) {
+                spiedPlayer = players.get(i);
+                positionSpiedPlayerInLobby=i;
             }
-            gameScreenPane.getChildren().clear();
-            if (spyEye.getOpacity() == 1.0) {
-                closeAllSpyEyes();
-                spyEye.setDisable(true);
-                spyEye.setOpacity(0.3);
-                for (User user : client.getLobby().getPlayers())
-                    if (Objects.equals(user.getUsername(), username))
-                        drawCodexNaturalis(user.getCodex());
-            } else {
-                spyEye.setOpacity(1.0);
-                spyEye.setDisable(false);
+        User finalSpiedPlayer = spiedPlayer;
+        int finalPositionSpiedPlayerInLobby = positionSpiedPlayerInLobby;
+        spyEye.setOnMouseClicked(event -> {
+            if(client.getLobby().isPreGameEnded()) {
+                if (client.getPlayer().getTurnStartToken()) {
+                    handPane.setDisable(!Objects.equals(username, client.getPlayer().getUsername()));
+                    client.sendMessages("ISABLETOPLAY", Objects.equals(username, client.getPlayer().getUsername()), finalSpiedPlayer, finalPositionSpiedPlayerInLobby);
+                } else {
+                    handPane.setDisable(true);
+                    client.sendMessages("ISABLETOPLAY", false, finalSpiedPlayer, finalPositionSpiedPlayerInLobby);
+                }
+                gameScreenPane.getChildren().clear();
+                if (spyEye.getOpacity() == 1.0) {
+                    closeAllSpyEyes();
+                    spyEye.setDisable(true);
+                    spyEye.setOpacity(0.3);
+                    for (User user : client.getLobby().getPlayers()) {
+                        if (Objects.equals(user.getUsername(), username))
+                            drawCodexNaturalis(user.getCodex());
+                    }
+                } else {
+                    spyEye.setOpacity(1.0);
+                    spyEye.setDisable(false);
+                }
             }
         });
     }

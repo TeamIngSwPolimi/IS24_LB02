@@ -91,6 +91,7 @@ public class ClientHandler implements Runnable {
             case "ISABLETOPLAY":
                 player.setIsAbleToPlay((boolean)streamObjects.get(1));
                 player.setSpiedPlayer((User)streamObjects.get(2));
+                player.setPositionSpiedPlayerInLobby((int)streamObjects.get(3));
                 sendObjects("UPDATEPLAYER", player);
                 break;
             case "UPDATEPLAYERREQUEST":
@@ -300,7 +301,7 @@ public class ClientHandler implements Runnable {
 
     public void secretObjectiveCardSelected(Lobby lobby, int secretObjectiveCardIndex, @NotNull GameController gameController) throws IOException {
         gameController.secretObjectiveSelection(this.player, secretObjectiveCardIndex);
-        sendObjects("UPDATEPLAYER", player);
+        sendObjects("UPDATEPLAYER", this.player);
         this.server.broadcast("UPDATELOBBY", lobby);
         if (lobby.isPreGameEnded()) {
             this.server.broadcast("SHOWBACKSECRETOBJECTIVE");
@@ -343,6 +344,7 @@ public class ClientHandler implements Runnable {
             lobbySize = lobbyTracker(this.fileName).getNumOfPlayers();
         }
         this.player = new User(username);
+        player.setPositionSpiedPlayerInLobby(lobby.getNumOfPlayers());
         lobbySize = Objects.equals(this.mode, "join") ? (thirdObject instanceof String ? Integer.parseInt((String) thirdObject) : (Integer) thirdObject) : lobbySize;
         addPlayerToLobbyAndNotifyAllClients(lobby, players, lobbySize);
     }
@@ -405,8 +407,11 @@ public class ClientHandler implements Runnable {
         this.server.broadcast("UPDATEBOARD", board);
         for (int i = 0; i < players.size(); i++)
             for(int j=i; j < server.getClientList().size(); j++)
-                if(players.contains(this.server.getClientList().get(j).player))
+                if(players.get(i).equals(this.server.getClientList().get(j).player)) {
+                    System.out.println(this.server.getClientList().get(j).player.getUsername());
+                    players.get(i).setPositionSpiedPlayerInLobby(i);
                     this.server.getClientList().get(j).sendObjects("UPDATEPLAYER", players.get(i));
+                }
         this.server.broadcast("STARTGAME", lobby.isInGame());
     }
 
@@ -419,6 +424,7 @@ public class ClientHandler implements Runnable {
         assert this.player != null;
         gameController.flipTerrain(isTerrainCardFlipped, this.player);
         this.server.broadcast("UPDATELOBBY", lobby);
+        System.out.println("dfff");
         sendObjects("UPDATEPLAYER", user);
     }
 

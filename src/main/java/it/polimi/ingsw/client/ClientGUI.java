@@ -245,6 +245,7 @@ public class ClientGUI extends Client implements Runnable {
      */
     public void updatePlayer(User playerParam) {
         player = playerParam;
+        System.out.println("spied set: " + player.getPositionSpiedPlayerInLobby());
         if (mainGameController != null)
             mainGameController.handPlayerPreparation();
     }
@@ -324,14 +325,23 @@ public class ClientGUI extends Client implements Runnable {
                     }
                 if (go)
                     mainGameController.backCardsPreparation();
-                User spiedPlayer = player.getSpiedPlayer();
+
+                int positionSpiedPlayerInLobby= player.getPositionSpiedPlayerInLobby();
+                User spiedPlayer = lobby.getPlayers().get(positionSpiedPlayerInLobby);
+                System.out.println("player: " + player.getUsername());
+                System.out.println("spied player: " + spiedPlayer.getUsername());
                 if (!Objects.equals(spiedPlayer.getUsername(), player.getUsername())) {
-                    for (User user : lobby.getPlayers())
-                        if (Objects.equals(spiedPlayer.getUsername(), user.getUsername()))
+                    for (User user : lobby.getPlayers()) {
+                        if (spiedPlayer.equals(user))
                             player.setSpiedPlayer(user);
+                    }
                     mainGameController.gameScreenPane.getChildren().clear();
                     mainGameController.drawCodexNaturalis(player.getSpiedPlayer().getCodex());
-                }
+                    mainGameController.handPane.setDisable(true);
+                } else
+                    if(lobby.isPreGameEnded())
+                        if(player.getTurnStartToken() && player.getHand().size()>=3)
+                            mainGameController.handPane.setDisable(false);
             }
         });
     }
