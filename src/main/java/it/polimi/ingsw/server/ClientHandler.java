@@ -29,7 +29,6 @@ public class ClientHandler implements Runnable {
     private String mode;
     private String persistentMode;
     private String fileName;
-    private String scene;
 
     public ClientHandler(@NotNull Server server, @NotNull Socket socket) throws IOException {
         this.disconnection = false;
@@ -40,7 +39,6 @@ public class ClientHandler implements Runnable {
         this.in = new ObjectInputStream(socket.getInputStream());
         this.out = new ObjectOutputStream(socket.getOutputStream());
         this.server.setGameController(new GameController(this.server.getLobby()));
-        this.scene = "startScreen";
     }
 
     @Override
@@ -201,8 +199,7 @@ public class ClientHandler implements Runnable {
      * send lobby updated to all clients
      */
     public void connection(Lobby lobby) throws IOException {
-        System.out.println("ok");
-        new Thread(this::ping).start();
+       // new Thread(this::ping).start();
         sendObjects("UPDATELOBBY", lobby);
     }
 
@@ -462,7 +459,7 @@ public class ClientHandler implements Runnable {
 
     public void sendObjects(Object @NotNull ... objects) throws IOException {
         for (Object obj : objects) {
-            out.writeObject(obj);
+            out.writeUnshared(obj);
             out.flush();
         }
         out.writeObject(null);

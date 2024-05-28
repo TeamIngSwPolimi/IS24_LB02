@@ -109,7 +109,7 @@ public abstract class Client {
     public void sendMessages(Object @NotNull ... messages) {
         try {
             for (Object obj : messages) {
-                out.writeObject(obj);
+                out.writeUnshared(obj);
                 out.flush();
             }
             out.writeObject(null);
