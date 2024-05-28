@@ -26,7 +26,7 @@ public class GUIApplication extends Application implements View {
             StartScreenController startScreenController = loader.getController();
             client.setStartScreenController(startScreenController);
             client.sendMessages("ASKIFEMPTYLOBBY");
-            configureStage(stage, root, 775, 1000, false);
+            configureStage(stage, root, 800, 1000, false);
         } catch (IOException e) {
             throw new RuntimeException();
         }
