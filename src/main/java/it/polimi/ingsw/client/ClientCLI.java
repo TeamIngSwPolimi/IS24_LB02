@@ -52,6 +52,8 @@ public class ClientCLI extends Client implements Runnable {
 
 
     public static void printContent(@NotNull ArrayList<StringBuilder> contentParam, String text) {  // Method to print content of ArrayList of StringBuilder
+        for (int i = 0; i < 25; i++)
+            System.out.println();
         for (StringBuilder line : contentParam)
             System.out.println(CLIApplication.TextColorizer.colorizeString(line.toString())); // Apply coloring before printing
         System.out.println(text);
