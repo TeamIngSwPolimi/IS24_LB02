@@ -63,14 +63,7 @@ public class GUIApplication extends Application implements View {
             Alert alert = new Alert(Alert.AlertType.INFORMATION);
             alert.setHeaderText(null);
             alert.setContentText(textAlert);
-            if (textAlert.contains("The game is interrupted")) {
-                ButtonType goToStartScreen = new ButtonType("GO TO START SCREEN");
-                alert.getButtonTypes().setAll(goToStartScreen);
-                alert.showAndWait().ifPresent(response -> {
-                    GUIController.changeScene("/fxml/StartScreen.fxml", GUIController.stage, "/css/StartScreen.css");
-                });
-            } else
-                alert.showAndWait();
+            alert.showAndWait();
         });
     }
 
