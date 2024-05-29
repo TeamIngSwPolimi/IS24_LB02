@@ -9,7 +9,7 @@ import java.util.ArrayList;
 
 public class Server implements Runnable {
     private static ArrayList<ClientHandler> clientList;
-    private static Lobby lobby;
+    private Lobby lobby;
     private static GameController gameController;
     private static ArrayList<String> loadUsernames;
     private ServerSocket serverSocket;
@@ -22,10 +22,12 @@ public class Server implements Runnable {
     @Override
     public void run() {
         System.out.println("Server started");
+        lobby = new Lobby();
         ConnectionUtil conn = new ConnectionUtil();
         try {
             serverSocket = new ServerSocket(conn.port);
             System.out.println("Listening on port " + conn.port + "...");
+            setGameController(new GameController(lobby));
             while (true) {
                 Socket clientSocket = serverSocket.accept();
                 ClientHandler client = new ClientHandler(this, clientSocket);
@@ -43,7 +45,6 @@ public class Server implements Runnable {
     public static void launch() {
         Server server = new Server();
         clientList = new ArrayList<>();
-        lobby = new Lobby();
         loadUsernames = new ArrayList<>();
         Thread serverThread = new Thread(server);
         serverThread.start();
