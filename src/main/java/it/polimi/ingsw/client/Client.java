@@ -1,5 +1,6 @@
 package it.polimi.ingsw.client;
 
+import it.polimi.ingsw.server.ClientHandler;
 import it.polimi.ingsw.server.ConnectionUtil;
 import it.polimi.ingsw.server.exceptions.TooManyPlayerException;
 import it.polimi.ingsw.server.model.Lobby;
@@ -46,33 +47,37 @@ public abstract class Client {
         return getObjects(in);
     }
 
-    /**
-     * set ping=true
-     * pong server to verify is still online
-     */
-    public void pongServer() {
-        if (!ping) {
-            new Thread(this::serverStillOnline).start();
-        }
-        ping = true;
-        sendMessages("PONG");
-    }
 
     /**
-     * verify that server is not closed
+     * set ping=false and pong server to verify that is still connected
      */
-    private void serverStillOnline() {
+    public void pong() {
         Timer timer = new Timer();
-        timer.schedule(new TimerTask() {
+
+        TimerTask task = new TimerTask() {
             @Override
             public void run() {
                 if (ping) {
                     ping = false;
+                    sendMessages("PONG");
                 } else {
-                    System.out.println("Alert: Server closed");
+                    System.out.println("Alert: Server disconnected");
+                    disconnection = true;
+                    timer.cancel();
                 }
             }
-        }, 10000);
+        };
+
+        timer.scheduleAtFixedRate(task, 1000, 10000);
+
+        while (!disconnection) {
+            try {
+                Thread.sleep(1000);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                break;
+            }
+        }
     }
 
     public void sendMessages(Object @NotNull ... messages) {
