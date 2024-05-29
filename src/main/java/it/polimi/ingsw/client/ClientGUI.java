@@ -33,7 +33,7 @@ public class ClientGUI extends Client implements Runnable {
         out = new ObjectOutputStream(socket.getOutputStream());
         in = new ObjectInputStream(socket.getInputStream());
         player = new User();
-        ping = false;
+        this.ping = true;
         this.scanner = new Scanner(System.in);
         this.socket = socket;
         this.disconnection = false;
@@ -54,8 +54,15 @@ public class ClientGUI extends Client implements Runnable {
     @Override
     public void handleResponse(@NotNull List<Object> streamObjects) {
         switch (streamObjects.getFirst().toString()) {
+            case "STARTPING":
+                new Thread(this::pong).start();
+                break;
             case "PING":
-                pongServer();
+                System.out.println("PING");
+                sendMessages("PONGRESPONSE");
+                break;
+            case "PINGRESPONSE":
+                this.ping = true;
                 break;
             case "RESPONSELOBBYEMPTY":
                 responseLobbyEmpty((boolean) streamObjects.get(1));
@@ -249,7 +256,7 @@ public class ClientGUI extends Client implements Runnable {
      */
     public void updatePlayer(User playerParam) {
         player = playerParam;
-        if (mainGameController != null)
+        if (mainGameController != null && lobby.isInGame())
             mainGameController.handPlayerPreparation();
     }
 
