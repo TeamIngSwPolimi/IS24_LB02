@@ -78,10 +78,9 @@ public class ClientHandler implements Runnable {
         ArrayList<User> players = lobby.getPlayers();
         switch (streamObjects.getFirst().toString()) {
             case "CONNECTION":
-                connection(lobby, board);
+                connection(lobby);
                 break;
             case "PONG":
-                System.out.println("PONG");
                 sendObjects("PINGRESPONSE");
                 break;
             case "PONGRESPONSE":
@@ -211,12 +210,10 @@ public class ClientHandler implements Runnable {
      * send game status updated to all clients
      * send lobby updated to all clients
      */
-    public void connection(Lobby lobby, Board board) throws IOException {
-       new Thread(this::ping).start();
-       sendObjects("STARTPING");
-       sendObjects("UPDATELOBBY", lobby);
-       if(board != null)
-            sendObjects("UPDATEBOARD", board);
+    public void connection(Lobby lobby) throws IOException {
+        sendObjects("UPDATELOBBY", lobby);
+        new Thread(this::ping).start();
+        sendObjects("STARTPING");
     }
 
     /**
@@ -238,7 +235,7 @@ public class ClientHandler implements Runnable {
                             throw new RuntimeException(e);
                         }
                     } else {
-                        System.out.println("Alert: Client disconnected");
+                        System.out.println("Client disconnected");
                         disconnection = true;
                         timer.cancel();
                     }
@@ -298,6 +295,7 @@ public class ClientHandler implements Runnable {
             this.server.broadcast("UPDATELOBBY", lobby);
             sendObjects("DRAWCARD");
         }
+        this.server.broadcast("UPDATEPLATEAU");
     }
 
     private void checkDeckSize(@NotNull Board board) throws IOException {
@@ -416,7 +414,6 @@ public class ClientHandler implements Runnable {
         for (int i = 0; i < players.size(); i++)
             for(int j=i; j < server.getClientList().size(); j++)
                 if(players.get(i).equals(this.server.getClientList().get(j).player)) {
-                    System.out.println(this.server.getClientList().get(j).player.getUsername());
                     players.get(i).setPositionSpiedPlayerInLobby(i);
                     this.server.getClientList().get(j).sendObjects("UPDATEPLAYER", players.get(i));
                 }
@@ -432,7 +429,6 @@ public class ClientHandler implements Runnable {
         assert this.player != null;
         gameController.flipTerrain(isTerrainCardFlipped, this.player);
         this.server.broadcast("UPDATELOBBY", lobby);
-        System.out.println("dfff");
         sendObjects("UPDATEPLAYER", user);
     }
 
@@ -473,7 +469,6 @@ public class ClientHandler implements Runnable {
                 lobby.setIsInGame(false);
             removePlayerFromLobby(lobby);
         }
-        System.out.println("Client disconnected");
     }
 
     public void sendObjects(Object @NotNull ... objects) throws IOException {

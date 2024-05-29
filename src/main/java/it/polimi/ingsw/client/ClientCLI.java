@@ -112,7 +112,6 @@ public class ClientCLI extends Client implements Runnable {
                 new Thread(this::pong).start();
                 break;
             case "PING":
-                System.out.println("PING");
                 sendMessages("PONGRESPONSE");
                 break;
             case "PINGRESPONSE":

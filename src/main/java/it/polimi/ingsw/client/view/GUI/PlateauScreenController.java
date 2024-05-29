@@ -8,6 +8,7 @@ import javafx.geometry.HPos;
 import javafx.geometry.VPos;
 import javafx.scene.Node;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
 import javafx.stage.Stage;
 import javafx.util.Pair;
@@ -94,6 +95,7 @@ public class PlateauScreenController extends GUIController {
                     int rowIndex = position.getKey();
                     int columnIndex = position.getValue();
                     ImageView pawn = pawnPlayers.get(i);
+
                     GridPane.setRowIndex(pawn, rowIndex);
                     GridPane.setColumnIndex(pawn, columnIndex);
                     GridPane.setHalignment(pawn, HPos.CENTER);

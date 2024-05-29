@@ -61,7 +61,7 @@ public abstract class Client {
                     ping = false;
                     sendMessages("PONG");
                 } else {
-                    System.out.println("Alert: Server disconnected");
+                    System.out.println("Server disconnected");
                     disconnection = true;
                     timer.cancel();
                 }
@@ -101,14 +101,11 @@ public abstract class Client {
     public void close() {
         disconnection = true;
         try {
-
-            System.out.println("Au revoir mon ami");
             scanner.close();
             socket.close();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-        System.out.println("Connection closed");
     }
 
     // public abstract void updateBoard();

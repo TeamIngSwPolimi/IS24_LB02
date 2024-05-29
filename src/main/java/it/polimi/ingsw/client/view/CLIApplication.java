@@ -106,7 +106,8 @@ public class CLIApplication implements View {
      * @return an ArrayList of StringBuilder representing the drawn secret objectives
      */
     public @NotNull ArrayList<StringBuilder> drawStartingSecretObjectives(ArrayList<ObjectiveCard> secretObjectives) {
-        ArrayList<StringBuilder> secretObjectivesString = new ArrayList<>(7);
+        ArrayList<StringBuilder> secretObjectivesString = new ArrayList<>(8);
+        secretObjectivesString.add(new StringBuilder("Choose your secret objective card:"));
         StringBuilder printingRow;
         for (int printIndex = 0; printIndex < 3; printIndex++) {  // Top
             printingRow = new StringBuilder();
@@ -134,7 +135,8 @@ public class CLIApplication implements View {
      */
     public ArrayList<StringBuilder> drawCodexNaturalis(@NotNull CodexNaturalis codex) throws IOException, InterruptedException { // Draw CodexNaturalis
         ArrayList<GameCard> orderedField = sortCardsField(codex.getField());
-        ArrayList<StringBuilder> printingField = new ArrayList<>(7);
+        ArrayList<StringBuilder> printingField = new ArrayList<>(8);
+        //TODO printField first row
         ArrayList<Integer> indexEvenY = new ArrayList<>();
         int currentY;
         boolean maxYFound = false;
@@ -667,14 +669,30 @@ public class CLIApplication implements View {
      * Draws the draw decks for the top part.
      */
     public @NotNull ArrayList<StringBuilder> drawDrawDecks(ArrayList<GameCard> resourcesDeck, ArrayList<GameCard> flippedResources, ArrayList<GameCard> goldDeck, ArrayList<GameCard> flippedGolds) {
-        ArrayList<StringBuilder> drawDecks = new ArrayList<>(8);
-        drawDecks.add(new StringBuilder());
+            ArrayList<StringBuilder> drawDecks = new ArrayList<>(9);
+        drawDecksLabels(drawDecks);
+
         ArrayList<GameCard> drawCardDecks = createDrawCardDecks(resourcesDeck, flippedResources, goldDeck, flippedGolds);
-        drawTop(drawDecks, drawCardDecks);
-        drawMiddle(drawDecks, drawCardDecks);
-        drawBottom(drawDecks, drawCardDecks);
-        return drawDecks;
+            drawTop(drawDecks, drawCardDecks);
+            drawMiddle(drawDecks, drawCardDecks);
+            drawBottom(drawDecks, drawCardDecks);
+            return drawDecks;
     }
+
+    private void drawDecksLabels(ArrayList<StringBuilder> drawDecks) {
+        drawDecks.add(new StringBuilder(nullNoCard + "  RESOURCE CARDS" + nullNoCard.repeat(4) + "    GOLD CARDS"));
+
+        StringBuilder combinedLabelRow = new StringBuilder(" ");
+        for (int i = 0; i < 3; i++) {
+            combinedLabelRow.append("resource card ").append(i).append("  ");
+        }
+        combinedLabelRow.append(nullNoCard.repeat(2)).append("  ");
+        for (int i = 0; i < 3; i++) {
+            combinedLabelRow.append("gold card ").append(i).append("      ");
+        }
+        drawDecks.add(combinedLabelRow);
+    }
+
 
     /**
      * Creates the list of draw card decks.
@@ -833,8 +851,11 @@ public class CLIApplication implements View {
      * @return the list of strings representing the drawn hand and objectives
      */
     public @NotNull ArrayList<StringBuilder> drawHandAndObjectives(ObjectiveCard[] objectives, @NotNull ArrayList<GameCard> hand, ObjectiveCard secretObjective) {
-        ArrayList<StringBuilder> handAndObjectives = new ArrayList<>(7);
+        ArrayList<StringBuilder> handAndObjectives = new ArrayList<>(9);
         StringBuilder printingRow;
+
+        handAndObjectivesLabels(handAndObjectives);
+
         ArrayList<Card> drawCardDecks = new ArrayList<>() {{
             add(objectives != null ? objectives[0] : null);
             add(objectives != null ? objectives[1] : null);
@@ -881,6 +902,22 @@ public class CLIApplication implements View {
             handAndObjectives.add(printingRow);
         }
         return handAndObjectives;
+    }
+
+    private void handAndObjectivesLabels(ArrayList<StringBuilder> handAndObjectives) {
+        handAndObjectives.add(new StringBuilder("      COMMON OBJECTIVE CARDS" + nullNoCard.repeat(2) + "            HAND" +nullNoCard.repeat(2)+ "       SECRET OBJECTIVE"));
+
+        StringBuilder combinedLabelRow = new StringBuilder(" ");
+        for (int i = 1; i < 3; i++) {
+            combinedLabelRow.append("  objective ").append(i).append("    ");
+        }
+        combinedLabelRow.append(nullNoCard).append("   ");
+        for (int i = 0; i < 3; i++) {
+            combinedLabelRow.append("hand card ").append(i).append("     ");
+        }
+        combinedLabelRow.append("                secret objective ");
+
+        handAndObjectives.add(combinedLabelRow);
     }
 
     /**

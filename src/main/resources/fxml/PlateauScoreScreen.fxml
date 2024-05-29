@@ -34,7 +34,7 @@
             <Cursor fx:constant="CLOSED_HAND" />
         </cursor>
     </Button>
-   <AnchorPane layoutX="42.0" layoutY="80.0" prefHeight="640.0" prefWidth="320.0" AnchorPane.bottomAnchor="80.0" AnchorPane.leftAnchor="40.0" AnchorPane.rightAnchor="40.0" AnchorPane.topAnchor="80.0">
+   <AnchorPane fx:id="plateauPane" layoutX="42.0" layoutY="80.0" prefHeight="640.0" prefWidth="320.0" AnchorPane.bottomAnchor="80.0" AnchorPane.leftAnchor="40.0" AnchorPane.rightAnchor="40.0" AnchorPane.topAnchor="80.0">
       <children>
          <GridPane prefHeight="640.0" prefWidth="320.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
            <columnConstraints>
