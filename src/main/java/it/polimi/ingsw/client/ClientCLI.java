@@ -49,6 +49,7 @@ public class ClientCLI extends Client implements Runnable {
         this.isTextChanged = false;
         this.isContentChanged = false;
         this.isNeededUpdate = false;
+        this.ping = true;
     }
 
     public static void launch(String[] args, String ipAddress) throws IOException {
@@ -103,7 +104,7 @@ public class ClientCLI extends Client implements Runnable {
     @Override
     public void handleResponse(@NotNull List<Object> streamObjects) throws IOException, InterruptedException {
         Thread.sleep(100);
-        System.out.println(streamObjects.getFirst().toString());
+        //System.out.println(streamObjects.getFirst().toString());
         switch (streamObjects.getFirst().toString()) {
             case "STARTPING":
                 new Thread(this::pong).start();
