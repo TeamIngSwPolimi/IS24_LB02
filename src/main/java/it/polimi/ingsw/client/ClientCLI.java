@@ -11,10 +11,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.io.*;
 import java.net.Socket;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Objects;
+import java.util.*;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -103,6 +100,35 @@ public class ClientCLI extends Client implements Runnable {
         }
     }
 
+    public void pong() {
+        Timer timer = new Timer();
+
+        TimerTask task = new TimerTask() {
+            @Override
+            public void run() {
+                if (ping) {
+                    ping = false;
+                    sendMessages("PONG");
+                } else {
+                    System.out.println("Server disconnected");
+                    disconnection = true;
+                    timer.cancel();
+                }
+            }
+        };
+
+        timer.scheduleAtFixedRate(task, 1000, 10000);
+
+        while (!disconnection) {
+            try {
+                Thread.sleep(1000);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                break;
+            }
+        }
+    }
+
     @Override
     public void handleResponse(@NotNull List<Object> streamObjects) throws IOException, InterruptedException {
         Thread.sleep(100);
@@ -118,9 +144,8 @@ public class ClientCLI extends Client implements Runnable {
                 this.ping = true;
                 break;
             case "RESPONSELOBBYEMPTY":
-                if (lobby != null) {
+                if (lobby != null)
                     responseLobbyEmpty((boolean) streamObjects.get(1));
-                }
                 break;
             case "UPDATEBOARD":
                 if (lobby.getPlayers().contains(player)) {
@@ -153,6 +178,7 @@ public class ClientCLI extends Client implements Runnable {
                 updateNeeded();
                 break;
             case "STARTGAME":
+                sendMessages("UPDATEPLAYERONCLIENTHANDLER", player);
                 if (lobby.getPlayers().contains(player))
                     startGame();
             case "SHOWBACKSECRETOBJECTIVE":
@@ -260,9 +286,11 @@ public class ClientCLI extends Client implements Runnable {
     }
 
     public void startGame() throws IOException, InterruptedException {
-        sendMessages("UPDATEPLAYERONCLIENTHANDLER", player);
-        startingField = Stream.of(cliApplication.drawDrawDecks(board.getResourceDeck(), board.getFlippedResourceCards(), board.getGoldDeck(), board.getFlippedGoldCards()), cliApplication.drawCodexNaturalis(player.getCodex()), cliApplication.drawHandAndObjectives(null, player.getHand(), null)).flatMap(ArrayList::stream).collect(Collectors.toCollection(ArrayList::new));
+        this.scene = "terrainFlipSelection";
+        startingField = Stream.of(cliApplication.drawDrawDecks(board.getResourceDeck(), board.getFlippedResourceCards(), board.getGoldDeck(), board.getFlippedGoldCards()), cliApplication.drawCodexNaturalis(player.getCodex()), cliApplication.drawHandAndObjectives(null, player.getHand(), null),
+                cliApplication.drawStatisticsBoard(lobby.getAllHands(), lobby.getAllResources(), lobby.getPlayersUsernames(), lobby.getAllSecretsBack(), lobby.isPreGameEnded())).flatMap(ArrayList::stream).collect(Collectors.toCollection(ArrayList::new));
         contentChangeNotify(startingField);
+        textChangeNotify("Decide if you want to flip you terrain (flip/place/quit)");
         updateNeeded();
     }
 
@@ -314,6 +342,7 @@ public class ClientCLI extends Client implements Runnable {
     public void updateLobbyChangeScene(Lobby lobbyParam) {
         lobby = lobbyParam;
         if (Objects.equals(this.scene, "waitingRoom")) {
+            textChangeNotify("Possible actions: back/quit" + (player.isMaster() ? "/start   " : "   "));
             contentChangeNotify(cliApplication.drawLobby(lobby.getLobbySize(), lobby.getPlayersUsernames()));
         }
         updateNeeded();
@@ -363,7 +392,6 @@ public class ClientCLI extends Client implements Runnable {
             textChangeNotify("Please enter a valid username (3-12 characters, letters, digits, underscores, hyphens)!");
         else {
             this.scene = "waitingRoom";
-            textChangeNotify("Possible actions: back/quit" + (player.isMaster() ? "/start   " : "   "));
             sendMessages("JOINLOBBY", username, mode, numberOfPlayers);
         }
     }
@@ -384,6 +412,7 @@ public class ClientCLI extends Client implements Runnable {
                         numPlayerException = "Invalid number of players (wait until the lobby has at least 2 players)";
                     else {
                         this.scene = "terrainFlipSelection";
+                        textChangeNotify("Decide if you want to flip you terrain (flip/place/quit)");
                         sendMessages("READYTOPLAY");
                         return;
                     }
@@ -400,17 +429,18 @@ public class ClientCLI extends Client implements Runnable {
         textChangeNotify(numPlayerException + ", retry (quit/back" + (player.isMaster() ? "/start)" : ")"));
     }
 
-    private void terrainFlipChoosing(@NotNull String input) {
-        textChangeNotify("Decide if you want to flip you terrain (flip/place/quit)");
+    private void terrainFlipChoosing(@NotNull String input) throws IOException, InterruptedException {
         //  printContent(startingField, text);
         if (input.equalsIgnoreCase("flip")) {
             textChangeNotify("Terrain card flipped (flip/place/quit)");
-            // TODO flip
+            player.getCodex().getTerrain().flip();
+            updateUserField();
         } else if (input.equalsIgnoreCase("quit")) {
             textChangeNotify("Exiting the game");
             sendMessages("STOPEXECUTIONREQUEST"); // TODO fix quit
         } else if (input.equalsIgnoreCase("place")) {
-            // TODO place
+            System.out.println("sos " + getPlayer().getCodex().getTerrain().isFlipped());
+            sendMessages("TERRAINCARDPLACED", getPlayer(), getPlayer().getCodex().getTerrain().isFlipped());
             this.scene = "secretSelection";
             startingField.addAll(cliApplication.drawStartingSecretObjectives(player.getCodex().getSecretObjectiveCards()));
             contentChangeNotify(startingField);
@@ -441,16 +471,11 @@ public class ClientCLI extends Client implements Runnable {
 
     private void updateUserField() throws IOException, InterruptedException {
         userField = Stream.of(
-                cliApplication.drawDrawDecks(
-                        board.getResourceDeck().isEmpty() ? board.getResourceDeck() : null,
-                        board.getFlippedResourceCards().getFirst() != null && board.getFlippedResourceCards().size() > 1 ? board.getFlippedResourceCards() : board.getFlippedResourceCards().isEmpty() ? null : new ArrayList<>(Arrays.asList(board.getFlippedResourceCards().getFirst(), null)),
-                        board.getGoldDeck().isEmpty() ? board.getGoldDeck() : null,
-                        board.getFlippedGoldCards().getFirst() != null && board.getFlippedGoldCards().size() > 1 ? board.getFlippedGoldCards() : board.getFlippedGoldCards().isEmpty() ? null : new ArrayList<>(Arrays.asList(board.getFlippedGoldCards().getFirst(), null))
-                ),
+                cliApplication.drawDrawDecks(board.getResourceDeck(), board.getFlippedResourceCards(), board.getGoldDeck(), board.getFlippedGoldCards()),
                 cliApplication.drawCodexNaturalis(player.getCodex()),
                 cliApplication.drawHandAndObjectives(board.getObjectives(), player.getHand(), player.getCodex().getSecretObjective()),
                 cliApplication.drawStatisticsBoard(lobby.getAllHands(), lobby.getAllResources(), lobby.getPlayersUsernames(), lobby.getAllSecretsBack(), lobby.isPreGameEnded())
-        ).flatMap(ArrayList::stream).collect(Collectors.toCollection(ArrayList::new)); // check
+        ).flatMap(ArrayList::stream).collect(Collectors.toCollection(ArrayList::new));
         contentChangeNotify(userField);
     }
 
@@ -626,13 +651,19 @@ public class ClientCLI extends Client implements Runnable {
                     String input = scanner.getInput();
                     switch (scene) {
                         case "startScreen":
-                            startingInputs(input);
+                            if (lobby.getPlayers().contains(player) && lobby.isInGame())
+                                textChangeNotify("A game has already started, wait the other to end it!");
+                            else startingInputs(input);
                             break;
                         case "waitingRoom":
                             waitingRoomInputs(input);
                             break;
                         case "terrainFlipSelection":
-                            terrainFlipChoosing(input);
+                            try {
+                                terrainFlipChoosing(input);
+                            } catch (IOException | InterruptedException e) {
+                                throw new RuntimeException(e);
+                            }
                             break;
                         case "secretSelection":
                             try {
@@ -668,7 +699,6 @@ public class ClientCLI extends Client implements Runnable {
             lock.notify();
         }
     }
-
 
     public void stopPrintThread() {
         try {

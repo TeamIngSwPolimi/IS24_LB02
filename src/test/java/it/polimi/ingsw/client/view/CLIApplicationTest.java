@@ -117,6 +117,7 @@ class CLIApplicationTest {
         // OK
         System.out.println("1 Card:\n");
         codex.setTerrain(t2);
+        user1.getCodex().getTerrain().flip();
         cli.drawCodexNaturalis(game.getPlayers().getFirst().getCodex());
     }
 

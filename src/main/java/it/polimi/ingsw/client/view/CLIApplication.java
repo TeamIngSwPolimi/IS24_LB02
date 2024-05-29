@@ -9,7 +9,6 @@ import it.polimi.ingsw.server.model.utils.card.ObjectiveCard;
 import it.polimi.ingsw.server.model.utils.card.TerrainCard;
 import it.polimi.ingsw.server.model.utils.mission.HardPositionMission;
 import it.polimi.ingsw.server.model.utils.mission.ObjectMission;
-import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -18,6 +17,7 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.NoSuchElementException;
 import java.util.Objects;
 import java.util.stream.IntStream;
@@ -106,8 +106,8 @@ public class CLIApplication implements View {
      * @return an ArrayList of StringBuilder representing the drawn secret objectives
      */
     public @NotNull ArrayList<StringBuilder> drawStartingSecretObjectives(ArrayList<ObjectiveCard> secretObjectives) {
-        ArrayList<StringBuilder> secretObjectivesString = new ArrayList<>(8);
-        secretObjectivesString.add(new StringBuilder("Choose your secret objective card:"));
+        ArrayList<StringBuilder> secretObjectivesString = new ArrayList<>(9);
+        secretObjectivesString.add(new StringBuilder("\nChoose your secret objective card:"));
         StringBuilder printingRow;
         for (int printIndex = 0; printIndex < 3; printIndex++) {  // Top
             printingRow = new StringBuilder();
@@ -669,51 +669,33 @@ public class CLIApplication implements View {
      * Draws the draw decks for the top part.
      */
     public @NotNull ArrayList<StringBuilder> drawDrawDecks(ArrayList<GameCard> resourcesDeck, ArrayList<GameCard> flippedResources, ArrayList<GameCard> goldDeck, ArrayList<GameCard> flippedGolds) {
-            ArrayList<StringBuilder> drawDecks = new ArrayList<>(9);
+        ArrayList<StringBuilder> drawDecks = new ArrayList<>(9);
         drawDecksLabels(drawDecks);
-
-        ArrayList<GameCard> drawCardDecks = createDrawCardDecks(resourcesDeck, flippedResources, goldDeck, flippedGolds);
-            drawTop(drawDecks, drawCardDecks);
-            drawMiddle(drawDecks, drawCardDecks);
-            drawBottom(drawDecks, drawCardDecks);
-            return drawDecks;
+        ArrayList<GameCard> drawCardDecks = new ArrayList<>(Arrays.asList(
+                resourcesDeck != null ? resourcesDeck.getFirst() : null,
+                flippedResources != null ? (!flippedResources.isEmpty() ? flippedResources.getFirst() : null) : null,
+                flippedResources != null ? (flippedResources.size() > 1 ? flippedResources.getLast() : null) : null,
+                goldDeck != null ? goldDeck.getFirst() : null,
+                flippedGolds != null ? (!flippedGolds.isEmpty() ? flippedGolds.getFirst() : null) : null,
+                flippedGolds != null ? (flippedGolds.size() > 1 ? flippedGolds.getLast() : null) : null
+        ));
+        drawTop(drawDecks, drawCardDecks);
+        drawMiddle(drawDecks, drawCardDecks);
+        drawBottom(drawDecks, drawCardDecks);
+        return drawDecks;
     }
 
-    private void drawDecksLabels(ArrayList<StringBuilder> drawDecks) {
+    private void drawDecksLabels(@NotNull ArrayList<StringBuilder> drawDecks) {
         drawDecks.add(new StringBuilder(nullNoCard + "  RESOURCE CARDS" + nullNoCard.repeat(4) + "    GOLD CARDS"));
-
         StringBuilder combinedLabelRow = new StringBuilder(" ");
-        for (int i = 0; i < 3; i++) {
+        for (int i = 0; i < 3; i++)
             combinedLabelRow.append("resource card ").append(i).append("  ");
-        }
         combinedLabelRow.append(nullNoCard.repeat(2)).append("  ");
-        for (int i = 0; i < 3; i++) {
+        for (int i = 0; i < 3; i++)
             combinedLabelRow.append("gold card ").append(i).append("      ");
-        }
         drawDecks.add(combinedLabelRow);
     }
 
-
-    /**
-     * Creates the list of draw card decks.
-     *
-     * @param resourcesDeck    the deck of resource cards
-     * @param flippedResources the flipped resource cards
-     * @param goldDeck         the deck of gold cards
-     * @param flippedGolds     the flipped gold cards
-     * @return the list of draw card decks
-     */
-    @Contract("_, _, _, _ -> new")
-    private @NotNull ArrayList<GameCard> createDrawCardDecks(@NotNull ArrayList<GameCard> resourcesDeck, @NotNull ArrayList<GameCard> flippedResources, @NotNull ArrayList<GameCard> goldDeck, @NotNull ArrayList<GameCard> flippedGolds) {
-        return new ArrayList<>() {{
-            add(resourcesDeck.getFirst());
-            add(flippedResources.getFirst());
-            add(flippedResources.getLast());
-            add(goldDeck.getFirst());
-            add(flippedGolds.getFirst());
-            add(flippedGolds.getLast());
-        }};
-    }
 
     /**
      * Draws the top part of the draw decks.
@@ -904,19 +886,15 @@ public class CLIApplication implements View {
         return handAndObjectives;
     }
 
-    private void handAndObjectivesLabels(ArrayList<StringBuilder> handAndObjectives) {
-        handAndObjectives.add(new StringBuilder("      COMMON OBJECTIVE CARDS" + nullNoCard.repeat(2) + "            HAND" +nullNoCard.repeat(2)+ "       SECRET OBJECTIVE"));
-
+    private void handAndObjectivesLabels(@NotNull ArrayList<StringBuilder> handAndObjectives) {
+        handAndObjectives.add(new StringBuilder("      COMMON OBJECTIVE CARDS" + nullNoCard.repeat(2) + "            HAND" + nullNoCard.repeat(2) + "       SECRET OBJECTIVE"));
         StringBuilder combinedLabelRow = new StringBuilder(" ");
-        for (int i = 1; i < 3; i++) {
+        for (int i = 1; i < 3; i++)
             combinedLabelRow.append("  objective ").append(i).append("    ");
-        }
         combinedLabelRow.append(nullNoCard).append("   ");
-        for (int i = 0; i < 3; i++) {
+        for (int i = 0; i < 3; i++)
             combinedLabelRow.append("hand card ").append(i).append("     ");
-        }
         combinedLabelRow.append("                secret objective ");
-
         handAndObjectives.add(combinedLabelRow);
     }
 
@@ -1433,7 +1411,7 @@ public class CLIApplication implements View {
             str = str.replaceAll("(?i)(butterfly|b)", LIGHT_PURPLE + "$1" + RESET);
             str = str.replaceAll("(?i)(leaf|l)", GREEN + "$1" + RESET);
             str = str.replaceAll("(?i)(wolf|w)", BLUE + "$1" + RESET);
-            str = str.replaceAll("(?i)(gold|g)", GOLD + "$1" + RESET);
+            str = str.replaceAll("(?i)(gold|g)", GOLD + "$1" + RESET); // check
             str = str.replaceAll("(?i)(terrain|initial|t)", SAND + "$1" + RESET);
             str = str.replaceAll("(?i)(resources|resource|r)", SILVER + "$1" + RESET);
             str = str.replaceAll("(?i)(ink|i)", PURPLE + "$1" + RESET);

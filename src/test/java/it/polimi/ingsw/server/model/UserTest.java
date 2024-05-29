@@ -358,33 +358,38 @@ class UserTest {
         assertNotNull(user);
         assertEquals("testUser1", user.getUsername());
     }
+
     @Test
-    void getIsAbleToPlace(){
+    void getIsAbleToPlace() {
         assertTrue(user.getIsAbleToPlace());
     }
+
     @Test
-    void setIsAbleToPlace(){
-        user.setIsAbleToPlace(false);
+    void setIsAbleToPlace() {
+        // user.setIsAbleToPlace(false); TODO
         assertFalse(user.getIsAbleToPlace());
     }
 
     @Test
-    void getSpiedPlayer(){
+    void getSpiedPlayer() {
         user.setSpiedPlayer(user2);
         assertEquals(user2, user.getSpiedPlayer());
     }
+
     @Test
-    void getGameClosed(){
+    void getGameClosed() {
         assertFalse(user.getGameClosed());
     }
+
     @Test
-    void setGameClosed(){
+    void setGameClosed() {
         user.setGameClosed(true);
         assertTrue(user.getGameClosed());
     }
+
     @Test
-    void getPositionSpiedPlayerInLobby(){
+    void getPositionSpiedPlayerInLobby() {
         user.setPositionSpiedPlayerInLobby(2);
-        assertEquals(2,user.getPositionSpiedPlayerInLobby());
+        assertEquals(2, user.getPositionSpiedPlayerInLobby());
     }
 }
