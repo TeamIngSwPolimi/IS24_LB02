@@ -26,7 +26,7 @@ public class ClientGUI extends Client implements Runnable {
     protected static StartScreenController startScreenController;
     protected static WaitingRoomController waitingRoomController;
     protected static MainGameController mainGameController;
-    protected static PlateauScreenController plateauScreenController; // TODO live update  plateauScreenController
+    protected PlateauScreenController plateauScreenController;
     protected Stage stage;
 
     public ClientGUI(@NotNull Socket socket) throws IOException {
@@ -65,8 +65,8 @@ public class ClientGUI extends Client implements Runnable {
                 if (disconnection)
                     break;
             } catch (EOFException e) {
-                System.out.println("Disconnected from server");
                 disconnection = true;
+                throw new RuntimeException(e);
             } catch (ClassNotFoundException | IOException e) {
                 System.out.println("Server closed");
                 disconnection = true;
@@ -88,7 +88,6 @@ public class ClientGUI extends Client implements Runnable {
                 new Thread(this::pong).start();
                 break;
             case "PING":
-                System.out.println("PING");
                 sendMessages("PONGRESPONSE");
                 break;
             case "PINGRESPONSE":
@@ -113,6 +112,10 @@ public class ClientGUI extends Client implements Runnable {
             case "UPDATEPLAYERFROMLOBBY":
                 if(lobby.getPlayers().contains(player))
                     updatePlayerFromLobby((Lobby) streamObjects.get(1));
+                break;
+            case "UPDATEPLATEAU":
+                if(plateauScreenController != null)
+                    plateauScreenController.movePlayerPawns();
                 break;
             case "SHOWALERT":
                 showAlert((String) streamObjects.get(1));
@@ -401,5 +404,13 @@ public class ClientGUI extends Client implements Runnable {
 
     public void setStage(Stage stage) {
         this.stage = stage;
+    }
+
+    public PlateauScreenController getPlateauScreenController() {
+        return this.plateauScreenController;
+    }
+
+    public void setPlateauScreenController(PlateauScreenController plateauScreenController) {
+        this.plateauScreenController = plateauScreenController;
     }
 }

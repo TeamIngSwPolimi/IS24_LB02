@@ -32,8 +32,6 @@ public class PlateauScreenController extends GUIController {
     private ImageView greenPawn;
     @FXML
     private ImageView yellowPawn;
-    @FXML
-    public AnchorPane plateauPane;
     private  List<ImageView> pawnPlayers;
     public Map<Integer, Pair<Integer, Integer>> scorePositions;
     private static final double X_OFFSET = 2;
@@ -85,15 +83,9 @@ public class PlateauScreenController extends GUIController {
         Platform.runLater(() -> {
             List<User> players = client.getLobby().getPlayers();
 
-            // Debug: log the number of players
-            System.out.println("Number of players: " + players.size());
-
             for (int i = 0; i < players.size(); i++) {
                 User player = players.get(i);
                 int score = player.getScore();
-
-                // Debug: log each player's score
-                System.out.println("Player " + i + " score: " + score);
 
                 Pair<Integer, Integer> position = score >= 29
                         ? scorePositions.get(29)
@@ -102,37 +94,16 @@ public class PlateauScreenController extends GUIController {
                 if (position != null) {
                     int rowIndex = position.getKey();
                     int columnIndex = position.getValue();
+                    ImageView pawn = pawnPlayers.get(i);
 
-                    // Debug: log the target position
-                    System.out.println("Moving player " + i + " to row " + rowIndex + ", column " + columnIndex);
-
-                    if(pawnPlayers != null && i < pawnPlayers.size()) {
-                        ImageView pawn = pawnPlayers.get(i);
-
-                        // Check if the pawn is not null
-                        if (pawn != null) {
-                            GridPane.setRowIndex(pawn, rowIndex);
-                            GridPane.setColumnIndex(pawn, columnIndex);
-                            GridPane.setHalignment(pawn, HPos.CENTER);
-                            GridPane.setValignment(pawn, VPos.CENTER);
-                            pawn.setTranslateX(i * X_OFFSET);
-                            pawn.setTranslateY(i * Y_OFFSET);
-
-                            // Debug: confirm the pawn was moved
-                            System.out.println("Player " + i + " pawn moved.");
-                        } else {
-                            System.err.println("Pawn for player " + i + " is null.");
-                        }
-                    } else {
-                        System.err.println("pawnPlayers list is null or index " + i + " out of bounds.");
-                    }
-                } else {
-                    System.err.println("Position for score " + score + " is null.");
+                    GridPane.setRowIndex(pawn, rowIndex);
+                    GridPane.setColumnIndex(pawn, columnIndex);
+                    GridPane.setHalignment(pawn, HPos.CENTER);
+                    GridPane.setValignment(pawn, VPos.CENTER);
+                    pawn.setTranslateX(i * X_OFFSET);
+                    pawn.setTranslateY(i * Y_OFFSET);
                 }
             }
-
-            // Force layout update
-            plateauPane.requestLayout();
         });
     }
 
