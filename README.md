@@ -87,14 +87,14 @@ The command above is used to start a server if no server has been started yet vi
 The command above is used to start a server without the use of try-catch statements.
 #### Client
 ```shell 
-      > java -jar .\IS24_LB02_CodexNaturalis.jar
+      > java -jar .\IS24_LB02_CodexNaturalis.jar  [ipParameter]
 ```
 ```shell 
-      > java -jar .\IS24_LB02_CodexNaturalis.jar gui
+      > java -jar .\IS24_LB02_CodexNaturalis.jar gui  [ipParameter]
 ```
 The commands above are used to start a Client in GUI mode.
 ```shell 
-      > java -jar .\IS24_LB02_CodexNaturalis.jar cli
+      > java -jar .\IS24_LB02_CodexNaturalis.jar cli  [ipParameter]
 ```
 The command above is used to start the Client in TUI mode.
 

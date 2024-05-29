@@ -86,7 +86,11 @@ public class GameCard extends Card {
         for (int i = 0; i < 4; i++) if (fieldResources[i] < missionRequirements[i]) return false;
         return true;
     }
-
+    /**
+     * Retrieves the bottom-left corner.
+     *
+     * @return the value of the bottom-left corner.
+     */
     public String getBLCorner() {
         return this.corners[2];
     }

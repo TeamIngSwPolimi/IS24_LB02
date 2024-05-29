@@ -187,7 +187,9 @@ public class Card implements Serializable {
     public String getMissionId() {
         return this.missionId;
     }
-
+    /**
+     * Sets the mission ID.
+     */
     public void setMissionId(String missionId) {
         this.missionId = missionId;
     }
