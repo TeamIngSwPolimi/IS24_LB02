@@ -96,6 +96,7 @@ public abstract class Client {
     public void close() {
         disconnection = true;
         try {
+
             System.out.println("Au revoir mon ami");
             scanner.close();
             socket.close();
