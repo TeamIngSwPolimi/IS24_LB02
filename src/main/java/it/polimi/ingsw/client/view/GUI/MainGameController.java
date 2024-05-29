@@ -308,7 +308,7 @@ public class MainGameController extends GUIController {
                         client.sendMessages("FLIPPEDRESOURCECARDINVISIBLE", finalI);
                     }
                 }
-                randomCardSelected(request, gameCard.get(finalI));
+                randomCardSelected(request, gameCard.get(gameCard.size()>1?finalI:0));
             });
         }
     }
