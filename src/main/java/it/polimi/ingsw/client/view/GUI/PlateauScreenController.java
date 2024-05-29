@@ -8,7 +8,6 @@ import javafx.geometry.HPos;
 import javafx.geometry.VPos;
 import javafx.scene.Node;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
 import javafx.stage.Stage;
 import javafx.util.Pair;
@@ -19,10 +18,10 @@ import java.util.*;
 
 /**
  * Controller class for the plateau score screen.
- * Extends {@link GUIController}, which provides basic functionality for game-related views.
+ * Extends {@link MainGameController}, which provides basic functionality for game-related views.
  * This controller handles user interactions and data manipulation specific to the plateau score screen.
  */
-public class PlateauScreenController extends GUIController {
+public class PlateauScreenController extends MainGameController {
 
     @FXML
     private ImageView bluePawn;
