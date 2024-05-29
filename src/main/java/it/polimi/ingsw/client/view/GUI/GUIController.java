@@ -140,7 +140,7 @@ public class GUIController extends GUIApplication {
      * @param windowEvent the window event that triggered the exit
      */
     public void handleExitGame(ActionEvent actionEvent, WindowEvent windowEvent) {
-        Alert alert = new Alert(AlertType.CONFIRMATION);
+        Alert alert = new Alert(Alert.AlertType.NONE);
         alert.setHeaderText("EXIT");
         alert.setTitle("Exit Game");
         alert.setContentText("Are you sure you want to exit the game?");
