@@ -496,21 +496,7 @@ public class ClientCLI extends Client implements Runnable {
                     placeCardManager(input);
                     break;
                 case "draw":
-                    if (player.getHand().size() < 3) {
-                        String[] drawInput = handleDrawInput(input);
-                        if (drawInput == null)
-                            textChangeNotify("Invalid command, retry (draw *deckStringType(gold/resource)* *deckIndex(0-1-2)*");
-
-                        assert drawInput != null;
-                        if (drawInput[0].equals("g") || drawInput[1].startsWith("gold")) {
-                            //  sendMessages("GOLDDECKCARDDRAWN", client.getBoard().getGoldDeck().getFirst());
-                            //  sendMessages(flippedResourceCards, "RESOURCECARDDRAWN"); TODO
-                        } else {
-                          /*   sendMessages("RESOURCEDECKCARDDRAWN", client.getBoard().getResourceDeck().getFirst());
-                            sendMessages(flippedGoldCards, "GOLDCARDDRAWN");  */
-                        }
-
-                    } else textChangeNotify("You are in placing phase!");
+                    drawCardManager(input);
                     break;
                 case "spy":
                     this.scene = "spying";
@@ -523,6 +509,33 @@ public class ClientCLI extends Client implements Runnable {
                     defaultGameManager(input);
                     break;
             }
+    }
+
+    private void drawCardManager(@NotNull String input) {
+        if (player.getHand().size() < 3) {
+            String[] drawInput = handleDrawInput(input);
+            if (drawInput == null)
+                textChangeNotify("Invalid command, retry (draw *deckStringType(gold/resource)* *deckIndex(0-1-2)*");
+            assert drawInput != null;
+            int index = Integer.parseInt(drawInput[1]);
+            if (drawInput[0].equals("g") || drawInput[1].startsWith("gold")) {
+                if (index == 0) {
+                    sendMessages("GOLDDECKCARDDRAWN", board.getGoldDeck().getFirst());
+                    // TODO manage last?
+                    return;
+                }
+                sendMessages("RESOURCECARDDRAWN", board.getFlippedGoldCards().get(index));
+                // TODO manage last?
+            } else {
+                if (index == 0) {
+                    sendMessages("RESOURCEDECKCARDDRAWN", board.getResourceDeck().getFirst());
+                    // TODO manage last?
+                    return;
+                }
+                // TODO manage last?
+                sendMessages("GOLDCARDDRAWN", board.getFlippedGoldCards().get(index));
+            }
+        } else textChangeNotify("You are in placing phase!");
     }
 
     private void defaultGameManager(@NotNull String input) {
