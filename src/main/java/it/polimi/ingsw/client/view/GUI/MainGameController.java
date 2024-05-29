@@ -158,7 +158,7 @@ public class MainGameController extends GUIController {
         guideLabel.setVisible(true);
         terrainCard.setVisible(true);
 
-        if (!client.getLobby().isPreGameEnded()) {
+        if (!client.getLobby().isPreGameEnded() && client.getLobby().isInGame()) {
             terrainCard.setOnMouseClicked(this::terrainCardClick);
             Image terrainCardImage = new Image(client.getPlayer().getCodex().getTerrain().getFrontUrl());
             terrainCard.setImage(terrainCardImage);
