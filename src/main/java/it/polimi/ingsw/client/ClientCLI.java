@@ -75,7 +75,7 @@ public class ClientCLI extends Client implements Runnable {
         System.out.println("Client started");
         inputReader();
         while (!disconnection) {
-            System.out.println("SONO DENTES");
+            // System.out.println("SONO DENTES");
             try {
                 List<Object> streamObjects = readObjects(in);
                 if (!streamObjects.isEmpty()) {
@@ -227,7 +227,6 @@ public class ClientCLI extends Client implements Runnable {
                     goToResultScreen();
                 break;
             case "CLOSE":
-
                 close();
                 break;
             case "STOPEXECUTION":
@@ -349,8 +348,14 @@ public class ClientCLI extends Client implements Runnable {
     public void updateLobbyChangeScene(Lobby lobbyParam) {
         lobby = lobbyParam;
         if (Objects.equals(this.scene, "waitingRoom")) {
-            textChangeNotify("Possible actions: back/quit" + (player.isMaster() ? "/start   " : "   "));
-            contentChangeNotify(cliApplication.drawLobby(lobby.getLobbySize(), lobby.getPlayersUsernames()));
+            if (lobby.getNumOfPlayers() < 1) {
+                this.scene = "startScreen";
+                contentChangeNotify(getStartingFile());
+                return;
+            } else {
+                textChangeNotify("Possible actions: back/quit" + (player.isMaster() ? "/start   " : "   "));
+                contentChangeNotify(cliApplication.drawLobby(lobby.getLobbySize(), lobby.getPlayersUsernames()));
+            }
         }
         updateNeeded();
     }
@@ -437,21 +442,27 @@ public class ClientCLI extends Client implements Runnable {
     }
 
     private void terrainFlipChoosing(@NotNull String input) throws IOException, InterruptedException {
-        //  printContent(startingField, text);
-        if (input.equalsIgnoreCase("flip")) {
-            textChangeNotify("Terrain card flipped (flip/place/quit)");
-            player.getCodex().getTerrain().flip();
-            updateUserField();
-        } else if (input.equalsIgnoreCase("quit")) {
-            sendMessages("STOPEXECUTIONREQUEST"); // TODO fix quit
-            textChangeNotify("Exiting the game");
-        } else if (input.equalsIgnoreCase("place")) {
-            sendMessages("TERRAINCARDPLACED", getPlayer(), getPlayer().getCodex().getTerrain().isFlipped());
-            textChangeNotify("Now choose a secret objective (0/1)");
-            this.scene = "secretSelection";
-            updateStartingField(true);
-        } else
-            textChangeNotify("Invalid command, retry (flip/place/quit)");
+        switch (input.toLowerCase()) {
+            case "flip":
+                textChangeNotify("Terrain card flipped (flip/place/quit)");
+                player.getCodex().getTerrain().flip();
+                updateUserField();
+                break;
+            case "quit":
+                sendMessages("STOPEXECUTIONREQUEST"); // TODO fix quit
+                textChangeNotify("Exiting the game");
+                break;
+            case "place":
+                sendMessages("TERRAINCARDPLACED", getPlayer(), getPlayer().getCodex().getTerrain().isFlipped());
+                textChangeNotify("Now choose a secret objective (0/1)");
+                this.scene = "secretSelection";
+                updateStartingField(true);
+                break;
+            default:
+                textChangeNotify("Invalid command, retry (flip/place/quit)");
+                break;
+        }
+
     }
 
     private void secretCardChoosing(@NotNull String input) throws IOException, InterruptedException {
@@ -459,6 +470,7 @@ public class ClientCLI extends Client implements Runnable {
             case "0":
             case "1":
                 sendMessages("SECRETOBJECTIVESELECTED", Integer.parseInt(input.toLowerCase()));
+                this.scene = "mainGame";
                 updateUserField();
                 break;
             case "quit":
@@ -476,7 +488,7 @@ public class ClientCLI extends Client implements Runnable {
                 cliApplication.drawDrawDecks(board.getResourceDeck(), board.getFlippedResourceCards(), board.getGoldDeck(), board.getFlippedGoldCards()),
                 cliApplication.drawCodexNaturalis(player.getCodex()),
                 cliApplication.drawHandAndObjectives(board.getObjectives(), player.getHand(), player.getCodex().getSecretObjective()),
-                cliApplication.drawStatisticsBoard(lobby.getAllHands(), lobby.getAllResources(), lobby.getPlayersUsernames(), lobby.getAllSecretsBack(), lobby.isPreGameEnded())
+                cliApplication.drawStatisticsBoard(lobby.getAllHands(), lobby.getAllResources(), lobby.getPlayersUsernames(), lobby.getAllSecretsBack(), true)
         ).flatMap(ArrayList::stream).collect(Collectors.toCollection(ArrayList::new));
         contentChangeNotify(userField);
     }
@@ -493,6 +505,7 @@ public class ClientCLI extends Client implements Runnable {
         if (player.getTurnStartToken())
             switch (input.toLowerCase().split(" ")[0]) {
                 case "place":
+                    System.out.println("-----------------------------------------");
                     placeCardManager(input);
                     break;
                 case "draw":
@@ -547,7 +560,7 @@ public class ClientCLI extends Client implements Runnable {
             textChangeNotify("Exiting the game");
         } else
             textChangeNotify("Invalid command, retry (" + (player.getHand().size() == 3 ? "place *cardIndex(0-1-2)* *x* *y* (or flip *cardIndex(0-1-2)*)" : "draw *deckStringType(gold/resource)* *deckIndex(0-1-2)*") + ")");
-        // updateNeeded();
+        updateNeeded();
     }
 
     private void flipCardManager(@NotNull String input) throws IOException, InterruptedException {
@@ -723,7 +736,7 @@ public class ClientCLI extends Client implements Runnable {
                             break;
                     }
                 }
-                if (isContentChanged || isTextChanged) // TODO ash check <------------------------
+                if (isContentChanged || isTextChanged)
                     printContent(content, text);
                 isNeededUpdate = false;
                 isTextChanged = false;

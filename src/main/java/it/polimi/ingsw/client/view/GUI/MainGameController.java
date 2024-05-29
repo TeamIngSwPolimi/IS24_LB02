@@ -144,7 +144,6 @@ public class MainGameController extends GUIController {
     private Stage plateauStage;
 
 
-
     /**
      * Initializes the game interface upon loading.
      * - Disables the save game button initially.
@@ -354,7 +353,6 @@ public class MainGameController extends GUIController {
         randomSecretObjectiveCard1.setVisible(false);
         randomSecretObjectiveCard2.setVisible(false);
         guideLabel.setText("WAITING OTHER PLAYERS...");
-        client.sendMessages("READYTOSTARTTURN");
     }
 
 
