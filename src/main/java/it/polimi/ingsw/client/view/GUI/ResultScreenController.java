@@ -38,6 +38,7 @@ public class ResultScreenController extends GUIController {
     @FXML
     public void initialize() {
         ArrayList<User> playersRanking = client.getLobby().getRanking();
+        client.setResultScreenController(this);
         ArrayList<Label> placeLabel = new ArrayList<>(Arrays.asList(firstPlaceLabel, secondPlaceLabel, thirdPlaceLabel, fourthPlaceLabel));
         ArrayList<Label> playersName = new ArrayList<>(Arrays.asList(firstPlacePlayerNameLabel, secondPlacePlayerNameLabel, thirdPlacePlayerNameLabel, fourthPlacePlayerNameLabel));
         ArrayList<Label> playersScore = new ArrayList<>(Arrays.asList(firstPlaceScoreLabel, secondPlaceScoreLabel, thirdPlaceScoreLabel, fourthPlaceScoreLabel));

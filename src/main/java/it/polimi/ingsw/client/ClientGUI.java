@@ -15,11 +15,9 @@ import java.io.EOFException;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+import java.net.ServerSocket;
 import java.net.Socket;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
-import java.util.Scanner;
+import java.util.*;
 
 @SuppressWarnings("SpellCheckingInspection")
 public class ClientGUI extends Client implements Runnable {
@@ -27,6 +25,7 @@ public class ClientGUI extends Client implements Runnable {
     protected static WaitingRoomController waitingRoomController;
     protected static MainGameController mainGameController;
     protected PlateauScreenController plateauScreenController;
+    protected ResultScreenController resultScreenController;
     protected Stage stage;
 
     public ClientGUI(@NotNull Socket socket) throws IOException {
@@ -178,7 +177,7 @@ public class ClientGUI extends Client implements Runnable {
                 String username = (String) streamObjects.get(1);
                 if (lobby.getPlayers().contains(player))
                     if (mainGameController != null)
-                        disableAll(username);
+                        disableAll(username, false);
                 break;
             case "GOTORESULTSCREEN":
                 if (lobby.getPlayers().contains(player))
@@ -199,16 +198,68 @@ public class ClientGUI extends Client implements Runnable {
         }
     }
 
-    public void disableAll(String username) {
+    public void pong() {
+        Timer timer = new Timer();
+
+        TimerTask task = new TimerTask() {
+            @Override
+            public void run() {
+                if (ping) {
+                    ping = false;
+                    sendMessages("PONG");
+                } else {
+                    showAlert("DISCONNECTED FROM SERVER");
+                    disableAll(player.getUsername(), true);
+                    disconnection = true;
+                    timer.cancel();
+                }
+            }
+        };
+
+        timer.scheduleAtFixedRate(task, 1000, 10000);
+
+        while (!disconnection) {
+            try {
+                Thread.sleep(1000);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                break;
+            }
+        }
+    }
+
+    public void disableAll(String username, boolean disableQuitButton) {
         Platform.runLater(() -> {
-            mainGameController.guideLabel.setText(username + " DISCONNECTED FROM THE GAME");
-            mainGameController.handPane.setDisable(true);
-            mainGameController.saveGameButton.setDisable(true);
-            mainGameController.confirmButton.setDisable(true);
-            mainGameController.gameScreenPane.setDisable(true);
-            mainGameController.gameScrollPane.setDisable(true);
-            mainGameController.drawDecksPane.setDisable(true);
-            mainGameController.confirmButton.setVisible(false);
+            if(lobby.isInGame()) {
+                mainGameController.guideLabel.setText(username + " DISCONNECTED FROM THE GAME");
+                mainGameController.handPane.setDisable(true);
+                mainGameController.saveGameButton.setDisable(true);
+                mainGameController.confirmButton.setDisable(true);
+                mainGameController.gameScreenPane.setDisable(true);
+                mainGameController.gameScrollPane.setDisable(true);
+                mainGameController.drawDecksPane.setDisable(true);
+                mainGameController.confirmButton.setVisible(false);
+                if(disableQuitButton)
+                    mainGameController.quitGameButton.setDisable(true);
+                if(resultScreenController != null)
+                    if(resultScreenController.closeGameButton != null)
+                        resultScreenController.closeGameButton.setDisable(true);
+            } else {
+                if(startScreenController != null) {
+                    if(startScreenController.numberOfPlayers != null) {
+                        startScreenController.numberOfPlayers.setDisable(true);
+                        startScreenController.joinGameButton.setDisable(true);
+                        startScreenController.loadGameButton.setDisable(true);
+                        startScreenController.usernameField.setDisable(true);
+                    }
+                }
+                if(waitingRoomController != null) {
+                    if(waitingRoomController.startGameButton != null) {
+                        waitingRoomController.startGameButton.setDisable(true);
+                        waitingRoomController.backButton.setDisable(true);
+                    }
+                }
+            }
         });
     }
 
@@ -350,6 +401,14 @@ public class ClientGUI extends Client implements Runnable {
         mainGameController = controllerParam;
     }
 
+    public ResultScreenController getResultScreenController() {
+        return this.resultScreenController;
+    }
+
+    public void setResultScreenController(ResultScreenController resultScreenController) {
+        this.resultScreenController = resultScreenController;
+    }
+
 
     @Override
     public void updateLobbyChangeScene(Lobby lobby) {
@@ -404,6 +463,10 @@ public class ClientGUI extends Client implements Runnable {
 
     public void setStage(Stage stage) {
         this.stage = stage;
+    }
+
+    public Socket getSocket() {
+        return this.socket;
     }
 
     public PlateauScreenController getPlateauScreenController() {

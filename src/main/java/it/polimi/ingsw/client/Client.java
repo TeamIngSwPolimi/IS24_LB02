@@ -51,34 +51,7 @@ public abstract class Client {
     /**
      * set ping=false and pong server to verify that is still connected
      */
-    public void pong() {
-        Timer timer = new Timer();
-
-        TimerTask task = new TimerTask() {
-            @Override
-            public void run() {
-                if (ping) {
-                    ping = false;
-                    sendMessages("PONG");
-                } else {
-                    System.out.println("Server disconnected");
-                    disconnection = true;
-                    timer.cancel();
-                }
-            }
-        };
-
-        timer.scheduleAtFixedRate(task, 1000, 10000);
-
-        while (!disconnection) {
-            try {
-                Thread.sleep(1000);
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-                break;
-            }
-        }
-    }
+    public abstract void pong();
 
     public void sendMessages(Object @NotNull ... messages) {
         try {
@@ -90,7 +63,7 @@ public abstract class Client {
             out.reset();
             out.flush();
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            System.out.println("Server closed");
         }
     }
 
