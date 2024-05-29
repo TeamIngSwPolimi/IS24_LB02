@@ -38,7 +38,6 @@ public class ClientHandler implements Runnable {
         this.fileName = "autosave.json";
         this.in = new ObjectInputStream(socket.getInputStream());
         this.out = new ObjectOutputStream(socket.getOutputStream());
-        this.server.setGameController(new GameController(this.server.getLobby()));
     }
 
     @Override
@@ -47,6 +46,7 @@ public class ClientHandler implements Runnable {
         while (!this.disconnection) {
             try {
                 List<Object> streamObjects = readObjects(in);
+                System.out.println(streamObjects.getFirst());
                 if (!streamObjects.isEmpty()) {
                     if (streamObjects.getFirst().toString() == null)
                         streamObjects.set(0, "CLOSE");
@@ -79,14 +79,17 @@ public class ClientHandler implements Runnable {
         ArrayList<User> players = lobby.getPlayers();
         switch (streamObjects.getFirst().toString()) {
             case "CONNECTION":
-                connection(lobby);
+                connection(lobby, board);
                 break;
             case "PONG":
                 System.out.println("PONG");
                 this.pong = true;
                 break;
             case "ASKIFEMPTYLOBBY":
-                this.server.broadcast("RESPONSELOBBYEMPTY", lobby.getNumOfPlayers() > 0);
+                if(!lobby.isInGame())
+                    this.server.broadcast("RESPONSELOBBYEMPTY", lobby.getNumOfPlayers() > 0);
+                else
+                    sendObjects("RESPONSELOBBYEMPTY", lobby.getNumOfPlayers() > 0);
                 break;
             case "ISABLETOPLAY":
                 player.setIsAbleToPlay((boolean)streamObjects.get(1));
@@ -206,9 +209,11 @@ public class ClientHandler implements Runnable {
      * send game status updated to all clients
      * send lobby updated to all clients
      */
-    public void connection(Lobby lobby) throws IOException {
+    public void connection(Lobby lobby, Board board) throws IOException {
        // new Thread(this::ping).start();
         sendObjects("UPDATELOBBY", lobby);
+        if(board != null)
+            sendObjects("UPDATEBOARD", board);
     }
 
     /**

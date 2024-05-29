@@ -104,7 +104,8 @@ public class ClientGUI extends Client implements Runnable {
                 updatePlayer((User) streamObjects.get(1));
                 break;
             case "UPDATEPLAYERFROMLOBBY":
-                updatePlayerFromLobby((Lobby) streamObjects.get(1));
+                if(lobby.getPlayers().contains(player))
+                    updatePlayerFromLobby((Lobby) streamObjects.get(1));
                 break;
             case "SHOWALERT":
                 showAlert((String) streamObjects.get(1));
@@ -196,6 +197,7 @@ public class ClientGUI extends Client implements Runnable {
             mainGameController.confirmButton.setDisable(true);
             mainGameController.gameScreenPane.setDisable(true);
             mainGameController.gameScrollPane.setDisable(true);
+            mainGameController.drawDecksPane.setDisable(true);
         });
     }
 
@@ -277,7 +279,6 @@ public class ClientGUI extends Client implements Runnable {
      */
     public void updatePlayer(User playerParam) {
         player = playerParam;
-        System.out.println("spied set: " + player.getPositionSpiedPlayerInLobby());
         if (mainGameController != null)
             mainGameController.handPlayerPreparation();
     }
@@ -360,8 +361,6 @@ public class ClientGUI extends Client implements Runnable {
 
                 int positionSpiedPlayerInLobby = player.getPositionSpiedPlayerInLobby();
                 User spiedPlayer = lobby.getPlayers().get(positionSpiedPlayerInLobby);
-                System.out.println("player: " + player.getUsername());
-                System.out.println("spied player: " + spiedPlayer.getUsername());
                 if (!Objects.equals(spiedPlayer.getUsername(), player.getUsername())) {
                     for (User user : lobby.getPlayers()) {
                         if (spiedPlayer.equals(user))
