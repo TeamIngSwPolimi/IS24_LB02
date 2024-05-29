@@ -27,30 +27,35 @@ import javafx.scene.shape.StrokeType;
 import javafx.stage.Stage;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
-
 import java.io.IOException;
 import java.net.URL;
 import java.util.*;
 
+
+/**
+ * Controller class for the main game screen.
+ * Extends {@link GUIController}, which provides basic functionality for game-related views.
+ * This controller handles user interactions and data manipulation specific to the main game screen.
+ */
 public class MainGameController extends GUIController {
 
     private static final double CARD_FIT_WIDTH = 150; // 993 px
     private static final double CARD_FIT_HEIGHT = 100; // 662 px
     public AnchorPane gameScreenPane;
     public AnchorPane menuPane;
-    public GridPane drawDecksPane;
-    public Button saveGameButton;
-    public Button quitGameButton;
-    public ScrollPane gameScrollPane;
-    public VBox secretObjectivesVBox;
     public AnchorPane handPane;
-    public Label guideLabel;
-    public Button confirmButton;
-    public Button aboutGameButton;
+    public GridPane drawDecksPane;
     public GridPane gridPlayerOne;
     public GridPane gridPlayerTwo;
     public GridPane gridPlayerThree;
     public GridPane gridPlayerFour;
+    public ScrollPane gameScrollPane;
+    public Button saveGameButton;
+    public Button quitGameButton;
+    public Button confirmButton;
+    public Button aboutGameButton;
+    public VBox secretObjectivesVBox;
+    public Label guideLabel;
     public Label namePlayerOne;
     public Label namePlayerTwo;
     public Label namePlayerThree;
@@ -59,6 +64,34 @@ public class MainGameController extends GUIController {
     public Label playerTwoGameScore;
     public Label playerThreeGameScore;
     public Label playerFourGameScore;
+    public Label playerOneLeafPoints;
+    public Label playerOneMushroomPoints;
+    public Label playerOneWolfPoints;
+    public Label playerOneButterflyPoints;
+    public Label playerOneGoldenJarPoints;
+    public Label playerOneGoldenPaperPoints;
+    public Label playerOneGoldenFeatherPoints;
+    public Label playerTwoLeafPoints;
+    public Label playerTwoMushroomPoints;
+    public Label playerTwoWolfPoints;
+    public Label playerTwoButterflyPoints;
+    public Label playerTwoGoldenJarPoints;
+    public Label playerTwoGoldenPaperPoints;
+    public Label playerTwoGoldenFeatherPoints;
+    public Label playerThreeLeafPoints;
+    public Label playerThreeMushroomPoints;
+    public Label playerThreeWolfPoints;
+    public Label playerThreeButterflyPoints;
+    public Label playerThreeGoldenJarPoints;
+    public Label playerThreeGoldenPaperPoints;
+    public Label playerThreeGoldenFeatherPoints;
+    public Label playerFourLeafPoints;
+    public Label playerFourMushroomPoints;
+    public Label playerFourWolfPoints;
+    public Label playerFourButterflyPoints;
+    public Label playerFourGoldenJarPoints;
+    public Label playerFourGoldenPaperPoints;
+    public Label playerFourGoldenFeatherPoints;
     public ImageView terrainCard;
     public ImageView commonObjectiveOne;
     public ImageView commonObjectiveTwo;
@@ -90,56 +123,34 @@ public class MainGameController extends GUIController {
     public ImageView handCard1BackPlayerFour;
     public ImageView handCard2BackPlayerFour;
     public ImageView secretObjectiveCardBackPlayerFour;
-    public Label playerOneLeafPoints;
-    public Label playerOneMushroomPoints;
-    public Label playerOneWolfPoints;
-    public Label playerOneButterflyPoints;
-    public Label playerOneGoldenJarPoints;
-    public Label playerOneGoldenPaperPoints;
-    public Label playerOneGoldenFeatherPoints;
-    public Label playerTwoLeafPoints;
-    public Label playerTwoMushroomPoints;
-    public Label playerTwoWolfPoints;
-    public Label playerTwoButterflyPoints;
-    public Label playerTwoGoldenJarPoints;
-    public Label playerTwoGoldenPaperPoints;
-    public Label playerTwoGoldenFeatherPoints;
-    public Label playerThreeLeafPoints;
-    public Label playerThreeMushroomPoints;
-    public Label playerThreeWolfPoints;
-    public Label playerThreeButterflyPoints;
-    public Label playerThreeGoldenJarPoints;
-    public Label playerThreeGoldenPaperPoints;
-    public Label playerThreeGoldenFeatherPoints;
-    public Label playerFourLeafPoints;
-    public Label playerFourMushroomPoints;
-    public Label playerFourWolfPoints;
-    public Label playerFourButterflyPoints;
-    public Label playerFourGoldenJarPoints;
-    public Label playerFourGoldenPaperPoints;
-    public Label playerFourGoldenFeatherPoints;
+    private ImageView selectedCard = null;
     public ImageView spyEyePlayerOne;
     public ImageView spyEyePlayerTwo;
     public ImageView spyEyePlayerThree;
     public ImageView spyEyePlayerFour;
-
     private List<ImageView> spyEyes;
-    PlayerGrid playerOneGrid;
-    PlayerGrid playerTwoGrid;
-    PlayerGrid playerThreeGrid;
-    PlayerGrid playerFourGrid;
-    ArrayList<PlayerGrid> playersGrid;
     private ArrayList<ImageView> hand;
     private ArrayList<ImageView> flippedResourceCards;
     private ArrayList<ImageView> flippedGoldCards;
     private ArrayList<ImageView> secretObjectiveCards;
     private ArrayList<ImageView> handCards;
+    PlayerGrid playerOneGrid;
+    PlayerGrid playerTwoGrid;
+    PlayerGrid playerThreeGrid;
+    PlayerGrid playerFourGrid;
+    ArrayList<PlayerGrid> playersGrid;
     private GameCard cardHandSelected;
-    private ImageView selectedCard = null;
 
+
+    /**
+     * Initializes the game interface upon loading.
+     * - Disables the save game button initially.
+     * - Prepares player grids and card decks for the game.
+     * - Sets up spy eyes for each player.
+     * - Adjusts the size of hand cards when toggling fullscreen.
+     */
     @FXML
     public void initialize() {
-
 
         saveGameButton.setDisable(true);
         client.setMainGameController(this);
@@ -150,10 +161,11 @@ public class MainGameController extends GUIController {
             terrainCard.setOnMouseClicked(this::terrainCardClick);
             Image terrainCardImage = new Image(client.getPlayer().getCodex().getTerrain().getFrontUrl());
             terrainCard.setImage(terrainCardImage);
+            commonObjectiveOne.setVisible(false);
+            commonObjectiveTwo.setVisible(false);
         }
         confirmButton.setOnMouseClicked(this::confirmButtonClick);
         confirmButton.setVisible(true);
-
 
         secretObjectiveCards = new ArrayList<>(Arrays.asList(randomSecretObjectiveCard1, randomSecretObjectiveCard2));
 
@@ -166,7 +178,6 @@ public class MainGameController extends GUIController {
         resourceDeck.setOnMouseClicked(event -> randomCardSelected("RESOURCEDECKCARDDRAWN", client.getBoard().getResourceDeck().getFirst()));
         hand = new ArrayList<>(List.of(handCard0, handCard1, handCard2));
         handCards = new ArrayList<>(List.of(handCard0, handCard1, handCard2, commonObjectiveOne, commonObjectiveTwo, secretObjectiveCard));
-
 
         for (ImageView handCard : hand)
             handCard.setOnMouseClicked(event -> handCardClicked(handCard, event));
@@ -204,14 +215,13 @@ public class MainGameController extends GUIController {
             client.sendMessages("TURNREQUEST");
         }
 
-        gameScrollPane.setVvalue(0.5); // Center visual
+        gameScrollPane.setVvalue(0.5);
         gameScrollPane.setHvalue(0.5);
 
         spyEyes = new ArrayList<>(Arrays.asList(spyEyePlayerOne, spyEyePlayerTwo, spyEyePlayerThree, spyEyePlayerFour));
 
         for (int i = 0; i < client.getLobby().getNumOfPlayers(); i++)
             setUpSpyEye(spyEyes.get(i), client.getLobby().getPlayers().get(i).getUsername());
-
 
         for (int i = 0; i < client.getLobby().getNumOfPlayers(); i++)
             if (Objects.equals(client.getLobby().getPlayers().get(i).getUsername(), client.getPlayer().getUsername())) {
@@ -221,17 +231,22 @@ public class MainGameController extends GUIController {
 
         if (stage != null) {
             stage.fullScreenProperty().addListener((obs, wasFullScreen, isNowFullScreen) -> {
-                if (isNowFullScreen) {
+                if (isNowFullScreen)
                     scaleHandCards(handCards, 1.5); // Increase size by 50%
-
-                } else {
+                else
                     scaleHandCards(handCards, 1.0); // Reset to original size
-                }
+
             });
         }
     }
 
 
+    /**
+     * Scales the six main cards in the game screen: hand cards and objective cards.
+     *
+     * @param cards The cards to scale.
+     * @param scale The scale factor to apply.
+     */
     private void scaleHandCards(@NotNull List<ImageView> cards, double scale) {
         for (ImageView card : cards) {
             card.setScaleX(scale);
@@ -239,6 +254,13 @@ public class MainGameController extends GUIController {
         }
     }
 
+    /**
+     * Handles the event when a hand card is chosen to place.
+     * Depending on the mouse button clicked, it either shows available positions or flips the card.
+     *
+     * @param card   The clicked image view representing the hand card.
+     * @param event  The mouse event associated with the click.
+     */
     public void handCardClicked(@NotNull ImageView card, @NotNull MouseEvent event) {
         MouseButton button = event.getButton();
         String id = card.getId();
@@ -264,6 +286,12 @@ public class MainGameController extends GUIController {
     }
 
 
+    /**
+     * Sets up random cards from the deck.
+     *
+     * @param arrayList The list of image views representing the random cards.
+     * @param request   The request type for the cards (e.g., "GOLDCARDDRAWN").
+     */
     public void setRandomCardsArrayList(@NotNull ArrayList<ImageView> arrayList, String request) {
         for (int i = 0; i < 2; i++) {
             int finalI = i;
@@ -284,17 +312,37 @@ public class MainGameController extends GUIController {
         }
     }
 
+
+    /**
+     * Sends a message to the client with the specified request type and game card selected from the deck.
+     *
+     * @param request The type of request (e.g., "GOLDCARDDRAWN").
+     * @param card    The card selected.
+     */
     private void randomCardSelected(String request, GameCard card) {
         client.sendMessages(request, card);
         drawDecksPane.setDisable(true);
     }
 
+
+    /**
+     * Updates the selected secret objective card image and sends a message to the client with the index of the selected card.
+     *
+     * @param secretObjective The ImageView representing the selected secret objective card.
+     * @param index           The index of the selected card.
+     */
     private void secretObjectiveCardSelected(@NotNull ImageView secretObjective, int index) {
         secretObjectiveCard.setImage(secretObjective.getImage());
         objectiveCardSelectedGraphicManagement();
         client.sendMessages("SECRETOBJECTIVESELECTED", index);
     }
 
+
+    /**
+     * Manages the graphic display after selecting an objective card.
+     * Hides the secret objective cards, displays the selected card, adjusts opacity of the terrain card,
+     * updates the guide label, and sends a message to indicate readiness to start the turn.
+     */
     private void objectiveCardSelectedGraphicManagement() {
         for (ImageView card : secretObjectiveCards)
             card.setVisible(false);
@@ -306,6 +354,12 @@ public class MainGameController extends GUIController {
         client.sendMessages("READYTOSTARTTURN");
     }
 
+
+    /**
+     * Updates the UI with the points scored by each player.
+     * Retrieves the players' scores and respective CodexNaturalis objects, then updates the UI components
+     * with the corresponding points for mushrooms, leaves, wolves, butterflies, inkwells, parchments, and quills.
+     */
     public void addPointsToPlayer() {
         Platform.runLater(() -> {
             ArrayList<User> players = client.getLobby().getPlayers();
@@ -323,6 +377,14 @@ public class MainGameController extends GUIController {
         });
     }
 
+
+    /**
+     * Handles the click event on the terrain card.
+     * If the confirmation button is not disabled, checks if the secondary mouse button is clicked.
+     * If so, toggles the display of the terrain card between its front and back images.
+     *
+     * @param event The MouseEvent representing the click event.
+     */
     private void terrainCardClick(MouseEvent event) {
         if (!confirmButton.isDisable()) {
             MouseButton button = event.getButton();
@@ -342,6 +404,20 @@ public class MainGameController extends GUIController {
         }
     }
 
+
+    /**
+     * Handles the click event on the confirm button.
+     * If the game has not ended, performs the following actions:
+     * - Hides and disables the confirm button.
+     * - Sets the visibility of the common objective cards to true.
+     * - Adjusts the opacity of the terrain card.
+     * - Sets properties and adds the random secret objective cards to the game screen pane.
+     * - Updates the guide label text to prompt the player to choose their secret objective.
+     * - Sends a message to the client indicating that the terrain card is placed.
+     * If the game has ended, changes the scene to the result screen.
+     *
+     * @param event The MouseEvent representing the click event on the confirm button.
+     */
     private void confirmButtonClick(MouseEvent event) {
         if (!Objects.equals(guideLabel.getText(), "GAME ENDED")) {
             confirmButton.setVisible(false);
@@ -360,6 +436,15 @@ public class MainGameController extends GUIController {
             changeScene("/fxml/ResultScreen.fxml", stage, "/css/MainGameScreen.css");
     }
 
+
+    /**
+     * Sets the properties of the specified ImageView card.
+     *
+     * @param card     The ImageView card to set the properties for.
+     * @param width    The width to set for the card.
+     * @param height   The height to set for the card.
+     * @param layoutX  The x-coordinate of the layout position for the card.
+     */
     private void setCardProperties(@NotNull ImageView card, double width, double height, double layoutX) {
         card.setFitWidth(width);
         card.setFitHeight(height);
@@ -369,6 +454,9 @@ public class MainGameController extends GUIController {
     }
 
 
+    /**
+     * Shows the back side of the secret objectives for all players in the lobby.
+     */
     public void showBackSecretObjectives() {
         for (int i = 0; i < client.getLobby().getPlayers().size(); i++) {
             playersGrid.get(i).secretObjectiveBack.setVisible(true);
@@ -377,6 +465,10 @@ public class MainGameController extends GUIController {
         }
     }
 
+
+    /**
+     * Prepares the flipped cards by populating the image views with the flipped resource and gold cards.
+     */
     public void flippedCardsPreparation() {
         flippedResourceCards = new ArrayList<>(Arrays.asList(randomResourceCard0, randomResourceCard1));
         ArrayList<GameCard> flippedGameResourceCards = client.getBoard().getFlippedResourceCards();
@@ -386,6 +478,10 @@ public class MainGameController extends GUIController {
         addImagesToImageViewArraylist(flippedGoldCards, flippedGameGoldCards);
     }
 
+
+    /**
+     * Prepares the decks by setting the images of the back of the top cards of the resource and gold decks.
+     */
     public void deckPreparation() {
         ArrayList<GameCard> resourceGameDeck = client.getBoard().getResourceDeck();
         ArrayList<GameCard> goldGameDeck = client.getBoard().getGoldDeck();
@@ -399,6 +495,10 @@ public class MainGameController extends GUIController {
         }
     }
 
+
+    /**
+     * Prepares the player's hand by setting the images of the cards in the hand.
+     */
     public void handPlayerPreparation() {
         for (int i = 0; i < client.getPlayer().getHand().size(); i++) {
             GameCard handCard = client.getPlayer().getHand().get(i);
@@ -410,6 +510,10 @@ public class MainGameController extends GUIController {
             hand.get(i).setVisible(false);
     }
 
+
+    /**
+     * Prepares the grid layout for displaying player information.
+     */
     public void gridPlayersPreparation() {
         ArrayList<GridPane> gridPlayers = new ArrayList<>(Arrays.asList(gridPlayerOne, gridPlayerTwo, gridPlayerThree, gridPlayerFour));
         ArrayList<Label> namePlayers = new ArrayList<>(Arrays.asList(namePlayerOne, namePlayerTwo, namePlayerThree, namePlayerFour));
@@ -419,6 +523,10 @@ public class MainGameController extends GUIController {
         }
     }
 
+
+    /**
+     * Prepares the common objective cards for display.
+     */
     public void commonObjectiveCardsPreparation() {
         ArrayList<ImageView> commonObjectives = new ArrayList<>();
         commonObjectives.add(commonObjectiveOne);
@@ -430,6 +538,10 @@ public class MainGameController extends GUIController {
         }
     }
 
+
+    /**
+     * Prepares the secret objective cards for display.
+     */
     public void secretObjectiveCardsPreparation() {
         ArrayList<ObjectiveCard> secretGameObjectiveCards = client.getPlayer().getCodex().getSecretObjectiveCards();
         for (int i = 0; i < secretGameObjectiveCards.size(); i++) {
@@ -438,6 +550,13 @@ public class MainGameController extends GUIController {
         }
     }
 
+
+    /**
+     * Adds images of game cards to the image views in the specified array list.
+     *
+     * @param arrayListImageView The array list of image views to which the images will be added.
+     * @param arrayListCards     The array list of game cards from which images will be retrieved.
+     */
     public void addImagesToImageViewArraylist(ArrayList<ImageView> arrayListImageView, @NotNull ArrayList<GameCard> arrayListCards) {
         for (int i = 0; i < arrayListCards.size(); i++) {
             Image goldCard = new Image(arrayListCards.get(i).getFrontUrl());
@@ -445,6 +564,10 @@ public class MainGameController extends GUIController {
         }
     }
 
+
+    /**
+     * Prepares the back side of cards for each player's hand and sets them on the corresponding image views.
+     */
     public void backCardsPreparation() {
         ArrayList<User> lobbyPlayers = client.getLobby().getPlayers();
         for (int i = 0; i < client.getLobby().getNumOfPlayers(); i++) {
@@ -455,6 +578,12 @@ public class MainGameController extends GUIController {
         }
     }
 
+
+    /**
+     * Updates the UI to indicate the player's turn and enables/disables the hand pane and draw decks pane accordingly.
+     *
+     * @param isEnding Indicates if it's the last turn.
+     */
     public void myTurn(boolean isEnding) {
         Platform.runLater(() -> {
             if (isEnding)
@@ -473,6 +602,12 @@ public class MainGameController extends GUIController {
         });
     }
 
+
+    /**
+     * Updates the UI to indicate that it's another player's turn and disables the hand pane and draw decks pane.
+     *
+     * @param username The username of the player whose turn it is.
+     */
     public void waitYourTurn(String username) {
         Platform.runLater(() -> {
             guideLabel.setText("IT'S " + username.toUpperCase() + "'S TURN");
@@ -481,6 +616,14 @@ public class MainGameController extends GUIController {
         });
     }
 
+
+    /**
+     * Calculates the layout coordinates based on the provided x and y positions.
+     *
+     * @param x The x position.
+     * @param y The y position.
+     * @return An array containing the calculated layout coordinates.
+     */
     @Contract(pure = true)
     private double @NotNull [] calculateLayout(int x, int y) {
         return new double[]{
@@ -641,29 +784,37 @@ public class MainGameController extends GUIController {
     public void setUpSpyEye(@NotNull ImageView spyEye, String username) {
         spyEye.setOpacity(1.0); // Initial state is open
         User spiedPlayer = null;
-        for(User user: client.getLobby().getPlayers())
-            if(Objects.equals(user.getUsername(), username))
-                spiedPlayer = user;
-        User finalSpiedPlayer = spiedPlayer;
-        spyEye.setOnMouseClicked(event -> {
-            if (client.getPlayer().getTurnStartToken()) {
-                handPane.setDisable(!Objects.equals(username, client.getPlayer().getUsername()));
-                client.sendMessages("ISABLETOPLAY", Objects.equals(username, client.getPlayer().getUsername()), finalSpiedPlayer);
-            } else {
-                handPane.setDisable(true);
-                client.sendMessages("ISABLETOPLAY", false, finalSpiedPlayer);
+        ArrayList<User> players = client.getLobby().getPlayers();
+        int positionSpiedPlayerInLobby=0;
+        for(int i=0; i<players.size(); i++)
+            if(Objects.equals(players.get(i).getUsername(), username)) {
+                spiedPlayer = players.get(i);
+                positionSpiedPlayerInLobby=i;
             }
-            gameScreenPane.getChildren().clear();
-            if (spyEye.getOpacity() == 1.0) {
-                closeAllSpyEyes();
-                spyEye.setDisable(true);
-                spyEye.setOpacity(0.3);
-                for (User user : client.getLobby().getPlayers())
-                    if (Objects.equals(user.getUsername(), username))
-                        drawCodexNaturalis(user.getCodex());
-            } else {
-                spyEye.setOpacity(1.0);
-                spyEye.setDisable(false);
+        User finalSpiedPlayer = spiedPlayer;
+        int finalPositionSpiedPlayerInLobby = positionSpiedPlayerInLobby;
+        spyEye.setOnMouseClicked(event -> {
+            if(client.getLobby().isPreGameEnded()) {
+                if (client.getPlayer().getTurnStartToken()) {
+                    handPane.setDisable(!Objects.equals(username, client.getPlayer().getUsername()));
+                    client.sendMessages("ISABLETOPLAY", Objects.equals(username, client.getPlayer().getUsername()), finalSpiedPlayer, finalPositionSpiedPlayerInLobby);
+                } else {
+                    handPane.setDisable(true);
+                    client.sendMessages("ISABLETOPLAY", false, finalSpiedPlayer, finalPositionSpiedPlayerInLobby);
+                }
+                gameScreenPane.getChildren().clear();
+                if (spyEye.getOpacity() == 1.0) {
+                    closeAllSpyEyes();
+                    spyEye.setDisable(true);
+                    spyEye.setOpacity(0.3);
+                    for (User user : client.getLobby().getPlayers()) {
+                        if (Objects.equals(user.getUsername(), username))
+                            drawCodexNaturalis(user.getCodex());
+                    }
+                } else {
+                    spyEye.setOpacity(1.0);
+                    spyEye.setDisable(false);
+                }
             }
         });
     }

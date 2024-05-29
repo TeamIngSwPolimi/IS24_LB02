@@ -25,6 +25,7 @@ public class User implements Serializable {
     private boolean isMaster;
     private boolean isAbleToPlace;
     private User spiedPlayer;
+    int positionSpiedPlayerInLobby;
     private boolean gameClosed;
 
     /**
@@ -363,4 +364,11 @@ public class User implements Serializable {
         this.gameClosed = gameClosed;
     }
 
+    public int getPositionSpiedPlayerInLobby() {
+        return this.positionSpiedPlayerInLobby;
+    }
+
+    public void setPositionSpiedPlayerInLobby(int positionSpiedPlayerInLobby) {
+        this.positionSpiedPlayerInLobby = positionSpiedPlayerInLobby;
+    }
 }

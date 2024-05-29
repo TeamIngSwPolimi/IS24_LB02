@@ -1,6 +1,5 @@
 package it.polimi.ingsw.client.view.GUI;
 
-
 import it.polimi.ingsw.server.model.User;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
@@ -15,32 +14,33 @@ import javafx.scene.input.KeyCode;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import org.jetbrains.annotations.NotNull;
-
 import java.io.File;
 import java.io.IOException;
-import java.util.Optional;
+
 
 /**
  * Controller class for the start screen.
  * Extends {@link GUIController}, which provides basic functionality for game-related views.
  * This controller handles user interactions and data manipulation specific to the start screen.
  */
+@SuppressWarnings("ALL")
 public class StartScreenController extends GUIController {
     private final String[] numOfPlayers = new String[]{"2", "3", "4"};
     public ChoiceBox<String> numberOfPlayers;
     public Button newGameButton;
     public Button loadGameButton;
-    public Label usernameWarning;
     public Button joinGameButton;
     public Button exitGameButton;
+    public Label usernameWarningLabel;
 
 
     /**
-     * Sets the "Play game" button to DISABLED in the start screen, if username:
+     * Sets the "New Game" and "Load Game" buttons to DISABLED in the start screen, if username:
      * - is empty;
      * - contains less than 3 characters;
      * - contains more than 12 characters;
      * - contains non-alphanumeric characters (only characters from A-Z, a-z, and 0-9 are accepted).
+     * Sets the lobby to '2' players by default
      */
     @FXML
     public void initialize() {
@@ -53,19 +53,18 @@ public class StartScreenController extends GUIController {
         }
 
         newGameButton.setDisable(true);
-
-        usernameWarning.setVisible(false);
+        usernameWarningLabel.setVisible(false);
 
         usernameField.textProperty().addListener((observableValue, oldValue, newValue) -> {
             if (newValue.length() > 12) {
                 usernameField.setText(oldValue);
-                usernameWarning.setVisible(true);
+                usernameWarningLabel.setVisible(true);
             } else {
                 boolean isValid = newValue.matches("^[a-zA-Z0-9_-]{3,12}$");
                 newGameButton.setDisable(newValue.isEmpty() || !isValid);
                 loadGameButton.setDisable(newValue.isEmpty() || !isValid);
                 joinGameButton.setDisable(newValue.isEmpty() || !isValid);
-                usernameWarning.setVisible(!isValid);
+                usernameWarningLabel.setVisible(!isValid);
 
                 EventHandler<ActionEvent> switchToWaitingRoomHandler = event -> {
                     try {
@@ -74,16 +73,15 @@ public class StartScreenController extends GUIController {
                         e.printStackTrace();
                     }
                 };
-
                 newGameButton.setOnAction(switchToWaitingRoomHandler);
 
                 usernameField.setOnKeyPressed(event -> {
-                    if (event.getCode() == KeyCode.ENTER && isValid) {
+                    if (event.getCode() == KeyCode.ENTER && isValid)
                         switchToWaitingRoomHandler.handle(new ActionEvent(usernameField, null));
-                    }
                 });
             }
         });
+
         if(exitGameButton!=null)
             Platform.runLater(() -> {
                 exitGameButton.setOnAction(this::exitGame);
@@ -91,11 +89,11 @@ public class StartScreenController extends GUIController {
                 if(primaryStage != null)
                     primaryStage.setOnCloseRequest(this::exitGame);
         });
-
     }
 
+
     /**
-     * Method that switches the start screen to the waiting room screen when triggered the button "Play game".
+     * Method that switches the start screen to the waiting room screen when triggered the button "New Game".
      *
      * @throws IOException if an I/O exception occurs while loading the WaitingScreen.fxml file
      */
@@ -107,7 +105,6 @@ public class StartScreenController extends GUIController {
                 String username = usernameField.getText();
 
                 if (!client.getLobby().getPlayersUsernames().contains(username)) {
-
                     client.setPlayer(new User(username));
 
                     if (client.getLobby().getNumOfPlayers() == 0)
@@ -117,61 +114,25 @@ public class StartScreenController extends GUIController {
                     Parent root = loader.load();
 
                     WaitingRoomController waitingRoomController = loader.getController();
-
                     client.setWaitingRoomController(waitingRoomController);
 
                     stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
                     stage.fullScreenProperty().addListener((observable, oldValue, newValue) -> waitingRoomController.setFullScreenBefore(newValue));
-                    configureStage(stage, root, 800, 1300, stage.isFullScreen());
-
+                    configureStage(stage, root, 800, 1500, stage.isFullScreen());
                     client.sendMessages("JOINLOBBY", username, "join", numberOfPlayers.getValue());
-                } else {
-                    showAlert("The username: " + username + " has already been taken");
-                }
 
-            } else {
-                showAlert("The lobby is full");
-            }
-        } else {
-            showAlert("Game already started");
-        }
-
-    }
-
-    /**
-     * Method triggered when "Exit Game" button is clicked.
-     * Closes the current stage, exiting the game after confirmation.
-     *
-     * @param event the event that triggers this method is the "Exit Game" button
-     */
-    public void exitGame(@NotNull ActionEvent event) {
-        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-        alert.setHeaderText("EXIT");
-        alert.setTitle("Exit Game");
-        alert.setContentText("Are you sure you want to exit the game?");
-
-        ButtonType buttonTypeOK = new ButtonType("Yes");
-        ButtonType buttonTypeCancel = new ButtonType("Cancel");
-
-        alert.getButtonTypes().setAll(buttonTypeOK, buttonTypeCancel);
-
-        Optional<ButtonType> result = alert.showAndWait();
-        if (result.isPresent() && result.get() == buttonTypeOK) {
-            client.sendMessages("STOPEXECUTIONREQUEST");
-            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            stage.close();
-        }
+                } else { showAlert("The username: " + username + " has already been taken"); }
+            } else { showAlert("The lobby is full"); }
+        } else { showAlert("Game already started"); }
     }
 
 
     /**
      * Method triggered when "Load Game" button is clicked.
-     * Opens a file chooser to select a game file.
+     * Opens a file chooser to select a game file and switches to the waiting room screen.
      *
      * @param event the event that triggers this method is the "Load Game" button
      */
-
-
     public void loadGame(@NotNull ActionEvent event) throws IOException {
 
         if (!client.getLobby().isInGame()) {
@@ -208,18 +169,11 @@ public class StartScreenController extends GUIController {
                     client.setWaitingRoomController(waitingRoomController);
 
                     stage.fullScreenProperty().addListener((observable, oldValue, newValue) -> waitingRoomController.setFullScreenBefore(newValue));
-                    configureStage(stage, root, 800, 1300, stage.isFullScreen());
-
+                    configureStage(stage, root, 800, 1500, stage.isFullScreen());
                     client.sendMessages("JOINLOBBY", username, "load", selectedFile.getName());
-                } else {
-                    showAlert("The username: " + username + " has already been taken");
-                }
 
-            } else {
-                showAlert("The lobby is full");
-            }
-        } else {
-            showAlert("Game already started");
-        }
+                } else { showAlert("The username: " + username + " has already been taken"); }
+            } else { showAlert("The lobby is full"); }
+        } else { showAlert("Game already started"); }
     }
 }
