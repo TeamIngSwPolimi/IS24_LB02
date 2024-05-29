@@ -212,10 +212,20 @@ public class ClientCLI extends Client implements Runnable {
     }
 
     private void contentChangeNotify(ArrayList<StringBuilder> newContent) {
-        if (newContent != content) {
+        if (!areContentsEqual(newContent, content)) {
             content = newContent;
             isContentChanged = true;
         }
+    }
+
+    private boolean areContentsEqual(ArrayList<StringBuilder> list1, ArrayList<StringBuilder> list2) {
+        if (list1 == list2) return true;  // If they are the same reference
+        if (list1 == null || list2 == null) return false;  // If one is null
+        if (list1.size() != list2.size()) return false;  // If they have different sizes
+        for (int i = 0; i < list1.size(); i++)
+            if (!list1.get(i).toString().contentEquals(list2.get(i)))
+                return false;  // If any StringBuilder's content is different
+        return true;
     }
 
     private void showLobbyClosed() {
