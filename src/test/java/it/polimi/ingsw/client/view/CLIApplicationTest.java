@@ -87,10 +87,9 @@ class CLIApplicationTest {
      * Tests the method for drawing the starting secret objective cards.
      *
      * @throws IOException          if an I/O error occurs
-     * @throws InterruptedException if the current thread is interrupted while waiting
      */
     @Test
-    void drawStartingSecretObjectives() throws IOException, InterruptedException {
+    void drawStartingSecretObjectives() throws IOException {
         // OK
         ArrayList<ObjectiveCard> secrets = new ArrayList<>();
         players = new ArrayList<>();
@@ -612,11 +611,9 @@ class CLIApplicationTest {
     /**
      * Tests the method for drawing the draw decks.
      *
-     * @throws IOException          if an I/O error occurs
-     * @throws InterruptedException if the current thread is interrupted while waiting
      */
     @Test
-    void drawDrawDecks() throws IOException, InterruptedException {
+    void drawDrawDecks() {
         // OK
         ArrayList<GameCard> resourceDeck = board.getResourceDeck();
         board.setFlippedResourceCards(resourceDeck);
@@ -630,11 +627,9 @@ class CLIApplicationTest {
     /**
      * Tests the method for drawing the hand and objectives.
      *
-     * @throws IOException          if an I/O error occurs
-     * @throws InterruptedException if the current thread is interrupted while waiting
      */
     @Test
-    void drawHandAndObjectives() throws IOException, InterruptedException {
+    void drawHandAndObjectives() {
         // OK
         board.setObjectives(new ObjectiveCard[]{board.getObjectiveDeck().getFirst(), board.getObjectiveDeck().getLast()});
         board.removeFirstObjective();
@@ -653,14 +648,27 @@ class CLIApplicationTest {
         ClientCLI.printContent(cli.drawHandAndObjectives(objectiveCards, playerHand, secretObjective), "");
     }
 
+
+    /**
+     * Tests the method for drawing the hand and not objectives.
+     *
+     */
+    @Test
+    void drawHandAndObjectivesNull() {
+        // OK
+        game.getPlayers().getFirst().firstDraw(board.getResourceDeck(), board.getGoldDeck());
+        ArrayList<GameCard> playerHand = game.getPlayers().getFirst().getHand();
+        ClientCLI.printContent(cli.drawHandAndObjectives(null, playerHand, null), "");
+    }
+
+
     /**
      * Tests the method for drawing the statistics board.
      *
      * @throws IOException          if an I/O error occurs
-     * @throws InterruptedException if the current thread is interrupted while waiting
      */
     @Test
-    void drawStatisticsBoard() throws IOException, InterruptedException {
+    void drawStatisticsBoard() throws IOException {
         // OK
         ArrayList<ArrayList<GameCard>> playersHands = new ArrayList<>();
         ArrayList<ObjectiveCard> secrets = new ArrayList<>();
@@ -684,11 +692,9 @@ class CLIApplicationTest {
     /**
      * Tests the method for drawing the lobby.
      *
-     * @throws IOException          if an I/O error occurs
-     * @throws InterruptedException if the current thread is interrupted while waiting
      */
     @Test
-    void drawLobby() throws IOException, InterruptedException {
+    void drawLobby() {
         // OK
         usernames.add(user1.getUsername());
         usernames.add(user2.getUsername());
@@ -698,11 +704,9 @@ class CLIApplicationTest {
     /**
      * Tests the method for updating the lobby.
      *
-     * @throws IOException          if an I/O error occurs
-     * @throws InterruptedException if the current thread is interrupted while waiting
      */
     @Test
-    void updateDrawLobby() throws IOException, InterruptedException {
+    void updateDrawLobby() {
         // OK
         usernames.add(user1.getUsername());
         usernames.add(user3.getUsername());
@@ -718,10 +722,9 @@ class CLIApplicationTest {
      * Tests the method for drawing the end of the game.
      *
      * @throws IOException          if an I/O error occurs
-     * @throws InterruptedException if the current thread is interrupted while waiting
      */
     @Test
-    void drawEnd() throws IOException, InterruptedException {
+    void drawEnd() throws IOException {
         // OK
         GameController g = new GameController(game.getLobby());
         g.reorderPlayersByScore();
