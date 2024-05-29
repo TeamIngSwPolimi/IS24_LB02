@@ -141,6 +141,8 @@ public class MainGameController extends GUIController {
     private ArrayList<ImageView> secretObjectiveCards;
     private ArrayList<ImageView> handCards;
     private GameCard cardHandSelected;
+    private Stage plateauStage;
+
 
 
     /**
@@ -696,17 +698,18 @@ public class MainGameController extends GUIController {
         alert.setContentText("Do you want to quit the game?");
         ButtonType buttonTypeStartScreen = new ButtonType("Quit and go to Start screen");
         ButtonType buttonTypeResultScreen = new ButtonType("Quit and end the Game");
-        ButtonType buttonTypeCancel = new ButtonType("Cancel");
         if (client.getLobby().isInGame()) {
-            alert.getButtonTypes().setAll(buttonTypeStartScreen, buttonTypeResultScreen, buttonTypeCancel);
+            alert.getButtonTypes().setAll(buttonTypeStartScreen, buttonTypeResultScreen);
         } else {
-            alert.getButtonTypes().setAll(buttonTypeStartScreen, buttonTypeCancel);
+            alert.getButtonTypes().setAll(buttonTypeStartScreen);
         }
+
         Optional<ButtonType> result = alert.showAndWait();
+
         if (result.isPresent())
             if (result.get() == buttonTypeStartScreen)
                 returnToStartScreen(event);
-            else if (result.get() == buttonTypeResultScreen && !client.getLobby().isInGame())
+            else if (result.get() == buttonTypeResultScreen)
                 goToResultScreen();
     }
 
@@ -722,9 +725,8 @@ public class MainGameController extends GUIController {
 
         ButtonType buttonTypeEN = new ButtonType("RulebookEN");
         ButtonType buttonTypeIT = new ButtonType("RulebookIT");
-        ButtonType buttonTypeCancel = new ButtonType("Cancel");
 
-        alert.getButtonTypes().setAll(buttonTypeEN, buttonTypeIT, buttonTypeCancel);
+        alert.getButtonTypes().setAll(buttonTypeEN, buttonTypeIT);
 
         Optional<ButtonType> result = alert.showAndWait();
         if (result.isPresent())
@@ -763,8 +765,7 @@ public class MainGameController extends GUIController {
         alert.setTitle("Save Game");
         alert.setContentText("Are you sure you want to save the game?");
         ButtonType buttonTypeYes = new ButtonType("Yes");
-        ButtonType buttonTypeCancel = new ButtonType("Cancel");
-        alert.getButtonTypes().setAll(buttonTypeYes, buttonTypeCancel);
+        alert.getButtonTypes().setAll(buttonTypeYes);
         Optional<ButtonType> result = alert.showAndWait();
         if (result.isPresent())
             if (result.get() == buttonTypeYes) {
@@ -775,23 +776,27 @@ public class MainGameController extends GUIController {
 
 
     public void showPlateauScreen() throws IOException {
+        if (plateauStage != null && plateauStage.isShowing()) {
+            return;
+        }
 
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/PlateauScoreScreen.fxml"));
         Parent root = loader.load();
 
-        Stage stage = new Stage();
+        plateauStage = new Stage();
 
         Scene newScene = new Scene(root);
         newScene.getStylesheets().add("/css/PlateauScreen.css");
-        stage.setScene(newScene);
+        plateauStage.setScene(newScene);
 
-        stage.setMinHeight(850);
-        stage.setMinWidth(400);
-        stage.setMaxHeight(850);
-        stage.setMaxWidth(400);
+        plateauStage.setMinHeight(850);
+        plateauStage.setMinWidth(400);
+        plateauStage.setMaxHeight(850);
+        plateauStage.setMaxWidth(400);
 
-        stage.show();
+        plateauStage.show();
     }
+
 
     public void setUpSpyEye(@NotNull ImageView spyEye, String username) {
         spyEye.setOpacity(1.0);

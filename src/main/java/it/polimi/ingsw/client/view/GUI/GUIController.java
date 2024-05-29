@@ -146,9 +146,8 @@ public class GUIController extends GUIApplication {
         alert.setContentText("Are you sure you want to exit the game?");
 
         ButtonType buttonTypeOK = new ButtonType("Yes");
-        ButtonType buttonTypeCancel = new ButtonType("Cancel");
 
-        alert.getButtonTypes().setAll(buttonTypeOK, buttonTypeCancel);
+        alert.getButtonTypes().setAll(buttonTypeOK);
 
         Optional<ButtonType> result = alert.showAndWait();
         if (result.isPresent() && result.get() == buttonTypeOK) {
