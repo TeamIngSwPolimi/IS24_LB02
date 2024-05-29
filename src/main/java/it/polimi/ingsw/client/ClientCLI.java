@@ -212,9 +212,10 @@ public class ClientCLI extends Client implements Runnable {
     }
 
     private void contentChangeNotify(ArrayList<StringBuilder> newContent) {
-        if (newContent != content)
+        if (newContent != content) {
+            content = newContent;
             isContentChanged = true;
-        content = newContent;
+        }
     }
 
     private void showLobbyClosed() {
