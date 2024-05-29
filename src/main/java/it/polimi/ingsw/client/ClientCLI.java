@@ -75,7 +75,6 @@ public class ClientCLI extends Client implements Runnable {
         System.out.println("Client started");
         inputReader();
         while (!disconnection) {
-            // System.out.println("SONO DENTES");
             try {
                 List<Object> streamObjects = readObjects(in);
                 if (!streamObjects.isEmpty()) {
@@ -95,17 +94,10 @@ public class ClientCLI extends Client implements Runnable {
         }
         try {
             in.close();
-            System.out.println("SONO FYOR DASJD1");
             out.close();
-            System.out.println("SONO FYOR DASJD2");
             socket.close();
-            System.out.println("SONO FYOR DASJD3");
-            stopPrintThread();
-            System.out.println("SONO FYOR DASJD4");
-            scanner.stopInput();
-            System.out.println("SONO FYOR DASJD5");
-            thread.join();
-        } catch (IOException | InterruptedException e) {
+            System.exit(0);
+        } catch (IOException e) {
             throw new RuntimeException(e);
         }
         System.out.println("SONO FYOR DASJD6");
@@ -505,7 +497,6 @@ public class ClientCLI extends Client implements Runnable {
         if (player.getTurnStartToken())
             switch (input.toLowerCase().split(" ")[0]) {
                 case "place":
-                    System.out.println("-----------------------------------------");
                     placeCardManager(input);
                     break;
                 case "draw":
@@ -583,9 +574,9 @@ public class ClientCLI extends Client implements Runnable {
                     textChangeNotify("Invalid command, retry ('place *cardIndex(0-1-2)* *x* *y*' or 'flip *cardIndex(0-1-2)*')");
                     return;
                 }
-                if (player.getCodex().getAvailablePositions().contains(placeInput[1]))
-                    sendMessages("CARDPLACED", placeInput[0], placeInput[1]);
-                else
+                if (player.getCodex().getAvailablePositions().contains(placeInput[1])) {
+                    sendMessages("CARDPLACED", player.getHand().get(Integer.parseInt(placeInput[0])), placeInput[1]);
+                } else
                     textChangeNotify("Try with a valid position:\n" + player.getCodex().getAvailablePositions());
             } else textChangeNotify("You are in drawing phase!");
         } else textChangeNotify("You cannot place a card now!");
