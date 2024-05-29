@@ -7,7 +7,6 @@ import it.polimi.ingsw.server.model.User;
 import it.polimi.ingsw.server.model.utils.Board;
 import org.jetbrains.annotations.NotNull;
 
-import java.io.EOFException;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
@@ -40,34 +39,6 @@ public abstract class Client {
         return receivedObjects;
     }
 
-    public void run() {
-        System.out.println("Client started");
-        while (!disconnection) {
-            try {
-                List<Object> streamObjects = readObjects(in);
-                if (!streamObjects.isEmpty()) {
-                    if (streamObjects.getFirst().toString() == null)
-                        streamObjects.set(0, "CLOSE");
-                    handleResponse(streamObjects);
-                }
-                if (disconnection)
-                    break;
-            } catch (EOFException e) {
-                System.out.println("Disconnected from server");
-                disconnection = true;
-            } catch (ClassNotFoundException | IOException | TooManyPlayerException | InterruptedException e) {
-                System.out.println("Server closed");
-                disconnection = true;
-            }
-        }
-        try {
-            in.close();
-            out.close();
-            socket.close();
-        } catch (IOException e) {
-            System.out.println("\n");
-        }
-    }
 
     public abstract void handleResponse(@NotNull List<Object> streamObjects) throws IOException, ClassNotFoundException, InterruptedException, TooManyPlayerException;
 
@@ -159,6 +130,7 @@ public abstract class Client {
         for (User user : lobby.getPlayers())
             if (Objects.equals(user.getUsername(), player.getUsername()))
                 player = user;
+
     }
 
     // public abstract void updatePlayer();

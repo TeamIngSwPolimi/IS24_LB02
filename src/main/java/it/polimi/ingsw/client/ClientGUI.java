@@ -11,6 +11,7 @@ import javafx.scene.image.ImageView;
 import javafx.stage.Stage;
 import org.jetbrains.annotations.NotNull;
 
+import java.io.EOFException;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
@@ -49,6 +50,35 @@ public class ClientGUI extends Client implements Runnable {
         thread.start();
         GUIApplication.setClient(client);
         GUIApplication.main(args);
+    }
+
+    public void run() {
+        System.out.println("Client started");
+        while (!disconnection) {
+            try {
+                List<Object> streamObjects = readObjects(in);
+                if (!streamObjects.isEmpty()) {
+                    if (streamObjects.getFirst().toString() == null)
+                        streamObjects.set(0, "CLOSE");
+                    handleResponse(streamObjects);
+                }
+                if (disconnection)
+                    break;
+            } catch (EOFException e) {
+                System.out.println("Disconnected from server");
+                disconnection = true;
+            } catch (ClassNotFoundException | IOException e) {
+                System.out.println("Server closed");
+                disconnection = true;
+            }
+        }
+        try {
+            in.close();
+            out.close();
+            socket.close();
+        } catch (IOException e) {
+            System.out.println("\n");
+        }
     }
 
     @Override
@@ -328,7 +358,7 @@ public class ClientGUI extends Client implements Runnable {
                 if (go)
                     mainGameController.backCardsPreparation();
 
-                int positionSpiedPlayerInLobby= player.getPositionSpiedPlayerInLobby();
+                int positionSpiedPlayerInLobby = player.getPositionSpiedPlayerInLobby();
                 User spiedPlayer = lobby.getPlayers().get(positionSpiedPlayerInLobby);
                 System.out.println("player: " + player.getUsername());
                 System.out.println("spied player: " + spiedPlayer.getUsername());
@@ -340,10 +370,9 @@ public class ClientGUI extends Client implements Runnable {
                     mainGameController.gameScreenPane.getChildren().clear();
                     mainGameController.drawCodexNaturalis(player.getSpiedPlayer().getCodex());
                     mainGameController.handPane.setDisable(true);
-                } else
-                    if(lobby.isPreGameEnded())
-                        if(player.getTurnStartToken() && player.getHand().size()>=3)
-                            mainGameController.handPane.setDisable(false);
+                } else if (lobby.isPreGameEnded())
+                    if (player.getTurnStartToken() && player.getHand().size() >= 3)
+                        mainGameController.handPane.setDisable(false);
             }
         });
     }
