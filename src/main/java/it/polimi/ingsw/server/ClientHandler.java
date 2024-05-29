@@ -46,7 +46,6 @@ public class ClientHandler implements Runnable {
         while (!this.disconnection) {
             try {
                 List<Object> streamObjects = readObjects(in);
-                System.out.println(streamObjects.getFirst());
                 if (!streamObjects.isEmpty()) {
                     if (streamObjects.getFirst().toString() == null)
                         streamObjects.set(0, "CLOSE");
@@ -83,6 +82,9 @@ public class ClientHandler implements Runnable {
                 break;
             case "PONG":
                 System.out.println("PONG");
+                sendObjects("PINGRESPONSE");
+                break;
+            case "PONGRESPONSE":
                 this.pong = true;
                 break;
             case "ASKIFEMPTYLOBBY":
@@ -210,9 +212,10 @@ public class ClientHandler implements Runnable {
      * send lobby updated to all clients
      */
     public void connection(Lobby lobby, Board board) throws IOException {
-       // new Thread(this::ping).start();
-        sendObjects("UPDATELOBBY", lobby);
-        if(board != null)
+       new Thread(this::ping).start();
+       sendObjects("STARTPING");
+       sendObjects("UPDATELOBBY", lobby);
+       if(board != null)
             sendObjects("UPDATEBOARD", board);
     }
 
