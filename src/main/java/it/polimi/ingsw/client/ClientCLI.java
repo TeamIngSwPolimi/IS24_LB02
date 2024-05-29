@@ -296,9 +296,7 @@ public class ClientCLI extends Client implements Runnable {
 
     public void startGame() throws IOException, InterruptedException {
         this.scene = "terrainFlipSelection";
-        startingField = Stream.of(cliApplication.drawDrawDecks(board.getResourceDeck(), board.getFlippedResourceCards(), board.getGoldDeck(), board.getFlippedGoldCards()), cliApplication.drawCodexNaturalis(player.getCodex()), cliApplication.drawHandAndObjectives(null, player.getHand(), null),
-                cliApplication.drawStatisticsBoard(lobby.getAllHands(), lobby.getAllResources(), lobby.getPlayersUsernames(), lobby.getAllSecretsBack(), lobby.isPreGameEnded())).flatMap(ArrayList::stream).collect(Collectors.toCollection(ArrayList::new));
-        contentChangeNotify(startingField);
+        updateStartingField(false);
         textChangeNotify("Decide if you want to flip you terrain (flip/place/quit)");
         updateNeeded();
     }
@@ -449,15 +447,14 @@ public class ClientCLI extends Client implements Runnable {
             textChangeNotify("Exiting the game");
         } else if (input.equalsIgnoreCase("place")) {
             sendMessages("TERRAINCARDPLACED", getPlayer(), getPlayer().getCodex().getTerrain().isFlipped());
-            startingField.addAll(cliApplication.drawStartingSecretObjectives(player.getCodex().getSecretObjectiveCards()));
+            textChangeNotify("Now choose a secret objective (0/1)");
             this.scene = "secretSelection";
-            contentChangeNotify(startingField);
+            updateStartingField(true);
         } else
             textChangeNotify("Invalid command, retry (flip/place/quit)");
     }
 
     private void secretCardChoosing(@NotNull String input) throws IOException, InterruptedException {
-        textChangeNotify("Now choose a secret objective (0/1)");
         switch (input.toLowerCase()) {
             case "0":
             case "1":
@@ -482,6 +479,14 @@ public class ClientCLI extends Client implements Runnable {
                 cliApplication.drawStatisticsBoard(lobby.getAllHands(), lobby.getAllResources(), lobby.getPlayersUsernames(), lobby.getAllSecretsBack(), lobby.isPreGameEnded())
         ).flatMap(ArrayList::stream).collect(Collectors.toCollection(ArrayList::new));
         contentChangeNotify(userField);
+    }
+
+    private void updateStartingField(boolean isChoosingSecret) throws IOException, InterruptedException {
+        startingField = Stream.of(cliApplication.drawDrawDecks(board.getResourceDeck(), board.getFlippedResourceCards(), board.getGoldDeck(), board.getFlippedGoldCards()), cliApplication.drawCodexNaturalis(player.getCodex()), cliApplication.drawHandAndObjectives(null, player.getHand(), null),
+                cliApplication.drawStatisticsBoard(lobby.getAllHands(), lobby.getAllResources(), lobby.getPlayersUsernames(), lobby.getAllSecretsBack(), lobby.isPreGameEnded())).flatMap(ArrayList::stream).collect(Collectors.toCollection(ArrayList::new));
+        if (isChoosingSecret)
+            startingField.addAll(cliApplication.drawStartingSecretObjectives(player.getCodex().getSecretObjectiveCards()));
+        contentChangeNotify(startingField);
     }
 
     private void gameInputs(@NotNull String input) {
