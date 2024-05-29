@@ -205,6 +205,7 @@ public class ClientGUI extends Client implements Runnable {
             mainGameController.gameScreenPane.setDisable(true);
             mainGameController.gameScrollPane.setDisable(true);
             mainGameController.drawDecksPane.setDisable(true);
+            mainGameController.confirmButton.setVisible(false);
         });
     }
 
