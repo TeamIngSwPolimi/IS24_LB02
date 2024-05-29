@@ -517,8 +517,15 @@ public class MainGameController extends GUIController {
     public void gridPlayersPreparation() {
         ArrayList<GridPane> gridPlayers = new ArrayList<>(Arrays.asList(gridPlayerOne, gridPlayerTwo, gridPlayerThree, gridPlayerFour));
         ArrayList<Label> namePlayers = new ArrayList<>(Arrays.asList(namePlayerOne, namePlayerTwo, namePlayerThree, namePlayerFour));
+        String currentUsername = client.getPlayer().getUsername();
+
         for (int i = 0; i < client.getLobby().getNumOfPlayers(); i++) {
-            namePlayers.get(i).setText(client.getLobby().getPlayers().get(i).getUsername());
+            String username = client.getLobby().getPlayers().get(i).getUsername();
+            if (username.equals(currentUsername)) {
+                namePlayers.get(i).setText(username + " (You)");
+            } else {
+                namePlayers.get(i).setText(username);
+            }
             gridPlayers.get(i).setVisible(true);
         }
     }
@@ -689,16 +696,20 @@ public class MainGameController extends GUIController {
         ButtonType buttonTypeStartScreen = new ButtonType("Quit and go to Start screen");
         ButtonType buttonTypeResultScreen = new ButtonType("Quit and end the Game");
         ButtonType buttonTypeCancel = new ButtonType("Cancel");
-        alert.getButtonTypes().setAll(buttonTypeStartScreen, buttonTypeResultScreen, buttonTypeCancel);
+        if (client.getLobby().isInGame()) {
+            alert.getButtonTypes().setAll(buttonTypeStartScreen, buttonTypeResultScreen, buttonTypeCancel);
+        } else {
+            alert.getButtonTypes().setAll(buttonTypeStartScreen, buttonTypeCancel);
+        }
         Optional<ButtonType> result = alert.showAndWait();
         if (result.isPresent())
             if (result.get() == buttonTypeStartScreen)
                 returnToStartScreen(event);
-            else if (result.get() == buttonTypeResultScreen)
+            else if (result.get() == buttonTypeResultScreen && !client.getLobby().isInGame())
                 goToResultScreen();
     }
 
-    private void goToResultScreen() {
+    public void goToResultScreen() {
         client.sendMessages("STOPGAME");
     }
 
@@ -782,7 +793,7 @@ public class MainGameController extends GUIController {
     }
 
     public void setUpSpyEye(@NotNull ImageView spyEye, String username) {
-        spyEye.setOpacity(1.0); // Initial state is open
+        spyEye.setOpacity(1.0);
         User spiedPlayer = null;
         ArrayList<User> players = client.getLobby().getPlayers();
         int positionSpiedPlayerInLobby=0;
