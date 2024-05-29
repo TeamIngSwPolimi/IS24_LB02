@@ -27,6 +27,7 @@ import javafx.scene.shape.StrokeType;
 import javafx.stage.Stage;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
+
 import java.io.IOException;
 import java.net.URL;
 import java.util.*;
@@ -123,22 +124,22 @@ public class MainGameController extends GUIController {
     public ImageView handCard1BackPlayerFour;
     public ImageView handCard2BackPlayerFour;
     public ImageView secretObjectiveCardBackPlayerFour;
-    private ImageView selectedCard = null;
     public ImageView spyEyePlayerOne;
     public ImageView spyEyePlayerTwo;
     public ImageView spyEyePlayerThree;
     public ImageView spyEyePlayerFour;
+    PlayerGrid playerOneGrid;
+    PlayerGrid playerTwoGrid;
+    PlayerGrid playerThreeGrid;
+    PlayerGrid playerFourGrid;
+    ArrayList<PlayerGrid> playersGrid;
+    private ImageView selectedCard = null;
     private List<ImageView> spyEyes;
     private ArrayList<ImageView> hand;
     private ArrayList<ImageView> flippedResourceCards;
     private ArrayList<ImageView> flippedGoldCards;
     private ArrayList<ImageView> secretObjectiveCards;
     private ArrayList<ImageView> handCards;
-    PlayerGrid playerOneGrid;
-    PlayerGrid playerTwoGrid;
-    PlayerGrid playerThreeGrid;
-    PlayerGrid playerFourGrid;
-    ArrayList<PlayerGrid> playersGrid;
     private GameCard cardHandSelected;
 
 
@@ -258,8 +259,8 @@ public class MainGameController extends GUIController {
      * Handles the event when a hand card is chosen to place.
      * Depending on the mouse button clicked, it either shows available positions or flips the card.
      *
-     * @param card   The clicked image view representing the hand card.
-     * @param event  The mouse event associated with the click.
+     * @param card  The clicked image view representing the hand card.
+     * @param event The mouse event associated with the click.
      */
     public void handCardClicked(@NotNull ImageView card, @NotNull MouseEvent event) {
         MouseButton button = event.getButton();
@@ -440,10 +441,10 @@ public class MainGameController extends GUIController {
     /**
      * Sets the properties of the specified ImageView card.
      *
-     * @param card     The ImageView card to set the properties for.
-     * @param width    The width to set for the card.
-     * @param height   The height to set for the card.
-     * @param layoutX  The x-coordinate of the layout position for the card.
+     * @param card    The ImageView card to set the properties for.
+     * @param width   The width to set for the card.
+     * @param height  The height to set for the card.
+     * @param layoutX The x-coordinate of the layout position for the card.
      */
     private void setCardProperties(@NotNull ImageView card, double width, double height, double layoutX) {
         card.setFitWidth(width);
@@ -598,7 +599,7 @@ public class MainGameController extends GUIController {
             else
                 guideLabel.setText("IT'S YOUR TURN!");
             if (client.getPlayer().getHand().size() >= 3) {
-                if(client.getPlayer().getIsAbleToPlace())
+                if (client.getPlayer().getIsAbleToPlace())
                     handPane.setDisable(false);
                 drawDecksPane.setDisable(true);
             } else {
@@ -617,7 +618,7 @@ public class MainGameController extends GUIController {
      */
     public void waitYourTurn(String username) {
         Platform.runLater(() -> {
-            guideLabel.setText("IT'S " + username.toUpperCase() + "'S TURN");
+            guideLabel.setText("IT'S " + username + "'S TURN");
             handPane.setDisable(true);
             drawDecksPane.setDisable(true);
         });
@@ -796,16 +797,16 @@ public class MainGameController extends GUIController {
         spyEye.setOpacity(1.0);
         User spiedPlayer = null;
         ArrayList<User> players = client.getLobby().getPlayers();
-        int positionSpiedPlayerInLobby=0;
-        for(int i=0; i<players.size(); i++)
-            if(Objects.equals(players.get(i).getUsername(), username)) {
+        int positionSpiedPlayerInLobby = 0;
+        for (int i = 0; i < players.size(); i++)
+            if (Objects.equals(players.get(i).getUsername(), username)) {
                 spiedPlayer = players.get(i);
-                positionSpiedPlayerInLobby=i;
+                positionSpiedPlayerInLobby = i;
             }
         User finalSpiedPlayer = spiedPlayer;
         int finalPositionSpiedPlayerInLobby = positionSpiedPlayerInLobby;
         spyEye.setOnMouseClicked(event -> {
-            if(client.getLobby().isPreGameEnded()) {
+            if (client.getLobby().isPreGameEnded()) {
                 if (client.getPlayer().getTurnStartToken()) {
                     handPane.setDisable(!Objects.equals(username, client.getPlayer().getUsername()));
                     client.sendMessages("ISABLETOPLAY", Objects.equals(username, client.getPlayer().getUsername()), finalSpiedPlayer, finalPositionSpiedPlayerInLobby);
