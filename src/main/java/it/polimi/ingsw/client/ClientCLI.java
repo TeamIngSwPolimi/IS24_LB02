@@ -298,8 +298,8 @@ public class ClientCLI extends Client implements Runnable {
     @Override
     public void goToResultScreen() {
         CLIApplication.setClient(this);
-        textChangeNotify("GAME ENDED (go to result screen with command 'result')");
         this.scene = "resultScreen";
+        textChangeNotify("GAME ENDED (go to result screen with command 'result')");
         updateNeeded();
     }
 
@@ -314,7 +314,6 @@ public class ClientCLI extends Client implements Runnable {
     public void updateLobbyChangeScene(Lobby lobbyParam) {
         lobby = lobbyParam;
         if (Objects.equals(this.scene, "waitingRoom")) {
-            textChangeNotify("Possible actions: back/quit" + (player.isMaster() ? "/start   " : "   "));
             contentChangeNotify(cliApplication.drawLobby(lobby.getLobbySize(), lobby.getPlayersUsernames()));
         }
         updateNeeded();
@@ -364,6 +363,7 @@ public class ClientCLI extends Client implements Runnable {
             textChangeNotify("Please enter a valid username (3-12 characters, letters, digits, underscores, hyphens)!");
         else {
             this.scene = "waitingRoom";
+            textChangeNotify("Possible actions: back/quit" + (player.isMaster() ? "/start   " : "   "));
             sendMessages("JOINLOBBY", username, mode, numberOfPlayers);
         }
     }
@@ -383,7 +383,7 @@ public class ClientCLI extends Client implements Runnable {
                     if (numOfPlayers < 2 || numOfPlayers > 4)
                         numPlayerException = "Invalid number of players (wait until the lobby has at least 2 players)";
                     else {
-                        this.scene = "terrainScene";
+                        this.scene = "terrainFlipSelection";
                         sendMessages("READYTOPLAY");
                         return;
                     }
@@ -631,7 +631,7 @@ public class ClientCLI extends Client implements Runnable {
                         case "waitingRoom":
                             waitingRoomInputs(input);
                             break;
-                        case "terrainScene":
+                        case "terrainFlipSelection":
                             terrainFlipChoosing(input);
                             break;
                         case "secretSelection":
