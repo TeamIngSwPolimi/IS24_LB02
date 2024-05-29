@@ -87,15 +87,15 @@ public class ClientHandler implements Runnable {
                 this.pong = true;
                 break;
             case "ASKIFEMPTYLOBBY":
-                if(!lobby.isInGame())
+                if (!lobby.isInGame())
                     this.server.broadcast("RESPONSELOBBYEMPTY", lobby.getNumOfPlayers() > 0);
                 else
                     sendObjects("RESPONSELOBBYEMPTY", lobby.getNumOfPlayers() > 0);
                 break;
             case "ISABLETOPLAY":
-                player.setIsAbleToPlay((boolean)streamObjects.get(1));
-                player.setSpiedPlayer((User)streamObjects.get(2));
-                player.setPositionSpiedPlayerInLobby((int)streamObjects.get(3));
+                player.setIsAbleToPlay((boolean) streamObjects.get(1));
+                player.setSpiedPlayer((User) streamObjects.get(2));
+                player.setPositionSpiedPlayerInLobby((int) streamObjects.get(3));
                 sendObjects("UPDATEPLAYER", player);
                 break;
             case "UPDATEPLAYERREQUEST":
@@ -403,6 +403,7 @@ public class ClientHandler implements Runnable {
         }
         Game game = gameController.getGame();
         Board board = game.getBoard();
+        this.server.broadcast("UPDATEBOARD", board);
         lobby = game.getLobby();
         ArrayList<User> players = lobby.getPlayers();
         if (Objects.equals(this.persistentMode, "load"))
@@ -410,10 +411,9 @@ public class ClientHandler implements Runnable {
                 players.get(userIndex).setUsername(this.server.getLoadUsernames().get(userIndex));
         this.server.removeAllUsernames();
         this.server.broadcast("UPDATELOBBY", lobby);
-        this.server.broadcast("UPDATEBOARD", board);
         for (int i = 0; i < players.size(); i++)
-            for(int j=i; j < server.getClientList().size(); j++)
-                if(players.get(i).equals(this.server.getClientList().get(j).player)) {
+            for (int j = 0; j < server.getClientList().size(); j++)
+                if (players.get(i).equals(this.server.getClientList().get(j).player)) {
                     players.get(i).setPositionSpiedPlayerInLobby(i);
                     this.server.getClientList().get(j).sendObjects("UPDATEPLAYER", players.get(i));
                 }
