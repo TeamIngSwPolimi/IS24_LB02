@@ -366,7 +366,7 @@ class UserTest {
 
     @Test
     void setIsAbleToPlace() {
-        // user.setIsAbleToPlace(false); TODO
+        user.setIsAbleToPlace(false);
         assertFalse(user.getIsAbleToPlace());
     }
 
