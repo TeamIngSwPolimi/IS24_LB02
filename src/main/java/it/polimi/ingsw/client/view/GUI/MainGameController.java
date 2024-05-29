@@ -24,6 +24,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.shape.StrokeType;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
@@ -690,25 +691,27 @@ public class MainGameController extends GUIController {
 
 
     public void quitGame(ActionEvent event) throws IOException {
-        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        Alert alert = new Alert(Alert.AlertType.NONE);
         alert.setHeaderText("QUIT");
         alert.setTitle("Quit Game");
         alert.setContentText("Do you want to quit the game?");
         ButtonType buttonTypeStartScreen = new ButtonType("Quit and go to Start screen");
         ButtonType buttonTypeResultScreen = new ButtonType("Quit and end the Game");
+        ButtonType buttonTypeCancel = new ButtonType("Cancel");
         if (client.getLobby().isInGame()) {
-            alert.getButtonTypes().setAll(buttonTypeStartScreen, buttonTypeResultScreen);
+            alert.getButtonTypes().setAll(buttonTypeStartScreen, buttonTypeResultScreen, buttonTypeCancel);
         } else {
-            alert.getButtonTypes().setAll(buttonTypeStartScreen);
+            alert.getButtonTypes().setAll(buttonTypeStartScreen, buttonTypeCancel);
         }
 
         Optional<ButtonType> result = alert.showAndWait();
-
-        if (result.isPresent())
-            if (result.get() == buttonTypeStartScreen)
+        if (result.isPresent()) {
+            if (result.get() == buttonTypeStartScreen) {
                 returnToStartScreen(event);
-            else if (result.get() == buttonTypeResultScreen)
+            } else if (result.get() == buttonTypeResultScreen) {
                 goToResultScreen();
+            }
+        }
     }
 
     public void goToResultScreen() {
@@ -716,15 +719,17 @@ public class MainGameController extends GUIController {
     }
 
     public void aboutGame() {
-        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        Alert alert = new Alert(Alert.AlertType.NONE);
         alert.setTitle("RULEBOOK");
         alert.setHeaderText(null);
         alert.setContentText("Choose a rulebook:");
 
         ButtonType buttonTypeEN = new ButtonType("RulebookEN");
         ButtonType buttonTypeIT = new ButtonType("RulebookIT");
+        ButtonType buttonTypeCancel = new ButtonType("Cancel");
 
-        alert.getButtonTypes().setAll(buttonTypeEN, buttonTypeIT);
+
+        alert.getButtonTypes().setAll(buttonTypeEN, buttonTypeIT, buttonTypeCancel);
 
         Optional<ButtonType> result = alert.showAndWait();
         if (result.isPresent())
@@ -758,7 +763,7 @@ public class MainGameController extends GUIController {
 
 
     public void saveGame() {
-        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        Alert alert = new Alert(Alert.AlertType.NONE);
         alert.setHeaderText("SAVE");
         alert.setTitle("Save Game");
         alert.setContentText("Are you sure you want to save the game?");
