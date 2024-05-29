@@ -489,90 +489,98 @@ public class ClientCLI extends Client implements Runnable {
         contentChangeNotify(startingField);
     }
 
-    private void gameInputs(@NotNull String input) {
-        switch (input.toLowerCase().split(" ")[0]) {
-            case "place":
-                if (player.getHand().size() == 3) {
-                    String[] placeInput = handlePlaceInput(input);
-                    if (placeInput == null)
-                        textChangeNotify("Invalid command, retry (" + (player.getHand().size() == 3 ? "place *cardIndex(0-1-2)* *x* *y* (or flip *cardIndex(0-1-2)*)" : "draw *deckStringType(gold/resource)* *deckIndex(0-1-2)*") + ")");
-
-                } else textChangeNotify("You are in drawing phase!");
-                break;
-            case "draw":
-                if (player.getHand().size() < 3) {
-                    String[] drawInput = handleDrawInput(input);
-                    if (drawInput == null)
-                        textChangeNotify("Invalid command, retry (" + (player.getHand().size() == 3 ? "place *cardIndex(0-1-2)* *x* *y* (or flip *cardIndex(0-1-2)*)" : "draw *deckStringType(gold/resource)* *deckIndex(0-1-2)*") + ")");
-                } else textChangeNotify("You are in placing phase!");
-                break;
-            case "spy":
-                // TODO
-                break;
-            case "flip":
-                if (player.getHand().size() == 3) {
-                    String[] placeInput = handleFlipInput(input);
-                    if (placeInput != null)
-                        return;
-                } else textChangeNotify("You are in drawing phase!");
-                break;
-            default:
-                if (input.equalsIgnoreCase("save"))
-                    textChangeNotify("Game saved!");
-                else if (input.equalsIgnoreCase("quit")) {
-                    sendMessages("STOPEXECUTIONREQUEST"); // TODO needs fixing
-                    textChangeNotify("Exiting the game");
+    private void gameInputs(@NotNull String input) throws IOException, InterruptedException {
+        if (player.getTurnStartToken())
+            switch (input.toLowerCase().split(" ")[0]) {
+                case "place":
+                    placeCardManager(input);
                     break;
-                } else {
-                    textChangeNotify("Invalid command, retry (" + (player.getHand().size() == 3 ? "place *cardIndex(0-1-2)* *x* *y* (or flip *cardIndex(0-1-2)*)" : "draw *deckStringType(gold/resource)* *deckIndex(0-1-2)*") + ")");
-                    return;
-                }
-                break;
-        }
+                case "draw":
+                    if (player.getHand().size() < 3) {
+                        String[] drawInput = handleDrawInput(input);
+                        if (drawInput == null)
+                            textChangeNotify("Invalid command, retry (draw *deckStringType(gold/resource)* *deckIndex(0-1-2)*");
 
-        // TODO CHECK IF YOUR TURN
+                        assert drawInput != null;
+                        if (drawInput[0].equals("g") || drawInput[1].startsWith("gold")) {
+                            //  sendMessages("GOLDDECKCARDDRAWN", client.getBoard().getGoldDeck().getFirst());
+                            //  sendMessages(flippedResourceCards, "RESOURCECARDDRAWN"); TODO
+                        } else {
+                          /*   sendMessages("RESOURCEDECKCARDDRAWN", client.getBoard().getResourceDeck().getFirst());
+                            sendMessages(flippedGoldCards, "GOLDCARDDRAWN");  */
+                        }
 
-        //PLACE
-        // TODO
-        //  sendMessages("CARDPLACED", cardHandSelected, position);
-        // TODO check if position given is in position available of codex
-
-        //DRAW
-        // TODO
-            /*
-               sendMessages("GOLDDECKCARDDRAWN", client.getBoard().getGoldDeck().getFirst());
-               sendMessages("RESOURCEDECKCARDDRAWN", client.getBoard().getResourceDeck().getFirst());
-               // flipped
-               sendMessages(flippedResourceCards, "RESOURCECARDDRAWN");
-                 sendMessages(flippedGoldCards, "GOLDCARDDRAWN");
-             */
-
-        //FLIP
-        // TODO
-        //  sendMessages("HANDCARDFLIPPED", cardHandSelected, index);
-
-        //SPY
-        // TODO
-        sendMessages();
-
+                    } else textChangeNotify("You are in placing phase!");
+                    break;
+                case "spy":
+                    this.scene = "spying";
+                    // TODO
+                    break;
+                case "flip":
+                    flipCardManager(input);
+                    break;
+                default:
+                    defaultGameManager(input);
+                    break;
+            }
     }
 
-    private String @Nullable [] handleFlipInput(@NotNull String input) {
+    private void defaultGameManager(@NotNull String input) {
+        if (input.equalsIgnoreCase("save")) {
+            sendMessages("SAVEGAME"); // check
+            textChangeNotify("Game saved!");
+        } else if (input.equalsIgnoreCase("quit")) {
+            sendMessages("STOPEXECUTIONREQUEST"); // TODO needs fixing
+            textChangeNotify("Exiting the game");
+        } else
+            textChangeNotify("Invalid command, retry (" + (player.getHand().size() == 3 ? "place *cardIndex(0-1-2)* *x* *y* (or flip *cardIndex(0-1-2)*)" : "draw *deckStringType(gold/resource)* *deckIndex(0-1-2)*") + ")");
+        // updateNeeded();
+    }
+
+    private void flipCardManager(@NotNull String input) throws IOException, InterruptedException {
+        ArrayList<GameCard> hand = player.getHand();
+        if (hand.size() == 3) {
+            int index = handleFlipInput(input);
+            if (index == -1)
+                return;
+            sendMessages("HANDCARDFLIPPED", hand.get(index), index);
+            textChangeNotify("Card flipped!");
+            updateUserField();
+        } else textChangeNotify("You are in drawing phase!");
+    }
+
+    private void placeCardManager(@NotNull String input) {
+        if (player.getIsAbleToPlace()) {
+            if (player.getHand().size() == 3) {
+                String[] placeInput = handlePlaceInput(input);
+                if (placeInput == null) {
+                    textChangeNotify("Invalid command, retry ('place *cardIndex(0-1-2)* *x* *y*' or 'flip *cardIndex(0-1-2)*')");
+                    return;
+                }
+                if (player.getCodex().getAvailablePositions().contains(placeInput[1]))
+                    sendMessages("CARDPLACED", placeInput[0], placeInput[1]);
+                else
+                    textChangeNotify("Try with a valid position:\n" + player.getCodex().getAvailablePositions());
+            } else textChangeNotify("You are in drawing phase!");
+        } else textChangeNotify("You cannot place a card now!");
+    }
+
+    private int handleFlipInput(@NotNull String input) {
         String[] parts = input.split(" ");
         if (parts.length != 2) {
             textChangeNotify("Invalid command, retry (flip *deckIndex(0-1-2)*)");
-            return null;
+            return -1;
         }
         try {
             int drawingCardDeckIndex = Integer.parseInt(parts[1]);
             if (drawingCardDeckIndex < 0 || drawingCardDeckIndex > 2) {
                 textChangeNotify("*deckIndex* must be between 0 and 2");
-                return null;
+                return -1;
             }
-            return new String[]{"flip", parts[1]};
+            return drawingCardDeckIndex;
         } catch (NumberFormatException e) {
             textChangeNotify("*deckIndex* must be an Integer! (0-1-2)");
-            return null;
+            return -1;
         }
     }
 
@@ -590,7 +598,7 @@ public class ClientCLI extends Client implements Runnable {
                 textChangeNotify("*handIndex* must be between 0 and 2");
                 return null;
             }
-            return new String[]{"place", String.valueOf(handIndex), "#" + x + "|" + y};
+            return new String[]{String.valueOf(handIndex), "#" + x + "|" + y};
         } catch (NumberFormatException e) {
             textChangeNotify("All numbers must be Integers!");
             return null;
@@ -614,7 +622,7 @@ public class ClientCLI extends Client implements Runnable {
                 textChangeNotify("*deckIndex* must be between 0 and 2");
                 return null;
             }
-            return new String[]{"draw", parts[1], String.valueOf(drawingCardDeckIndex)};
+            return new String[]{subject, String.valueOf(drawingCardDeckIndex)};
         } catch (NumberFormatException e) {
             textChangeNotify("All numbers must be Integers!");
             return null;
@@ -623,9 +631,9 @@ public class ClientCLI extends Client implements Runnable {
 
     private void resultScreenInputs(String input) {
         if (Objects.equals(input, "return")) {
+            sendMessages("ASKIFEMPTYLOBBY"); // TODO check
             this.scene = "startScreen";
             contentChangeNotify(getStartingFile());
-            sendMessages("ASKIFEMPTYLOBBY"); // TODO check
         } else textChangeNotify("Wrong command; GAME ENDED (go to result screen with command 'result')");
     }
 
@@ -685,8 +693,17 @@ public class ClientCLI extends Client implements Runnable {
                             break;
                         case "mainGame":
                             if (lobby.isPreGameEnded()) {
-                                gameInputs(input);
+                                try {
+                                    gameInputs(input);
+                                } catch (IOException | InterruptedException e) {
+                                    throw new RuntimeException(e);
+                                }
                             }
+                            break;
+                        case "spying":
+                            // TODO
+                            //SPY
+                            // TODO
                             break;
                         case "resultScreen":
                             resultScreenInputs(input);
