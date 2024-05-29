@@ -1,6 +1,5 @@
 package it.polimi.ingsw.client;
 
-import it.polimi.ingsw.server.ClientHandler;
 import it.polimi.ingsw.server.ConnectionUtil;
 import it.polimi.ingsw.server.exceptions.TooManyPlayerException;
 import it.polimi.ingsw.server.model.Lobby;
@@ -13,7 +12,9 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.lang.reflect.Array;
 import java.net.Socket;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
 
 public abstract class Client {
     protected static ObjectOutputStream out;
@@ -25,7 +26,6 @@ public abstract class Client {
     protected Socket socket;
     protected boolean ping;
     protected boolean disconnection;
-    protected Scanner scanner;
 
     @NotNull
     public static List<Object> getObjects(@NotNull ObjectInputStream in) throws IOException, ClassNotFoundException {
@@ -74,7 +74,6 @@ public abstract class Client {
     public void close() {
         disconnection = true;
         try {
-            scanner.close();
             socket.close();
         } catch (IOException e) {
             throw new RuntimeException(e);

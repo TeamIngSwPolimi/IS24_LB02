@@ -15,7 +15,6 @@ import java.io.EOFException;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
-import java.net.ServerSocket;
 import java.net.Socket;
 import java.util.*;
 
@@ -34,7 +33,6 @@ public class ClientGUI extends Client implements Runnable {
         in = new ObjectInputStream(socket.getInputStream());
         player = new User();
         this.ping = true;
-        this.scanner = new Scanner(System.in);
         this.socket = socket;
         this.disconnection = false;
     }
@@ -76,7 +74,7 @@ public class ClientGUI extends Client implements Runnable {
             out.close();
             socket.close();
         } catch (IOException e) {
-            System.out.println("\n");
+            System.out.println();
         }
     }
 
@@ -109,11 +107,11 @@ public class ClientGUI extends Client implements Runnable {
                 updatePlayer((User) streamObjects.get(1));
                 break;
             case "UPDATEPLAYERFROMLOBBY":
-                if(lobby.getPlayers().contains(player))
+                if (lobby.getPlayers().contains(player))
                     updatePlayerFromLobby((Lobby) streamObjects.get(1));
                 break;
             case "UPDATEPLATEAU":
-                if(plateauScreenController != null)
+                if (plateauScreenController != null)
                     plateauScreenController.movePlayerPawns();
                 break;
             case "SHOWALERT":
@@ -230,7 +228,7 @@ public class ClientGUI extends Client implements Runnable {
 
     public void disableAll(String username, boolean disableQuitButton) {
         Platform.runLater(() -> {
-            if(lobby.isInGame()) {
+            if (lobby.isInGame()) {
                 mainGameController.guideLabel.setText(username + " DISCONNECTED FROM THE GAME");
                 mainGameController.handPane.setDisable(true);
                 mainGameController.saveGameButton.setDisable(true);
@@ -239,22 +237,22 @@ public class ClientGUI extends Client implements Runnable {
                 mainGameController.gameScrollPane.setDisable(true);
                 mainGameController.drawDecksPane.setDisable(true);
                 mainGameController.confirmButton.setVisible(false);
-                if(disableQuitButton)
+                if (disableQuitButton)
                     mainGameController.quitGameButton.setDisable(true);
-                if(resultScreenController != null)
-                    if(resultScreenController.closeGameButton != null)
+                if (resultScreenController != null)
+                    if (resultScreenController.closeGameButton != null)
                         resultScreenController.closeGameButton.setDisable(true);
             } else {
-                if(startScreenController != null) {
-                    if(startScreenController.numberOfPlayers != null) {
+                if (startScreenController != null) {
+                    if (startScreenController.numberOfPlayers != null) {
                         startScreenController.numberOfPlayers.setDisable(true);
                         startScreenController.joinGameButton.setDisable(true);
                         startScreenController.loadGameButton.setDisable(true);
                         startScreenController.usernameField.setDisable(true);
                     }
                 }
-                if(waitingRoomController != null) {
-                    if(waitingRoomController.startGameButton != null) {
+                if (waitingRoomController != null) {
+                    if (waitingRoomController.startGameButton != null) {
                         waitingRoomController.startGameButton.setDisable(true);
                         waitingRoomController.backButton.setDisable(true);
                     }

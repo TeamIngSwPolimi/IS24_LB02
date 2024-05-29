@@ -19,6 +19,7 @@ import java.util.stream.Stream;
 public class ClientCLI extends Client implements Runnable {
     private final static Object lock = new Object();
     private static String text;
+    private static Thread thread;
     private final CLIApplication cliApplication;
     private ArrayList<StringBuilder> userField;
     private ArrayList<StringBuilder> content;
@@ -31,7 +32,6 @@ public class ClientCLI extends Client implements Runnable {
     private boolean isContentChanged;
     private NonBlockingScanner scanner;
     private Thread printThread;
-
     // TODO fix quit
 
     public ClientCLI(@NotNull Socket socket) throws IOException {
@@ -57,7 +57,7 @@ public class ClientCLI extends Client implements Runnable {
         Socket socket = new Socket(conn.host, conn.port);
         ClientCLI client = new ClientCLI(socket);
         client.sendMessages("CONNECTION");
-        Thread thread = new Thread(client);
+        thread = new Thread(client);
         thread.start();
         CLIApplication.setClient(client);
         CLIApplication.main(args);
@@ -74,7 +74,8 @@ public class ClientCLI extends Client implements Runnable {
     public void run() {
         System.out.println("Client started");
         inputReader();
-        while (!disconnection)
+        while (!disconnection) {
+            System.out.println("SONO DENTES");
             try {
                 List<Object> streamObjects = readObjects(in);
                 if (!streamObjects.isEmpty()) {
@@ -91,18 +92,27 @@ public class ClientCLI extends Client implements Runnable {
                 System.out.println("Server closed");
                 disconnection = true;
             }
+        }
         try {
             in.close();
+            System.out.println("SONO FYOR DASJD1");
             out.close();
+            System.out.println("SONO FYOR DASJD2");
             socket.close();
-        } catch (IOException e) {
+            System.out.println("SONO FYOR DASJD3");
+            stopPrintThread();
+            System.out.println("SONO FYOR DASJD4");
+            scanner.stopInput();
+            System.out.println("SONO FYOR DASJD5");
+            thread.join();
+        } catch (IOException | InterruptedException e) {
             throw new RuntimeException(e);
         }
+        System.out.println("SONO FYOR DASJD6");
     }
 
     public void pong() {
         Timer timer = new Timer();
-
         TimerTask task = new TimerTask() {
             @Override
             public void run() {
@@ -116,9 +126,7 @@ public class ClientCLI extends Client implements Runnable {
                 }
             }
         };
-
         timer.scheduleAtFixedRate(task, 1000, 10000);
-
         while (!disconnection) {
             try {
                 Thread.sleep(1000);
@@ -219,12 +227,13 @@ public class ClientCLI extends Client implements Runnable {
                     goToResultScreen();
                 break;
             case "CLOSE":
-                scanner.stopInput();
-                stopPrintThread();
+
                 close();
                 break;
             case "STOPEXECUTION":
+                System.out.println("sozs");
                 sendMessages("CLOSE");
+                this.disconnection = true;
             default:
                 break;
         }
@@ -373,8 +382,8 @@ public class ClientCLI extends Client implements Runnable {
                 username = input.substring(5);
                 break;
             case "quit":
-                textChangeNotify("Exiting the game");
                 sendMessages("STOPEXECUTIONREQUEST");
+                textChangeNotify("Exiting the game");
                 return;
             default:
                 username = input;
@@ -419,8 +428,8 @@ public class ClientCLI extends Client implements Runnable {
                 }
                 break;
             case "quit":
-                textChangeNotify("Exiting the game");
                 sendMessages("STOPEXECUTIONREQUEST"); // TODO
+                textChangeNotify("Exiting the game");
                 return;
             default:
                 numPlayerException = "Invalid command";
@@ -436,32 +445,28 @@ public class ClientCLI extends Client implements Runnable {
             player.getCodex().getTerrain().flip();
             updateUserField();
         } else if (input.equalsIgnoreCase("quit")) {
-            textChangeNotify("Exiting the game");
             sendMessages("STOPEXECUTIONREQUEST"); // TODO fix quit
+            textChangeNotify("Exiting the game");
         } else if (input.equalsIgnoreCase("place")) {
-            System.out.println("sos " + getPlayer().getCodex().getTerrain().isFlipped());
             sendMessages("TERRAINCARDPLACED", getPlayer(), getPlayer().getCodex().getTerrain().isFlipped());
-            this.scene = "secretSelection";
             startingField.addAll(cliApplication.drawStartingSecretObjectives(player.getCodex().getSecretObjectiveCards()));
+            this.scene = "secretSelection";
             contentChangeNotify(startingField);
         } else
             textChangeNotify("Invalid command, retry (flip/place/quit)");
     }
 
     private void secretCardChoosing(@NotNull String input) throws IOException, InterruptedException {
-        int secretIndex = 0;
         textChangeNotify("Now choose a secret objective (0/1)");
-        // printContent(startingField, text);
         switch (input.toLowerCase()) {
             case "0":
             case "1":
-                secretIndex = Integer.parseInt(input.toLowerCase());
-                sendMessages("SECRETOBJECTIVESELECTED", secretIndex);
+                sendMessages("SECRETOBJECTIVESELECTED", Integer.parseInt(input.toLowerCase()));
                 updateUserField();
                 break;
             case "quit":
-                textChangeNotify("Exiting the game");
                 sendMessages("STOPEXECUTIONREQUEST"); // TODO quit
+                textChangeNotify("Exiting the game");
                 return;
             default:
                 textChangeNotify("Invalid command, retry (0/1)");
@@ -484,15 +489,16 @@ public class ClientCLI extends Client implements Runnable {
             case "place":
                 if (player.getHand().size() == 3) {
                     String[] placeInput = handlePlaceInput(input);
-                    if (placeInput != null)
-                        return;
+                    if (placeInput == null)
+                        textChangeNotify("Invalid command, retry (" + (player.getHand().size() == 3 ? "place *cardIndex(0-1-2)* *x* *y* (or flip *cardIndex(0-1-2)*)" : "draw *deckStringType(gold/resource)* *deckIndex(0-1-2)*") + ")");
+
                 } else textChangeNotify("You are in drawing phase!");
                 break;
             case "draw":
                 if (player.getHand().size() < 3) {
                     String[] drawInput = handleDrawInput(input);
-                    if (drawInput != null)
-                        return;
+                    if (drawInput == null)
+                        textChangeNotify("Invalid command, retry (" + (player.getHand().size() == 3 ? "place *cardIndex(0-1-2)* *x* *y* (or flip *cardIndex(0-1-2)*)" : "draw *deckStringType(gold/resource)* *deckIndex(0-1-2)*") + ")");
                 } else textChangeNotify("You are in placing phase!");
                 break;
             case "spy":
@@ -509,8 +515,8 @@ public class ClientCLI extends Client implements Runnable {
                 if (input.equalsIgnoreCase("save"))
                     textChangeNotify("Game saved!");
                 else if (input.equalsIgnoreCase("quit")) {
-                    textChangeNotify("Exiting the game");
                     sendMessages("STOPEXECUTIONREQUEST"); // TODO needs fixing
+                    textChangeNotify("Exiting the game");
                     break;
                 } else {
                     textChangeNotify("Invalid command, retry (" + (player.getHand().size() == 3 ? "place *cardIndex(0-1-2)* *x* *y* (or flip *cardIndex(0-1-2)*)" : "draw *deckStringType(gold/resource)* *deckIndex(0-1-2)*") + ")");

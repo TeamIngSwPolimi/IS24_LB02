@@ -308,7 +308,7 @@ public class MainGameController extends GUIController {
                         client.sendMessages("FLIPPEDRESOURCECARDINVISIBLE", finalI);
                     }
                 }
-                randomCardSelected(request, gameCard.get(gameCard.size()>1?finalI:0));
+                randomCardSelected(request, gameCard.get(gameCard.size() > 1 ? finalI : 0));
             });
         }
     }
@@ -809,10 +809,10 @@ public class MainGameController extends GUIController {
             if (client.getLobby().isPreGameEnded()) {
                 if (client.getPlayer().getTurnStartToken()) {
                     handPane.setDisable(!Objects.equals(username, client.getPlayer().getUsername()));
-                    client.sendMessages("ISABLETOPLAY", Objects.equals(username, client.getPlayer().getUsername()), finalSpiedPlayer, finalPositionSpiedPlayerInLobby);
+                    client.sendMessages("ISABLETOPLACE", Objects.equals(username, client.getPlayer().getUsername()), finalSpiedPlayer, finalPositionSpiedPlayerInLobby);
                 } else {
                     handPane.setDisable(true);
-                    client.sendMessages("ISABLETOPLAY", false, finalSpiedPlayer, finalPositionSpiedPlayerInLobby);
+                    client.sendMessages("ISABLETOPLACE", false, finalSpiedPlayer, finalPositionSpiedPlayerInLobby);
                 }
                 gameScreenPane.getChildren().clear();
                 if (spyEye.getOpacity() == 1.0) {

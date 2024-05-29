@@ -44,6 +44,7 @@ public class ClientHandler implements Runnable {
     public void run() {
         System.out.println("Client connected");
         while (!this.disconnection) {
+            System.out.println("dento handler");
             try {
                 List<Object> streamObjects = readObjects(in);
                 if (!streamObjects.isEmpty()) {
@@ -62,6 +63,7 @@ public class ClientHandler implements Runnable {
                 throw new RuntimeException(e);
             }
         }
+        System.out.println("fuorissios");
         try {
             in.close();
             out.close();
@@ -92,8 +94,8 @@ public class ClientHandler implements Runnable {
                 else
                     sendObjects("RESPONSELOBBYEMPTY", lobby.getNumOfPlayers() > 0);
                 break;
-            case "ISABLETOPLAY":
-                player.setIsAbleToPlay((boolean) streamObjects.get(1));
+            case "ISABLETOPLACE":
+                player.setIsAbleToPlace((boolean) streamObjects.get(1));
                 player.setSpiedPlayer((User) streamObjects.get(2));
                 player.setPositionSpiedPlayerInLobby((int) streamObjects.get(3));
                 sendObjects("UPDATEPLAYER", player);
@@ -469,6 +471,7 @@ public class ClientHandler implements Runnable {
                 lobby.setIsInGame(false);
             removePlayerFromLobby(lobby);
         }
+        System.out.println("closingssfsfds");
     }
 
     public void sendObjects(Object @NotNull ... objects) throws IOException {

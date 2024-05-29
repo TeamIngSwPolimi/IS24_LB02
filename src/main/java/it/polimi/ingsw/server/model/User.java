@@ -14,6 +14,7 @@ import java.util.stream.IntStream;
  * User class representing a player in the game.
  */
 public class User implements Serializable {
+    int positionSpiedPlayerInLobby;
     private ArrayList<GameCard> hand;
     private CodexNaturalis codex;
     private String username;
@@ -25,7 +26,6 @@ public class User implements Serializable {
     private boolean isMaster;
     private boolean isAbleToPlace;
     private User spiedPlayer;
-    int positionSpiedPlayerInLobby;
     private boolean gameClosed;
 
     /**
@@ -344,7 +344,7 @@ public class User implements Serializable {
         return this.isAbleToPlace;
     }
 
-    public void setIsAbleToPlay(boolean isAbleToPlace) {
+    public void setIsAbleToPlace(boolean isAbleToPlace) {
         this.isAbleToPlace = isAbleToPlace;
     }
 
