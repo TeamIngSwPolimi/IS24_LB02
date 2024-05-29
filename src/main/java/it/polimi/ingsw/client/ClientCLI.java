@@ -723,7 +723,7 @@ public class ClientCLI extends Client implements Runnable {
                             break;
                     }
                 }
-                if (isContentChanged || isTextChanged)
+                if (isContentChanged || isTextChanged) // TODO ash check <------------------------
                     printContent(content, text);
                 isNeededUpdate = false;
                 isTextChanged = false;

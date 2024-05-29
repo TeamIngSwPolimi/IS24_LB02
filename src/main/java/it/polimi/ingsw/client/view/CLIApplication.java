@@ -835,15 +835,13 @@ public class CLIApplication implements View {
     public @NotNull ArrayList<StringBuilder> drawHandAndObjectives(ObjectiveCard[] objectives, @NotNull ArrayList<GameCard> hand, ObjectiveCard secretObjective) {
         ArrayList<StringBuilder> handAndObjectives = new ArrayList<>(9);
         StringBuilder printingRow;
-
         handAndObjectivesLabels(handAndObjectives);
-
         ArrayList<Card> drawCardDecks = new ArrayList<>() {{
             add(objectives != null ? objectives[0] : null);
             add(objectives != null ? objectives[1] : null);
             add(hand.get(0));
             add(hand.get(1));
-            add(hand.getLast());
+            add(hand.size() > 2 ? hand.getLast() : null);
             add(secretObjective);
         }};
         for (int printIndex = 0; printIndex < 3; printIndex++) {        //Top
@@ -853,8 +851,10 @@ public class CLIApplication implements View {
             printingRow.append(nullNoCard);
             for (int cardIndex = 2; cardIndex < 5; cardIndex++) {
                 GameCard card = (GameCard) drawCardDecks.get(cardIndex);
-                cardDrawerLeft(card.getTLCorner(), printingRow, printIndex, cornerNullTL, cornerNotNullTL);
-                cardDrawerRight(drawCardDecks, card.getTRCorner(), printingRow, printIndex, cardIndex, cornerNullTR, cornerNotNullTR);
+                if (card != null) {
+                    cardDrawerLeft(card.getTLCorner(), printingRow, printIndex, cornerNullTL, cornerNotNullTL);
+                    cardDrawerRight(drawCardDecks, card.getTRCorner(), printingRow, printIndex, cardIndex, cornerNullTR, cornerNotNullTR);
+                } else printingRow.append(nullNoCard);
             }
             printingRow.append(nullNoCard);
             objectiveHelper(printingRow, printIndex, drawCardDecks.get(5));
@@ -865,7 +865,9 @@ public class CLIApplication implements View {
             objectiveHelper(printingRow, 3, drawCardDecks.get(cardIndex));
         printingRow.append(nullNoCard);
         for (int cardIndex = 2; cardIndex < 5; cardIndex++)
-            printingRow.append("║  x:  ").append(drawCardDecks.get(cardIndex).getType()).append("¦").append(drawCardDecks.get(cardIndex).getId().charAt(1)).append("  y:  ║");
+            if (drawCardDecks.get(cardIndex) != null)
+                printingRow.append("║  x:  ").append(drawCardDecks.get(cardIndex).getType()).append("¦").append(drawCardDecks.get(cardIndex).getId().charAt(1)).append("  y:  ║");
+            else printingRow.append(nullNoCard);
         printingRow.append(nullNoCard);
         objectiveHelper(printingRow, 3, drawCardDecks.get(5));
         handAndObjectives.add(printingRow);
@@ -876,8 +878,10 @@ public class CLIApplication implements View {
             printingRow.append(nullNoCard);
             for (int cardIndex = 2; cardIndex < 5; cardIndex++) {
                 GameCard card = (GameCard) drawCardDecks.get(cardIndex);
-                cardDrawerLeft(card.getBLCorner(), printingRow, printIndex - 4, cornerNullBL, cornerNotNullBL);
-                cardDrawerRight(drawCardDecks, card.getBRCorner(), printingRow, printIndex - 4, cardIndex, cornerNullBR, cornerNotNullBR);
+                if (card != null) {
+                    cardDrawerLeft(card.getBLCorner(), printingRow, printIndex - 4, cornerNullBL, cornerNotNullBL);
+                    cardDrawerRight(drawCardDecks, card.getBRCorner(), printingRow, printIndex - 4, cardIndex, cornerNullBR, cornerNotNullBR);
+                } else printingRow.append(nullNoCard);
             }
             printingRow.append(nullNoCard);
             objectiveHelper(printingRow, printIndex, drawCardDecks.get(5));
