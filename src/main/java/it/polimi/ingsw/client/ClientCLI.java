@@ -341,13 +341,11 @@ public class ClientCLI extends Client implements Runnable {
             if (lobby.getNumOfPlayers() < 1) {
                 this.scene = "startScreen";
                 contentChangeNotify(getStartingFile());
-                return;
             } else {
                 text = "Possible actions: back/quit" + (player.isMaster() ? "/start   " : "   ");
                 contentChangeNotify(cliApplication.drawLobby(lobby.getLobbySize(), lobby.getPlayersUsernames()));
-                updateNeeded();
             }
-        if (Objects.equals(this.scene, "mainGame") && !lobby.isPreGameEnded()) {
+        else if (Objects.equals(this.scene, "mainGame") && !lobby.isPreGameEnded()) {
             textChangeNotify("Wait for the other player!");
             content = Stream.of(
                     cliApplication.drawDrawDecks(board.getResourceDeck(), board.getFlippedResourceCards(), board.getGoldDeck(), board.getFlippedGoldCards()),
@@ -355,8 +353,8 @@ public class ClientCLI extends Client implements Runnable {
                     cliApplication.drawHandAndObjectives(board.getObjectives(), player.getHand(), player.getCodex().getSecretObjective()),
                     cliApplication.drawStatisticsBoard(lobby.getAllHands(), lobby.getAllResources(), lobby.getPlayersUsernames(), lobby.getAllSecretsBack(), lobby.isPreGameEnded(), lobby.getAllScores(), player.getUsername())
             ).flatMap(ArrayList::stream).collect(Collectors.toCollection(ArrayList::new));
-            updateNeeded();
         }
+        updateNeeded();
     }
 
     @Override
