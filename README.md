@@ -26,7 +26,7 @@ Legend:
 | Controller                     | 🟢     |
 | Test                           | 🟡     |
 | CLI (TUI)                      | 🟡     |
-| GUI                            | 🟡     |
+| GUI                            | 🟢     |
 | Persistence                    | 🟢     |
 
 ## Advanced features
