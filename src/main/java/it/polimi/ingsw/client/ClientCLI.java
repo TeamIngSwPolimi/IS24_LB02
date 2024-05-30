@@ -188,6 +188,7 @@ public class ClientCLI extends Client implements Runnable {
                 if (lobby.getPlayers().contains(player)) {
                     currentPlayerUsername = (String) streamObjects.get(1);
                     startTurn((boolean) streamObjects.get(2));
+                    updateNeeded();
                 }
                 break;
             case "HANDCARDFLIPPEDRESPONSE":
@@ -522,10 +523,12 @@ public class ClientCLI extends Client implements Runnable {
                 textChangeNotify("Invalid command, retry (draw *deckStringType(gold/resource)* *deckIndex(0-1-2)*");
             assert drawInput != null;
             int index = Integer.parseInt(drawInput[1]);
+            System.out.println("-------------------1-");
             if (drawInput[0].equals("g") || drawInput[1].startsWith("gold")) {
                 if (index == 0) {
                     sendMessages("GOLDDECKCARDDRAWN", board.getGoldDeck().getFirst());
                     // TODO manage last?
+                    System.out.println("-------------------G-");
                     return;
                 }
                 sendMessages("RESOURCECARDDRAWN", board.getFlippedGoldCards().get(index - 1));
@@ -539,6 +542,7 @@ public class ClientCLI extends Client implements Runnable {
                 // TODO manage last?
                 sendMessages("GOLDCARDDRAWN", board.getFlippedGoldCards().get(index - 1));
             }
+            System.out.println("-------------------2-");
         } else textChangeNotify("You are in placing phase!");
     }
 
@@ -574,8 +578,11 @@ public class ClientCLI extends Client implements Runnable {
                     textChangeNotify("Invalid command, retry ('place *cardIndex(0-1-2)* *x* *y*' or 'flip *cardIndex(0-1-2)*')");
                     return;
                 }
+                GameCard card = player.getHand().get(Integer.parseInt(placeInput[0]));
                 if (player.getCodex().getAvailablePositions().contains(placeInput[1]))
-                    sendMessages("CARDPLACED", player.getHand().get(Integer.parseInt(placeInput[0])), placeInput[1]);
+                    if (card.isPlaceable())
+                        sendMessages("CARDPLACED", player.getHand().get(Integer.parseInt(placeInput[0])), placeInput[1]);
+                    else textChangeNotify("You do not meet the card requisites to place it in your Codex!");
                 else
                     textChangeNotify("Try with a valid position:\n" + player.getCodex().getAvailablePositions());
             } else textChangeNotify("You are in drawing phase!");

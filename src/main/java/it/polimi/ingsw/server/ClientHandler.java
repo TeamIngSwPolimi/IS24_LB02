@@ -44,7 +44,6 @@ public class ClientHandler implements Runnable {
     public void run() {
         System.out.println("Client connected");
         while (!this.disconnection) {
-            System.out.println("dento handler");
             try {
                 List<Object> streamObjects = readObjects(in);
                 if (!streamObjects.isEmpty()) {
