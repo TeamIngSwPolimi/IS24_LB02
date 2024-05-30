@@ -24,6 +24,8 @@
         <exec-maven-plugin>3.1.1</exec-maven-plugin>
         <!-- https://mvnrepository.com/artifact/org.apache.maven.plugins/maven-compiler-plugin -->
         <org.apache.maven.plugins>3.11.0</org.apache.maven.plugins>
+        <maven.compiler.source>22</maven.compiler.source>
+        <maven.compiler.target>22</maven.compiler.target>
     </properties>
     <dependencies>
         <dependency>
