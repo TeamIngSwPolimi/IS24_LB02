@@ -32,7 +32,6 @@ public class ClientCLI extends Client implements Runnable {
     private boolean isContentChanged;
     private NonBlockingScanner scanner;
     private Thread printThread;
-    // TODO fix quit
 
     public ClientCLI(@NotNull Socket socket) throws IOException {
         player = new User();
@@ -485,7 +484,7 @@ public class ClientCLI extends Client implements Runnable {
                 updateUserField();
                 break;
             case "quit":
-                sendMessages("STOPEXECUTIONREQUEST"); // TODO quit
+                sendMessages("STOPEXECUTIONREQUEST");
                 textChangeNotify("Exiting the game");
                 return;
             default:
@@ -547,7 +546,7 @@ public class ClientCLI extends Client implements Runnable {
                     // TODO manage last?
                     return;
                 }
-                sendMessages("RESOURCECARDDRAWN", board.getFlippedGoldCards().get(index - 1));
+                sendMessages("GOLDCARDDRAWN", board.getFlippedGoldCards().get(index - 1));
                 // TODO manage last?
             } else {
                 if (index == 0) {
@@ -556,17 +555,17 @@ public class ClientCLI extends Client implements Runnable {
                     return;
                 }
                 // TODO manage last?
-                sendMessages("GOLDCARDDRAWN", board.getFlippedGoldCards().get(index - 1));
+                sendMessages("RESOURCECARDDRAWN", board.getFlippedGoldCards().get(index - 1));
             }
         } else textChangeNotify("You are in placing phase!");
     }
 
     private void defaultGameManager(@NotNull String input) {
         if (input.equalsIgnoreCase("save")) {
-            sendMessages("SAVEGAME"); // check
+            sendMessages("SAVEGAME"); // TODO check
             textChangeNotify("Game saved!");
         } else if (input.equalsIgnoreCase("quit")) {
-            sendMessages("STOPEXECUTIONREQUEST"); // TODO needs fixing
+            sendMessages("STOPEXECUTIONREQUEST");
             textChangeNotify("Exiting the game");
         } else
             textChangeNotify("Invalid command, retry (" + (player.getHand().size() == 3 ? "place *cardIndex(0-1-2)* *x* *y* (or flip *cardIndex(0-1-2)*)" : "draw *deckStringType(gold/resource)* *deckIndex(0-1-2)*") + ")");
@@ -775,28 +774,19 @@ public class ClientCLI extends Client implements Runnable {
         }
     }
 
-    public void stopPrintThread() {
-        try {
-            printThread.join();
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-            throw new RuntimeException(e);
-        }
-    }
-
     public static class NonBlockingScanner {
         private final BufferedReader reader;
-        private final Thread inputThread;
         private String input;
         private boolean inputAvailable = false;
 
         public NonBlockingScanner(Object lock) {
             reader = new BufferedReader(new InputStreamReader(System.in));
-            inputThread = new Thread(() -> {
+            Thread inputThread = new Thread(() -> {
                 while (true)
                     try {
                         input = reader.readLine();
-                        inputAvailable = true;
+                        if (input != null)
+                            inputAvailable = true;
                         synchronized (lock) {
                             lock.notify();
                         }
@@ -820,12 +810,5 @@ public class ClientCLI extends Client implements Runnable {
             return null;
         }
 
-        public void stopInput() {
-            try {
-                inputThread.join();
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-            }
-        }
     }
 }

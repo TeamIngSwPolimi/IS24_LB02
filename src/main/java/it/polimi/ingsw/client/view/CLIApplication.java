@@ -672,10 +672,10 @@ public class CLIApplication implements View {
         ArrayList<StringBuilder> drawDecks = new ArrayList<>(9);
         drawDecksLabels(drawDecks);
         ArrayList<GameCard> drawCardDecks = new ArrayList<>(Arrays.asList(
-                resourcesDeck != null ? resourcesDeck.getFirst() : null,
+                (resourcesDeck != null && !resourcesDeck.isEmpty()) ? resourcesDeck.getFirst() : null,
                 flippedResources != null ? (!flippedResources.isEmpty() ? flippedResources.getFirst() : null) : null,
                 flippedResources != null ? (flippedResources.size() > 1 ? flippedResources.getLast() : null) : null,
-                goldDeck != null ? goldDeck.getFirst() : null,
+                (goldDeck != null && !goldDeck.isEmpty()) ? goldDeck.getFirst() : null,
                 flippedGolds != null ? (!flippedGolds.isEmpty() ? flippedGolds.getFirst() : null) : null,
                 flippedGolds != null ? (flippedGolds.size() > 1 ? flippedGolds.getLast() : null) : null
         ));
@@ -892,7 +892,7 @@ public class CLIApplication implements View {
 
     private void handAndObjectivesLabels(@NotNull ArrayList<StringBuilder> handAndObjectives, ObjectiveCard[] objectives, ObjectiveCard secretObjective) {
         StringBuilder combinedLabelRow = new StringBuilder(" ");
-        if(objectives != null && secretObjective != null) {
+        if (objectives != null && secretObjective != null) {
             handAndObjectives.add(new StringBuilder("      COMMON OBJECTIVE CARDS" + nullNoCard.repeat(2) + "            HAND" + nullNoCard.repeat(2) + "       SECRET OBJECTIVE"));
             for (int i = 1; i < 3; i++)
                 combinedLabelRow.append("  objective ").append(i).append("    ");
@@ -901,7 +901,7 @@ public class CLIApplication implements View {
                 combinedLabelRow.append("hand card ").append(i).append("     ");
             combinedLabelRow.append("                secret objective ");
             handAndObjectives.add(combinedLabelRow);
-        }else{
+        } else {
             handAndObjectives.add(new StringBuilder(nullNoCard.repeat(4) + "      HAND"));
             combinedLabelRow.append(nullNoCard.repeat(3)).append("   ");
             for (int i = 0; i < 3; i++)
