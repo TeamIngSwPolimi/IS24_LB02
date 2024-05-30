@@ -133,10 +133,10 @@ public class CLIApplication implements View {
      *
      * @param codex the CodexNaturalis game instance
      */
-    public ArrayList<StringBuilder> drawCodexNaturalis(@NotNull CodexNaturalis codex) throws IOException, InterruptedException { // Draw CodexNaturalis
+    public ArrayList<StringBuilder> drawCodexNaturalis(@NotNull CodexNaturalis codex, String codexUsername) { // Draw CodexNaturalis
         ArrayList<GameCard> orderedField = sortCardsField(codex.getField());
         ArrayList<StringBuilder> printingField = new ArrayList<>(8);
-        //TODO printField first row
+        printingField.add(new StringBuilder("CODEX OF: " + codexUsername));
         ArrayList<Integer> indexEvenY = new ArrayList<>();
         int currentY;
         boolean maxYFound = false;
