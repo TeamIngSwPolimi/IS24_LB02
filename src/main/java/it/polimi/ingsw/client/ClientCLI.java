@@ -507,7 +507,7 @@ public class ClientCLI extends Client implements Runnable {
     private void terrainFlipChoosing(@NotNull String input) throws IOException, InterruptedException {
         switch (input.toLowerCase().trim()) {
             case "flip":
-                textChangeNotify("Terrain card flipped (flip/place/quit)");
+                text = "Terrain card flipped (flip/place/quit)";
                 player.getCodex().getTerrain().flip();
                 updateStartingField(false);
                 break;
@@ -516,7 +516,7 @@ public class ClientCLI extends Client implements Runnable {
                 break;
             case "place":
                 sendMessages("TERRAINCARDPLACED", getPlayer(), getPlayer().getCodex().getTerrain().isFlipped());
-                textChangeNotify("Now choose a secret objective (0/1)");
+                text = "Now choose a secret objective (0/1)";
                 this.scene = "secretSelection";
                 updateStartingField(true);
                 break;
@@ -614,7 +614,7 @@ public class ClientCLI extends Client implements Runnable {
                     }
                 if (spiedPlayer != null) {
                     if (!player.equals(spiedPlayer)) {
-                        contentChangeNotify(cliApplication.drawCodexNaturalis(spiedPlayer.getCodex(), username));
+                        content = cliApplication.drawCodexNaturalis(spiedPlayer.getCodex(), username);
                         textChangeNotify("You are spying " + username + " (return/spy *username*/quit)");
                     } else textChangeNotify("You just asked to spy yourself...");
                 } else
@@ -778,14 +778,14 @@ public class ClientCLI extends Client implements Runnable {
     private void resultScreenInputs(@NotNull String input) {
         if (input.equalsIgnoreCase("result")) {
             sendMessages("ASKIFEMPTYLOBBY");
-            content = cliApplication.drawEnd(lobby.getNumOfPlayers(), lobby.getPlayersUsernames(), lobby.getAllScores());
+            contentChangeNotify(cliApplication.drawEnd(lobby.getNumOfPlayers(), lobby.getPlayersUsernames(), lobby.getAllScores()));
             text = "GG";
         }
         if (input.equalsIgnoreCase("home")) {
             this.scene = "startScreen";
             sendMessages("ASKIFEMPTYLOBBY");
         } else
-            text = "Wrong command; GAME ENDED (go to result screen with command 'result' or in home with command 'home')";
+            textChangeNotify("Wrong command; GAME ENDED (go to result screen with command 'result' or in home with command 'home')");
         updateNeeded();
     }
 
