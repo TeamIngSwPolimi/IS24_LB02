@@ -1341,14 +1341,11 @@ public class CLIApplication implements View {
     }
 
     public static class TextColorizer {
-        public static final String MIDNIGHT_BLUE = "\033[38;5;17m";
         public static final String LIGHT_BLUE = "\033[38;5;117m";
-
         public static final String LEMON_YELLOW = "\033[38;5;226m";
         public static final String GREEN = "\033[38;5;40m";
         public static final String RED = "\033[38;5;196m";
         public static final String LIGHT_PURPLE = "\033[38;5;135m";
-        public static final String LIGHT_GRAY = "\033[38;5;250m";
         public static final String BLUE = "\033[38;5;21m";
         public static final String GOLD = "\033[38;5;220m";
         public static final String SAND = "\033[38;5;137m";
@@ -1358,8 +1355,6 @@ public class CLIApplication implements View {
         public static final String RED_BOLD = "\033[1;31m";
         public static final String DARK_GRAY = "\033[38;5;235m";
         public static final String CYAN = "\033[38;5;51m";
-        public static final String DARK_BEIGE = "\033[38;5;179m";
-        public static final String BROWN = "\033[38;5;94m";
         public static final String LIGHT_GREEN = "\033[38;5;154m";
         public static final String FUCHSIA = "\033[38;2;255;0;255m";
         public static final String RESET = "\033[0m";
