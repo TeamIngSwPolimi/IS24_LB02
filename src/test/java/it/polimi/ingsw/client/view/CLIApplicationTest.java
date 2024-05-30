@@ -610,6 +610,7 @@ class CLIApplicationTest {
         Lobby lobby = new Lobby(players, 0, 4);
         GameController controller = new GameController(lobby);
         controller.newGame();
+        user1.placeCard(user1.getHand().getFirst(), "#1|1" );
         ClientCLI.printContent(cli.drawStatisticsBoard(lobby.getAllHands(), lobby.getAllResources(), lobby.getPlayersUsernames(), lobby.getAllSecretsBack(), true, lobby.getAllScores(),"Ash"),"");}
 
     /**
