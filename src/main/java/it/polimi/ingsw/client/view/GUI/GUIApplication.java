@@ -11,6 +11,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.stage.Stage;
 import org.jetbrains.annotations.NotNull;
+
 import java.io.IOException;
 
 
@@ -20,9 +21,63 @@ import java.io.IOException;
  */
 @SuppressWarnings("ALL")
 public class GUIApplication extends Application implements View {
-    
+
     protected static ClientGUI client;
 
+    /**
+     * Method that configures the given stage with specified parameters.
+     *
+     * @param stage        the stage to configure
+     * @param root         the root node of the scene graph
+     * @param minHeight    the minimum height of the stage
+     * @param minWidth     the minimum width of the stage
+     * @param isFullScreen whether the stage should be full screen
+     */
+    static void configureStage(@NotNull Stage stage, Parent root, double minHeight, double minWidth, boolean isFullScreen) {
+        stage.setScene(new Scene(root));
+        stage.setMinHeight(minHeight);
+        stage.setMinWidth(minWidth);
+        stage.setFullScreen(isFullScreen);
+        stage.show();
+    }
+
+    /**
+     * Sets the client for the GUI application.
+     *
+     * @param clientParam the client to set
+     */
+    public static void setClient(ClientGUI clientParam) {
+        client = clientParam;
+    }
+
+    /**
+     * Gets the lobby from the client.
+     *
+     * @return the lobby
+     */
+    public static Lobby getLobby() {
+        return client.getLobby();
+    }
+
+    /**
+     * Displays an alert with the specified text on the GUI.
+     *
+     * @param textAlert the text to display in the alert
+     */
+    public static void showAlert(String textAlert) {
+        Platform.runLater(() -> {
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setHeaderText(null);
+            alert.setContentText(textAlert);
+            alert.showAndWait();
+        });
+    }
+
+    public static void main(String[] args) {
+        com.sun.javafx.application.PlatformImpl.startup(() -> {
+        });
+        launch(args);
+    }
 
     /**
      * The main entry point for JavaFX applications.
@@ -41,62 +96,5 @@ public class GUIApplication extends Application implements View {
         } catch (IOException e) {
             throw new RuntimeException();
         }
-    }
-
-
-    /**
-     * Method that configures the given stage with specified parameters.
-     *
-     * @param stage the stage to configure
-     * @param root the root node of the scene graph
-     * @param minHeight the minimum height of the stage
-     * @param minWidth the minimum width of the stage
-     * @param isFullScreen whether the stage should be full screen
-     */
-    static void configureStage(@NotNull Stage stage, Parent root, double minHeight, double minWidth, boolean isFullScreen) {
-        stage.setScene(new Scene(root));
-        stage.setMinHeight(minHeight);
-        stage.setMinWidth(minWidth);
-        stage.setFullScreen(isFullScreen);
-        stage.show();
-    }
-
-
-    /**
-     * Sets the client for the GUI application.
-     *
-     * @param clientParam the client to set
-     */
-    public static void setClient(ClientGUI clientParam) {
-        client = clientParam;
-    }
-
-
-    /**
-     * Gets the lobby from the client.
-     *
-     * @return the lobby
-     */
-    public static Lobby getLobby() {
-        return client.getLobby();
-    }
-
-
-    /**
-     * Displays an alert with the specified text on the GUI.
-     *
-     * @param textAlert the text to display in the alert
-     */
-    public static void showAlert(String textAlert) {
-        Platform.runLater(() -> {
-            Alert alert = new Alert(Alert.AlertType.INFORMATION);
-            alert.setHeaderText(null);
-            alert.setContentText(textAlert);
-            alert.showAndWait();
-        });
-    }
-
-    public static void main(String[] args) {
-        launch(args);
     }
 }

@@ -195,8 +195,7 @@ public class ClientCLI extends Client implements Runnable {
                     handCardFlippedResponse((GameCard) streamObjects.get(1), (int) streamObjects.get(2));
                 break;
             case "DRAWCARD":
-                if (lobby.getPlayers().contains(player))
-                    drawCard();
+                drawCard();
                 break;
             case "RESOURCEDECKEMPTY":
                 //if (lobby.getPlayers().contains(player))
@@ -295,7 +294,7 @@ public class ClientCLI extends Client implements Runnable {
 
     public void startTurn(boolean isEnding) {
         if (Objects.equals(player.getUsername(), currentPlayerUsername))
-            textChangeNotify(isEnding ? "IT'S YOUR TURN! (LAST TURN)" : "IT'S YOUR TURN!");
+            textChangeNotify(isEnding ? "IT'S YOUR TURN! (LAST TURN) ('place *cardIndex(0-1-2)* *x* *y*' or 'flip *cardIndex(0-1-2)*')" : "IT'S YOUR TURN! ('place *cardIndex(0-1-2)* *x* *y*' or 'flip *cardIndex(0-1-2)*')");
         else
             textChangeNotify(isEnding ? "IT'S " + currentPlayerUsername + " TURN! (LAST TURN)" : "IT'S " + currentPlayerUsername + " TURN!");
         updateNeeded();
@@ -308,12 +307,6 @@ public class ClientCLI extends Client implements Runnable {
         updateNeeded();
     }
 
-
-    @Override
-    public void drawCard() {
-        // TODO
-        updateNeeded();
-    }
 
     @Override
     public void endGame() {
@@ -349,6 +342,13 @@ public class ClientCLI extends Client implements Runnable {
                 contentChangeNotify(cliApplication.drawLobby(lobby.getLobbySize(), lobby.getPlayersUsernames()));
             }
         }
+        updateNeeded();
+    }
+
+    @Override
+    public void drawCard() throws IOException, InterruptedException {
+        updateUserField();
+        textChangeNotify("Draw a card! (draw *deckStringType(gold/resource)* *deckIndex(0-1-2)*");
         updateNeeded();
     }
 
@@ -438,7 +438,7 @@ public class ClientCLI extends Client implements Runnable {
             case "flip":
                 textChangeNotify("Terrain card flipped (flip/place/quit)");
                 player.getCodex().getTerrain().flip();
-                updateUserField();
+                updateStartingField(false);
                 break;
             case "quit":
                 sendMessages("STOPEXECUTIONREQUEST"); // TODO fix quit
@@ -478,7 +478,7 @@ public class ClientCLI extends Client implements Runnable {
     private void updateUserField() throws IOException, InterruptedException {
         userField = Stream.of(
                 cliApplication.drawDrawDecks(board.getResourceDeck(), board.getFlippedResourceCards(), board.getGoldDeck(), board.getFlippedGoldCards()),
-                cliApplication.drawCodexNaturalis(player.getCodex()),
+                cliApplication.drawCodexNaturalis(player.getCodex(), lobby.getPlayers().get(player.getPositionSpiedPlayerInLobby()).getUsername()),
                 cliApplication.drawHandAndObjectives(board.getObjectives(), player.getHand(), player.getCodex().getSecretObjective()),
                 cliApplication.drawStatisticsBoard(lobby.getAllHands(), lobby.getAllResources(), lobby.getPlayersUsernames(), lobby.getAllSecretsBack(), true)
         ).flatMap(ArrayList::stream).collect(Collectors.toCollection(ArrayList::new));
@@ -486,7 +486,7 @@ public class ClientCLI extends Client implements Runnable {
     }
 
     private void updateStartingField(boolean isChoosingSecret) throws IOException, InterruptedException {
-        startingField = Stream.of(cliApplication.drawDrawDecks(board.getResourceDeck(), board.getFlippedResourceCards(), board.getGoldDeck(), board.getFlippedGoldCards()), cliApplication.drawCodexNaturalis(player.getCodex()), cliApplication.drawHandAndObjectives(null, player.getHand(), null),
+        startingField = Stream.of(cliApplication.drawDrawDecks(board.getResourceDeck(), board.getFlippedResourceCards(), board.getGoldDeck(), board.getFlippedGoldCards()), cliApplication.drawCodexNaturalis(player.getCodex(), lobby.getPlayers().get(player.getPositionSpiedPlayerInLobby()).getUsername()), cliApplication.drawHandAndObjectives(null, player.getHand(), null),
                 cliApplication.drawStatisticsBoard(lobby.getAllHands(), lobby.getAllResources(), lobby.getPlayersUsernames(), lobby.getAllSecretsBack(), lobby.isPreGameEnded())).flatMap(ArrayList::stream).collect(Collectors.toCollection(ArrayList::new));
         if (isChoosingSecret)
             startingField.addAll(cliApplication.drawStartingSecretObjectives(player.getCodex().getSecretObjectiveCards()));
@@ -528,7 +528,7 @@ public class ClientCLI extends Client implements Runnable {
                     // TODO manage last?
                     return;
                 }
-                sendMessages("RESOURCECARDDRAWN", board.getFlippedGoldCards().get(index));
+                sendMessages("RESOURCECARDDRAWN", board.getFlippedGoldCards().get(index - 1));
                 // TODO manage last?
             } else {
                 if (index == 0) {
@@ -537,7 +537,7 @@ public class ClientCLI extends Client implements Runnable {
                     return;
                 }
                 // TODO manage last?
-                sendMessages("GOLDCARDDRAWN", board.getFlippedGoldCards().get(index));
+                sendMessages("GOLDCARDDRAWN", board.getFlippedGoldCards().get(index - 1));
             }
         } else textChangeNotify("You are in placing phase!");
     }
@@ -574,9 +574,9 @@ public class ClientCLI extends Client implements Runnable {
                     textChangeNotify("Invalid command, retry ('place *cardIndex(0-1-2)* *x* *y*' or 'flip *cardIndex(0-1-2)*')");
                     return;
                 }
-                if (player.getCodex().getAvailablePositions().contains(placeInput[1])) {
+                if (player.getCodex().getAvailablePositions().contains(placeInput[1]))
                     sendMessages("CARDPLACED", player.getHand().get(Integer.parseInt(placeInput[0])), placeInput[1]);
-                } else
+                else
                     textChangeNotify("Try with a valid position:\n" + player.getCodex().getAvailablePositions());
             } else textChangeNotify("You are in drawing phase!");
         } else textChangeNotify("You cannot place a card now!");
