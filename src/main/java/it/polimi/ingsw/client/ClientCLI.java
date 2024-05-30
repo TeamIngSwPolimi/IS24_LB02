@@ -228,7 +228,6 @@ public class ClientCLI extends Client implements Runnable {
                 close();
                 break;
             case "STOPEXECUTION":
-                System.out.println("sozs");
                 sendMessages("CLOSE");
                 this.disconnection = true;
             default:
@@ -602,8 +601,10 @@ public class ClientCLI extends Client implements Runnable {
                     if (card.isPlaceable())
                         sendMessages("CARDPLACED", player.getHand().get(Integer.parseInt(placeInput[0])), placeInput[1]);
                     else textChangeNotify("You do not meet the card requisites to place it in your Codex!");
-                else
+                else {
                     textChangeNotify("Try with a valid position:\n" + player.getCodex().getAvailablePositions());
+                    updateNeeded();
+                }
             } else textChangeNotify("You are in drawing phase!");
         } else textChangeNotify("You cannot place a card now!");
     }
@@ -672,8 +673,8 @@ public class ClientCLI extends Client implements Runnable {
         }
     }
 
-    private void resultScreenInputs(String input) {
-        if (Objects.equals(input, "return")) {
+    private void resultScreenInputs(@NotNull String input) {
+        if (input.equalsIgnoreCase("return")) {
             sendMessages("ASKIFEMPTYLOBBY"); // TODO check
             this.scene = "startScreen";
             contentChangeNotify(getStartingFile());
