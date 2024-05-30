@@ -1341,99 +1341,83 @@ public class CLIApplication implements View {
     }
 
     public static class TextColorizer {
-        private static final String RESET = "\u001B[0m";
-        private static final String PURPLE = "\u001B[35m"; // Purple
-        private static final String LIGHT_PURPLE = "\u001B[95m"; // Light Purple
-        private static final String GREEN = "\u001B[32m"; // Green
-        private static final String BLUE = "\u001B[34m"; // Blue
-        private static final String RED = "\u001B[31m"; // Red
-        private static final String DARK_GRAY = "\u001B[90m"; // Dark Gray
-        private static final String LIGHT_GRAY = "\u001B[37m"; // Light Gray
-        private static final String YELLOW_OCHRE = "\u001B[38;5;95m"; // Yellow Ochre
-        private static final String GOLD = "\u001B[33m"; // Gold
-        private static final String SAND = "\u001B[38;2;210;180;140m"; // Sand
-        private static final String SILVER = "\u001B[37m"; // Silver
-        private static final String TURQUOISE = "\u001B[38;2;0;255;255m"; // Turquoise
-        private static final String CYAN = "\u001B[36m"; // Cyan
-        private static final String MIDNIGHT_BLUE = "\u001B[34;1m"; // Midnight Blue
-        private static final String RED_BOLD = "\u001B[31;1m"; // Bold Red
+        public static final String MIDNIGHT_BLUE = "\033[38;5;17m";
+        public static final String LIGHT_BLUE = "\033[38;5;117m";
 
-        /**
-         * Colorizes the input string based on predefined patterns.
-         *
-         * @param str the input string
-         * @return the colorized string
-         */
+        public static final String LEMON_YELLOW = "\033[38;5;226m";
+        public static final String GREEN = "\033[38;5;40m";
+        public static final String RED = "\033[38;5;196m";
+        public static final String LIGHT_PURPLE = "\033[38;5;135m";
+        public static final String LIGHT_GRAY = "\033[38;5;250m";
+        public static final String BLUE = "\033[38;5;21m";
+        public static final String GOLD = "\033[38;5;220m";
+        public static final String SAND = "\033[38;5;137m";
+        public static final String SILVER = "\033[38;5;7m";
+        public static final String PURPLE = "\033[38;5;93m";
+        public static final String YELLOW_OCHRE = "\033[38;5;94m";
+        public static final String RED_BOLD = "\033[1;31m";
+        public static final String DARK_GRAY = "\033[38;5;235m";
+        public static final String CYAN = "\033[38;5;51m";
+        public static final String DARK_BEIGE = "\033[38;5;179m";
+        public static final String BROWN = "\033[38;5;94m";
+        public static final String LIGHT_GREEN = "\033[38;5;154m";
+        public static final String FUCHSIA = "\033[38;2;255;0;255m";
+        public static final String RESET = "\033[0m";
+
         public static @NotNull String colorizeString(String str) {
             str = applyPrecedenceSubstitutions(str);  // Apply substitutions with precedence
             str = applyRemainingSubstitutions(str); // Apply remaining substitutions and Easter Eggs
             return str;
         }
 
-        /**
-         * Applies remaining substitutions to the input string based on predefined patterns.
-         *
-         * @param str the input string to apply substitutions to
-         * @return the string with remaining substitutions applied
-         */
         private static @NotNull String applyRemainingSubstitutions(String str) {
-            str = str.replaceAll("(?i)(sascha|sas)", MIDNIGHT_BLUE + "$1" + RESET);
-          /*  str = str.replaceAll("(?i)(" + Pattern.quote("a" + GREEN + "l" + RESET + "e") + "|" // Alessandro
-                    + Pattern.quote("a" + GREEN + "l" + RESET + "essand" + SILVER + "r" + RESET + "o") + "|"
-                    + Pattern.quote(RED + "m" + RESET + "a" + SILVER + "r" + RESET + PURPLE + "i" + RESET + "na"), MIDNIGHT_BLUE + "$1" + RESET);
+            str = str.replaceAll("(?i)\\b(sascha|sas)\\b", BLUE + "$1" + RESET);
+            str = str.replaceAll("(?i)\\b(ash|singh|ses)\\b", LEMON_YELLOW + "$1" + RESET);
+            str = str.replaceAll("(?i)\\b(sus|marco)\\b", CYAN + "$1" + RESET);
+            str = str.replaceAll("(?i)\\b(soscaso|sosca|sos)\\b", RED_BOLD + "$1" + RESET);
+            str = str.replaceAll("(?i)\\b(ob)\\b", FUCHSIA + "$1" + RESET);
 
-           */
+            str = str.replaceAll("(?i)\\b(aamt)\\b",  BLUE + "a" + LEMON_YELLOW + "a" + CYAN + "m" + RED_BOLD + "t" + RESET);
 
-            str = str.replaceAll("(?i)(ash|singh|ses)", TURQUOISE + "$1" + RESET);
-         /*   str = str.replaceAll("(?i)(" + Pattern.quote("ash") + "|"  // Ashvinder
-                    + Pattern.quote("ashvinde" + SILVER + "r" + RESET) + "|"
-                    + Pattern.quote("so" + RED + "m" + RESET + "esh"), TURQUOISE + "$1" + RESET);
+            str = str.replaceAll("(?i)\\brm\\b", LIGHT_GREEN + "r" + RED + "m" + RESET);
+            str = str.replaceAll("(?i)\\brl\\b", LIGHT_GREEN + "r" + GREEN + "l" + RESET);
+            str = str.replaceAll("(?i)\\brw\\b", LIGHT_GREEN + "r" + LIGHT_BLUE + "w" + RESET);
+            str = str.replaceAll("(?i)\\brb\\b", LIGHT_GREEN + "r" + LIGHT_PURPLE + "b" + RESET);
 
-          */
-
-            str = str.replaceAll("(?i)(sus)", CYAN + "$1" + RESET);
-         /*   str = str.replaceAll("(?i)(" + Pattern.quote(RED + "m" + RESET + "a" + SILVER + "r" + RESET + "co") + "|" // Marco
-                    + Pattern.quote(YELLOW_OCHRE + "p" + RESET + "a" + SILVER + "r" + RESET + "co") + "|"
-                    + Pattern.quote(YELLOW_OCHRE + "p" + RESET + "a" + GREEN + "l" + RESET + "ese") + "|"
-                    + Pattern.quote(RED + "m" + RESET + "a" + GREEN + "l" + RESET + "ese"), CYAN + "$1" + RESET);
-
-          */
-
-            str = str.replaceAll("(?i)(soscaso|sosca|sos)", RED_BOLD + "$1" + RESET);
-           /* str = str.replaceAll("(?i)(" + Pattern.quote(SAND + "t" + RESET + "o" + RED + "m" + RESET + RED + "m" + RESET + "aso") + "|" // Tommaso
-                    + Pattern.quote(SAND + "t" + RESET + "o" + RED + "m" + RESET + RED + "m" + RESET + "y") + "|"
-                    + Pattern.quote(SAND + "t" + RESET + "osca"), RED_BOLD + "$1" + RESET);
-
-            */
-
-            str = str.replace("aa" + RED + "m" + RESET + SAND + "t" + RESET, MIDNIGHT_BLUE + "a" + TURQUOISE + "a" + CYAN + "m" + RED_BOLD + "t" + RESET);
-            str = str.replace("o" + LIGHT_PURPLE + "b" + RESET, LIGHT_GRAY + "ob" + RESET);
+            str = str.replaceAll("(?i)\\bgm\\b", GOLD + "g" + RED + "m" + RESET);
+            str = str.replaceAll("(?i)\\bgl\\b", GOLD + "g" + GREEN + "l" + RESET);
+            str = str.replaceAll("(?i)\\bgw\\b", GOLD + "g" + LIGHT_BLUE + "w" + RESET);
+            str = str.replaceAll("(?i)\\bgb\\b", GOLD + "g" + LIGHT_PURPLE + "b" + RESET);
 
             return str;
         }
 
-        /**
-         * Applies precedence-based substitutions to the input string based on predefined patterns.
-         * This method applies substitutions with higher precedence over the remaining substitutions.
-         *
-         * @param str the input string to apply substitutions to
-         * @return the string with precedence-based substitutions applied
-         */
+
         private static @NotNull String applyPrecedenceSubstitutions(String str) {
-            // Apply remaining substitutions
-            str = str.replaceAll("(?i)(mushroom|m)", RED + "$1" + RESET);
-            str = str.replaceAll("(?i)(butterfly|b)", LIGHT_PURPLE + "$1" + RESET);
-            str = str.replaceAll("(?i)(leaf|l)", GREEN + "$1" + RESET);
-            str = str.replaceAll("(?i)(wolf|w)", BLUE + "$1" + RESET);
-            str = str.replaceAll("(?i)(gold|g)", GOLD + "$1" + RESET); // check
-            str = str.replaceAll("(?i)(terrain|initial|t)", SAND + "$1" + RESET);
-            str = str.replaceAll("(?i)(resources|resource|r)", SILVER + "$1" + RESET);
-            str = str.replaceAll("(?i)(ink|i)", PURPLE + "$1" + RESET);
-            str = str.replaceAll("(?i)(parchment|p)", YELLOW_OCHRE + "$1" + RESET);
-            str = str.replaceAll("(?i)(quill|q)", SILVER + "$1" + RESET);
+            str = str.replaceAll("(?i)\\b(mushroom)\\b", RED + "$1" + RESET);
+            str = str.replaceAll("(?i)\\b(butterfly)\\b", LIGHT_PURPLE + "$1" + RESET);
+            str = str.replaceAll("(?i)\\b(leaf)\\b", GREEN + "$1" + RESET);
+            str = str.replaceAll("(?i)\\b(wolf)\\b", LIGHT_BLUE + "$1" + RESET);
+            str = str.replaceAll("(?i)\\b(gold)\\b", GOLD + "$1" + RESET);
+            str = str.replaceAll("(?i)\\b(terrain|initial)\\b", SAND + "$1" + RESET);
+            str = str.replaceAll("(?i)\\b(resources|resource)\\b", SILVER + "$1" + RESET);
+            str = str.replaceAll("(?i)\\b(ink)\\b", PURPLE + "$1" + RESET);
+            str = str.replaceAll("(?i)\\b(parchment)\\b", YELLOW_OCHRE + "$1" + RESET);
+            str = str.replaceAll("(?i)\\b(quill)\\b", SILVER + "$1" + RESET);
+
+            str = str.replaceAll("(?i)(?<!\\w)(m)(?!\\w)", RED + "$1" + RESET);
+            str = str.replaceAll("(?i)(?<!\\w)(b)(?!\\w)", LIGHT_PURPLE + "$1" + RESET);
+            str = str.replaceAll("(?i)(?<!\\w)(l)(?!\\w)", GREEN + "$1" + RESET);
+            str = str.replaceAll("(?i)(?<!\\w)(w)(?!\\w)", LIGHT_BLUE + "$1" + RESET);
+            str = str.replaceAll("(?i)(?<!\\w)(g)(?!\\w)", GOLD + "$1" + RESET);
+            str = str.replaceAll("(?i)(?<!\\w)(t)(?!\\w)", SAND + "$1" + RESET);
+            str = str.replaceAll("(?i)(?<!\\w)(r)(?!\\w)", SILVER + "$1" + RESET);
+            str = str.replaceAll("(?i)(?<!\\w)(i)(?!\\w)", PURPLE + "$1" + RESET);
+            str = str.replaceAll("(?i)(?<!\\w)(p)(?!\\w)", YELLOW_OCHRE + "$1" + RESET);
+            str = str.replaceAll("(?i)(?<!\\w)(q)(?!\\w)", SILVER + "$1" + RESET);
+
             str = str.replace("©", DARK_GRAY + "©" + RESET);
             return str;
+            }
         }
     }
-
-}
