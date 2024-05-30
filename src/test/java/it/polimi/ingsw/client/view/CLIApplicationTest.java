@@ -557,7 +557,7 @@ class CLIApplicationTest {
         ArrayList<GameCard> goldDeck = board.getGoldDeck();
         board.setFlippedGoldCards(goldDeck);
         ArrayList<GameCard> flippedGoldDeck = board.getFlippedGoldCards();
-        ClientCLI.printContent(cli.drawDrawDecks(null, flippedesourceDeck, goldDeck, flippedGoldDeck), "");
+        ClientCLI.printContent(cli.drawDrawDecks(resourceDeck, flippedesourceDeck, goldDeck, flippedGoldDeck), "");
     }
 
     /**

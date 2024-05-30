@@ -706,10 +706,10 @@ public class CLIApplication implements View {
     private void drawTop(ArrayList<StringBuilder> drawDecks, ArrayList<GameCard> drawCardDecks) {
         for (int printIndex = 0; printIndex < 3; printIndex++) {
             StringBuilder printingRow = new StringBuilder();
-            deckCardDraw(drawCardDecks.get(printIndex), cornerNotNullTL, cornerNotNullTR, printingRow, printIndex, "S");
+            deckCardDraw(drawCardDecks.getFirst(), cornerNotNullTL, cornerNotNullTR, printingRow, printIndex, "S");
             drawTopCards(printingRow, drawCardDecks, printIndex, 1, 3);
             printingRow.append(nullNoCard).append(nullNoCard);
-            deckCardDraw(drawCardDecks.get(printIndex), cornerNotNullTL, cornerNotNullTR, printingRow, printIndex, "S");
+            deckCardDraw(drawCardDecks.get(3), cornerNotNullTL, cornerNotNullTR, printingRow, printIndex, "S");
             drawTopCards(printingRow, drawCardDecks, printIndex, 4, 6);
             drawDecks.add(printingRow);
         }
@@ -775,10 +775,10 @@ public class CLIApplication implements View {
     private void drawBottom(ArrayList<StringBuilder> drawDecks, ArrayList<GameCard> drawCardDecks) {
         for (int printIndex = 0; printIndex < 3; printIndex++) {
             StringBuilder printingRow = new StringBuilder();
-            deckCardDraw(drawCardDecks.get(printIndex), cornerNotNullBL, cornerNotNullBR, printingRow, printIndex, "G");
+            deckCardDraw(drawCardDecks.getFirst(), cornerNotNullBL, cornerNotNullBR, printingRow, printIndex, "G");
             drawBottomCards(printingRow, drawCardDecks, printIndex, 1, 3);
             printingRow.append(nullNoCard).append(nullNoCard);
-            deckCardDraw(drawCardDecks.get(printIndex), cornerNotNullBL, cornerNotNullBR, printingRow, printIndex, "G");
+            deckCardDraw(drawCardDecks.get(3), cornerNotNullBL, cornerNotNullBR, printingRow, printIndex, "G");
             drawBottomCards(printingRow, drawCardDecks, printIndex, 4, 6);
             drawDecks.add(printingRow);
         }
