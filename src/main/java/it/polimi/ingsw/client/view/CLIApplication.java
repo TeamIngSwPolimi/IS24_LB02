@@ -1012,11 +1012,12 @@ public class CLIApplication implements View {
      * @param secrets       the list of secret objectives for each player
      * @return the list of strings representing the drawn statistics board
      */
-    public @NotNull ArrayList<StringBuilder> drawStatisticsBoard(ArrayList<ArrayList<GameCard>> hands, ArrayList<int[]> resourcesList, @NotNull ArrayList<String> usernames, ArrayList<ObjectiveCard> secrets, boolean isPreGameEnded) {
+    public @NotNull ArrayList<StringBuilder> drawStatisticsBoard(ArrayList<ArrayList<GameCard>> hands, ArrayList<int[]> resourcesList, @NotNull ArrayList<String> usernames, ArrayList<ObjectiveCard> secrets, boolean isPreGameEnded, ArrayList<Integer> scores) {
         ArrayList<StringBuilder> statistics = new ArrayList<>();
-        int maxUsernameLength = findMaxUsernameLength(usernames);
+        int maxUsernameLength = findMaxUsernameLength(usernames) + 5;
         int columnPadding = calculateColumnPadding(maxUsernameLength);
-        addAlignedUsernames(statistics, maxUsernameLength, columnPadding, usernames);
+        addAlignedUsernames(statistics, maxUsernameLength, columnPadding, usernames, scores);
+        statistics.add(new StringBuilder());
         statistics.add(new StringBuilder());
         addResourcesLabels(statistics, maxUsernameLength, columnPadding, usernames.size());
         addResourceStatistics(statistics, maxUsernameLength, columnPadding, resourcesList);
@@ -1061,10 +1062,10 @@ public class CLIApplication implements View {
      * @param columnPadding     the calculated column padding
      * @param usernames         the list of usernames
      */
-    private void addAlignedUsernames(ArrayList<StringBuilder> statistics, int maxUsernameLength, int columnPadding, @NotNull ArrayList<String> usernames) {
+    private void addAlignedUsernames(ArrayList<StringBuilder> statistics, int maxUsernameLength, int columnPadding, @NotNull ArrayList<String> usernames, ArrayList<Integer> scores) {
         StringBuilder headerRow = new StringBuilder();
-        for (String username : usernames)
-            headerRow.append(String.format("%-" + (maxUsernameLength + columnPadding + 2) + "s", username));
+        for (int userIndex = 0; userIndex < usernames.size(); userIndex++)
+            headerRow.append(String.format("%-" + (maxUsernameLength + columnPadding + 2) + "s", usernames.get(userIndex) + " (" + scores.get(userIndex) + ")"));
         statistics.add(headerRow);
     }
 

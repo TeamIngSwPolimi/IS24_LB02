@@ -1,18 +1,15 @@
 package it.polimi.ingsw.server.model;
 
 import com.google.gson.Gson;
-import it.polimi.ingsw.server.exceptions.EmptyLobbyException;
 import it.polimi.ingsw.server.exceptions.NegativeOrNullSizeLobbyException;
 import it.polimi.ingsw.server.exceptions.TooManyPlayerException;
 import it.polimi.ingsw.server.exceptions.TooSpaciousLobbyException;
 import it.polimi.ingsw.server.model.utils.card.GameCard;
 import it.polimi.ingsw.server.model.utils.card.ObjectiveCard;
 
-import java.io.FileReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.Serializable;
-import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.Objects;
 import java.util.stream.Collectors;
@@ -47,6 +44,20 @@ public class Lobby implements Serializable {
         this.isInGame = false;
     }
 
+    /**
+     * Converts a lobby object from a JSON file.
+     *
+     * @param filePath The path to the JSON file containing lobby data.
+     * @return The deserialized Lobby object.
+     * @throws IOException If an I/O error occurs.
+     */
+    public static Lobby deserialize(String filePath) throws IOException {
+        Gson gson = new Gson();
+        try (InputStreamReader inputStreamReader = new InputStreamReader(Objects.requireNonNull(ClassLoader.getSystemResourceAsStream(filePath)))) {
+            return gson.fromJson(inputStreamReader, Lobby.class);
+        }
+    }
+
     public void addPlayerToLobby(User player) throws TooManyPlayerException {
         if (players.size() < this.lobbySize) {
             if (players.isEmpty())
@@ -64,20 +75,6 @@ public class Lobby implements Serializable {
 
     public void removeAllPlayers() {
         this.players = new ArrayList<>();
-    }
-
-    /**
-     * Converts a lobby object from a JSON file.
-     *
-     * @param filePath The path to the JSON file containing lobby data.
-     * @return The deserialized Lobby object.
-     * @throws IOException If an I/O error occurs.
-     */
-    public static Lobby deserialize(String filePath) throws IOException {
-        Gson gson = new Gson();
-        try (InputStreamReader inputStreamReader = new InputStreamReader(Objects.requireNonNull(ClassLoader.getSystemResourceAsStream(filePath)))) {
-            return gson.fromJson(inputStreamReader, Lobby.class);
-        }
     }
 
     public int getLobbySize() {
@@ -180,5 +177,13 @@ public class Lobby implements Serializable {
 
     public void setRanking(ArrayList<User> ranking) {
         this.ranking = ranking;
+    }
+
+    public ArrayList<Integer> getAllScores() {
+        ArrayList<Integer> allScores = new ArrayList<>();
+        for (User player : this.players) {
+            allScores.add(player.getScore());
+        }
+        return allScores;
     }
 }
