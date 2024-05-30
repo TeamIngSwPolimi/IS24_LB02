@@ -168,6 +168,7 @@ public class ClientCLI extends Client implements Runnable {
                 break;
             case "ASKMODERESPONSE":
                 persistentMode = (String) streamObjects.get(1);
+                break;
             case "LOBBYCLOSED":
                 showLobbyClosed();
                 break;
@@ -194,7 +195,6 @@ public class ClientCLI extends Client implements Runnable {
                 if (lobby.getPlayers().contains(player)) {
                     currentPlayerUsername = (String) streamObjects.get(1);
                     startTurn((boolean) streamObjects.get(2));
-                    updateNeeded();
                 }
                 break;
             case "HANDCARDFLIPPEDRESPONSE":
@@ -222,6 +222,7 @@ public class ClientCLI extends Client implements Runnable {
             case "STOPEXECUTION":
                 sendMessages("CLOSE");
                 this.disconnection = true;
+                break;
             default:
                 break;
         }
