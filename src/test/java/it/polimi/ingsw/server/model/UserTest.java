@@ -392,4 +392,23 @@ class UserTest {
         user.setPositionSpiedPlayerInLobby(2);
         assertEquals(2, user.getPositionSpiedPlayerInLobby());
     }
+
+    @Test
+    void setHand(){
+        ArrayList<GameCard> hand=new ArrayList<>();
+        hand.add(testCard1);
+        hand.add(testCard2);
+        hand.add(testCard3);
+        user.setHand(hand);
+        assertEquals(hand, user.getHand());
+    }
+
+    @Test
+    void setCodex(){
+        CodexNaturalis codex1=new CodexNaturalis();
+        codex1.setResources(new int[] {1,1,1,3,1,1,1});
+        user.setCodex(codex1);
+        assertEquals(1,user.getCodex().getMushrooms());
+        assertEquals(3,user.getCodex().getButterflies());
+    }
 }

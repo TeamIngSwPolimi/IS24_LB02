@@ -11,6 +11,8 @@ import it.polimi.ingsw.server.model.utils.card.TerrainCard;
 
 import java.io.IOException;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 class HardPositionMissionTest {
     private User user;
     private HardPositionMission mission1;
@@ -69,7 +71,7 @@ class HardPositionMissionTest {
         int x = mission.getXFirstRequirementPosition();
 
         // Then
-        Assertions.assertEquals(1, x);
+        assertEquals(1, x);
     }
     /**
      * Tests the {@code getXSecondRequirementPosition} method of the HardPositionMission class.
@@ -84,7 +86,7 @@ class HardPositionMissionTest {
         int x = mission.getXSecondRequirementPosition();
 
         // Then
-        Assertions.assertEquals(3, x);
+        assertEquals(3, x);
     }
 
     /**
@@ -98,7 +100,7 @@ class HardPositionMissionTest {
 
         char type = mission.getFirstRequirementType();
 
-        Assertions.assertEquals('A', type);
+        assertEquals('A', type);
     }
     /**
      * Tests the {@code getMiddle} method of the HardPositionMission class.
@@ -111,7 +113,7 @@ class HardPositionMissionTest {
 
         char middle = mission.getMiddle();
 
-        Assertions.assertEquals('M', middle);
+        assertEquals('M', middle);
     }
     /**
      * Tests the {@code getSecondRequirementType} method of the HardPositionMission class.
@@ -121,7 +123,7 @@ class HardPositionMissionTest {
     void getSecondRequirementType() {
         HardPositionMission mission = new HardPositionMission("mission1", 10, 'M', 'A', new HardPositionMission.Position(1, 2), 'B', new HardPositionMission.Position(3, 4));
         char type = mission.getSecondRequirementType();
-        Assertions.assertEquals('B', type);
+        assertEquals('B', type);
     }
     /**
      * Tests the {@code deserialize} method of the HardPositionMission class.
@@ -131,12 +133,12 @@ class HardPositionMissionTest {
     void deserialize() {
         String json = "{\"id\":\"mission1\",\"points\":10,\"middle\":\"M\",\"firstRequirementType\":\"A\",\"firstRequirementPosition\":{\"x\":1,\"y\":2},\"secondRequirementType\":\"B\",\"secondRequirementPosition\":{\"x\":3,\"y\":4}}";
         HardPositionMission mission = HardPositionMission.deserialize(json);
-        Assertions.assertEquals("mission1", mission.getId());
-        Assertions.assertEquals(10, mission.getPoints());
-        Assertions.assertEquals('M', mission.getMiddle());
-        Assertions.assertEquals('A', mission.getFirstRequirementType());
-        Assertions.assertEquals(1, mission.getXFirstRequirementPosition());
-        Assertions.assertEquals('B', mission.getSecondRequirementType());
-        Assertions.assertEquals(3, mission.getXSecondRequirementPosition());
+        assertEquals("mission1", mission.getId());
+        assertEquals(10, mission.getPoints());
+        assertEquals('M', mission.getMiddle());
+        assertEquals('A', mission.getFirstRequirementType());
+        assertEquals(1, mission.getXFirstRequirementPosition());
+        assertEquals('B', mission.getSecondRequirementType());
+        assertEquals(3, mission.getXSecondRequirementPosition());
     }
 }

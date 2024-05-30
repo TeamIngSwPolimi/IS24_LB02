@@ -17,18 +17,18 @@ import java.lang.reflect.Type;
 import java.util.ArrayList;
 import java.util.Objects;
 
+
 /**
  * Represents the game board containing various decks of cards.
  */
 public class Board implements Serializable {
+
     private ObjectiveCard[] objectives;
     protected ArrayList<GameCard> resourceDeck, flippedResources, goldDeck, flippedGolds;
     protected ArrayList<ObjectiveCard> objectiveDeck;
     protected ArrayList<TerrainCard> terrainDeck;
 
-    /**
-     * Initializes the game board with default decks.
-     */
+
     public Board() throws IOException {
         this.resourceDeck = createGameCardDeck("json/cards/resource_cards.json");
         this.goldDeck = createGameCardDeck("json/cards/gold_cards.json");
@@ -38,7 +38,7 @@ public class Board implements Serializable {
     }
 
     /**
-     * Creates a deck of game cards from a JSON file.
+     * Creates a deck of game card.
      *
      * @param fileName The path to the JSON file containing the cards.
      * @return The created deck.
@@ -53,7 +53,7 @@ public class Board implements Serializable {
     }
 
     /**
-     * Creates a deck of objective cards from a JSON file.
+     * Creates a deck of objective cards.
      *
      * @return The created deck.
      */
@@ -72,7 +72,7 @@ public class Board implements Serializable {
     }
 
     /**
-     * Creates a deck of terrain cards from a JSON file.
+     * Creates a deck of terrain cards.
      *
      * @return The created deck.
      */
@@ -92,7 +92,7 @@ public class Board implements Serializable {
     }
 
     /**
-     * Deserializes a JSON string to a board object.
+     * Converts a JSON string to a board object.
      *
      * @param json The JSON string to deserialize.
      * @return The deserialized board object.
@@ -120,38 +120,23 @@ public class Board implements Serializable {
         return flippedDeck;
     }
 
-    /**
-     * Updates the public objective points based on the board.
-     */
     public void publicObjectivePointsUpdater(@NotNull CodexNaturalis codex) {
         codex.setObjectivePoints(getObjectives()[0].getMission().getPoints(codex)
                 + getObjectives()[1].getMission().getPoints(codex));
     }
 
-    /**
-     * Removes the first gold card from the gold deck.
-     */
     public void removeFirstGold() {
         this.goldDeck.removeFirst();
     }
 
-    /**
-     * Removes the first objective card from the objective deck.
-     */
     public void removeFirstObjective() {
         this.objectiveDeck.removeFirst();
     }
 
-    /**
-     * Removes the first objective card from the objective deck.
-     */
     public void removeLastObjective() {
         this.objectiveDeck.removeLast();
     }
 
-    /**
-     * Removes the first resource card from the resource deck.
-     */
     public void removeFirstResource() {
         this.resourceDeck.removeFirst();
     }
@@ -174,129 +159,58 @@ public class Board implements Serializable {
         return shuffledDeck;
     }
 
-    /**
-     * Retrieves the flipped gold cards.
-     *
-     * @return The flipped gold cards.
-     */
     public ArrayList<GameCard> getFlippedGoldCards() {
         return this.flippedGolds;
     }
 
-    /**
-     * Sets the flipped gold cards.
-     *
-     * @param flippedGoldCards The flipped gold cards to set.
-     */
     public void setFlippedGoldCards(ArrayList<GameCard> flippedGoldCards) {
         this.flippedGolds = flippedGoldCards;
     }
 
-    /**
-     * Retrieves the flipped resource cards.
-     *
-     * @return The flipped resource cards.
-     */
     public ArrayList<GameCard> getFlippedResourceCards() {
         return this.flippedResources;
     }
 
-    /**
-     * Sets the flipped resource cards.
-     *
-     * @param flippedResourceCards The flipped resource cards to set.
-     */
     public void setFlippedResourceCards(ArrayList<GameCard> flippedResourceCards) {
         this.flippedResources = flippedResourceCards;
     }
 
-    /**
-     * Retrieves the gold deck.
-     *
-     * @return The gold deck.
-     */
     public ArrayList<GameCard> getGoldDeck() {
         return this.goldDeck;
     }
 
-    /**
-     * Sets the gold deck for the game.
-     *
-     * @param goldDeck An ArrayList containing game cards to be set as the gold deck.
-     */
     public void setGoldDeck(ArrayList<GameCard> goldDeck) {
         this.goldDeck = goldDeck;
     }
 
-
-    /**
-     * Retrieves the objective deck.
-     *
-     * @return The objective deck.
-     */
     public ArrayList<ObjectiveCard> getObjectiveDeck() {
         return this.objectiveDeck;
     }
 
-    /**
-     * Sets the objective deck for the game.
-     *
-     * @param objectiveDeck An ArrayList containing objective cards to be set as the objective deck.
-     */
     public void setObjectiveDeck(ArrayList<ObjectiveCard> objectiveDeck) {
         this.objectiveDeck = objectiveDeck;
     }
 
-    /**
-     * Retrieves the objectives array.
-     *
-     * @return The objectives array.
-     */
     public ObjectiveCard[] getObjectives() {
         return this.objectives;
     }
 
-    /**
-     * Retrieves the resource deck.
-     *
-     * @return The resource deck.
-     */
     public ArrayList<GameCard> getResourceDeck() {
         return this.resourceDeck;
     }
 
-    /**
-     * Sets the resource deck for the game.
-     *
-     * @param resourceDeck An ArrayList containing game cards to be set as the resource deck.
-     */
     public void setResourceDeck(ArrayList<GameCard> resourceDeck) {
         this.resourceDeck = resourceDeck;
     }
 
-    /**
-     * Retrieves the terrain deck.
-     *
-     * @return The terrain deck.
-     */
     public ArrayList<TerrainCard> getTerrainDeck() {
         return this.terrainDeck;
     }
 
-    /**
-     * Sets the objectives array for the player.
-     *
-     * @param objectives An array representing the objectives to be set.
-     */
     public void setObjectives(ObjectiveCard[] objectives) {
         this.objectives = objectives;
     }
 
-    /**
-     * Sets the terrain deck for the game.
-     *
-     * @param terrainDeck An ArrayList containing terrain cards to be set as the terrain deck.
-     */
     public void setTerrainDeck(ArrayList<TerrainCard> terrainDeck) {
         this.terrainDeck = terrainDeck;
 

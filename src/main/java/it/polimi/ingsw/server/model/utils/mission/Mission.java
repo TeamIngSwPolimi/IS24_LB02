@@ -8,22 +8,20 @@ import java.io.Serializable;
 import java.util.Arrays;
 import java.util.Map;
 
+
 /**
  * Represents a generic mission with associated points, ID, and requirements.
  */
 public class Mission implements Serializable {
+
     protected int points;
-    protected String id;
     protected int[] requirements;
+    protected String id;
+
+    public Mission() {}
 
     /**
-     * Default constructor for the Mission class.
-     */
-    public Mission() {
-    }
-
-    /**
-     * Deserializes a JSON string to a Mission object.
+     * Converts a JSON string to a Mission object.
      *
      * @param json The JSON string to deserialize.
      * @return The deserialized Mission object.
@@ -33,47 +31,22 @@ public class Mission implements Serializable {
         return gson.fromJson(json, Mission.class);
     }
 
-    /**
-     * Retrieves the number of butterflies required.
-     *
-     * @return The number of butterflies required.
-     */
     public int getButterfliesRequired() {
         return this.requirements[3];
     }
 
-    /**
-     * Retrieves the ID of the mission.
-     *
-     * @return The ID of the mission.
-     */
     public String getId() {
         return this.id;
     }
 
-    /**
-     * Retrieves the number of leaves required.
-     *
-     * @return The number of leaves required.
-     */
     public int getLeavesRequired() {
         return this.requirements[1];
     }
 
-    /**
-     * Retrieves the number of mushrooms required.
-     *
-     * @return The number of mushrooms required.
-     */
     public int getMushroomsRequired() {
         return this.requirements[0];
     }
 
-    /**
-     * Retrieves the points associated with the mission.
-     *
-     * @return The points.
-     */
     public int getPoints() {
         return this.points;
     }
@@ -84,13 +57,12 @@ public class Mission implements Serializable {
      * @param codex The CodexNaturalis object containing game cards.
      * @return The points associated with the mission.
      */
-
     public int getPoints(CodexNaturalis codex) {
         return this.points;
     }
 
     /**
-     * Retrieves the points associated with the mission based on touched cards.
+     * Retrieves the points associated with the mission if cards are placed and linked.
      *
      * @param codex    The CodexNaturalis object containing game cards.
      * @param position The position to check for touched cards.
@@ -100,20 +72,10 @@ public class Mission implements Serializable {
         return this.points * codex.countTouchedCards(position);
     }
 
-    /**
-     * Retrieves the requirements of the mission.
-     *
-     * @return The list of requirements.
-     */
     public int[] getRequirements() {
         return this.requirements;
     }
 
-    /**
-     * Retrieves a string representation of the requirements associated with the mission.
-     *
-     * @return A string representing the requirements of the mission.
-     */
     public String getRequirementsToString() {
         int[] requirements = this.requirements;
         StringBuilder result = new StringBuilder();
@@ -133,29 +95,14 @@ public class Mission implements Serializable {
         return result.toString();
     }
 
-    /**
-     * Retrieves the total number of requirements associated with the mission.
-     *
-     * @return The total number of requirements.
-     */
     public int getRequirementsNumber() {
         return this.requirements == null ? 0 : Arrays.stream(this.requirements).sum();
     }
 
-    /**
-     * Retrieves the type of the mission.
-     *
-     * @return The type of the mission.
-     */
     public char getType() {
         return this.id.charAt(0);
     }
 
-    /**
-     * Retrieves the number of wolves required.
-     *
-     * @return The number of wolves required.
-     */
     public int getWolvesRequired() {
         return this.requirements[2];
     }

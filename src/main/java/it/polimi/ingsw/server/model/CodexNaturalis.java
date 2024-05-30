@@ -9,11 +9,13 @@ import it.polimi.ingsw.server.model.utils.card.TerrainCard;
 import java.io.Serializable;
 import java.util.*;
 
+
 /**
  * Represents the CodexNaturalis, which is the gaming field for each user.
  */
 @SuppressWarnings("SpellCheckingInspection")
 public class CodexNaturalis implements Serializable {
+
     private final ArrayList<GameCard> field;
     private int objectivePoints, secretObjectivePoints;
     private ArrayList<ObjectiveCard> secretObjectives;
@@ -21,9 +23,6 @@ public class CodexNaturalis implements Serializable {
     private int[] resources;
     private TerrainCard terrainCard;
 
-    /**
-     * Default constructor for CodexNaturalis.
-     */
     public CodexNaturalis() {
         this.field = new ArrayList<>();
         this.secretObjectives = new ArrayList<>();
@@ -32,7 +31,7 @@ public class CodexNaturalis implements Serializable {
     }
 
     /**
-     * Deserializes a JSON string to a CodexNaturalis object.
+     * Converts a JSON string to a CodexNaturalis object.
      *
      * @param json The JSON string to deserialize.
      * @return The deserialized CodexNaturalis object.
@@ -92,12 +91,6 @@ public class CodexNaturalis implements Serializable {
         return searchCardWithPosition("#" + newX + "|" + newY);
     }
 
-    /**
-     * Places a card on the gaming field.
-     *
-     * @param card     The card to place.
-     * @param position The position to place the card.
-     */
     public void placeCard(@NotNull GameCard card, String position) {
         card.setPosition(position);
         if (card.isFlipped())
@@ -105,12 +98,6 @@ public class CodexNaturalis implements Serializable {
         addCardTable(card);
     }
 
-    /**
-     * Updates the corner information for the placing card.
-     *
-     * @param position    The position of the card.
-     * @param placingCard The card being placed.
-     */
     public void updateCorners(String position, GameCard placingCard) {
         GameCard[] corners = {searchCardWithPosition(GameCard.updatePosition(position, -1, 1)), searchCardWithPosition(GameCard.updatePosition(position, 1, 1)), searchCardWithPosition(GameCard.updatePosition(position, -1, -1)), searchCardWithPosition(GameCard.updatePosition(position, 1, -1))};
         if (corners[0] != null) corners[0].setBRCorner(placingCard.getId());
@@ -119,19 +106,10 @@ public class CodexNaturalis implements Serializable {
         if (corners[3] != null) corners[3].setTLCorner(placingCard.getId());
     }
 
-    /**
-     * Adds a card to the field.
-     *
-     * @param card The card to add.
-     */
     public void addCardTable(GameCard card) {
         this.field.add(card);
     }
 
-
-    /**
-     * Updates the resources based on the cards in the field.
-     */
     public void resourcesUpdater() {
         Arrays.fill(this.resources, 0);
         for (GameCard card : field) {
@@ -144,11 +122,6 @@ public class CodexNaturalis implements Serializable {
                 this.resources[resourceIndex] += this.terrainCard.getTerrain()[resourceIndex];
     }
 
-    /**
-     * Updates the count of a specific resource.
-     *
-     * @param resourceValue The value of the resource to update.
-     */
     private void updateResourceCount(@NotNull String resourceValue) {
         switch (resourceValue) {
             case "M":
@@ -177,25 +150,14 @@ public class CodexNaturalis implements Serializable {
         }
     }
 
-    /**
-     * Updates the secret objective points based on the secret objectives.
-     */
     public void secretObjectivePointsUpdater() {
         this.secretObjectivePoints = this.secretObjectives.getFirst().getMission().getPoints(this);
     }
 
-    /**
-     * Updates the available positions on the board.
-     */
     public void updateAvailablePositions() {
         this.availablePositions = searchAvailablePositions();
     }
 
-    /**
-     * Searches and retrieves available positions on the board.
-     *
-     * @return Set<String> of available positions.
-     */
     private @NotNull Set<String> searchAvailablePositions() {
         Set<String> availablePositions = new LinkedHashSet<>();
         for (GameCard card : field)
@@ -211,13 +173,6 @@ public class CodexNaturalis implements Serializable {
         return availablePositions;
     }
 
-    /**
-     * Checks if a position is valid for a given card and corner.
-     *
-     * @param card         The card to check.
-     * @param cornerNumber The corner number to check.
-     * @return True if the position is valid, false otherwise.
-     */
     public boolean isValidPosition(@NotNull GameCard card, int cornerNumber) {
         GameCard cardTop = getCardAtRelativePosition(card, 0, 2);
         GameCard cardBottom = getCardAtRelativePosition(card, 0, -2);
@@ -233,17 +188,6 @@ public class CodexNaturalis implements Serializable {
         };
     }
 
-    /**
-     * Checks if placing a card in the specified corner is valid.
-     *
-     * @param card          The card to be placed.
-     * @param cardY The first adjacent card.
-     * @param cardX The second adjacent card.
-     * @param thisAngle     The angle of the current card.
-     * @param offsetX       The x-offset for the corner.
-     * @param offsetY       The y-offset for the corner.
-     * @return True if placing the card in the specified corner is valid, false otherwise.
-     */
     private boolean isValidCorner(GameCard card, GameCard cardY, GameCard cardX, String thisAngle,int cornerIndexX, int cornerIndexY,int cornerIndexAngle, int offsetX, int offsetY) {
         if (getCardAtRelativePosition(card, offsetX, offsetY) != null) return false;
         GameCard cardAngle = getCardAtRelativePosition(card, offsetX*2, offsetY*2);
@@ -278,199 +222,86 @@ public class CodexNaturalis implements Serializable {
                 .orElse(null);
     }
 
-    /**
-     * Retrieves the available positions.
-     *
-     * @return The available positions.
-     */
     public Set<String> getAvailablePositions() {
         return this.availablePositions = (this.availablePositions.isEmpty()) ? searchAvailablePositions() : this.availablePositions;
     }
-
-
-    /**
-     * Retrieves the number of butterflies.
-     *
-     * @return The number of butterflies.
-     */
 
     public int getButterflies() {
         return this.resources[3];
     }
 
-    /**
-     * Retrieves the game field.
-     *
-     * @return The game field.
-     */
     public ArrayList<GameCard> getField() {
         return this.field;
     }
-
-    /**
-     * Retrieves the number of inkwells.
-     *
-     * @return The number of inkwells.
-     */
 
     public int getInkwells() {
         return this.resources[6];
     }
 
-    /**
-     * Retrieves the number of leaves.
-     *
-     * @return The number of leaves.
-     */
-
     public int getLeaves() {
         return this.resources[1];
     }
-
-    /**
-     * Retrieves the number of mushrooms.
-     *
-     * @return The number of mushrooms.
-     */
 
     public int getMushrooms() {
         return this.resources[0];
     }
 
-    /**
-     * Retrieves the objective points.
-     *
-     * @return The objective points.
-     */
     public int getObjectivePoints() {
         return this.objectivePoints;
     }
 
-    /**
-     * Sets the objective points for the game.
-     *
-     * @param objectivePoint The objective points to be set.
-     */
     public void setObjectivePoints(int objectivePoint) {
         this.objectivePoints = objectivePoint;
     }
-
-    /**
-     * Retrieves the number of parchments.
-     *
-     * @return The number of parchments.
-     */
 
     public int getParchments() {
         return this.resources[5];
     }
 
-    /**
-     * Retrieves the number of quills.
-     *
-     * @return The number of quills.
-     */
-
     public int getQuills() {
         return this.resources[4];
     }
 
-    /**
-     * Retrieves the resource requirements.
-     *
-     * @return The resource requirements.
-     */
     public int[] getRequirementResources() {
         return Arrays.copyOfRange(this.resources, 0, 4);
     }
 
-    /**
-     * Retrieves the resources array.
-     *
-     * @return The resources array.
-     */
     public int[] getResources() {
         return this.resources;
     }
 
-    /**
-     * Sets the resources array for the player.
-     *
-     * @param resources An array representing the resources to be set.
-     */
     public void setResources(int[] resources) {
         this.resources = resources;
     }
 
-    /**
-     * Retrieves the secret objective cards.
-     *
-     * @return The secret objective cards.
-     */
     public ArrayList<ObjectiveCard> getSecretObjectiveCards() {
         return this.secretObjectives;
     }
 
-    /**
-     * Retrieves the secret objective points.
-     *
-     * @return The secret objective points.
-     */
     public int getSecretObjectivePoints() {
         return this.secretObjectivePoints;
     }
 
-    /**
-     * Retrieves the number of wolves.
-     *
-     * @return The number of wolves.
-     */
     public int getWolves() {
         return this.resources[2];
     }
 
-    /**
-     * Retrieves the secret objective of the player.
-     *
-     * @return The first secret objective in the list.
-     */
     public ObjectiveCard getSecretObjective() {
         return this.secretObjectives.getFirst();
     }
 
-    /**
-     * Sets the secret objective of the player.
-     *
-     * @param indexSecret The index of the secret objective to be removed.
-     */
     public void setSecretObjective(int indexSecret) {
         this.secretObjectives.remove(indexSecret == 0 ? 1 : 0);
     }
 
-    /**
-     * Sets the secret objectives.
-     *
-     * @param secretObjectives The secret objectives to set.
-     */
     public void setSecretObjectives(ArrayList<ObjectiveCard> secretObjectives) {
         this.secretObjectives = secretObjectives;
     }
-
-    /**
-     * Retrieves the terrain card associated with the player.
-     *
-     * @return The terrain card held by the player.
-     */
 
     public TerrainCard getTerrain() {
         return this.terrainCard;
     }
 
-    /**
-     * Sets the terrain card.
-     *
-     * @param terrain The terrain card to set.
-     */
     public void setTerrain(@NotNull TerrainCard terrain) {
         terrain.setPosition("#0|0");
         this.field.add(terrain);

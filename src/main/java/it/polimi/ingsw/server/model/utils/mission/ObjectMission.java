@@ -6,21 +6,15 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.Map;
 
+
 /**
  * Represents an object-based mission that calculates points based on the least common denominator (LCD) of the planted resources and seeds.
  */
 @SuppressWarnings("SpellCheckingInspection")
 public class ObjectMission extends Mission {
+
     int[] seed;
 
-    /**
-     * Constructor for the ObjectMission class.
-     *
-     * @param id           The ID of the mission.
-     * @param points       The points associated with the mission.
-     * @param requirements The array of requirements.
-     * @param seed         The seed array.
-     */
     public ObjectMission(String id, int points, int[] requirements, int[] seed) {
         this.id = id;
         this.points = points;
@@ -28,11 +22,6 @@ public class ObjectMission extends Mission {
         this.seed = seed;
     }
 
-    /**
-     * Retrieves a string representation of the seed associated with the mission.
-     *
-     * @return A string representing the seed of the mission.
-     */
     public String getSeedsToString() {
         int[] seed = this.seed;
         StringBuilder result = new StringBuilder();
@@ -53,7 +42,7 @@ public class ObjectMission extends Mission {
     }
 
     /**
-     * Deserializes a JSON string to an ObjectMission object.
+     * Converts a JSON string to an ObjectMission object.
      *
      * @param json The JSON string to deserialize.
      * @return The deserialized ObjectMission object.
@@ -75,7 +64,7 @@ public class ObjectMission extends Mission {
     }
 
     /**
-     * Calculates the least common denominator (LCD) of two arrays.
+     * Calculates points based on resources.
      *
      * @param resourcesPlanted The array of planted resources.
      * @param seeds            The array of seeds.
@@ -94,75 +83,35 @@ public class ObjectMission extends Mission {
         return validLCDExists ? lcd : 0;
     }
 
-    /**
-     * Retrieves the number of butterflies seeds required.
-     *
-     * @return The number of butterflies seeds required.
-     */
     public int getButterfliesSeed() {
         return this.seed[3];
     }
 
-    /**
-     * Retrieves the number of inkwells seeds required.
-     *
-     * @return The number of inkwells seeds required.
-     */
     public int getInkWellsSeed() {
         return this.seed[6];
     }
 
-    /**
-     * Retrieves the number of leaves seeds required.
-     *
-     * @return The number of leaves seeds required.
-     */
     public int getLeavesSeed() {
         return this.seed[1];
     }
 
-    /**
-     * Retrieves the number of mushrooms seeds required.
-     *
-     * @return The number of mushrooms seeds required.
-     */
     public int getMushroomsSeed() {
         return this.seed[0];
     }
 
-    /**
-     * Retrieves the number of parchments seeds required.
-     *
-     * @return The number of parchments seeds required.
-     */
     public int getParchmentsSeed() {
         return this.seed[5];
     }
 
-    /**
-     * Retrieves the number of quills seeds required.
-     *
-     * @return The number of quills seeds required.
-     */
     public int getQuillsSeed() {
         return this.seed[4];
     }
 
-    /**
-     * Retrieves the seed array containing resource requirements.
-     *
-     * @return The seed array.
-     */
     @SuppressWarnings("unused")
     public int[] getSeed() {
         return this.seed;
     }
 
-    /**
-     * Retrieves the simple seed of the mission.
-     *
-     * @return The simple seed of the mission.
-     */
     public String getSimpleSeed() {
         int simpleSeed = 0;
         for (int seedIndex = 4; seedIndex < 7; seedIndex++)
@@ -177,12 +126,7 @@ public class ObjectMission extends Mission {
             default -> throw new IllegalStateException("Invalid simpleSeed value: " + simpleSeed);
         };
     }
-
-    /**
-     * Retrieves the number of wolves seeds required.
-     *
-     * @return The number of wolves seeds required.
-     */
+    
     public int getWolvesSeed() {
         return this.seed[2];
     }

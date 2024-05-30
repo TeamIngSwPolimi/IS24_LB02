@@ -2,26 +2,22 @@ package it.polimi.ingsw.server.model.utils.card;
 
 import org.jetbrains.annotations.NotNull;
 import com.google.gson.Gson;
+
+
 /**
  * Represents an Objective Card in the game.
  */
 public class ObjectiveCard extends Card {
-    /**
-     * Constructor for the ObjectiveCard class.
-     *
-     * @param id        The ID of the objective card.
-     * @param frontUrl  The URL of the front image of the card.
-     * @param backUrl   The URL of the back image of the card.
-     * @param missionId The ID of the mission associated with the card.
-     */
+
     public ObjectiveCard(@NotNull String id, String frontUrl, String backUrl, @NotNull String missionId) {
         this.id = id;
         this.frontUrl = frontUrl;
         this.backUrl = backUrl;
         this.missionId = missionId;
     }
+
     /**
-     * Deserializes a JSON string to an ObjectiveCard object.
+     * Converts a JSON string to an ObjectiveCard object.
      *
      * @param json The JSON string to deserialize.
      * @return The deserialized ObjectiveCard object.
