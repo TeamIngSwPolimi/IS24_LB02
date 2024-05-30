@@ -53,6 +53,7 @@ public class ClientCLI extends Client implements Runnable {
         this.isContentChanged = false;
         this.isNeededUpdate = false;
         this.ping = true;
+        this.persistentMode = "join";
     }
 
     public static void launch(String[] args, String ipAddress) throws IOException {
@@ -161,6 +162,7 @@ public class ClientCLI extends Client implements Runnable {
                 break;
             case "ASKMODERESPONSE":
                 persistentMode = (String) streamObjects.get(1);
+                System.out.println("persistent: " + persistentMode);
             case "USERNAMETAKEN":
                 updateNeeded();
                 break;
@@ -290,9 +292,13 @@ public class ClientCLI extends Client implements Runnable {
     }
 
     public void startGame() throws IOException, InterruptedException {
-        this.scene = "terrainFlipSelection";
-        updateStartingField(false);
-        textChangeNotify("Decide if you want to flip you terrain (flip/place/quit)");
+        System.out.println(persistentMode);
+        if(persistentMode.equals("join")) {
+            this.scene = "terrainFlipSelection";
+            updateStartingField(false);
+            textChangeNotify("Decide if you want to flip you terrain (flip/place/quit)");
+        } else
+            this.scene = "mainGame";
         updateNeeded();
     }
 
@@ -377,33 +383,32 @@ public class ClientCLI extends Client implements Runnable {
         switch (input.toLowerCase()) {
             case String s when s.startsWith("load "):
                 mode = "load";
+                persistentMode = "load";
                 String[] parts = input.split(" ");
                 username = parts[1];
                 ArrayList<StringBuilder> fileNames = new ArrayList<>();
-                Path currentDirectory = Paths.get(System.getProperty("user.dir"));
-                Path savesDirectory = currentDirectory.resolveSibling("saves");
-                if (Files.exists(savesDirectory) && Files.isDirectory(savesDirectory)) {
+                File savesDirectory = new File(System.getProperty("user.dir"), "saves");
+                if (Files.exists(savesDirectory.toPath()) && Files.isDirectory(savesDirectory.toPath())) {
                     try {
-                        String[] files = savesDirectory.toFile().list();
-                        if (files != null) {
-                            for (String file : files) {
+                        String[] files = savesDirectory.list();
+                        if (files != null)
+                            for (String file : files)
                                 fileNames.add(new StringBuilder(file));
-                            }
-                            contentChangeNotify(fileNames);
-                        } else {
+                        else
                             textChangeNotify("Saves folder is empty");
-                        }
                     } catch (Exception e) {
                         throw new RuntimeException(e);
                     }
                 } else
                     textChangeNotify("Saves folder not found");
-                if(parts.length > 3 && fileNames.contains(new StringBuilder(parts[3]))) {
-                    sendMessages("JOINLOBBY", username, "load", parts[3].trim());
-                    sendMessages("ASKMODE");
+                if(parts.length > 2 && fileNames.stream() .anyMatch(sb -> sb.toString().equals(parts[2]))) {
+                    this.scene = "waitingRoom";
+                    sendMessages("JOINLOBBY", username, "load", parts[2].trim());
                     return;
-                } else
-                    textChangeNotify("Invalid command");
+                } else {
+                    textChangeNotify("Choose file (load *username* *file name*)");
+                    contentChangeNotify(fileNames);
+                }
                 break;
             case String s when s.startsWith("play "):
                 mode = "join";
@@ -417,6 +422,7 @@ public class ClientCLI extends Client implements Runnable {
                 username = input;
                 break;
         }
+        System.out.println("mode: " + mode);
         if (!username.isEmpty() && Character.isDigit(username.charAt(username.length() - 1))) {
             numberOfPlayers = Character.getNumericValue(username.charAt(username.length() - 1));
             username = username.substring(0, username.length() - 1).trim();
@@ -434,8 +440,10 @@ public class ClientCLI extends Client implements Runnable {
                 if(lobby.getNumOfPlayers() >= lobby.getLobbySize())
                     textChangeNotify("The lobby is full");
                 else if(!mode.equals("load")) {
+                    System.out.println("dentro");
                     this.scene = "waitingRoom";
                     sendMessages("JOINLOBBY", username, mode, numberOfPlayers);
+                    sendMessages("ASKMODE");
                 }
         }
     }
@@ -444,6 +452,8 @@ public class ClientCLI extends Client implements Runnable {
         String numPlayerException = "Invalid command";
         switch (input.toLowerCase()) {
             case "back":
+                if(getLobby().getNumOfPlayers() == 1)
+                    persistentMode = "join";
                 this.scene = "startScreen";
                 if (getLobby().getNumOfPlayers() > 0)
                     sendMessages("REMOVEPLAYERFROMLOBBY");
@@ -452,11 +462,14 @@ public class ClientCLI extends Client implements Runnable {
             case "start":
                 if (player.isMaster()) {
                     int numOfPlayers = lobby.getNumOfPlayers();
-                    if (numOfPlayers < 2 || numOfPlayers > 4)
+                    if ((Objects.equals(persistentMode, "join") && (numOfPlayers < 2 || numOfPlayers > 4)) || (Objects.equals(persistentMode, "load") && (numOfPlayers!= lobby.getLobbySize())))
                         numPlayerException = "Invalid number of players (wait until the lobby has at least 2 players)";
                     else {
-                        this.scene = "terrainFlipSelection";
-                        textChangeNotify("Decide if you want to flip you terrain (flip/place/quit)");
+                        if(persistentMode.equals("join")) {
+                            this.scene = "terrainFlipSelection";
+                            textChangeNotify("Decide if you want to flip you terrain (flip/place/quit)");
+                        } else
+                            this.scene = "mainGame";
                         sendMessages("READYTOPLAY");
                         return;
                     }

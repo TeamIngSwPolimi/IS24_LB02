@@ -595,7 +595,7 @@ public class CLIApplication implements View {
                 resourceReplacer(1, printingRow, cornerRightSelected, "S ", missionPoints + "x©", replacingString);
                 break;
             default: // 's'
-                if (orderedField.get(cardIndex).getType() == 't') {
+                if (orderedField.get(cardIndex) instanceof  TerrainCard) {
                     String terrainString = ((TerrainCard) orderedField.get(cardIndex)).getTerrainToString();
                     if (terrainString.length() == 1)
                         resourceReplacer(printingRow, cornerRightSelected, "S", terrainString, replacingString);

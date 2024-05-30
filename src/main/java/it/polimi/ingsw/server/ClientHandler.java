@@ -117,7 +117,8 @@ public class ClientHandler implements Runnable {
             case "JOINLOBBY":
                 if (streamObjects.get(2) != null)
                     this.mode = (String) streamObjects.get(2);
-                if (lobby.getPlayers().isEmpty()) this.persistentMode = this.mode;
+                if (lobby.getPlayers().isEmpty())
+                    this.persistentMode = this.mode;
                 joinLobby(lobby, lobby.getPlayers(), (String) streamObjects.get(1), streamObjects.get(3));
                 break;
             case "REMOVEPLAYERFROMLOBBY":
