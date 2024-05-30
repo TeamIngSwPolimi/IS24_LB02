@@ -595,7 +595,7 @@ public class CLIApplication implements View {
                 resourceReplacer(1, printingRow, cornerRightSelected, "S ", missionPoints + "x©", replacingString);
                 break;
             default: // 's'
-                if (orderedField.get(cardIndex) instanceof  TerrainCard) {
+                if (orderedField.get(cardIndex) instanceof TerrainCard) {
                     String terrainString = ((TerrainCard) orderedField.get(cardIndex)).getTerrainToString();
                     if (terrainString.length() == 1)
                         resourceReplacer(printingRow, cornerRightSelected, "S", terrainString, replacingString);
@@ -1014,6 +1014,7 @@ public class CLIApplication implements View {
      */
     public @NotNull ArrayList<StringBuilder> drawStatisticsBoard(ArrayList<ArrayList<GameCard>> hands, ArrayList<int[]> resourcesList, @NotNull ArrayList<String> usernames, ArrayList<ObjectiveCard> secrets, boolean isPreGameEnded, ArrayList<Integer> scores, String username) {
         ArrayList<StringBuilder> statistics = new ArrayList<>();
+        statistics.add(new StringBuilder());
         int maxUsernameLength = findMaxUsernameLength(usernames) + 12;
         int columnPadding = calculateColumnPadding(maxUsernameLength);
         addAlignedUsernames(statistics, maxUsernameLength, columnPadding, usernames, scores, username);
@@ -1064,12 +1065,12 @@ public class CLIApplication implements View {
      */
     private void addAlignedUsernames(ArrayList<StringBuilder> statistics, int maxUsernameLength, int columnPadding, @NotNull ArrayList<String> usernames, ArrayList<Integer> scores, String username) {
         StringBuilder headerRow = new StringBuilder();
-        for (int userIndex = 0; userIndex < usernames.size(); userIndex++)
-        {
-            if(Objects.equals(usernames.get(userIndex), username))
+        for (int userIndex = 0; userIndex < usernames.size(); userIndex++) {
+            if (Objects.equals(usernames.get(userIndex), username))
                 headerRow.append(String.format("%-" + (maxUsernameLength + columnPadding + 2) + "s", usernames.get(userIndex) + " (you) (" + scores.get(userIndex) + ")"));
             else
-                headerRow.append(String.format("%-" + (maxUsernameLength + columnPadding + 2) + "s", usernames.get(userIndex) + " (" + scores.get(userIndex) + ")"));}
+                headerRow.append(String.format("%-" + (maxUsernameLength + columnPadding + 2) + "s", usernames.get(userIndex) + " (" + scores.get(userIndex) + ")"));
+        }
         statistics.add(headerRow);
     }
 
@@ -1376,7 +1377,7 @@ public class CLIApplication implements View {
             str = str.replaceAll("(?i)\\b(soscaso|sosca|sos)\\b", RED_BOLD + "$1" + RESET);
             str = str.replaceAll("(?i)\\b(ob)\\b", FUCHSIA + "$1" + RESET);
 
-            str = str.replaceAll("(?i)\\b(aamt)\\b",  BLUE + "a" + LEMON_YELLOW + "a" + CYAN + "m" + RED_BOLD + "t" + RESET);
+            str = str.replaceAll("(?i)\\b(aamt)\\b", BLUE + "a" + LEMON_YELLOW + "a" + CYAN + "m" + RED_BOLD + "t" + RESET);
 
             str = str.replaceAll("(?i)\\brm\\b", LIGHT_GREEN + "r" + RED + "m" + RESET);
             str = str.replaceAll("(?i)\\brl\\b", LIGHT_GREEN + "r" + GREEN + "l" + RESET);
@@ -1417,6 +1418,6 @@ public class CLIApplication implements View {
 
             str = str.replace("©", DARK_GRAY + "©" + RESET);
             return str;
-            }
         }
     }
+}

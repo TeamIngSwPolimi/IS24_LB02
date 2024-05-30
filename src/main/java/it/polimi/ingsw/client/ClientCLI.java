@@ -283,12 +283,14 @@ public class ClientCLI extends Client implements Runnable {
     }
 
     public void startGame() throws IOException, InterruptedException {
-        if(!lobby.isPreGameEnded()) {
+        if (!lobby.isPreGameEnded()) {
             this.scene = "terrainFlipSelection";
             updateStartingField(false);
             textChangeNotify("Decide if you want to flip you terrain (flip/place/quit)");
-        } else
+        } else {
+            sendMessages("TURNREQUEST");
             this.scene = "mainGame";
+        }
         updateNeeded();
     }
 
@@ -330,7 +332,7 @@ public class ClientCLI extends Client implements Runnable {
     }
 
     @Override
-    public void updateLobbyChangeScene(Lobby lobbyParam) {
+    public void updateLobbyChangeScene(Lobby lobbyParam) throws IOException, InterruptedException {
         updateLobby(lobbyParam);
         if (Objects.equals(this.scene, "waitingRoom"))
             if (lobby.getNumOfPlayers() < 1) {
@@ -340,10 +342,12 @@ public class ClientCLI extends Client implements Runnable {
             } else { //!text.startsWith("IT'S"
                 textChangeNotify("Possible actions: back/quit" + (player.isMaster() ? "/start   " : "   "));
                 contentChangeNotify(cliApplication.drawLobby(lobby.getLobbySize(), lobby.getPlayersUsernames()));
+                updateNeeded();
             }
-        if (Objects.equals(this.scene, "mainGame"))
+        if (Objects.equals(this.scene, "mainGame")) {
             updateUserField();
-        updateNeeded();
+
+        }
     }
 
     @Override
@@ -363,8 +367,6 @@ public class ClientCLI extends Client implements Runnable {
 
     public void updateBoard(Board boardParam) {
         board = boardParam;
-        if(lobby.isPreGameEnded())
-            this.scene = "mainGame";
         updateNeeded();
     }
 
@@ -456,7 +458,7 @@ public class ClientCLI extends Client implements Runnable {
                     if ((Objects.equals(persistentMode, "join") && (numOfPlayers < 2 || numOfPlayers > 4)) || (Objects.equals(persistentMode, "load") && (numOfPlayers != lobby.getLobbySize())))
                         numPlayerException = "Invalid number of players (wait until the lobby has at least 2 players)";
                     else {
-                        if(!lobby.isPreGameEnded()) {
+                        if (!lobby.isPreGameEnded()) {
                             this.scene = "terrainFlipSelection";
                             textChangeNotify("Decide if you want to flip you terrain (flip/place/quit)");
                         } else
@@ -637,7 +639,7 @@ public class ClientCLI extends Client implements Runnable {
         updateNeeded();
     }
 
-    private void flipCardManager(@NotNull String input) {
+    private void flipCardManager(@NotNull String input) throws IOException, InterruptedException {
         ArrayList<GameCard> hand = player.getHand();
         if (hand.size() == 3) {
             int index = handleFlipInput(input);
