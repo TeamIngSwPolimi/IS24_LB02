@@ -11,6 +11,11 @@ import org.jetbrains.annotations.Nullable;
 
 import java.io.*;
 import java.net.Socket;
+import java.net.URISyntaxException;
+import java.net.URL;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.*;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -365,14 +370,40 @@ public class ClientCLI extends Client implements Runnable {
         updateNeeded();
     }
 
-    public void startingInputs(@NotNull String input) {
+    public void startingInputs(@NotNull String input) throws URISyntaxException {
         String username;
         String mode = "join";
         int numberOfPlayers = 2;
         switch (input.toLowerCase()) {
             case String s when s.startsWith("load "):
                 mode = "load";
-                username = input.substring(5);
+                String[] parts = input.split(" ");
+                username = parts[1];
+                ArrayList<StringBuilder> fileNames = new ArrayList<>();
+                Path currentDirectory = Paths.get(System.getProperty("user.dir"));
+                Path savesDirectory = currentDirectory.resolveSibling("saves");
+                if (Files.exists(savesDirectory) && Files.isDirectory(savesDirectory)) {
+                    try {
+                        String[] files = savesDirectory.toFile().list();
+                        if (files != null) {
+                            for (String file : files) {
+                                fileNames.add(new StringBuilder(file));
+                            }
+                            contentChangeNotify(fileNames);
+                        } else {
+                            textChangeNotify("Saves folder is empty");
+                        }
+                    } catch (Exception e) {
+                        throw new RuntimeException(e);
+                    }
+                } else
+                    textChangeNotify("Saves folder not found");
+                if(parts.length > 3 && fileNames.contains(new StringBuilder(parts[3]))) {
+                    sendMessages("JOINLOBBY", username, "load", parts[3].trim());
+                    sendMessages("ASKMODE");
+                    return;
+                } else
+                    textChangeNotify("Invalid command");
                 break;
             case String s when s.startsWith("play "):
                 mode = "join";
@@ -397,13 +428,12 @@ public class ClientCLI extends Client implements Runnable {
         if (!username.matches("^[a-zA-Z0-9_-]{3,12}$"))
             textChangeNotify("Please enter a valid username (3-12 characters, letters, digits, underscores, hyphens)!");
         else {
-
             if(lobby.isInGame())
                 textChangeNotify("Game already started");
             else
                 if(lobby.getNumOfPlayers() >= lobby.getLobbySize())
                     textChangeNotify("The lobby is full");
-                else {
+                else if(!mode.equals("load")) {
                     this.scene = "waitingRoom";
                     sendMessages("JOINLOBBY", username, mode, numberOfPlayers);
                 }
@@ -750,7 +780,13 @@ public class ClientCLI extends Client implements Runnable {
                         case "startScreen":
                             if (lobby.getPlayers().contains(player) && lobby.isInGame())
                                 textChangeNotify("A game has already started, wait the other to end it!");
-                            else startingInputs(input);
+                            else {
+                                try {
+                                    startingInputs(input);
+                                } catch (URISyntaxException e) {
+                                    throw new RuntimeException(e);
+                                }
+                            }
                             break;
                         case "waitingRoom":
                             waitingRoomInputs(input);

@@ -348,6 +348,7 @@ public class ClientHandler implements Runnable {
         if (Objects.equals(this.mode, "load")) {
             persistentMode = "load";
             assert thirdObject instanceof String;
+            System.out.println(thirdObject);
             this.fileName = (String) thirdObject;
             lobbySize = lobbyTracker(this.fileName).getNumOfPlayers();
         }
