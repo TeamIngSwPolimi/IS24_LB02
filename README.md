@@ -75,7 +75,7 @@ Game Elements:
 Published by Cranio Creations.
 
 ### How to play
-The game consists in a jar file named [IS24_LB02_CodexNaturalis.jar](IS24_LB02_CodexNaturalis.jar) that can be started by command line. In order to start playing you'll need to start the Server and at least two Clients.
+The game consists in a jar file named [IS24_LB02_CodexNaturalis.jar](deliveries/final/game/IS24_LB02_CodexNaturalis.jar) that can be started by command line. In order to start playing you'll need to start the Server and at least two Clients.
 #### Server
 ```shell 
       > java -jar .\IS24_LB02_CodexNaturalis.jar
