@@ -293,7 +293,7 @@ public class ClientCLI extends Client implements Runnable {
 
     public void startGame() throws IOException, InterruptedException {
         System.out.println(persistentMode);
-        if(persistentMode.equals("join")) {
+        if(!lobby.isPreGameEnded()) {
             this.scene = "terrainFlipSelection";
             updateStartingField(false);
             textChangeNotify("Decide if you want to flip you terrain (flip/place/quit)");
@@ -366,8 +366,10 @@ public class ClientCLI extends Client implements Runnable {
     }
 
 
-    public void updatePlayer(User playerParam) {
+    public void updatePlayer(User playerParam) throws IOException, InterruptedException {
         player = playerParam;
+        if (lobby.isPreGameEnded())
+            updateUserField();
         updateNeeded();
     }
 
@@ -465,7 +467,7 @@ public class ClientCLI extends Client implements Runnable {
                     if ((Objects.equals(persistentMode, "join") && (numOfPlayers < 2 || numOfPlayers > 4)) || (Objects.equals(persistentMode, "load") && (numOfPlayers!= lobby.getLobbySize())))
                         numPlayerException = "Invalid number of players (wait until the lobby has at least 2 players)";
                     else {
-                        if(persistentMode.equals("join")) {
+                        if(!lobby.isPreGameEnded()) {
                             this.scene = "terrainFlipSelection";
                             textChangeNotify("Decide if you want to flip you terrain (flip/place/quit)");
                         } else
@@ -530,6 +532,7 @@ public class ClientCLI extends Client implements Runnable {
     }
 
     private void updateUserField() throws IOException, InterruptedException {
+        this.scene = "mainGame";
         userField = Stream.of(
                 cliApplication.drawDrawDecks(board.getResourceDeck(), board.getFlippedResourceCards(), board.getGoldDeck(), board.getFlippedGoldCards()),
                 cliApplication.drawCodexNaturalis(player.getCodex(), lobby.getPlayers().get(player.getPositionSpiedPlayerInLobby()).getUsername()),
