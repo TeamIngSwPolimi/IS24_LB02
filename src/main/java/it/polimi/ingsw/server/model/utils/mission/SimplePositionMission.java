@@ -4,24 +4,20 @@ import com.google.gson.Gson;
 import it.polimi.ingsw.server.model.CodexNaturalis;
 import org.jetbrains.annotations.NotNull;
 
+
 /**
  * Represents a simple position-based mission that calculates points based on the number of touched cards.
  */
 public class SimplePositionMission extends Mission {
-    /**
-     * Constructor for the SimplePositionMission class.
-     *
-     * @param id           The ID of the mission.
-     * @param points       The points associated with the mission.
-     * @param requirements The array of requirements.
-     */
+
     public SimplePositionMission(String id, int points, int[] requirements) {
         this.id = id;
         this.points = points;
         this.requirements = requirements;
     }
+
     /**
-     * Deserializes a JSON string to a SimplePositionMission object.
+     * Converts a JSON string to a SimplePositionMission object.
      *
      * @param json The JSON string to deserialize.
      * @return The deserialized SimplePositionMission object.

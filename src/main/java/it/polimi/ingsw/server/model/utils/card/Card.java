@@ -12,22 +12,21 @@ import com.google.gson.stream.JsonReader;
 
 import java.io.IOException;
 
+
 /**
  * Represents a generic Card in the game.
  */
 public class Card implements Serializable {
+
     protected boolean isFlipped = false, isPlaceable = false; // Card.getFlipped() == false means that you see its back
     protected String id, frontUrl, backUrl, missionId, position;
     protected Mission mission;
 
-    /**
-     * Default constructor for the Card class.
-     */
     public Card() {
     }
 
     /**
-     * Deserializes a JSON string to a Card object.
+     * Converts a JSON string to a Card object.
      *
      * @param json The JSON string to deserialize.
      * @return The deserialized Card object.
@@ -54,12 +53,6 @@ public class Card implements Serializable {
         return Objects.hash(this.id);
     }
 
-    /**
-     * Checks if the card is equal to another object.
-     *
-     * @param o The object to compare with.
-     * @return True if the objects are equal, false otherwise.
-     */
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
@@ -77,7 +70,7 @@ public class Card implements Serializable {
     }
 
     /**
-     * Retrieves the URL of the back image of the card.
+     * Retrieves the back of the card.
      *
      * @return The back image URL.
      */
@@ -86,7 +79,7 @@ public class Card implements Serializable {
     }
 
     /**
-     * Retrieves the flipped status of the card.
+     * Verifies if the card is flipped.
      *
      * @return True if the card is flipped, false otherwise.
      */
@@ -95,7 +88,7 @@ public class Card implements Serializable {
     }
 
     /**
-     * Retrieves the URL of the front image of the card.
+     * Retrieves the front of the card.
      *
      * @return The front image URL.
      */
@@ -103,20 +96,10 @@ public class Card implements Serializable {
         return this.frontUrl;
     }
 
-    /**
-     * Retrieves the ID of the card.
-     *
-     * @return The card ID.
-     */
     public String getId() {
         return this.id;
     }
 
-    /**
-     * Sets the ID of the card.
-     *
-     * @param newId The new ID to set.
-     */
     public void setId(String newId) {
         this.id = newId;
     }
@@ -179,52 +162,26 @@ public class Card implements Serializable {
         return null;
     }
 
-    /**
-     * Retrieves the ID of the associated mission.
-     *
-     * @return The mission ID.
-     */
     public String getMissionId() {
         return this.missionId;
     }
-    /**
-     * Sets the mission ID.
-     */
+
     public void setMissionId(String missionId) {
         this.missionId = missionId;
     }
 
-    /**
-     * Retrieves the position of the card.
-     *
-     * @return The card position.
-     */
     public String getPosition() {
         return this.position;
     }
 
-    /**
-     * Sets the position of the card.
-     *
-     * @param newPosition The new position to set.
-     */
     public void setPosition(String newPosition) {
         this.position = newPosition;
     }
-    /**
-     * Checks if the user is placeable.
-     *
-     * @return True if the user is placeable, false otherwise.
-     */
+
     public boolean isPlaceable() {
         return this.isPlaceable;
     }
 
-    /**
-     * Sets whether the card can be placed or not.
-     *
-     * @param isPlaceable The flag indicating if the card can be placed.
-     */
     public void setPlaceable(boolean isPlaceable) {
         this.isPlaceable = isPlaceable;
     }

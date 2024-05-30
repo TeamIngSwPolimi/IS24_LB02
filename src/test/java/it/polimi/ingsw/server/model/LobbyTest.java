@@ -11,6 +11,7 @@ import it.polimi.ingsw.server.exceptions.TooManyPlayerException;
 import it.polimi.ingsw.server.exceptions.TooSpaciousLobbyException;
 
 import java.io.IOException;
+import java.io.InputStreamReader;
 import java.util.ArrayList;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -380,4 +381,5 @@ public class LobbyTest {
         assertEquals(master,lobby.getRanking().getFirst());
         assertEquals(player1,lobby.getRanking().get(1));
     }
+
 }
