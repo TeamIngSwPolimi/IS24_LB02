@@ -1,6 +1,5 @@
 package it.polimi.ingsw.server.model.utils.mission;
  
-import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import it.polimi.ingsw.server.model.User;
