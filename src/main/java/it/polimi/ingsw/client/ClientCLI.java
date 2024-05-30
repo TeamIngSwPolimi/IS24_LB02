@@ -17,6 +17,10 @@ import java.util.*;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
+/**
+ * ClientCLI is responsible for managing the client's communication with the server in a command-line interface (CLI) application.
+ * It handles sending and receiving messages, maintaining the state of the client, and responding to various server requests.
+ */
 @SuppressWarnings("SpellCheckingInspection")
 public class ClientCLI extends Client implements Runnable {
     private final static Object lock = new Object();
@@ -61,6 +65,12 @@ public class ClientCLI extends Client implements Runnable {
         CLIApplication.main(args);
     }
 
+    /**
+     * Prints the content of the specified ArrayList of StringBuilder objects.
+     *
+     * @param contentParam the content to be printed.
+     * @param text         additional text to be printed after the content.
+     */
     public static void printContent(@NotNull ArrayList<StringBuilder> contentParam, String text) {  // Method to print content of ArrayList of StringBuilder
         for (int i = 0; i < 25; i++)
             System.out.println();
@@ -125,6 +135,13 @@ public class ClientCLI extends Client implements Runnable {
         }
     }
 
+    /**
+     * Handles the response from the server based on the received stream of objects.
+     *
+     * @param streamObjects the list of objects received from the server.
+     * @throws IOException          if an I/O error occurs while handling the response.
+     * @throws InterruptedException if the thread is interrupted while handling the response.
+     */
     @Override
     public void handleResponse(@NotNull List<Object> streamObjects) throws IOException, InterruptedException {
         Thread.sleep(100);
@@ -355,6 +372,12 @@ public class ClientCLI extends Client implements Runnable {
         updateNeeded();
     }
 
+    /**
+     * Processes the starting inputs provided by the user.
+     *
+     * @param input the input string provided by the user.
+     * @throws URISyntaxException if a URI syntax error occurs.
+     */
     public void startingInputs(@NotNull String input) throws URISyntaxException {
         String username;
         String mode = "join";
@@ -427,6 +450,11 @@ public class ClientCLI extends Client implements Runnable {
         }
     }
 
+    /**
+     * Processes the inputs provided by the user in the waiting room.
+     *
+     * @param input the input string provided by the user.
+     */
     public void waitingRoomInputs(@NotNull String input) {
         String numPlayerException = "Invalid command";
         switch (input.toLowerCase()) {
@@ -769,6 +797,10 @@ public class ClientCLI extends Client implements Runnable {
         return startingFileContent;
     }
 
+    /**
+     *
+     * Reads user input and processes it accordingly based on the current scene.
+     */
     public void inputReader() {
         Thread printThread = new Thread(() -> {
             scanner = new NonBlockingScanner(lock);
