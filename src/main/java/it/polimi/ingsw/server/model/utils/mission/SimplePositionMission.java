@@ -1,8 +1,6 @@
 package it.polimi.ingsw.server.model.utils.mission;
 
 import com.google.gson.Gson;
-import it.polimi.ingsw.server.model.CodexNaturalis;
-import org.jetbrains.annotations.NotNull;
 
 
 /**
@@ -22,7 +20,7 @@ public class SimplePositionMission extends Mission {
      * @param json The JSON string to deserialize.
      * @return The deserialized SimplePositionMission object.
      */
-    public static SimplePositionMission deserialize(String json) {// needs GameController save/load testing
+    public static SimplePositionMission deserialize(String json) {
         Gson gson = new Gson();
         return gson.fromJson(json, SimplePositionMission.class);
     }

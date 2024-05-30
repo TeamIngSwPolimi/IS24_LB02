@@ -57,7 +57,7 @@ public class User implements Serializable {
      * @param json The JSON string to deserialize.
      * @return The deserialized User object.
      */
-    public static User deserialize(String json) { // needs GameController save/load testing
+    public static User deserialize(String json) {
         Gson gson = new Gson();
         return gson.fromJson(json, User.class);
     }

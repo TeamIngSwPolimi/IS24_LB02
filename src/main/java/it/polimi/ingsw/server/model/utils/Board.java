@@ -23,10 +23,10 @@ import java.util.Objects;
  */
 public class Board implements Serializable {
 
-    private ObjectiveCard[] objectives;
     protected ArrayList<GameCard> resourceDeck, flippedResources, goldDeck, flippedGolds;
     protected ArrayList<ObjectiveCard> objectiveDeck;
     protected ArrayList<TerrainCard> terrainDeck;
+    private ObjectiveCard[] objectives;
 
 
     public Board() throws IOException {
@@ -35,6 +35,17 @@ public class Board implements Serializable {
         this.objectiveDeck = createObjectiveCardDeck();
         this.terrainDeck = createTerrainCardDeck();
         this.objectives = new ObjectiveCard[2];
+    }
+
+    /**
+     * Converts a JSON string to a board object.
+     *
+     * @param json The JSON string to deserialize.
+     * @return The deserialized board object.
+     */
+    public static Board deserialize(String json) {
+        Gson gson = new Gson();
+        return gson.fromJson(json, Board.class);
     }
 
     /**
@@ -89,17 +100,6 @@ public class Board implements Serializable {
             throw new IOException("Error reading terrain cards file", e);
         }
         return deck;
-    }
-
-    /**
-     * Converts a JSON string to a board object.
-     *
-     * @param json The JSON string to deserialize.
-     * @return The deserialized board object.
-     */
-    public static Board deserialize(String json) { // needs GameController save/load testing
-        Gson gson = new Gson();
-        return gson.fromJson(json, Board.class);
     }
 
     /**
@@ -195,6 +195,10 @@ public class Board implements Serializable {
         return this.objectives;
     }
 
+    public void setObjectives(ObjectiveCard[] objectives) {
+        this.objectives = objectives;
+    }
+
     public ArrayList<GameCard> getResourceDeck() {
         return this.resourceDeck;
     }
@@ -205,10 +209,6 @@ public class Board implements Serializable {
 
     public ArrayList<TerrainCard> getTerrainDeck() {
         return this.terrainDeck;
-    }
-
-    public void setObjectives(ObjectiveCard[] objectives) {
-        this.objectives = objectives;
     }
 
     public void setTerrainDeck(ArrayList<TerrainCard> terrainDeck) {

@@ -56,14 +56,9 @@ public class GameController {
         loadGame(fileName);
     }
 
-    //Lobby & Pregame
-    //// IF NEW START -> NEW GAME
-    //// IF LOAD START -> LOAD GAME
-
     /**
      * Starts a new game.
      */
-    // NEW GAME
     public void newGame() {
         Board board = this.game.getBoard();
         shuffleDecks(board);
@@ -147,14 +142,12 @@ public class GameController {
         }
     }
 
-    // LOAD GAME
 
     /**
      * Loads a game state from a file.
      *
      * @param fileName Path to the saved game file.
      */
-    // Load Game
     public void loadGame(String fileName) {
         deserializeJSON(fileName);
         turnOnLoadManager();
@@ -206,7 +199,6 @@ public class GameController {
     /**
      * Starts a player's turn.
      */
-    // START TURN
     private void startTurn() {
         User player = this.game.getLobby().getPlayers().get(currentPlayer);
         player.checkHandRequirements(); // Check your hand to see if you can place each card

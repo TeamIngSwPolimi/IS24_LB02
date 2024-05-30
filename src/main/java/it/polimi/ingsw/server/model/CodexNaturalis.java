@@ -1,10 +1,10 @@
 package it.polimi.ingsw.server.model;
 
 import com.google.gson.Gson;
-import org.jetbrains.annotations.NotNull;
 import it.polimi.ingsw.server.model.utils.card.GameCard;
 import it.polimi.ingsw.server.model.utils.card.ObjectiveCard;
 import it.polimi.ingsw.server.model.utils.card.TerrainCard;
+import org.jetbrains.annotations.NotNull;
 
 import java.io.Serializable;
 import java.util.*;
@@ -66,10 +66,10 @@ public class CodexNaturalis implements Serializable {
      */
     public int countTouchedCards(String position) {
         int countTouched = 0;
-        GameCard[] cards = {getCardAtRelativePosition(position, -1, 1),   // TopLeft
-                getCardAtRelativePosition(position, 1, 1),    // TopRight
-                getCardAtRelativePosition(position, -1, -1),  // BottomLeft
-                getCardAtRelativePosition(position, 1, -1)    // BottomRight
+        GameCard[] cards = {getCardAtRelativePosition(position, -1, 1),   // Top Left
+                getCardAtRelativePosition(position, 1, 1),    // Top Right
+                getCardAtRelativePosition(position, -1, -1),  // Bottom Left
+                getCardAtRelativePosition(position, 1, -1)    // Bottom Right
         };
         for (int cardIndex = 0; cardIndex < 4; cardIndex++)
             if (cards[cardIndex] != null) countTouched++;
@@ -115,7 +115,7 @@ public class CodexNaturalis implements Serializable {
         for (GameCard card : field) {
             for (String cornerValue : card.getCorners())
                 updateResourceCount(cornerValue);
-            if(card.isFlipped()) updateResourceCount(String.valueOf(card.getSeed()).toUpperCase());
+            if (card.isFlipped()) updateResourceCount(String.valueOf(card.getSeed()).toUpperCase());
         }
         if (!this.terrainCard.isFlipped())
             for (int resourceIndex = 0; resourceIndex < 4; resourceIndex++)
@@ -180,17 +180,17 @@ public class CodexNaturalis implements Serializable {
         GameCard cardRight = getCardAtRelativePosition(card, 2, 0);
         String thisAngle = card.getCorners()[cornerNumber];
         return switch (cornerNumber) {
-            case 0 -> isValidCorner(card, cardTop, cardLeft, thisAngle,1,2,3, -1, 1);
-            case 1 -> isValidCorner(card, cardTop, cardRight, thisAngle, 0,3,2,1, 1);
-            case 2 -> isValidCorner(card, cardBottom, cardLeft, thisAngle, 3,0,1,-1, -1);
-            case 3 -> isValidCorner(card, cardBottom, cardRight, thisAngle, 2,1,0,1, -1);
+            case 0 -> isValidCorner(card, cardTop, cardLeft, thisAngle, 1, 2, 3, -1, 1);
+            case 1 -> isValidCorner(card, cardTop, cardRight, thisAngle, 0, 3, 2, 1, 1);
+            case 2 -> isValidCorner(card, cardBottom, cardLeft, thisAngle, 3, 0, 1, -1, -1);
+            case 3 -> isValidCorner(card, cardBottom, cardRight, thisAngle, 2, 1, 0, 1, -1);
             default -> false;
         };
     }
 
-    private boolean isValidCorner(GameCard card, GameCard cardY, GameCard cardX, String thisAngle,int cornerIndexX, int cornerIndexY,int cornerIndexAngle, int offsetX, int offsetY) {
+    private boolean isValidCorner(GameCard card, GameCard cardY, GameCard cardX, String thisAngle, int cornerIndexX, int cornerIndexY, int cornerIndexAngle, int offsetX, int offsetY) {
         if (getCardAtRelativePosition(card, offsetX, offsetY) != null) return false;
-        GameCard cardAngle = getCardAtRelativePosition(card, offsetX*2, offsetY*2);
+        GameCard cardAngle = getCardAtRelativePosition(card, offsetX * 2, offsetY * 2);
         String cornerAngle = (cardAngle != null) ? cardAngle.getCorners()[cornerIndexAngle] : " ";
         String cornerY = (cardY != null) ? cardY.getCorners()[cornerIndexY] : " ";
         String cornerX = (cardX != null) ? cardX.getCorners()[cornerIndexX] : " ";

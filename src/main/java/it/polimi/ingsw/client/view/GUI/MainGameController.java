@@ -24,7 +24,6 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.shape.StrokeType;
-import javafx.stage.Modality;
 import javafx.stage.Stage;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
@@ -238,7 +237,6 @@ public class MainGameController extends GUIController {
                     scaleHandCards(handCards, 1.5); // Increase size by 50%
                 else
                     scaleHandCards(handCards, 1.0); // Reset to original size
-
             });
         }
     }
@@ -736,7 +734,7 @@ public class MainGameController extends GUIController {
             if (result.get() == buttonTypeEN)
                 openPDF("CodexRulebookEN.pdf");
             else if (result.get() == buttonTypeIT)
-                openPDF("CodexRulebookIT.pdf"); // check
+                openPDF("CodexRulebookIT.pdf");
     }
 
     private void openPDF(String fileName) {

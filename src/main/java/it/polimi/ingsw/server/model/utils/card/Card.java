@@ -1,16 +1,14 @@
 package it.polimi.ingsw.server.model.utils.card;
 
+import com.google.gson.Gson;
+import com.google.gson.stream.JsonReader;
 import it.polimi.ingsw.server.model.utils.mission.*;
 import org.jetbrains.annotations.NotNull;
 
+import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.Serializable;
 import java.util.Objects;
-
-import com.google.gson.Gson;
-import com.google.gson.stream.JsonReader;
-
-import java.io.IOException;
 
 
 /**
@@ -18,7 +16,7 @@ import java.io.IOException;
  */
 public class Card implements Serializable {
 
-    protected boolean isFlipped = false, isPlaceable = false; // Card.getFlipped() == false means that you see its back
+    protected boolean isFlipped = false, isPlaceable = false;
     protected String id, frontUrl, backUrl, missionId, position;
     protected Mission mission;
 

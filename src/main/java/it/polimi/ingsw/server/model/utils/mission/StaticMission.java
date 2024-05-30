@@ -20,7 +20,7 @@ public class StaticMission extends Mission {
      * @param json The JSON string to deserialize.
      * @return The deserialized StaticMission object.
      */
-    public static StaticMission deserialize(String json) {// needs GameController save/load testing
+    public static StaticMission deserialize(String json) {
         Gson gson = new Gson();
         return gson.fromJson(json, StaticMission.class);
     }
