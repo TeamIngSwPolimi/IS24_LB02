@@ -1135,11 +1135,14 @@ public class CLIApplication {
                 if (i < hand.size()) {
                     String backUrl = hand.get(i).getBackUrl();
                     handRow.append(String.format("%-" + (maxUsernameLength + columnPadding + 2) + "s", backUrl.substring(backUrl.length() - 7, backUrl.length() - 5)));
-                } else handRow.append(nullNoCard);
+                } else {
+                    handRow.append(String.format("%-" + (maxUsernameLength + columnPadding + 2) + "s", "  "));
+                }
             }
             statistics.add(handRow);
         }
     }
+
 
     /**
      * Adds secret labels to the statistics board.
@@ -1362,10 +1365,11 @@ public class CLIApplication {
         public static final String PURPLE = "\033[38;5;93m";
         public static final String YELLOW_OCHRE = "\033[38;5;94m";
         public static final String RED_BOLD = "\033[1;31m";
-        public static final String DARK_GRAY = "\033[38;5;235m";
         public static final String CYAN = "\033[38;5;51m";
         public static final String LIGHT_GREEN = "\033[38;5;154m";
         public static final String FUCHSIA = "\033[38;2;255;0;255m";
+        public static final String BROWN = "\033[38;5;94m";
+
         public static final String RESET = "\033[0m";
 
         public static @NotNull String colorizeString(String str) {
@@ -1420,7 +1424,7 @@ public class CLIApplication {
             str = str.replaceAll("(?i)(?<!\\w)(p)(?!\\w)", YELLOW_OCHRE + "$1" + RESET);
             str = str.replaceAll("(?i)(?<!\\w)(q)(?!\\w)", SILVER + "$1" + RESET);
 
-            str = str.replace("©", DARK_GRAY + "©" + RESET);
+            str = str.replace("©", BROWN + "©" + RESET);
             return str;
         }
     }
