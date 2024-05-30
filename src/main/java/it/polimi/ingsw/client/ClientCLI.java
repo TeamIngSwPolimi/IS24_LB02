@@ -153,7 +153,6 @@ public class ClientCLI extends Client implements Runnable {
                 break;
             case "ASKMODERESPONSE":
                 persistentMode = (String) streamObjects.get(1);
-                System.out.println("persistent: " + persistentMode);
             case "USERNAMETAKEN":
                 updateNeeded();
                 break;
@@ -416,7 +415,6 @@ public class ClientCLI extends Client implements Runnable {
                 username = input;
                 break;
         }
-        System.out.println("mode: " + mode);
         if (!username.isEmpty() && Character.isDigit(username.charAt(username.length() - 1))) {
             numberOfPlayers = Character.getNumericValue(username.charAt(username.length() - 1));
             username = username.substring(0, username.length() - 1).trim();
@@ -433,7 +431,6 @@ public class ClientCLI extends Client implements Runnable {
             else if (lobby.getNumOfPlayers() >= lobby.getLobbySize())
                 textChangeNotify("The lobby is full");
             else if (!mode.equals("load")) {
-                System.out.println("dentro");
                 this.scene = "waitingRoom";
                 sendMessages("JOINLOBBY", username, mode, numberOfPlayers);
                 sendMessages("ASKMODE");

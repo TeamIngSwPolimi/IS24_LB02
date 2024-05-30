@@ -18,7 +18,8 @@ public class Mission implements Serializable {
     protected int[] requirements;
     protected String id;
 
-    public Mission() {}
+    public Mission() {
+    }
 
     /**
      * Converts a JSON string to a Mission object.
@@ -93,6 +94,10 @@ public class Mission implements Serializable {
                     result.append(" ");
             }
         return result.toString();
+    }
+
+    public String getSimpleSeed() {
+        return "";
     }
 
     public int getRequirementsNumber() {

@@ -589,7 +589,7 @@ public class CLIApplication implements View {
         int missionPoints = orderedField.get(cardIndex).getMission().getPoints();
         switch (orderedField.get(cardIndex).getMission().getType()) {
             case 'o':
-                resourceReplacer(1, printingRow, cornerRightSelected, "S ", missionPoints + "x" + ((ObjectMission) orderedField.get(cardIndex).getMission()).getSimpleSeed(), replacingString);
+                resourceReplacer(1, printingRow, cornerRightSelected, "S ", missionPoints + "x" + orderedField.get(cardIndex).getMission().getSimpleSeed(), replacingString);
                 break;
             case 'p':
                 resourceReplacer(1, printingRow, cornerRightSelected, "S ", missionPoints + "x©", replacingString);
@@ -727,7 +727,6 @@ public class CLIApplication implements View {
     private void drawTopCards(StringBuilder printingRow, ArrayList<GameCard> drawCardDecks, int printIndex, int start, int end) {
         for (int cardIndex = start; cardIndex < end; cardIndex++) {
             GameCard card = drawCardDecks.get(cardIndex);
-            System.out.println(card);
             if (card != null) {
                 cardDrawerLeft(card.getTLCorner(), printingRow, printIndex, cornerNullTL, cornerNotNullTL);
                 cardDrawerRight(drawCardDecks, card.getTRCorner(), printingRow, printIndex, cardIndex, cornerNullTR, cornerNotNullTR);

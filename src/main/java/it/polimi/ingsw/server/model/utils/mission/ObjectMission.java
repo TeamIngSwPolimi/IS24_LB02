@@ -22,25 +22,6 @@ public class ObjectMission extends Mission {
         this.seed = seed;
     }
 
-    public String getSeedsToString() {
-        int[] seed = this.seed;
-        StringBuilder result = new StringBuilder();
-        Map<Integer, Character> indexToChar = CodexNaturalis.generateIndexToCharMap();
-        int count = 1;
-        for (int i = 0; i < seed.length; i++) {
-            int seedAmount = seed[i];
-            if (seedAmount != 0)
-                result.append(indexToChar.get(i));
-            while (seedAmount > 1) {
-                count++;
-                seedAmount--;
-            }
-        }
-        if (count != 1)
-            return count + "x" + result;
-        return result.toString();
-    }
-
     /**
      * Converts a JSON string to an ObjectMission object.
      *
@@ -50,17 +31,6 @@ public class ObjectMission extends Mission {
     public static ObjectMission deserialize(String json) { // needs GameController save/load testing
         Gson gson = new Gson();
         return gson.fromJson(json, ObjectMission.class);
-    }
-
-    /**
-     * Calculates the points based on the current state of the CodexNaturalis.
-     *
-     * @param codex The CodexNaturalis containing the game state.
-     * @return The calculated points for the mission.
-     */
-    @Override
-    public int getPoints(@NotNull CodexNaturalis codex) {
-        return this.points * lcdOfArrays(codex.getResources(), this.seed);
     }
 
     /**
@@ -81,6 +51,36 @@ public class ObjectMission extends Mission {
             }
         }
         return validLCDExists ? lcd : 0;
+    }
+
+    public String getSeedsToString() {
+        int[] seed = this.seed;
+        StringBuilder result = new StringBuilder();
+        Map<Integer, Character> indexToChar = CodexNaturalis.generateIndexToCharMap();
+        int count = 1;
+        for (int i = 0; i < seed.length; i++) {
+            int seedAmount = seed[i];
+            if (seedAmount != 0)
+                result.append(indexToChar.get(i));
+            while (seedAmount > 1) {
+                count++;
+                seedAmount--;
+            }
+        }
+        if (count != 1)
+            return count + "x" + result;
+        return result.toString();
+    }
+
+    /**
+     * Calculates the points based on the current state of the CodexNaturalis.
+     *
+     * @param codex The CodexNaturalis containing the game state.
+     * @return The calculated points for the mission.
+     */
+    @Override
+    public int getPoints(@NotNull CodexNaturalis codex) {
+        return this.points * lcdOfArrays(codex.getResources(), this.seed);
     }
 
     public int getButterfliesSeed() {
@@ -107,7 +107,6 @@ public class ObjectMission extends Mission {
         return this.seed[4];
     }
 
-    @SuppressWarnings("unused")
     public int[] getSeed() {
         return this.seed;
     }
@@ -126,7 +125,7 @@ public class ObjectMission extends Mission {
             default -> throw new IllegalStateException("Invalid simpleSeed value: " + simpleSeed);
         };
     }
-    
+
     public int getWolvesSeed() {
         return this.seed[2];
     }

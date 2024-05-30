@@ -32,6 +32,7 @@ public class GameController {
     private int currentPlayer;
     private boolean isEnded;
     private boolean endToken;
+
     /**
      * Constructs a new {@code GameController} with a given {@code Lobby}.
      * Initializes a new {@code Game}.
@@ -45,6 +46,7 @@ public class GameController {
         isEnded = false;
         currentPlayer = 0;
     }
+
     /**
      * Constructs a new {@code GameController} by loading a game state from a file.
      *
@@ -73,6 +75,7 @@ public class GameController {
         this.game.getLobby().getPlayers().get(currentPlayer).setTurnToken(true);
         startTurn();
     }
+
     /**
      * Shuffles all the decks in the game.
      *
@@ -84,6 +87,7 @@ public class GameController {
         board.setObjectiveDeck(board.shuffleDeck(board.getObjectiveDeck()));
         board.setTerrainDeck(board.shuffleDeck(board.getTerrainDeck()));
     }
+
     /**
      * Draws and flips cards from the resource and gold decks.
      *
@@ -93,6 +97,7 @@ public class GameController {
         board.setFlippedResourceCards(board.createFlippedCardsBoard(board.getResourceDeck()));
         board.setFlippedGoldCards(board.createFlippedCardsBoard(board.getGoldDeck()));
     }
+
     /**
      * Gives initial cards to all players.
      *
@@ -102,6 +107,7 @@ public class GameController {
         for (User player : game.getPlayers())
             player.firstDraw(board.getResourceDeck(), board.getGoldDeck());
     }
+
     /**
      * Sets the objective cards for the game.
      *
@@ -112,6 +118,7 @@ public class GameController {
         board.removeFirstObjective();
         board.removeLastObjective();
     }
+
     /**
      * Gives secret objectives to each player.
      *
@@ -127,6 +134,7 @@ public class GameController {
             player.getCodex().setSecretObjectives(secretObjectives);
         }
     }
+
     /**
      * Gives terrain cards to each player.
      *
@@ -151,6 +159,7 @@ public class GameController {
         deserializeJSON(fileName);
         turnOnLoadManager();
     }
+
     /**
      * Deserializes the game state from a JSON file.
      *
@@ -220,11 +229,12 @@ public class GameController {
         player.selectSecretObjectiveCard(position);
         this.game.getLobby().preGameEnded();
     }
+
     /**
      * Flips a terrain card for the player if certain conditions are met.
      *
      * @param isFlipped indicates if the terrain card is flipped
-     * @param player the player flipping the terrain card
+     * @param player    the player flipping the terrain card
      */
     //// FLIP A CARD
     // IF FLIP THE TERRAIN
@@ -272,6 +282,7 @@ public class GameController {
             turnManager();
         }
     }
+
     /**
      * Handles the drawing of a flipped card by a player.
      *
@@ -374,6 +385,7 @@ public class GameController {
             filePath = savesDirectory + "autosave.json"; // Path to existing "autosave" file
         serializeJSON(filePath);
     }
+
     /**
      * Serializes the game state to a JSON file.
      *
@@ -389,7 +401,7 @@ public class GameController {
             jsonData.addProperty("isEnded", this.isEnded); // Serialize isEnded
             writer.write(gson.toJson(jsonData));  // Write JSON data to file
         } catch (IOException e) {
-            System.err.println("Error: " + e);
+            System.err.println("Error: " + e); // change
         }
     }
 
@@ -422,6 +434,7 @@ public class GameController {
                         .collect(Collectors.toCollection(ArrayList::new))
         );
     }
+
     /**
      * Gets the current player.
      *
@@ -430,6 +443,7 @@ public class GameController {
     public User getCurrentPlayer() {
         return this.game.getLobby().getPlayers().get(currentPlayer);
     }
+
     /**
      * Gets the game instance.
      *
@@ -447,6 +461,7 @@ public class GameController {
     public ArrayList<User> getOrderedPlayers() {
         return this.game.getLobby().getPlayers();
     }
+
     /**
      * Sets the ordered list of players.
      *
@@ -455,6 +470,7 @@ public class GameController {
     public void setOrderedPlayers(ArrayList<User> users) {
         this.game.getLobby().setPlayers(users);
     }
+
     /**
      * Checks if the game has ended.
      *
