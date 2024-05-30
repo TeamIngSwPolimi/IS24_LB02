@@ -113,6 +113,9 @@ public class ClientHandler implements Runnable {
             case "UPDATELOBBYREQUEST":
                 this.server.broadcast("UPDATELOBBY", lobby);
                 break;
+            case "ASKMODE":
+                sendObjects("ASKMODERESPONSE", persistentMode);
+                break;
             case "JOINLOBBY":
                 if (streamObjects.get(2) != null)
                     this.mode = (String) streamObjects.get(2);
@@ -297,7 +300,6 @@ public class ClientHandler implements Runnable {
             this.server.broadcast("UPDATELOBBY", lobby);
             sendObjects("DRAWCARD");
         }
-        this.server.broadcast("UPDATEPLATEAU");
     }
 
     private void checkDeckSize(@NotNull Board board) throws IOException {
@@ -466,11 +468,8 @@ public class ClientHandler implements Runnable {
         this.server.getClientList().remove(this);
         if (players.contains(this.player))
             this.server.broadcast("DISABLEALL", this.player.getUsername());
-        if (!players.isEmpty() && players.contains(this.player)) {
-            if (lobby.isInGame())
-                lobby.setIsInGame(false);
+        if (!players.isEmpty() && players.contains(this.player))
             removePlayerFromLobby(lobby);
-        }
         System.out.println("closingssfsfds");
     }
 

@@ -171,6 +171,7 @@ public class StartScreenController extends GUIController {
                     stage.fullScreenProperty().addListener((observable, oldValue, newValue) -> waitingRoomController.setFullScreenBefore(newValue));
                     configureStage(stage, root, 800, 1500, stage.isFullScreen());
                     client.sendMessages("JOINLOBBY", username, "load", selectedFile.getName());
+                    client.sendMessages("ASKMODE");
 
                 } else { showAlert("The username: " + username + " has already been taken"); }
             } else { showAlert("The lobby is full"); }
