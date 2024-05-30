@@ -524,7 +524,6 @@ public class ClientCLI extends Client implements Runnable {
                 textChangeNotify("Invalid command, retry (flip/place/quit)");
                 break;
         }
-
     }
 
     private void secretCardChoosing(@NotNull String input) throws IOException, InterruptedException {
@@ -665,11 +664,10 @@ public class ClientCLI extends Client implements Runnable {
         if (input.equalsIgnoreCase("save")) {
             sendMessages("SAVEGAME");
             textChangeNotify("Game saved!");
-        } else if (input.equalsIgnoreCase("quit")) {
+        } else if (input.equalsIgnoreCase("quit"))
             quit();
-        } else if (this.scene.equals("waitingRoom")) {
+        else if (this.scene.equals("waitingRoom"))
             textChangeNotify("Invalid command, retry (" + (player.getHand().size() == 3 ? "place *cardIndex(0-1-2)* *x* *y* (or flip *cardIndex(0-1-2)*)" : "draw *deckStringType(gold/resource)* *deckIndex(0-1-2)*") + ")");
-        }
         updateNeeded();
     }
 
@@ -777,9 +775,10 @@ public class ClientCLI extends Client implements Runnable {
 
     private void resultScreenInputs(@NotNull String input) {
         if (input.equalsIgnoreCase("result")) {
-            sendMessages("ASKIFEMPTYLOBBY");
-            contentChangeNotify(cliApplication.drawEnd(lobby.getNumOfPlayers(), lobby.getPlayersUsernames(), lobby.getAllScores()));
             text = "GG";
+            contentChangeNotify(cliApplication.drawEnd(lobby.getNumOfPlayers(), lobby.getPlayersUsernames(), lobby.getAllScores()));
+            sendMessages("ASKIFEMPTYLOBBY");
+
         }
         if (input.equalsIgnoreCase("home")) {
             this.scene = "startScreen";
