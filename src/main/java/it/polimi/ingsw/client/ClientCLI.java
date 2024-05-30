@@ -225,10 +225,8 @@ public class ClientCLI extends Client implements Runnable {
     }
 
     private void textChangeNotify(String newText) {
-        if (!Objects.equals(text, newText)) {
-            text = newText;
-            isTextChanged = true;
-        }
+        text = newText;
+        isTextChanged = true;
     }
 
     private void contentChangeNotify(ArrayList<StringBuilder> newContent) {
@@ -252,7 +250,6 @@ public class ClientCLI extends Client implements Runnable {
         isLobbyClosed = true;
         sendMessages("UPDATELOBBYREQUEST");
     }
-
 
     private void responseLobbyEmpty(boolean lobbyAlreadyExists) {
         if (Objects.equals(this.scene, "startScreen")) {
@@ -291,7 +288,6 @@ public class ClientCLI extends Client implements Runnable {
         updateNeeded();
     }
 
-
     public void startTurn(boolean isEnding) {
         if (Objects.equals(player.getUsername(), currentPlayerUsername))
             textChangeNotify(isEnding ? "IT'S YOUR TURN! (LAST TURN) ('place *cardIndex(0-1-2)* *x* *y*' or 'flip *cardIndex(0-1-2)*')" : "IT'S YOUR TURN! ('place *cardIndex(0-1-2)* *x* *y*' or 'flip *cardIndex(0-1-2)*')");
@@ -300,13 +296,11 @@ public class ClientCLI extends Client implements Runnable {
         updateNeeded();
     }
 
-
     public void handCardFlippedResponse(@NotNull GameCard handCard, int index) {
         player.getHand().get(index).setFlip(handCard.isFlipped());
         player.getHand().get(index).setPlaceable(handCard.isPlaceable());
         updateNeeded();
     }
-
 
     @Override
     public void endGame() {
@@ -321,7 +315,6 @@ public class ClientCLI extends Client implements Runnable {
         textChangeNotify("GAME ENDED (go to result screen with command 'result')");
         updateNeeded();
     }
-
 
     @Override
     public void updateLobby(Lobby lobbyParam) {
@@ -404,13 +397,13 @@ public class ClientCLI extends Client implements Runnable {
                 break;
             case String s when s.startsWith("play "):
                 mode = "join";
-                username = input.substring(5);
+                username = input.substring(5).trim();
                 break;
             case "quit":
                 quit();
                 return;
             default:
-                username = input;
+                username = input.trim();
                 break;
         }
         if (!username.isEmpty() && Character.isDigit(username.charAt(username.length() - 1))) {
@@ -608,17 +601,15 @@ public class ClientCLI extends Client implements Runnable {
                     if (!board.getGoldDeck().isEmpty())
                         sendMessages("GOLDDECKCARDDRAWN", board.getGoldDeck().getFirst());
                     else textChangeNotify("The chosen deck is ended!");
-                    return;
-                }
-                sendMessages("GOLDCARDDRAWN", board.getFlippedGoldCards().get(index - 1));
+                } else if (!board.getFlippedGoldCards().isEmpty() && index < board.getFlippedGoldCards().size())
+                    sendMessages("GOLDCARDDRAWN", board.getFlippedGoldCards().get(index - 1));
             } else {
                 if (index == 0) {
                     if (!board.getResourceDeck().isEmpty())
                         sendMessages("RESOURCEDECKCARDDRAWN", board.getResourceDeck().getFirst());
                     else textChangeNotify("The chosen deck is ended!");
-                    return;
-                }
-                sendMessages("RESOURCECARDDRAWN", board.getFlippedResourceCards().get(index - 1));
+                } else if (!board.getFlippedResourceCards().isEmpty() && index < board.getFlippedResourceCards().size())
+                    sendMessages("RESOURCECARDDRAWN", board.getFlippedResourceCards().get(index - 1));
             }
         } else textChangeNotify("You are in placing phase!");
     }

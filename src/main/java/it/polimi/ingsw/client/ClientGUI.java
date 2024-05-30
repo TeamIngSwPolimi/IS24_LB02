@@ -399,7 +399,6 @@ public class ClientGUI extends Client implements Runnable {
         this.resultScreenController = resultScreenController;
     }
 
-
     @Override
     public void updateLobbyChangeScene(Lobby lobby) {
         updateLobby(lobby);
