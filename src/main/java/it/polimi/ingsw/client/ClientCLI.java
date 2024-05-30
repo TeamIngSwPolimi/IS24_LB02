@@ -214,6 +214,10 @@ public class ClientCLI extends Client implements Runnable {
                 if (lobby.getPlayers().contains(player))
                     endGame();
                 break;
+            case "DISABLEALL":
+                String username = (String) streamObjects.get(1);
+                disableAll(username);
+                break;
             case "GOTORESULTSCREEN":
                 if (lobby.getPlayers().contains(player))
                     goToResultScreen();
@@ -228,6 +232,14 @@ public class ClientCLI extends Client implements Runnable {
             default:
                 break;
         }
+    }
+
+    public void disableAll(String username) {
+        lobby.setIsInGame(false);
+        this.scene = "startScreen";
+        contentChangeNotify(getStartingFile());
+        textChangeNotify(username + " disconnected from game");
+        updateNeeded();
     }
 
     private void textChangeNotify(String newText) {
