@@ -147,4 +147,8 @@ class MissionTest {
         int points = mission.getPoints(new CodexNaturalis());
         assertEquals(5, points);
     }
+    @Test
+    void getSimpleSeed(){
+        assertEquals("Q", mission1.getSimpleSeed());
+    }
 }
