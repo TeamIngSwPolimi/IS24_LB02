@@ -145,10 +145,8 @@ public class ClientCLI extends Client implements Runnable {
                     responseLobbyEmpty((boolean) streamObjects.get(1));
                 break;
             case "UPDATEBOARD":
-                if (lobby.getPlayers().contains(player)) {
+                if (lobby.getPlayers().contains(player))
                     updateBoard((Board) streamObjects.get(1));
-                    updateNeeded();
-                }
                 break;
             case "UPDATELOBBY":
                 updateLobbyChangeScene((Lobby) streamObjects.get(1));
@@ -284,8 +282,7 @@ public class ClientCLI extends Client implements Runnable {
         }
     }
 
-    public void startGame() {
-        System.out.println(persistentMode);
+    public void startGame() throws IOException, InterruptedException {
         if(!lobby.isPreGameEnded()) {
             this.scene = "terrainFlipSelection";
             updateStartingField(false);
@@ -340,7 +337,7 @@ public class ClientCLI extends Client implements Runnable {
                 this.scene = "startScreen";
                 contentChangeNotify(getStartingFile());
                 return;
-            } else {
+            } else { //!text.startsWith("IT'S"
                 textChangeNotify("Possible actions: back/quit" + (player.isMaster() ? "/start   " : "   "));
                 contentChangeNotify(cliApplication.drawLobby(lobby.getLobbySize(), lobby.getPlayersUsernames()));
             }
@@ -366,6 +363,8 @@ public class ClientCLI extends Client implements Runnable {
 
     public void updateBoard(Board boardParam) {
         board = boardParam;
+        if(lobby.isPreGameEnded())
+            this.scene = "mainGame";
         updateNeeded();
     }
 
