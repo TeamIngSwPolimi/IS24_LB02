@@ -347,12 +347,7 @@ public class ClientCLI extends Client implements Runnable {
             }
         else if (Objects.equals(this.scene, "mainGame") && !lobby.isPreGameEnded()) {
             textChangeNotify("Wait for the other player!");
-            content = Stream.of(
-                    cliApplication.drawDrawDecks(board.getResourceDeck(), board.getFlippedResourceCards(), board.getGoldDeck(), board.getFlippedGoldCards()),
-                    cliApplication.drawCodexNaturalis(player.getCodex(), lobby.getPlayers().get(player.getPositionSpiedPlayerInLobby()).getUsername()),
-                    cliApplication.drawHandAndObjectives(board.getObjectives(), player.getHand(), player.getCodex().getSecretObjective()),
-                    cliApplication.drawStatisticsBoard(lobby.getAllHands(), lobby.getAllResources(), lobby.getPlayersUsernames(), lobby.getAllSecretsBack(), lobby.isPreGameEnded(), lobby.getAllScores(), player.getUsername())
-            ).flatMap(ArrayList::stream).collect(Collectors.toCollection(ArrayList::new));
+            updateUserField();
         }
         updateNeeded();
     }
@@ -774,7 +769,7 @@ public class ClientCLI extends Client implements Runnable {
 
     private void resultScreenInputs(@NotNull String input) {
         if (input.equalsIgnoreCase("result")) {
-            text = "GG";
+            text = "GG, to go home command 'home";
             contentChangeNotify(cliApplication.drawEnd(lobby.getNumOfPlayers(), lobby.getPlayersUsernames(), lobby.getAllScores()));
             sendMessages("ASKIFEMPTYLOBBY");
         } else if (input.equalsIgnoreCase("home")) {
