@@ -118,7 +118,10 @@ public class Lobby implements Serializable {
     }
 
     public boolean isPreGameEnded() {
-        return this.isPreGameEnded == this.players.size();
+        if(isInGame)
+            return this.isPreGameEnded == this.players.size();
+        else
+            return false;
     }
 
     public void preGameEnded() {
