@@ -397,9 +397,16 @@ public class ClientCLI extends Client implements Runnable {
         if (!username.matches("^[a-zA-Z0-9_-]{3,12}$"))
             textChangeNotify("Please enter a valid username (3-12 characters, letters, digits, underscores, hyphens)!");
         else {
-            this.scene = "waitingRoom";
-            sendMessages("JOINLOBBY", username, mode, numberOfPlayers);
-            sendMessages("ASKMODE");
+
+            if(lobby.isInGame())
+                textChangeNotify("Game already started");
+            else
+                if(lobby.getNumOfPlayers() >= lobby.getLobbySize())
+                    textChangeNotify("The lobby is full");
+                else {
+                    this.scene = "waitingRoom";
+                    sendMessages("JOINLOBBY", username, mode, numberOfPlayers);
+                }
         }
     }
 
@@ -507,8 +514,7 @@ public class ClientCLI extends Client implements Runnable {
                     drawCardManager(input);
                     break;
                 case "spy":
-                    this.scene = "spying";
-                    // TODO
+                    spySetupManager(input);
                     break;
                 case "flip":
                     flipCardManager(input);
@@ -519,12 +525,51 @@ public class ClientCLI extends Client implements Runnable {
             }
     }
 
+    private void spySetupManager(String input) throws IOException, InterruptedException {
+        this.scene = "spying";
+        spyPlayerManager(input);
+    }
+
+    private void spyPlayerManager(@NotNull String input) throws IOException, InterruptedException {
+        String[] spyingInput = input.toLowerCase().split(" ");
+        String command = spyingInput[0];
+        if(spyingInput.length > 1 && command.equalsIgnoreCase("spy")) {
+            String username = spyingInput[1];
+            User spiedPlayer = null;
+            if (lobby.getPlayersUsernames().contains(username)) {
+                for (User user : lobby.getPlayers())
+                    if (Objects.equals(user.getUsername(), username)) {
+                        spiedPlayer = user;
+                        break;
+                    }
+                if (spiedPlayer != null) {
+                    contentChangeNotify(cliApplication.drawCodexNaturalis(spiedPlayer.getCodex(), username));
+                    textChangeNotify("You are spying " + username + " (return/spy *username*/quit)");
+                } else
+                    textChangeNotify("This user isn't playing");
+            } else
+                textChangeNotify("This user isn't playing");
+        } else
+            if(command.equalsIgnoreCase("return")) {
+                this.scene = "mainGame";
+                updateUserField();
+                sendMessages("TURNREQUEST");
+                return;
+            } else if(command.equalsIgnoreCase("quit")) {
+                sendMessages("STOPEXECUTIONREQUEST");
+                textChangeNotify("Exiting the game");
+            } else
+                textChangeNotify("Invalid input (return/spy *username*/quit");
+        updateNeeded();
+    }
+
     private void drawCardManager(@NotNull String input) {
         if (player.getHand().size() < 3) {
             String[] drawInput = handleDrawInput(input);
-            if (drawInput == null)
+            if (drawInput == null) {
                 textChangeNotify("Invalid command, retry (draw *deckStringType(gold/resource)* *deckIndex(0-1-2)*");
-            assert drawInput != null;
+                return;
+            }
             int index = Integer.parseInt(drawInput[1]);
             if (drawInput[0].equals("g") || drawInput[0].startsWith("gold")) {
                 if (index == 0) {
@@ -579,7 +624,7 @@ public class ClientCLI extends Client implements Runnable {
                     return;
                 }
                 int index = Integer.parseInt(placeInput[0]);
-                if (index < 0 || index > 3) {
+                if (index < 0 || index > 2) {
                     textChangeNotify("Invalid cardIndex, retry with a number between 0 and 2 ('place *cardIndex(0-1-2)* *x* *y*' or 'flip *cardIndex(0-1-2)*')");
                     return;
                 }
@@ -734,9 +779,11 @@ public class ClientCLI extends Client implements Runnable {
                             }
                             break;
                         case "spying":
-                            // TODO
-                            //SPY
-                            // TODO
+                            try {
+                                spyPlayerManager(input);
+                            } catch (IOException | InterruptedException e) {
+                                throw new RuntimeException(e);
+                            }
                             break;
                         case "resultScreen":
                             resultScreenInputs(input);
