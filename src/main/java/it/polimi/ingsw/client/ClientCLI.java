@@ -678,6 +678,8 @@ public class ClientCLI extends Client implements Runnable {
             sendMessages("ASKIFEMPTYLOBBY"); // TODO check
             this.scene = "startScreen";
             contentChangeNotify(getStartingFile());
+            textChangeNotify("");
+            updateNeeded();
         } else textChangeNotify("Wrong command; GAME ENDED (go to result screen with command 'result')");
     }
 
