@@ -1094,7 +1094,7 @@ public class CLIApplication implements View {
         for (String resourceName : resourceNames) {
             StringBuilder row = new StringBuilder();
             for (int[] ints : resourcesList)
-                row.append(String.format("%-" + (maxUsernameLength + columnPadding + 2) + "s", resourceName + ": " + ints[getIndexFromResourceName(resourceName)]));
+                row.append(String.format("%-" + (maxUsernameLength + columnPadding + 2) + "s", resourceName + "= " + ints[getIndexFromResourceName(resourceName)]));
             statistics.add(row);
         }
     }
