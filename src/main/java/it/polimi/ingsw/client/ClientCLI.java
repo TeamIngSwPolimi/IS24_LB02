@@ -408,8 +408,7 @@ public class ClientCLI extends Client implements Runnable {
                 username = input.substring(5);
                 break;
             case "quit":
-                sendMessages("STOPEXECUTIONREQUEST");
-                textChangeNotify("Exiting the game");
+                quit();
                 return;
             default:
                 username = input;
@@ -466,14 +465,18 @@ public class ClientCLI extends Client implements Runnable {
                 }
                 break;
             case "quit":
-                sendMessages("STOPEXECUTIONREQUEST"); // TODO
-                textChangeNotify("Exiting the game");
+                quit();
                 return;
             default:
                 numPlayerException = "Invalid command";
                 break;
         }
         textChangeNotify(numPlayerException + ", retry (quit/back" + (player.isMaster() ? "/start)" : ")"));
+    }
+
+    private void quit() {
+        sendMessages("STOPEXECUTIONREQUEST");
+        textChangeNotify("Exiting the game");
     }
 
     private void terrainFlipChoosing(@NotNull String input) throws IOException, InterruptedException {
@@ -484,8 +487,7 @@ public class ClientCLI extends Client implements Runnable {
                 updateStartingField(false);
                 break;
             case "quit":
-                sendMessages("STOPEXECUTIONREQUEST");
-                textChangeNotify("Exiting the game");
+                quit();
                 break;
             case "place":
                 sendMessages("TERRAINCARDPLACED", getPlayer(), getPlayer().getCodex().getTerrain().isFlipped());
@@ -510,8 +512,7 @@ public class ClientCLI extends Client implements Runnable {
                 updateUserField();
                 break;
             case "quit":
-                sendMessages("STOPEXECUTIONREQUEST");
-                textChangeNotify("Exiting the game");
+                quit();
                 return;
             default:
                 textChangeNotify("Invalid command, retry (0/1)");
@@ -519,7 +520,7 @@ public class ClientCLI extends Client implements Runnable {
         }
     }
 
-    private void updateUserField() throws IOException, InterruptedException {
+    private void updateUserField() {
         this.scene = "mainGame";
         userField = Stream.of(
                 cliApplication.drawDrawDecks(board.getResourceDeck(), board.getFlippedResourceCards(), board.getGoldDeck(), board.getFlippedGoldCards()),
@@ -589,8 +590,7 @@ public class ClientCLI extends Client implements Runnable {
             sendMessages("TURNREQUEST");
             return;
         } else if (command.equalsIgnoreCase("quit")) {
-            sendMessages("STOPEXECUTIONREQUEST");
-            textChangeNotify("Exiting the game");
+            quit();
         } else
             textChangeNotify("Invalid input (return/spy *username*/quit");
         updateNeeded();
@@ -606,19 +606,19 @@ public class ClientCLI extends Client implements Runnable {
             int index = Integer.parseInt(drawInput[1]);
             if (drawInput[0].equals("g") || drawInput[0].startsWith("gold")) {
                 if (index == 0) {
-                    sendMessages("GOLDDECKCARDDRAWN", board.getGoldDeck().getFirst());
-                    // TODO manage last?
+                    if (!board.getGoldDeck().isEmpty())
+                        sendMessages("GOLDDECKCARDDRAWN", board.getGoldDeck().getFirst());
+                    else textChangeNotify("The chosen deck is ended!");
                     return;
                 }
                 sendMessages("GOLDCARDDRAWN", board.getFlippedGoldCards().get(index - 1));
-                // TODO manage last?
             } else {
                 if (index == 0) {
-                    sendMessages("RESOURCEDECKCARDDRAWN", board.getResourceDeck().getFirst());
-                    // TODO manage last?
+                    if (!board.getResourceDeck().isEmpty())
+                        sendMessages("RESOURCEDECKCARDDRAWN", board.getResourceDeck().getFirst());
+                    else textChangeNotify("The chosen deck is ended!");
                     return;
                 }
-                // TODO manage last?
                 sendMessages("RESOURCECARDDRAWN", board.getFlippedResourceCards().get(index - 1));
             }
         } else textChangeNotify("You are in placing phase!");
@@ -626,11 +626,10 @@ public class ClientCLI extends Client implements Runnable {
 
     private void defaultGameManager(@NotNull String input) {
         if (input.equalsIgnoreCase("save")) {
-            sendMessages("SAVEGAME"); // TODO check
+            sendMessages("SAVEGAME");
             textChangeNotify("Game saved!");
         } else if (input.equalsIgnoreCase("quit")) {
-            sendMessages("STOPEXECUTIONREQUEST");
-            textChangeNotify("Exiting the game");
+            quit();
         } else
             textChangeNotify("Invalid command, retry (" + (player.getHand().size() == 3 ? "place *cardIndex(0-1-2)* *x* *y* (or flip *cardIndex(0-1-2)*)" : "draw *deckStringType(gold/resource)* *deckIndex(0-1-2)*") + ")");
         updateNeeded();
