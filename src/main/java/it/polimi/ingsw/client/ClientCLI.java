@@ -101,6 +101,7 @@ public class ClientCLI extends Client implements Runnable {
         }
     }
 
+    @Override
     public void pong() {
         Timer timer = new Timer();
         TimerTask task = new TimerTask() {
@@ -356,14 +357,15 @@ public class ClientCLI extends Client implements Runnable {
         updateNeeded();
     }
 
-
-    public void updatePlayer(User playerParam) throws IOException, InterruptedException {
+    @Override
+    public void updatePlayer(User playerParam) throws InterruptedException, IOException {
         player = playerParam;
         if (lobby.isPreGameEnded())
             updateUserField();
         updateNeeded();
     }
 
+    @Override
     public void updateBoard(Board boardParam) {
         board = boardParam;
         updateNeeded();
@@ -626,7 +628,7 @@ public class ClientCLI extends Client implements Runnable {
 
     private void defaultGameManager(@NotNull String input) {
         if (input.equalsIgnoreCase("save")) {
-            sendMessages("SAVEGAME"); // TODO check
+            sendMessages("SAVEGAME");
             textChangeNotify("Game saved!");
         } else if (input.equalsIgnoreCase("quit")) {
             sendMessages("STOPEXECUTIONREQUEST");
