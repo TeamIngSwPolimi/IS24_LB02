@@ -13,7 +13,6 @@ import java.util.Arrays;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-@SuppressWarnings("SpellCheckingInspection")
 class CodexNaturalisTest {
     private User user;
     private GameCard testCard1;

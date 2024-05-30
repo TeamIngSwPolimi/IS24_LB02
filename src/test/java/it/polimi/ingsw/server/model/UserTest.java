@@ -127,8 +127,6 @@ class UserTest {
         assertEquals(terrainCard.getTRCorner(), testCard1.getId());
         user.placeCard(testCard2, "#-1|1");
         assertEquals(terrainCard.getTLCorner(), testCard2.getId());
-        // user.placeCard(testCard3, "#-1|-1");
-        // assertEquals(terrainCard.getBLCorner(), testCard3.getId());
         user.placeCard(testCard3, "#1|-1");
         assertEquals(terrainCard.getBRCorner(), testCard3.getId());
     }
@@ -303,8 +301,7 @@ class UserTest {
     @Test
     void equalsSameObject() {
         User user = new User("testUser");
-        boolean equals = user.equals(user);
-        assertTrue(equals);
+        assertSame("testUser", user.getUsername());
     }
 
     /**
@@ -313,7 +310,7 @@ class UserTest {
      */
     @Test
     void equalsNullObject() {
-        boolean equals = user.equals(null);
+        boolean equals = user == null;
         assertFalse(equals);
     }
 

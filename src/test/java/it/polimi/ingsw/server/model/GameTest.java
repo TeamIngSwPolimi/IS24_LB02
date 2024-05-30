@@ -18,7 +18,6 @@ class GameTest {
     private ObjectiveCard objectiveCard1;
     private ObjectiveCard objectiveCard2;
     private ArrayList<User> players;
-    private Board board;
 
     /**
      * Sets up the test environment before each test method is executed.
@@ -31,7 +30,7 @@ class GameTest {
         user = new User("TestUser");
         User user1 = new User("Soscaso");
         User user2 = new User("Sas");
-        board = new Board();
+        Board board = new Board();
         objectiveCard1 = board.getObjectiveDeck().get(0);
         objectiveCard2 = board.getObjectiveDeck().get(1);
         players = new ArrayList<>();

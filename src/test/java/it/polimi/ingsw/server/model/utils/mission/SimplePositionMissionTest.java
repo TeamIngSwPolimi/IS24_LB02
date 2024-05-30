@@ -44,7 +44,7 @@ class SimplePositionMissionTest {
 
         String json = "{\"id\":\"mission1\",\"points\":10,\"requirements\":[1,2,3]}";
 
-        SimplePositionMission mission = new SimplePositionMission("daw",5,new int[]{1,2,3});
+        SimplePositionMission mission;
         mission=SimplePositionMission.deserialize(json);
 
         Assertions.assertEquals("mission1", mission.getId());

@@ -2,7 +2,6 @@ package it.polimi.ingsw.server.model;
 
 import com.google.gson.Gson;
 import it.polimi.ingsw.server.GameController;
-import it.polimi.ingsw.server.model.utils.Board;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import it.polimi.ingsw.server.exceptions.EmptyLobbyException;
@@ -11,7 +10,6 @@ import it.polimi.ingsw.server.exceptions.TooManyPlayerException;
 import it.polimi.ingsw.server.exceptions.TooSpaciousLobbyException;
 
 import java.io.*;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -22,8 +20,6 @@ public class LobbyTest {
     private User master;
     private User player1;
     private User player2;
-    private GameController gameController;
-    private Board board;
 
     /**
      * Sets up the test environment before each test method is executed.
@@ -35,7 +31,6 @@ public class LobbyTest {
         player1 = new User("testUser1");
         player2 = new User("testUser2");
         lobby = new Lobby();
-        board = new Board();
     }
 
     /**
@@ -61,7 +56,6 @@ public class LobbyTest {
         lobby.addPlayerToLobby(player1);
         lobby.addPlayerToLobby(player2);
         assertEquals(3, lobby.getPlayers().size());
-        //test first user is master
         assertEquals(master, lobby.getMaster());
     }
 
@@ -280,7 +274,7 @@ public class LobbyTest {
         users.add(player1);
         users.add(player2);
         lobby.setPlayers(users);
-        gameController=new GameController(lobby);
+        GameController gameController = new GameController(lobby);
         gameController.newGame();
         gameController.getGame().getPlayers().getFirst().selectSecretObjectiveCard(1);
         gameController.getGame().getPlayers().get(1).selectSecretObjectiveCard(1);
@@ -395,7 +389,6 @@ public class LobbyTest {
     }
     @Test
     void deserialize() throws IOException {
-        // Il JSON di esempio che rappresenta un oggetto Lobby
         String json =  """
         {
             "players": [
@@ -411,7 +404,6 @@ public class LobbyTest {
         """;
             Lobby lobby = Lobby.deserialize(json);
 
-            // Verifichiamo che il Lobby deserializzato non sia null e i suoi campi siano corretti
             assertNotNull(lobby);
             assertEquals(2, lobby.getPlayers().size());
             assertEquals(0, lobby.getRanking().size());

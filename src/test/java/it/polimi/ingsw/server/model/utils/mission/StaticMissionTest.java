@@ -10,7 +10,7 @@ public class StaticMissionTest {
      void deserialize() {
         String json = "{\"id\":\"mission1\",\"points\":10,\"requirements\":[1,2,3]}";
 
-        StaticMission mission = new StaticMission("sfa",5,new int[]{1,2,3});
+        StaticMission mission;
         mission=StaticMission.deserialize(json);
 
         Assertions.assertEquals("mission1", mission.getId());
