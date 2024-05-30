@@ -302,9 +302,9 @@ public class ClientCLI extends Client implements Runnable {
     public void startTurn(boolean isEnding) {
         updateUserField();
         if (Objects.equals(player.getUsername(), currentPlayerUsername))
-            textChangeNotify(isEnding ? "IT'S YOUR TURN! (LAST TURN) ('place *cardIndex(0-1-2)* *x* *y*' or 'flip *cardIndex(0-1-2)*')" : "IT'S YOUR TURN! ('place *cardIndex(0-1-2)* *x* *y*' or 'flip *cardIndex(0-1-2)*')");
+            text = isEnding ? "IT'S YOUR TURN! (LAST TURN) ('place *cardIndex(0-1-2)* *x* *y*' or 'flip *cardIndex(0-1-2)*')" : "IT'S YOUR TURN! ('place *cardIndex(0-1-2)* *x* *y*' or 'flip *cardIndex(0-1-2)*')";
         else
-            textChangeNotify(isEnding ? "IT'S " + currentPlayerUsername + " TURN! (LAST TURN)" : "IT'S " + currentPlayerUsername + " TURN!");
+            text = isEnding ? "IT'S " + currentPlayerUsername + " TURN! (LAST TURN)" : "IT'S " + currentPlayerUsername + " TURN!";
         updateNeeded();
     }
 
@@ -648,6 +648,7 @@ public class ClientCLI extends Client implements Runnable {
                     else textChangeNotify("The chosen deck is ended!");
                 } else if (!board.getFlippedGoldCards().isEmpty() && index - 1 < board.getFlippedGoldCards().size())
                     sendMessages("GOLDCARDDRAWN", board.getFlippedGoldCards().get(index - 1));
+                else textChangeNotify("The card chosen doesen't exist");
             } else {
                 if (index == 0) {
                     if (!board.getResourceDeck().isEmpty())
@@ -655,6 +656,7 @@ public class ClientCLI extends Client implements Runnable {
                     else textChangeNotify("The chosen deck is ended!");
                 } else if (!board.getFlippedResourceCards().isEmpty() && index - 1 < board.getFlippedResourceCards().size())
                     sendMessages("RESOURCECARDDRAWN", board.getFlippedResourceCards().get(index - 1));
+                else textChangeNotify("The card chosen doesen't exist");
             }
         } else textChangeNotify("You are in placing phase!");
     }
