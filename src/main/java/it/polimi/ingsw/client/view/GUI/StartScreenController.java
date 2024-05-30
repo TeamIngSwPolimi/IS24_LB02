@@ -162,6 +162,11 @@ public class StartScreenController extends GUIController {
 
                     if (selectedFile == null) return;
 
+                    if(!client.getLobby().getPlayers().isEmpty()) {
+                        showAlert("A lobby has just been created");
+                        return;
+                    }
+
                     FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/WaitingRoomScreen.fxml"));
                     Parent root = loader.load();
 
