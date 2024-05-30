@@ -53,9 +53,7 @@ public class Lobby implements Serializable {
      */
     public static Lobby deserialize(String filePath) throws IOException {
         Gson gson = new Gson();
-        try (InputStreamReader inputStreamReader = new InputStreamReader(Objects.requireNonNull(ClassLoader.getSystemResourceAsStream(filePath)))) {
-            return gson.fromJson(inputStreamReader, Lobby.class);
-        }
+        return gson.fromJson(filePath, Lobby.class);
     }
 
     public void addPlayerToLobby(User player) throws TooManyPlayerException {
