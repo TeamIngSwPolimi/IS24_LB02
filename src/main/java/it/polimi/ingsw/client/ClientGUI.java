@@ -192,6 +192,7 @@ public class ClientGUI extends Client implements Runnable {
         }
     }
 
+    @Override
     public void pong() {
         Timer timer = new Timer();
 
@@ -322,6 +323,7 @@ public class ClientGUI extends Client implements Runnable {
     /**
      * update board with the board sent by the client handler
      */
+    @Override
     public void updateBoard(Board boardParam) {
         board = boardParam;
         if (mainGameController != null) {
@@ -333,6 +335,7 @@ public class ClientGUI extends Client implements Runnable {
     /**
      * update player with the player sent by client handler
      */
+    @Override
     public void updatePlayer(User playerParam) {
         player = playerParam;
         if (mainGameController != null && lobby.isInGame())
