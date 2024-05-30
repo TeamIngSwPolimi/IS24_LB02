@@ -98,6 +98,7 @@ public class ClientCLI extends Client implements Runnable {
     }
 
     @SuppressWarnings("BusyWait")
+    @Override
     public void pong() {
         Timer timer = new Timer();
         TimerTask task = new TimerTask() {
@@ -353,7 +354,7 @@ public class ClientCLI extends Client implements Runnable {
         updateNeeded();
     }
 
-
+    @Override
     public void updatePlayer(User playerParam) {
         player = playerParam;
         if (lobby.isPreGameEnded())
@@ -361,6 +362,7 @@ public class ClientCLI extends Client implements Runnable {
         updateNeeded();
     }
 
+    @Override
     public void updateBoard(Board boardParam) {
         board = boardParam;
         updateNeeded();

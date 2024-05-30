@@ -41,11 +41,11 @@ public abstract class Client {
         return receivedObjects;
     }
 
-    public abstract void handleResponse(@NotNull List<Object> streamObjects) throws IOException, ClassNotFoundException, InterruptedException, TooManyPlayerException;
 
     public @NotNull List<Object> readObjects(@NotNull ObjectInputStream in) throws IOException, ClassNotFoundException {
         return getObjects(in);
     }
+
 
     /**
      * set ping=false and pong server to verify that is still connected
@@ -79,16 +79,6 @@ public abstract class Client {
         }
     }
 
-    public abstract void updateLobby(Lobby lobbyParam);
-
-    public abstract void updateLobbyChangeScene(Lobby lobby) throws IOException, InterruptedException, TooManyPlayerException;
-
-    public abstract void drawCard() throws IOException, InterruptedException;
-
-    public abstract void endGame();
-
-    public abstract void goToResultScreen();
-
     /**
      * update player with the relative player into lobby sent by client handler
      */
@@ -99,6 +89,23 @@ public abstract class Client {
                 player = user;
 
     }
+
+    public abstract void handleResponse(@NotNull List<Object> streamObjects) throws IOException, ClassNotFoundException, InterruptedException, TooManyPlayerException;
+
+    public abstract void updateLobby(Lobby lobbyParam);
+
+    public abstract void updateBoard(Board boardParam);
+
+    public abstract void updatePlayer(User playerParam) throws IOException, InterruptedException;
+
+    public abstract void updateLobbyChangeScene(Lobby lobby) throws IOException, InterruptedException, TooManyPlayerException;
+
+    public abstract void drawCard() throws IOException, InterruptedException;
+
+    public abstract void endGame();
+
+    public abstract void goToResultScreen();
+
 
     public Lobby getLobby() {
         return lobby;
