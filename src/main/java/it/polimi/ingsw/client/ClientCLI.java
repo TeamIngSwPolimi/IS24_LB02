@@ -21,19 +21,15 @@ import java.util.stream.Stream;
 public class ClientCLI extends Client implements Runnable {
     private final static Object lock = new Object();
     private static String text;
-    private static Thread thread;
     private final CLIApplication cliApplication;
-    private ArrayList<StringBuilder> userField;
     private ArrayList<StringBuilder> content;
     private boolean isLobbyClosed;
     private String scene;
     private String currentPlayerUsername;
     private boolean isNeededUpdate;
-    private ArrayList<StringBuilder> startingField;
     private boolean isTextChanged;
     private boolean isContentChanged;
     private NonBlockingScanner scanner;
-    private Thread printThread;
 
     public ClientCLI(@NotNull Socket socket) throws IOException {
         player = new User();
@@ -59,7 +55,7 @@ public class ClientCLI extends Client implements Runnable {
         Socket socket = new Socket(conn.host, conn.port);
         ClientCLI client = new ClientCLI(socket);
         client.sendMessages("CONNECTION");
-        thread = new Thread(client);
+        Thread thread = new Thread(client);
         thread.start();
         CLIApplication.setClient(client);
         CLIApplication.main(args);
@@ -101,6 +97,7 @@ public class ClientCLI extends Client implements Runnable {
         }
     }
 
+    @SuppressWarnings("BusyWait")
     public void pong() {
         Timer timer = new Timer();
         TimerTask task = new TimerTask() {
@@ -281,7 +278,7 @@ public class ClientCLI extends Client implements Runnable {
         }
     }
 
-    public void startGame() throws IOException, InterruptedException {
+    public void startGame() {
         if (!lobby.isPreGameEnded()) {
             this.scene = "terrainFlipSelection";
             updateStartingField(false);
@@ -331,7 +328,7 @@ public class ClientCLI extends Client implements Runnable {
     }
 
     @Override
-    public void updateLobbyChangeScene(Lobby lobbyParam) throws IOException, InterruptedException {
+    public void updateLobbyChangeScene(Lobby lobbyParam) {
         updateLobby(lobbyParam);
         if (Objects.equals(this.scene, "waitingRoom"))
             if (lobby.getNumOfPlayers() < 1) {
@@ -357,7 +354,7 @@ public class ClientCLI extends Client implements Runnable {
     }
 
 
-    public void updatePlayer(User playerParam) throws IOException, InterruptedException {
+    public void updatePlayer(User playerParam) {
         player = playerParam;
         if (lobby.isPreGameEnded())
             updateUserField();
@@ -522,7 +519,7 @@ public class ClientCLI extends Client implements Runnable {
 
     private void updateUserField() {
         this.scene = "mainGame";
-        userField = Stream.of(
+        ArrayList<StringBuilder> userField = Stream.of(
                 cliApplication.drawDrawDecks(board.getResourceDeck(), board.getFlippedResourceCards(), board.getGoldDeck(), board.getFlippedGoldCards()),
                 cliApplication.drawCodexNaturalis(player.getCodex(), lobby.getPlayers().get(player.getPositionSpiedPlayerInLobby()).getUsername()),
                 cliApplication.drawHandAndObjectives(board.getObjectives(), player.getHand(), player.getCodex().getSecretObjective()),
@@ -532,7 +529,7 @@ public class ClientCLI extends Client implements Runnable {
     }
 
     private void updateStartingField(boolean isChoosingSecret) {
-        startingField = Stream.of(cliApplication.drawDrawDecks(board.getResourceDeck(), board.getFlippedResourceCards(), board.getGoldDeck(), board.getFlippedGoldCards()), cliApplication.drawCodexNaturalis(player.getCodex(), lobby.getPlayers().get(player.getPositionSpiedPlayerInLobby()).getUsername()), cliApplication.drawHandAndObjectives(null, player.getHand(), null),
+        ArrayList<StringBuilder> startingField = Stream.of(cliApplication.drawDrawDecks(board.getResourceDeck(), board.getFlippedResourceCards(), board.getGoldDeck(), board.getFlippedGoldCards()), cliApplication.drawCodexNaturalis(player.getCodex(), lobby.getPlayers().get(player.getPositionSpiedPlayerInLobby()).getUsername()), cliApplication.drawHandAndObjectives(null, player.getHand(), null),
                 cliApplication.drawStatisticsBoard(lobby.getAllHands(), lobby.getAllResources(), lobby.getPlayersUsernames(), lobby.getAllSecretsBack(), lobby.isPreGameEnded(), lobby.getAllScores(), player.getUsername())).flatMap(ArrayList::stream).collect(Collectors.toCollection(ArrayList::new));
         if (isChoosingSecret)
             startingField.addAll(cliApplication.drawStartingSecretObjectives(player.getCodex().getSecretObjectiveCards()));
@@ -635,7 +632,7 @@ public class ClientCLI extends Client implements Runnable {
         updateNeeded();
     }
 
-    private void flipCardManager(@NotNull String input) throws IOException, InterruptedException {
+    private void flipCardManager(@NotNull String input) {
         ArrayList<GameCard> hand = player.getHand();
         if (hand.size() == 3) {
             int index = handleFlipInput(input);
@@ -769,7 +766,7 @@ public class ClientCLI extends Client implements Runnable {
     }
 
     public void inputReader() {
-        printThread = new Thread(() -> {
+        Thread printThread = new Thread(() -> {
             scanner = new NonBlockingScanner(lock);
             while (true) {
                 synchronized (lock) {

@@ -23,7 +23,7 @@ import java.util.Objects;
 import java.util.stream.IntStream;
 
 @SuppressWarnings("SpellCheckingInspection")
-public class CLIApplication implements View {
+public class CLIApplication {
     private static ClientCLI client;
     String[] cornerNotNullTL = {
             "╔═══╤═══",

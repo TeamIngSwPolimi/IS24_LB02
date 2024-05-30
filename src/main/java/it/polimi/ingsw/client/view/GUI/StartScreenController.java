@@ -9,11 +9,14 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
-import javafx.scene.control.*;
+import javafx.scene.control.Button;
+import javafx.scene.control.ChoiceBox;
+import javafx.scene.control.Label;
 import javafx.scene.input.KeyCode;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import org.jetbrains.annotations.NotNull;
+
 import java.io.File;
 import java.io.IOException;
 
@@ -82,13 +85,13 @@ public class StartScreenController extends GUIController {
             }
         });
 
-        if(exitGameButton!=null)
+        if (exitGameButton != null)
             Platform.runLater(() -> {
                 exitGameButton.setOnAction(this::exitGame);
                 Stage primaryStage = (Stage) exitGameButton.getScene().getWindow();
-                if(primaryStage != null)
+                if (primaryStage != null)
                     primaryStage.setOnCloseRequest(this::exitGame);
-        });
+            });
     }
 
 
@@ -121,9 +124,15 @@ public class StartScreenController extends GUIController {
                     configureStage(stage, root, 800, 1500, stage.isFullScreen());
                     client.sendMessages("JOINLOBBY", username, "join", numberOfPlayers.getValue());
 
-                } else { showAlert("The username: " + username + " has already been taken"); }
-            } else { showAlert("The lobby is full"); }
-        } else { showAlert("Game already started"); }
+                } else {
+                    showAlert("The username: " + username + " has already been taken");
+                }
+            } else {
+                showAlert("The lobby is full");
+            }
+        } else {
+            showAlert("Game already started");
+        }
     }
 
 
@@ -162,7 +171,7 @@ public class StartScreenController extends GUIController {
 
                     if (selectedFile == null) return;
 
-                    if(!client.getLobby().getPlayers().isEmpty()) {
+                    if (!client.getLobby().getPlayers().isEmpty()) {
                         showAlert("A lobby has just been created");
                         return;
                     }
@@ -178,8 +187,14 @@ public class StartScreenController extends GUIController {
                     client.sendMessages("JOINLOBBY", username, "load", selectedFile.getName());
                     client.sendMessages("ASKMODE");
 
-                } else { showAlert("The username: " + username + " has already been taken"); }
-            } else { showAlert("The lobby is full"); }
-        } else { showAlert("Game already started"); }
+                } else {
+                    showAlert("The username: " + username + " has already been taken");
+                }
+            } else {
+                showAlert("The lobby is full");
+            }
+        } else {
+            showAlert("Game already started");
+        }
     }
 }

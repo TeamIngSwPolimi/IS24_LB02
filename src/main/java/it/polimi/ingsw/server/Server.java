@@ -9,23 +9,34 @@ import java.util.ArrayList;
 
 public class Server implements Runnable {
     private static ArrayList<ClientHandler> clientList;
-    private Lobby lobby;
     private static GameController gameController;
     private static ArrayList<String> loadUsernames;
-    private ServerSocket serverSocket;
+    private Lobby lobby;
+
+    /**
+     * create server and thread assignment to server
+     */
+    public static void launch() {
+        Server server = new Server();
+        clientList = new ArrayList<>();
+        loadUsernames = new ArrayList<>();
+        Thread serverThread = new Thread(server);
+        serverThread.start();
+    }
 
     /**
      * open server on port 8001
      * create lobby
      * and waits for connections from clients
      */
+    @SuppressWarnings("all")
     @Override
     public void run() {
         System.out.println("Server started");
         lobby = new Lobby();
         ConnectionUtil conn = new ConnectionUtil();
         try {
-            serverSocket = new ServerSocket(conn.port);
+            ServerSocket serverSocket = new ServerSocket(conn.port);
             System.out.println("Listening on port " + conn.port + "...");
             setGameController(new GameController(lobby));
             while (true) {
@@ -37,17 +48,6 @@ public class Server implements Runnable {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-    }
-
-    /**
-     * create server and thread assignment to server
-     */
-    public static void launch() {
-        Server server = new Server();
-        clientList = new ArrayList<>();
-        loadUsernames = new ArrayList<>();
-        Thread serverThread = new Thread(server);
-        serverThread.start();
     }
 
     /**
@@ -93,7 +93,7 @@ public class Server implements Runnable {
     }
 
     public void removeLoadUsername(String username) {
-        loadUsernames .remove(username);
+        loadUsernames.remove(username);
     }
 
     public void removeAllUsernames() {

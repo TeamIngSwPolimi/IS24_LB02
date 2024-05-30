@@ -11,7 +11,8 @@ public class GameCard extends Card {
 
     protected String[] corners;
 
-    public GameCard() {}
+    public GameCard() {
+    }
 
     public GameCard(@NotNull String id, String frontUrl, String backUrl, String[] corners, @NotNull String missionId) {
         this.id = id;

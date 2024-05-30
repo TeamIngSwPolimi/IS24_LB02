@@ -1,9 +1,8 @@
 package it.polimi.ingsw.server.model.utils.card;
 
+import com.google.gson.Gson;
 import it.polimi.ingsw.server.model.CodexNaturalis;
 import it.polimi.ingsw.server.model.utils.mission.StaticMission;
-
-import com.google.gson.Gson;
 
 import java.util.Arrays;
 import java.util.Map;

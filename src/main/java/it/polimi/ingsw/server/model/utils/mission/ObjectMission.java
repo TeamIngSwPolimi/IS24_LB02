@@ -110,7 +110,7 @@ public class ObjectMission extends Mission {
     public int[] getSeed() {
         return this.seed;
     }
-
+ 
     @Override
     public String getSimpleSeed() {
         int simpleSeed = 0;

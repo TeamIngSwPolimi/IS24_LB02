@@ -337,7 +337,7 @@ public class MainGameController extends GUIController {
         objectiveCardSelectedGraphicManagement();
         client.sendMessages("SECRETOBJECTIVESELECTED", index);
     }
-
+ 
 
     /**
      * Manages the graphic display after selecting an objective card.

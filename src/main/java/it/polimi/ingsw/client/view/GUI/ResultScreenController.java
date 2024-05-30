@@ -5,6 +5,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.input.MouseEvent;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 
@@ -63,7 +64,7 @@ public class ResultScreenController extends GUIController {
      * @param event the mouse event that triggered this method
      */
     private void closeGame(MouseEvent event) {
-        if(!client.getPlayer().getGameClosed())
+        if (!client.getPlayer().getGameClosed())
             client.sendMessages("RESETLOBBY");
         else
             client.sendMessages("ASKIFEMPTYLOBBY");

@@ -6,13 +6,11 @@ import it.polimi.ingsw.server.model.utils.Board;
 import java.io.IOException;
 import java.io.Serializable;
 import java.util.ArrayList;
-import java.util.Random;
 
 
 /**
  * Represents the actual game with its rules and state.
  */
-@SuppressWarnings("SpellCheckingInspection")
 public class Game implements Serializable {
 
     private boolean isEnding;

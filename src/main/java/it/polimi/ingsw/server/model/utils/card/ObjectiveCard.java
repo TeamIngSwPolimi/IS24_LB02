@@ -1,7 +1,7 @@
 package it.polimi.ingsw.server.model.utils.card;
 
-import org.jetbrains.annotations.NotNull;
 import com.google.gson.Gson;
+import org.jetbrains.annotations.NotNull;
 
 
 /**

@@ -23,7 +23,6 @@ public class ClientGUI extends Client implements Runnable {
     protected static StartScreenController startScreenController;
     protected static WaitingRoomController waitingRoomController;
     protected static MainGameController mainGameController;
-    protected PlateauScreenController plateauScreenController;
     protected ResultScreenController resultScreenController;
     protected Stage stage;
 
@@ -192,9 +191,9 @@ public class ClientGUI extends Client implements Runnable {
         }
     }
 
+    @SuppressWarnings("BusyWait")
     public void pong() {
         Timer timer = new Timer();
-
         TimerTask task = new TimerTask() {
             @Override
             public void run() {
@@ -209,9 +208,7 @@ public class ClientGUI extends Client implements Runnable {
                 }
             }
         };
-
         timer.scheduleAtFixedRate(task, 1000, 10000);
-
         while (!disconnection) {
             try {
                 Thread.sleep(1000);
@@ -395,10 +392,6 @@ public class ClientGUI extends Client implements Runnable {
         mainGameController = controllerParam;
     }
 
-    public ResultScreenController getResultScreenController() {
-        return this.resultScreenController;
-    }
-
     public void setResultScreenController(ResultScreenController resultScreenController) {
         this.resultScreenController = resultScreenController;
     }
@@ -410,7 +403,7 @@ public class ClientGUI extends Client implements Runnable {
         Platform.runLater(() -> {
             if (waitingRoomController.playerOneNameLabel != null) {
                 waitingRoomController.setWaitingRoomLabelText();
-                if(Objects.equals(persistentMode, "join"))
+                if (Objects.equals(persistentMode, "join"))
                     waitingRoomController.startGameButton.setDisable(lobby.getNumOfPlayers() <= 1);
                 else
                     waitingRoomController.startGameButton.setDisable(lobby.getNumOfPlayers() < lobby.getLobbySize());
@@ -460,17 +453,5 @@ public class ClientGUI extends Client implements Runnable {
 
     public void setStage(Stage stage) {
         this.stage = stage;
-    }
-
-    public Socket getSocket() {
-        return this.socket;
-    }
-
-    public PlateauScreenController getPlateauScreenController() {
-        return this.plateauScreenController;
-    }
-
-    public void setPlateauScreenController(PlateauScreenController plateauScreenController) {
-        this.plateauScreenController = plateauScreenController;
     }
 }

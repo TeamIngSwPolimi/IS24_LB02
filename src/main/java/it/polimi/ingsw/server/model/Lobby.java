@@ -8,10 +8,8 @@ import it.polimi.ingsw.server.model.utils.card.GameCard;
 import it.polimi.ingsw.server.model.utils.card.ObjectiveCard;
 
 import java.io.IOException;
-import java.io.InputStreamReader;
 import java.io.Serializable;
 import java.util.ArrayList;
-import java.util.Objects;
 import java.util.stream.Collectors;
 
 
@@ -118,7 +116,7 @@ public class Lobby implements Serializable {
     }
 
     public boolean isPreGameEnded() {
-        if(isInGame)
+        if (isInGame)
             return this.isPreGameEnded == this.players.size();
         else
             return false;

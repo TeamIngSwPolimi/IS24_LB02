@@ -12,6 +12,7 @@ import java.util.Map;
 /**
  * Represents a generic mission with associated points, ID, and requirements.
  */
+@SuppressWarnings("SpellCheckingInspection")
 public class Mission implements Serializable {
 
     protected int points;

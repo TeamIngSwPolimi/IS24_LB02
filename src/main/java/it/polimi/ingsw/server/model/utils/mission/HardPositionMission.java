@@ -96,24 +96,6 @@ public class HardPositionMission extends Mission implements Serializable {
         return missionPoints;
     }
 
-    /**
-     * Represents a 2D position with x and y coordinates.
-     */
-    public record Position(int x, int y) implements Serializable {
-
-        public Position {}
-
-        @Override
-        public int x() {
-            return this.x;
-        }
-
-        @Override
-        public int y() {
-            return this.y;
-        }
-    }
-
     public Character getFirstRequirementType() {
         return this.firstRequirementType;
     }
@@ -132,5 +114,21 @@ public class HardPositionMission extends Mission implements Serializable {
 
     public int getXSecondRequirementPosition() {
         return this.secondRequirementPosition.x();
+    }
+
+    /**
+     * Represents a 2D position with x and y coordinates.
+     */
+    public record Position(int x, int y) implements Serializable {
+
+        @Override
+        public int x() {
+            return this.x;
+        }
+
+        @Override
+        public int y() {
+            return this.y;
+        }
     }
 }

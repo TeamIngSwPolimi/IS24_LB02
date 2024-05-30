@@ -1,7 +1,6 @@
 package it.polimi.ingsw.client.view.GUI;
 
 import it.polimi.ingsw.client.ClientGUI;
-import it.polimi.ingsw.client.view.View;
 import it.polimi.ingsw.server.model.Lobby;
 import javafx.application.Application;
 import javafx.application.Platform;
@@ -20,7 +19,7 @@ import java.io.IOException;
  * It serves as the main entry point for the GUI application, configuring and displaying the initial stage.
  */
 @SuppressWarnings("ALL")
-public class GUIApplication extends Application implements View {
+public class GUIApplication extends Application {
 
     protected static ClientGUI client;
 

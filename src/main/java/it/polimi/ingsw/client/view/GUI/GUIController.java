@@ -8,7 +8,6 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
-import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.TextField;
@@ -17,6 +16,7 @@ import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 import javafx.stage.WindowEvent;
 import org.jetbrains.annotations.NotNull;
+
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.net.URL;
@@ -27,12 +27,13 @@ import java.util.Optional;
  * General controller class for the different screens.
  * Extends {@link GUIApplication}, which provides basic functionality for game-related views.
  */
+@SuppressWarnings("SpellCheckingInspection")
 public class GUIController extends GUIApplication {
 
     @FXML
-    public AnchorPane anchorPane;
-    @FXML
     public static Stage stage;
+    @FXML
+    public AnchorPane anchorPane;
     @FXML
     public ImageView imageView;
     @FXML
@@ -45,37 +46,12 @@ public class GUIController extends GUIApplication {
     public TextField usernameField;
     public boolean isFullScreen = false;
 
-
-    @FXML
-    public void initialize() {
-        stage = new Stage();
-        client.setStage(stage);
-    }
-
-
-    /**
-     * Toggles the full-screen mode of the application.
-     */
-    @FXML
-    public void toggleFullScreen() {
-        Stage stage = (Stage) fullScreenButton.getScene().getWindow();
-
-        if (!(stage.isFullScreen())) {
-            stage.setFullScreen(true);
-            isFullScreen = true;
-        } else {
-            stage.setFullScreen(false);
-            isFullScreen = false;
-        }
-    }
-
-
     /**
      * Changes the current scene to a new scene specified by the FXML file name.
      *
      * @param fxmlFileName the name of the FXML file to load
-     * @param newStage the stage on which to set the new scene
-     * @param style the CSS style file to apply to the new scene
+     * @param newStage     the stage on which to set the new scene
+     * @param style        the CSS style file to apply to the new scene
      */
     public static void changeScene(String fxmlFileName, Stage newStage, String style) {
         Platform.runLater(() -> {
@@ -99,7 +75,7 @@ public class GUIController extends GUIApplication {
                     client.setStartScreenController(startScreenController);
                 }
 
-                if(newStage != null) {
+                if (newStage != null) {
                     newStage.setScene(scene);
                     newStage.setFullScreen(isFullScreenBefore);
                     newStage.setMinWidth(1500);
@@ -112,6 +88,27 @@ public class GUIController extends GUIApplication {
         });
     }
 
+    @FXML
+    public void initialize() {
+        stage = new Stage();
+        client.setStage(stage);
+    }
+
+    /**
+     * Toggles the full-screen mode of the application.
+     */
+    @FXML
+    public void toggleFullScreen() {
+        Stage stage = (Stage) fullScreenButton.getScene().getWindow();
+
+        if (!(stage.isFullScreen())) {
+            stage.setFullScreen(true);
+            isFullScreen = true;
+        } else {
+            stage.setFullScreen(false);
+            isFullScreen = false;
+        }
+    }
 
     /**
      * Method that exits the game when triggered the button "Exit".

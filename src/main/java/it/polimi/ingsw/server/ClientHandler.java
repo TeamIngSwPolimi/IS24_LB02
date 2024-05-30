@@ -223,10 +223,10 @@ public class ClientHandler implements Runnable {
     /**
      * set pong=false and ping it.polimi.ingsw.client to verify that is still connected
      */
+    @SuppressWarnings("BusyWait")
     public void ping() {
         Timer timer = new Timer();
         ClientHandler handler = this;
-
         TimerTask task = new TimerTask() {
             @Override
             public void run() {
@@ -249,9 +249,7 @@ public class ClientHandler implements Runnable {
                 }
             }
         };
-
         timer.scheduleAtFixedRate(task, 1000, 10000);
-
         while (!disconnection) {
             try {
                 Thread.sleep(1000);
@@ -301,7 +299,7 @@ public class ClientHandler implements Runnable {
         }
     }
 
-    private void checkDeckSize(@NotNull Board board) throws IOException {
+    private void checkDeckSize(@NotNull Board board) {
         if (board.getResourceDeck().isEmpty())
             server.broadcast("RESOURCEDECKEMPTY");
         if (board.getGoldDeck().isEmpty())

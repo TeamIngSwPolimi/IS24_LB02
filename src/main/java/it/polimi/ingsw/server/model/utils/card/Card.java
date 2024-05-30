@@ -112,7 +112,7 @@ public class Card implements Serializable {
             this.mission = missionSearch(missionId);
         return this.mission;
     }
-
+ 
     /**
      * Searches for a mission based on the given mission ID.
      *

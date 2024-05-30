@@ -13,7 +13,9 @@ import javafx.stage.Stage;
 import javafx.util.Pair;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Unmodifiable;
-import java.util.*;
+
+import java.util.List;
+import java.util.Map;
 
 
 /**
@@ -23,6 +25,9 @@ import java.util.*;
  */
 public class PlateauScreenController extends MainGameController {
 
+    private static final double X_OFFSET = 2;
+    private static final double Y_OFFSET = 2;
+    public Map<Integer, Pair<Integer, Integer>> scorePositions;
     @FXML
     private ImageView bluePawn;
     @FXML
@@ -31,11 +36,12 @@ public class PlateauScreenController extends MainGameController {
     private ImageView greenPawn;
     @FXML
     private ImageView yellowPawn;
-    private  List<ImageView> pawnPlayers;
-    public Map<Integer, Pair<Integer, Integer>> scorePositions;
-    private static final double X_OFFSET = 2;
-    private static final double Y_OFFSET = 2;
+    private List<ImageView> pawnPlayers;
 
+
+    public PlateauScreenController() {
+        scorePositions = initializeScorePositions();
+    }
 
     /**
      * Initializes the PlateauScreenController by preparing the player pawns and setting their positions.
@@ -46,12 +52,6 @@ public class PlateauScreenController extends MainGameController {
         pawnsPlayersPreparation();
         movePlayerPawns();
     }
-
-
-    public PlateauScreenController() {
-        scorePositions = initializeScorePositions();
-    }
-
 
     /**
      * Initializes the positions on the board for each possible score.
@@ -109,6 +109,7 @@ public class PlateauScreenController extends MainGameController {
 
     /**
      * Method that closes the plateau window when the close button is clicked.
+     *
      * @param event the action event triggered by clicking the close button
      */
     public void closePlateau(@NotNull ActionEvent event) {

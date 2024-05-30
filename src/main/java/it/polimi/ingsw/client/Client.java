@@ -41,13 +41,11 @@ public abstract class Client {
         return receivedObjects;
     }
 
-
     public abstract void handleResponse(@NotNull List<Object> streamObjects) throws IOException, ClassNotFoundException, InterruptedException, TooManyPlayerException;
 
     public @NotNull List<Object> readObjects(@NotNull ObjectInputStream in) throws IOException, ClassNotFoundException {
         return getObjects(in);
     }
-
 
     /**
      * set ping=false and pong server to verify that is still connected
@@ -81,16 +79,9 @@ public abstract class Client {
         }
     }
 
-    // public abstract void updateBoard();
-
-    //  public abstract void showAlert();
-
     public abstract void updateLobby(Lobby lobbyParam);
 
     public abstract void updateLobbyChangeScene(Lobby lobby) throws IOException, InterruptedException, TooManyPlayerException;
-    // public abstract void startTurn();
-
-    // public abstract void handCardFlippedResponse();
 
     public abstract void drawCard() throws IOException, InterruptedException;
 
@@ -109,7 +100,6 @@ public abstract class Client {
 
     }
 
-    // public abstract void updatePlayer();
     public Lobby getLobby() {
         return lobby;
     }
@@ -117,7 +107,6 @@ public abstract class Client {
     public void setLobby(Lobby lobbyParam) {
         lobby = lobbyParam;
     }
-
 
     public Board getBoard() {
         return board;

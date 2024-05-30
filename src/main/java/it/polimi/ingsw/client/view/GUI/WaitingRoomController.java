@@ -18,6 +18,7 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.stage.Stage;
 import org.jetbrains.annotations.NotNull;
+
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -92,16 +93,16 @@ public class WaitingRoomController extends GUIController {
                 newValue.addEventFilter(KeyEvent.KEY_PRESSED, event -> {
                     if (event.getCode() == KeyCode.ENTER) {
                         boolean condition;
-                        if(client.getPersistentMode() == "join")
-                            condition = client.getPlayer().isMaster() && client.getLobby().getNumOfPlayers()>=2;
+                        if (client.getPersistentMode() == "join")
+                            condition = client.getPlayer().isMaster() && client.getLobby().getNumOfPlayers() >= 2;
                         else
-                            condition = client.getPlayer().isMaster() && client.getLobby().getNumOfPlayers()>=client.getLobby().getLobbySize();
+                            condition = client.getPlayer().isMaster() && client.getLobby().getNumOfPlayers() >= client.getLobby().getLobbySize();
                         if (condition) {
                             event.consume();
                             startGame();
-                        }else if (!client.getPlayer().isMaster()){
+                        } else if (!client.getPlayer().isMaster()) {
                             event.consume();
-                        }else {
+                        } else {
                             event.consume();
                         }
                     }
