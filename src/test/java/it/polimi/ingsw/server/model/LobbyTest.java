@@ -362,7 +362,7 @@ public class LobbyTest {
     @Test
     void resetPreGameEnded(){
         lobby.resetPreGameEnded();
-        assertTrue(lobby.isPreGameEnded());
+        assertFalse(lobby.isPreGameEnded());
     }
     /**
      * Tests the {@code getRanking} method of the {@code Lobby} class.
