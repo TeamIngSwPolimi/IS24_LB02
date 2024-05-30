@@ -290,8 +290,8 @@ public class ClientCLI extends Client implements Runnable {
     public void startGame() {
         if (!lobby.isPreGameEnded()) {
             this.scene = "terrainFlipSelection";
+            text = "Decide if you want to flip you terrain (flip/place/quit)";
             updateStartingField(false);
-            textChangeNotify("Decide if you want to flip you terrain (flip/place/quit)");
         } else {
             sendMessages("TURNREQUEST");
             this.scene = "mainGame";
@@ -300,6 +300,7 @@ public class ClientCLI extends Client implements Runnable {
     }
 
     public void startTurn(boolean isEnding) {
+        updateUserField();
         if (Objects.equals(player.getUsername(), currentPlayerUsername))
             textChangeNotify(isEnding ? "IT'S YOUR TURN! (LAST TURN) ('place *cardIndex(0-1-2)* *x* *y*' or 'flip *cardIndex(0-1-2)*')" : "IT'S YOUR TURN! ('place *cardIndex(0-1-2)* *x* *y*' or 'flip *cardIndex(0-1-2)*')");
         else
@@ -340,21 +341,27 @@ public class ClientCLI extends Client implements Runnable {
                 this.scene = "startScreen";
                 contentChangeNotify(getStartingFile());
                 return;
-            } else { //!text.startsWith("IT'S"
-                textChangeNotify("Possible actions: back/quit" + (player.isMaster() ? "/start   " : "   "));
+            } else {
+                text = "Possible actions: back/quit" + (player.isMaster() ? "/start   " : "   ");
                 contentChangeNotify(cliApplication.drawLobby(lobby.getLobbySize(), lobby.getPlayersUsernames()));
                 updateNeeded();
             }
-        if (Objects.equals(this.scene, "mainGame")) {
-            updateUserField();
-
+        if (Objects.equals(this.scene, "mainGame") && !lobby.isPreGameEnded()) {
+            textChangeNotify("Wait for the other player!");
+            content = Stream.of(
+                    cliApplication.drawDrawDecks(board.getResourceDeck(), board.getFlippedResourceCards(), board.getGoldDeck(), board.getFlippedGoldCards()),
+                    cliApplication.drawCodexNaturalis(player.getCodex(), lobby.getPlayers().get(player.getPositionSpiedPlayerInLobby()).getUsername()),
+                    cliApplication.drawHandAndObjectives(board.getObjectives(), player.getHand(), player.getCodex().getSecretObjective()),
+                    cliApplication.drawStatisticsBoard(lobby.getAllHands(), lobby.getAllResources(), lobby.getPlayersUsernames(), lobby.getAllSecretsBack(), lobby.isPreGameEnded(), lobby.getAllScores(), player.getUsername())
+            ).flatMap(ArrayList::stream).collect(Collectors.toCollection(ArrayList::new));
+            updateNeeded();
         }
     }
 
     @Override
     public void drawCard() throws IOException, InterruptedException {
+        text = "Draw a card! (draw *deckStringType(gold/resource)* *deckIndex(0-1-2)*";
         updateUserField();
-        textChangeNotify("Draw a card! (draw *deckStringType(gold/resource)* *deckIndex(0-1-2)*");
         updateNeeded();
     }
 
@@ -798,7 +805,6 @@ public class ClientCLI extends Client implements Runnable {
     }
 
     /**
-     *
      * Reads user input and processes it accordingly based on the current scene.
      */
     public void inputReader() {
