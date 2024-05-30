@@ -1,5 +1,6 @@
 package it.polimi.ingsw.client;
 
+
 import it.polimi.ingsw.client.view.GUI.*;
 import it.polimi.ingsw.server.ConnectionUtil;
 import it.polimi.ingsw.server.model.Lobby;
@@ -17,9 +18,13 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.net.Socket;
 import java.util.*;
-
+/**
+ * ClientGUI handles the graphical user interface (GUI) for the client side of the game.
+ * It communicates with the server, updates the game state, and responds to user interactions.
+ */
 @SuppressWarnings("SpellCheckingInspection")
 public class ClientGUI extends Client implements Runnable {
+
     protected static StartScreenController startScreenController;
     protected static WaitingRoomController waitingRoomController;
     protected static MainGameController mainGameController;
@@ -76,7 +81,11 @@ public class ClientGUI extends Client implements Runnable {
             System.out.println();
         }
     }
-
+    /**
+     * Handles responses from the server based on the received stream of objects.
+     *
+     * @param streamObjects the list of objects received from the server
+     */
     @Override
     public void handleResponse(@NotNull List<Object> streamObjects) {
         switch (streamObjects.getFirst().toString()) {
@@ -219,7 +228,12 @@ public class ClientGUI extends Client implements Runnable {
             }
         }
     }
-
+    /**
+     * Disables all GUI elements when a player is disconnected.
+     *
+     * @param username the username of the disconnected player
+     * @param disableQuitButton true to disable the quit button, false otherwise
+     */
     public void disableAll(String username, boolean disableQuitButton) {
         Platform.runLater(() -> {
             if (lobby.isInGame()) {
@@ -398,7 +412,11 @@ public class ClientGUI extends Client implements Runnable {
     public void setResultScreenController(ResultScreenController resultScreenController) {
         this.resultScreenController = resultScreenController;
     }
-
+    /**
+     * Updates the lobby and changes the scene if necessary.
+     *
+     * @param lobby the updated lobby
+     */
     @Override
     public void updateLobbyChangeScene(Lobby lobby) {
         updateLobby(lobby);
