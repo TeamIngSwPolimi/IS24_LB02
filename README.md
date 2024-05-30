@@ -24,7 +24,7 @@ Legend:
 | Network                        | 🟢     |
 | Model (Complete Rules)         | 🟢     |
 | Controller                     | 🟢     |
-| Test                           | 🟡     |
+| Test                           | 🟢     |
 | CLI (TUI)                      | 🟡     |
 | GUI                            | 🟢     |
 | Persistence                    | 🟢     |
@@ -40,11 +40,11 @@ Legend:
 ## Grade table
 | Requirements                                     | Grade  | Implementation |
 |--------------------------------------------------|--------|----------------|
-| Simplified rules + communication + CLI           | 18     |                | 
-| Complete rules + communication + CLI             | 21     |                |  
-| Complete rules + communication + GUI             | 24     |                |  
-| Complete rules + communication + GUI + 1AF       | 27     |                |
-| Complete rules + communication + CLI + GUI + 1AF | 30/30L |                |
+| Simplified rules + communication + TUI           | 18     |       🟢       | 
+| Complete rules + communication + TUI             | 21     |       🟢       |  
+| Complete rules + communication + GUI             | 24     |       🟢       |  
+| Complete rules + communication + GUI + 1AF       | 27     |       🟢       |
+| Complete rules + communication + TUI + GUI + 1AF | 30/30L |       🟢       |
 
 AF = Advanced Features
 
@@ -87,14 +87,35 @@ The command above is used to start a server if no server has been started yet vi
 The command above is used to start a server without the use of try-catch statements.
 #### Client
 ```shell 
-      > java -jar .\IS24_LB02_CodexNaturalis.jar  [ipParameter]
+      > java -jar .\IS24_LB02_CodexNaturalis.jar [ipParameter]
 ```
 ```shell 
-      > java -jar .\IS24_LB02_CodexNaturalis.jar gui  [ipParameter]
+      > java -jar .\IS24_LB02_CodexNaturalis.jar gui [ipParameter]
 ```
 The commands above are used to start a Client in GUI mode.
 ```shell 
-      > java -jar .\IS24_LB02_CodexNaturalis.jar cli  [ipParameter]
+      > java -jar .\IS24_LB02_CodexNaturalis.jar cli [ipParameter]
 ```
 The command above is used to start the Client in TUI mode.
 
+(If ipParameter is not given localhost is used instead)
+
+### Test Coverage
+![image](./src/main/resources/images/TestCoverage.png)
+
+### GUI Gameplay
+![image](./src/main/resources/images/gameplay/gui/guistart.png)
+
+![image](./src/main/resources/images/gameplay/gui/guiwaiting.png)
+
+![image](./src/main/resources/images/gameplay/gui/guigame.png)
+
+![image](./src/main/resources/images/gameplay/gui/guiendgame.png)
+### TUI Gameplay
+![image](./src/main/resources/images/gameplay/tui/tuistart.png)
+
+![image](./src/main/resources/images/gameplay/tui/tuiwaiting.png)
+
+![image](./src/main/resources/images/gameplay/tui/tuigame.png)
+
+![image](./src/main/resources/images/gameplay/tui/tuiendgame.png)

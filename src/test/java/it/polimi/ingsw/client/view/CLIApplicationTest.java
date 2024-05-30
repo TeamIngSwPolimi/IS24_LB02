@@ -16,6 +16,7 @@ import org.junit.jupiter.api.Test;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.List;
 
 @SuppressWarnings("SpellCheckingInspection")
 class CLIApplicationTest {
@@ -605,12 +606,11 @@ class CLIApplicationTest {
     @Test
     void drawStatisticsBoard() throws IOException {
         // OK
-        Collections.addAll(players, user1, user2, user3, user4);
+        ArrayList<User> players = new ArrayList<>(List.of(user1, user2, user3, user4));
         Lobby lobby = new Lobby(players, 0, 4);
         GameController controller = new GameController(lobby);
         controller.newGame();
-        ClientCLI.printContent(cli.drawStatisticsBoard(lobby.getAllHands(), lobby.getAllResources(), lobby.getPlayersUsernames(), lobby.getAllSecretsBack(), true, lobby.getAllScores()), "");
-    }
+        ClientCLI.printContent(cli.drawStatisticsBoard(lobby.getAllHands(), lobby.getAllResources(), lobby.getPlayersUsernames(), lobby.getAllSecretsBack(), true, lobby.getAllScores(),"Ash"),"");}
 
     /**
      * Tests the method for drawing the lobby.

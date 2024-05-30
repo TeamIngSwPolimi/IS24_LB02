@@ -36,7 +36,7 @@ public class CodexNaturalis implements Serializable {
      * @param json The JSON string to deserialize.
      * @return The deserialized CodexNaturalis object.
      */
-    public static CodexNaturalis deserialize(String json) { // needs GameController save/load testing
+    public static CodexNaturalis deserialize(String json) {
         Gson gson = new Gson();
         return gson.fromJson(json, CodexNaturalis.class);
     }
