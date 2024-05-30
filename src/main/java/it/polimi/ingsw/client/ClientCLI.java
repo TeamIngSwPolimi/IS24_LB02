@@ -555,7 +555,7 @@ public class ClientCLI extends Client implements Runnable {
                     return;
                 }
                 // TODO manage last?
-                sendMessages("RESOURCECARDDRAWN", board.getFlippedGoldCards().get(index - 1));
+                sendMessages("RESOURCECARDDRAWN", board.getFlippedResourceCards().get(index - 1));
             }
         } else textChangeNotify("You are in placing phase!");
     }

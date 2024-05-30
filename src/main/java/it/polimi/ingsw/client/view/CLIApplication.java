@@ -727,6 +727,7 @@ public class CLIApplication implements View {
     private void drawTopCards(StringBuilder printingRow, ArrayList<GameCard> drawCardDecks, int printIndex, int start, int end) {
         for (int cardIndex = start; cardIndex < end; cardIndex++) {
             GameCard card = drawCardDecks.get(cardIndex);
+            System.out.println(card);
             if (card != null) {
                 cardDrawerLeft(card.getTLCorner(), printingRow, printIndex, cornerNullTL, cornerNotNullTL);
                 cardDrawerRight(drawCardDecks, card.getTRCorner(), printingRow, printIndex, cardIndex, cornerNullTR, cornerNotNullTR);

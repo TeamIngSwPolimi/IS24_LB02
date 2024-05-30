@@ -86,7 +86,7 @@ class CLIApplicationTest {
     /**
      * Tests the method for drawing the starting secret objective cards.
      *
-     * @throws IOException          if an I/O error occurs
+     * @throws IOException if an I/O error occurs
      */
     @Test
     void drawStartingSecretObjectives() throws IOException {
@@ -107,7 +107,6 @@ class CLIApplicationTest {
 
     /**
      * Tests the method for drawing the Codex Naturalis card with one card.
-     *
      */
     @Test
     void drawCodexNaturalis1Card() {
@@ -120,7 +119,6 @@ class CLIApplicationTest {
 
     /**
      * Tests the method for drawing the Codex Naturalis card with two cards in the top left position.
-     *
      */
     @Test
     void drawCodexNaturalis2CardsTL() {
@@ -134,7 +132,6 @@ class CLIApplicationTest {
 
     /**
      * Tests the method for drawing the Codex Naturalis card with two cards in the top right position.
-     *
      */
     @Test
     void drawCodexNaturalis2CardsTR() {
@@ -148,7 +145,6 @@ class CLIApplicationTest {
 
     /**
      * Tests the method for drawing the Codex Naturalis card with two cards in the bottom left position.
-     *
      */
     @Test
     void drawCodexNaturalis2CardsBL() {
@@ -162,7 +158,6 @@ class CLIApplicationTest {
 
     /**
      * Tests the method for drawing the Codex Naturalis card with two cards in the bottom right position.
-     *
      */
     @Test
     void drawCodexNaturalis2CardsBR() {
@@ -176,7 +171,6 @@ class CLIApplicationTest {
 
     /**
      * Tests the method for drawing the Codex Naturalis card with three cards in the top position.
-     *
      */
     @Test
     void drawCodexNaturalis3CardTop() {
@@ -192,7 +186,6 @@ class CLIApplicationTest {
 
     /**
      * Tests the method for drawing the Codex Naturalis card with three cards in the bottom position (variant 1).
-     *
      */
     @Test
     void drawCodexNaturalis3CardBottom1() {
@@ -208,7 +201,6 @@ class CLIApplicationTest {
 
     /**
      * Tests the method for drawing the Codex Naturalis card with three cards in the bottom position (variant 2).
-     *
      */
     @Test
     void drawCodexNaturalis3CardBottom2() {
@@ -224,7 +216,6 @@ class CLIApplicationTest {
 
     /**
      * Tests the method for drawing the Codex Naturalis card with four cards in the top position (variant 1).
-     *
      */
     @Test
     void drawCodexNaturalis4CardsTop1() {
@@ -242,7 +233,6 @@ class CLIApplicationTest {
 
     /**
      * Tests the method for drawing the Codex Naturalis card with four cards in the top position (variant 2).
-     *
      */
     @Test
     void drawCodexNaturalis4CardsTop2() {
@@ -260,7 +250,6 @@ class CLIApplicationTest {
 
     /**
      * Tests the method for drawing the Codex Naturalis card with four cards in the top position (variant 3).
-     *
      */
     @Test
     void drawCodexNaturalis4CardTop3() {
@@ -278,7 +267,6 @@ class CLIApplicationTest {
 
     /**
      * Tests the method for drawing the Codex Naturalis card with four cards in the top left position.
-     *
      */
     @Test
     void drawCodexNaturalis4CardsTL() {
@@ -296,7 +284,6 @@ class CLIApplicationTest {
 
     /**
      * Tests the method for drawing the Codex Naturalis card with four cards in the top right position.
-     *
      */
     @Test
     void drawCodexNaturalis4CardsTR() {
@@ -314,7 +301,6 @@ class CLIApplicationTest {
 
     /**
      * Tests the method for drawing the Codex Naturalis card with four cards in the bottom left position.
-     *
      */
     @Test
     void drawCodexNaturalis4CardsBL() {
@@ -332,7 +318,6 @@ class CLIApplicationTest {
 
     /**
      * Tests the method for drawing the Codex Naturalis card with four cards in the bottom right position.
-     *
      */
     @Test
     void drawCodexNaturalis4CardsBR() {
@@ -350,7 +335,6 @@ class CLIApplicationTest {
 
     /**
      * Tests the method for drawing the Codex Naturalis card with eight cards.
-     *
      */
     @Test
     void drawCodexNaturalis8Cards() {
@@ -378,7 +362,6 @@ class CLIApplicationTest {
 
     /**
      * Tests the method for drawing the Codex Naturalis card with thirteen cards.
-     *
      */
     @Test
     void drawCodexNaturalis13Cards() {
@@ -416,7 +399,6 @@ class CLIApplicationTest {
 
     /**
      * Tests the method for drawing the Codex Naturalis card with thirteen cards in a diagonal pattern (variant 1).
-     *
      */
     @Test
     void drawCodexNaturalis13CardsDiagonal1() {
@@ -454,7 +436,6 @@ class CLIApplicationTest {
 
     /**
      * Tests the method for drawing the Codex Naturalis card with thirteen cards in a diagonal pattern (variant 2).
-     *
      */
     @Test
     void drawCodexNaturalis13CardsDiagonal2() {
@@ -492,7 +473,6 @@ class CLIApplicationTest {
 
     /**
      * Tests the method for drawing the Codex Naturalis card with thirteen cards in a diagonal pattern (variant 3).
-     *
      */
     @Test
     void drawCodexNaturalis13CardsDiagonal3() {
@@ -530,7 +510,6 @@ class CLIApplicationTest {
 
     /**
      * Tests the method for drawing the Codex Naturalis card with thirteen cards in a diagonal pattern (variant 4).
-     *
      */
     @Test
     void drawCodexNaturalis13CardsDiagonal4() {
@@ -568,7 +547,6 @@ class CLIApplicationTest {
 
     /**
      * Tests the method for drawing the draw decks.
-     *
      */
     @Test
     void drawDrawDecks() {
@@ -579,12 +557,11 @@ class CLIApplicationTest {
         ArrayList<GameCard> goldDeck = board.getGoldDeck();
         board.setFlippedGoldCards(goldDeck);
         ArrayList<GameCard> flippedGoldDeck = board.getFlippedGoldCards();
-        ClientCLI.printContent(cli.drawDrawDecks(resourceDeck, flippedesourceDeck, goldDeck, flippedGoldDeck), "");
+        ClientCLI.printContent(cli.drawDrawDecks(null, flippedesourceDeck, goldDeck, flippedGoldDeck), "");
     }
 
     /**
      * Tests the method for drawing the hand and objectives.
-     *
      */
     @Test
     void drawHandAndObjectives() {
@@ -609,7 +586,6 @@ class CLIApplicationTest {
 
     /**
      * Tests the method for drawing the hand and not objectives.
-     *
      */
     @Test
     void drawHandAndObjectivesNull() {
@@ -623,7 +599,7 @@ class CLIApplicationTest {
     /**
      * Tests the method for drawing the statistics board.
      *
-     * @throws IOException          if an I/O error occurs
+     * @throws IOException if an I/O error occurs
      */
     @Test
     void drawStatisticsBoard() throws IOException {
@@ -649,7 +625,6 @@ class CLIApplicationTest {
 
     /**
      * Tests the method for drawing the lobby.
-     *
      */
     @Test
     void drawLobby() {
@@ -661,7 +636,6 @@ class CLIApplicationTest {
 
     /**
      * Tests the method for updating the lobby.
-     *
      */
     @Test
     void updateDrawLobby() {
@@ -679,7 +653,7 @@ class CLIApplicationTest {
     /**
      * Tests the method for drawing the end of the game.
      *
-     * @throws IOException          if an I/O error occurs
+     * @throws IOException if an I/O error occurs
      */
     @Test
     void drawEnd() throws IOException {
