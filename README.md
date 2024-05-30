@@ -40,11 +40,11 @@ Legend:
 ## Grade table
 | Requirements                                     | Grade  | Implementation |
 |--------------------------------------------------|--------|----------------|
-| Simplified rules + communication + CLI           | 18     |       🟢       | 
-| Complete rules + communication + CLI             | 21     |       🟢       |  
+| Simplified rules + communication + TUI           | 18     |       🟢       | 
+| Complete rules + communication + TUI             | 21     |       🟢       |  
 | Complete rules + communication + GUI             | 24     |       🟢       |  
 | Complete rules + communication + GUI + 1AF       | 27     |       🟢       |
-| Complete rules + communication + CLI + GUI + 1AF | 30/30L |       🟢       |
+| Complete rules + communication + TUI + GUI + 1AF | 30/30L |       🟢       |
 
 AF = Advanced Features
 
