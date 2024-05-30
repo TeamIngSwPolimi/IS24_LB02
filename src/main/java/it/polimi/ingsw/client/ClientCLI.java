@@ -778,14 +778,11 @@ public class ClientCLI extends Client implements Runnable {
             text = "GG";
             contentChangeNotify(cliApplication.drawEnd(lobby.getNumOfPlayers(), lobby.getPlayersUsernames(), lobby.getAllScores()));
             sendMessages("ASKIFEMPTYLOBBY");
-
-        }
-        if (input.equalsIgnoreCase("home")) {
+        } else if (input.equalsIgnoreCase("home")) {
             this.scene = "startScreen";
             sendMessages("ASKIFEMPTYLOBBY");
         } else
             textChangeNotify("Wrong command; GAME ENDED (go to result screen with command 'result' or in home with command 'home')");
-        updateNeeded();
     }
 
     /**
