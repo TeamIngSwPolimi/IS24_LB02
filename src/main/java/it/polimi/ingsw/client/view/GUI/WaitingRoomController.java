@@ -91,7 +91,12 @@ public class WaitingRoomController extends GUIController {
             if (newValue != null) {
                 newValue.addEventFilter(KeyEvent.KEY_PRESSED, event -> {
                     if (event.getCode() == KeyCode.ENTER) {
-                        if (client.getPlayer().isMaster() && client.getLobby().getNumOfPlayers()>=2) {
+                        boolean condition;
+                        if(client.getPersistentMode() == "join")
+                            condition = client.getPlayer().isMaster() && client.getLobby().getNumOfPlayers()>=2;
+                        else
+                            condition = client.getPlayer().isMaster() && client.getLobby().getNumOfPlayers()>=client.getLobby().getLobbySize();
+                        if (condition) {
                             event.consume();
                             startGame();
                         }else if (!client.getPlayer().isMaster()){

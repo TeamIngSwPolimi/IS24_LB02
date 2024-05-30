@@ -110,9 +110,8 @@ public class ClientGUI extends Client implements Runnable {
                 if (lobby.getPlayers().contains(player))
                     updatePlayerFromLobby((Lobby) streamObjects.get(1));
                 break;
-            case "UPDATEPLATEAU":
-                if (plateauScreenController != null)
-                    plateauScreenController.movePlayerPawns();
+            case "ASKMODERESPONSE":
+                persistentMode = (String) streamObjects.get(1);
                 break;
             case "SHOWALERT":
                 showAlert((String) streamObjects.get(1));
@@ -187,9 +186,6 @@ public class ClientGUI extends Client implements Runnable {
             case "STOPEXECUTION":
                 sendMessages("CLOSE");
                 this.disconnection = true;
-                break;
-            case "CLOSE":
-                close();
                 break;
             default:
                 break;
@@ -414,7 +410,10 @@ public class ClientGUI extends Client implements Runnable {
         Platform.runLater(() -> {
             if (waitingRoomController.playerOneNameLabel != null) {
                 waitingRoomController.setWaitingRoomLabelText();
-                waitingRoomController.startGameButton.setDisable(lobby.getNumOfPlayers() <= 1);
+                if(Objects.equals(persistentMode, "join"))
+                    waitingRoomController.startGameButton.setDisable(lobby.getNumOfPlayers() <= 1);
+                else
+                    waitingRoomController.startGameButton.setDisable(lobby.getNumOfPlayers() < lobby.getLobbySize());
             }
             if (mainGameController != null && lobby.getPlayers().contains(player)) {
                 mainGameController.addPointsToPlayer();

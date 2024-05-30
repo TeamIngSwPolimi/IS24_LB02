@@ -26,6 +26,7 @@ public abstract class Client {
     protected Socket socket;
     protected boolean ping;
     protected boolean disconnection;
+    String persistentMode;
 
     @NotNull
     public static List<Object> getObjects(@NotNull ObjectInputStream in) throws IOException, ClassNotFoundException {
@@ -91,7 +92,7 @@ public abstract class Client {
 
     // public abstract void handCardFlippedResponse();
 
-    public abstract void drawCard();
+    public abstract void drawCard() throws IOException, InterruptedException;
 
     public abstract void endGame();
 
@@ -128,5 +129,9 @@ public abstract class Client {
 
     public void setPlayer(User playerParam) {
         player = playerParam;
+    }
+
+    public String getPersistentMode() {
+        return this.persistentMode;
     }
 }
