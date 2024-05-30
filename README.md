@@ -24,7 +24,7 @@ Legend:
 | Network                        | 🟢     |
 | Model (Complete Rules)         | 🟢     |
 | Controller                     | 🟢     |
-| Test                           | 🟡     |
+| Test                           | 🟢     |
 | CLI (TUI)                      | 🟡     |
 | GUI                            | 🟢     |
 | Persistence                    | 🟢     |
@@ -98,3 +98,5 @@ The commands above are used to start a Client in GUI mode.
 ```
 The command above is used to start the Client in TUI mode.
 
+### Test Coverage
+![image](./src/main/resources/images/TestCoverage.png)

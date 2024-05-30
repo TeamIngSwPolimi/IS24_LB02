@@ -10,8 +10,8 @@ import it.polimi.ingsw.server.exceptions.NegativeOrNullSizeLobbyException;
 import it.polimi.ingsw.server.exceptions.TooManyPlayerException;
 import it.polimi.ingsw.server.exceptions.TooSpaciousLobbyException;
 
-import java.io.IOException;
-import java.io.InputStreamReader;
+import java.io.*;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -381,5 +381,45 @@ public class LobbyTest {
         assertEquals(master,lobby.getRanking().getFirst());
         assertEquals(player1,lobby.getRanking().get(1));
     }
+    @Test
+    void getAllScores() throws Exception {
+        lobby.setLobbySize(2);
+        ArrayList<User> users = new ArrayList<>();
+        users.add(master);
+        users.add(player1);
+        lobby.setPlayers(users);
+        lobby.getPlayers().getFirst().setScore(10);
+        lobby.getPlayers().get(1).setScore(6);
+        assertEquals(10,lobby.getAllScores().getFirst());
+        assertEquals(6,lobby.getAllScores().get(1));
+    }
+    @Test
+    void deserialize() throws IOException {
+        // Il JSON di esempio che rappresenta un oggetto Lobby
+        String json =  """
+        {
+            "players": [
+                {"username": "player1"},
+                {"username": "player2"}
+            ],
+            "master": 0,
+            "lobbySize": 2,
+            "isPreGameEnded": 0,
+            "isWaiting": false,
+            "isInGame": false
+        }
+        """;
+            Lobby lobby = Lobby.deserialize(json);
 
+            // Verifichiamo che il Lobby deserializzato non sia null e i suoi campi siano corretti
+            assertNotNull(lobby);
+            assertEquals(2, lobby.getPlayers().size());
+            assertEquals(0, lobby.getRanking().size());
+            assertEquals("player1", lobby.getMaster().getUsername());
+            assertEquals(2, lobby.getLobbySize());
+            assertFalse(lobby.isPreGameEnded());
+            assertFalse(lobby.isWaiting());
+            assertFalse(lobby.isInGame());
+
+    }
 }
