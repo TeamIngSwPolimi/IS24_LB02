@@ -566,7 +566,7 @@ public class CLIApplication implements View {
      * @param cornerRight     the array of strings to use for the right corner
      */
     private void replacerHelper(@NotNull ArrayList<? extends Card> orderedField, String replacingString, StringBuilder printingRow, int printIndex, int cardIndex, String @NotNull [] cornerRight) {
-        if (printIndex == 1)
+        if (printIndex == 1 || printIndex == 6)
             if (cornerRight[printIndex].charAt(0) == 'S')
                 scoreHelper(orderedField, printingRow, printIndex, cardIndex, cornerRight, replacingString);
             else
