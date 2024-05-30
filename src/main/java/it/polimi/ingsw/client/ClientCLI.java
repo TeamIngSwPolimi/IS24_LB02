@@ -540,7 +540,7 @@ public class ClientCLI extends Client implements Runnable {
                 textChangeNotify("Invalid command, retry (draw *deckStringType(gold/resource)* *deckIndex(0-1-2)*");
             assert drawInput != null;
             int index = Integer.parseInt(drawInput[1]);
-            if (drawInput[0].equals("g") || drawInput[1].startsWith("gold")) {
+            if (drawInput[0].equals("g") || drawInput[0].startsWith("gold")) {
                 if (index == 0) {
                     sendMessages("GOLDDECKCARDDRAWN", board.getGoldDeck().getFirst());
                     // TODO manage last?
