@@ -1204,10 +1204,11 @@ public class CLIApplication {
     public ArrayList<StringBuilder> drawLobby(int numPlayers, ArrayList<String> usernames) {
         ArrayList<StringBuilder> lobbyContent = new ArrayList<>();
         String lobbyFile;
-        String LOBBY_2_FILE = "src/main/resources/cli/lobby2_page.txt";
-        String LOBBY_3_FILE = "src/main/resources/cli/lobby3_page.txt";
-        String LOBBY_4_FILE = "src/main/resources/cli/lobby4_page.txt";
-        switch (numPlayers) {  // Choose lobbyDraw file based on number of players
+        String LOBBY_2_FILE = "cli/lobby2_page.txt";
+        String LOBBY_3_FILE = "cli/lobby3_page.txt";
+        String LOBBY_4_FILE = "cli/lobby4_page.txt";
+
+        switch (numPlayers) {
             case 2:
                 lobbyFile = LOBBY_2_FILE;
                 break;
@@ -1217,19 +1218,23 @@ public class CLIApplication {
             case 4:
                 lobbyFile = LOBBY_4_FILE;
                 break;
-            default: // Handle invalid number of players
+            default:
                 System.err.println("Invalid number of players!");
                 return lobbyContent;
         }
-        try (BufferedReader br = new BufferedReader(new FileReader(lobbyFile))) { // Read content from lobbyDraw file
+
+        try (InputStreamReader inputStreamReader = new InputStreamReader(
+                Objects.requireNonNull(ClassLoader.getSystemResourceAsStream(lobbyFile)));
+             BufferedReader br = new BufferedReader(inputStreamReader)) {
             String line;
             while ((line = br.readLine()) != null) {
                 StringBuilder sb = new StringBuilder(line);
                 lobbyContent.add(sb);
             }
-        } catch (IOException e) {
+        } catch (IOException | NullPointerException e) {
             System.err.println("Error reading lobbyDraw file: " + e.getMessage());
         }
+
         updateLobbyFile(lobbyContent, numPlayers, usernames);
         return lobbyContent;
     }
