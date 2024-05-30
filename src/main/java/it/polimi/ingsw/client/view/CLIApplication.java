@@ -839,7 +839,7 @@ public class CLIApplication {
         ArrayList<Card> drawCardDecks = new ArrayList<>() {{
             add(objectives != null ? objectives[0] : null);
             add(objectives != null ? objectives[1] : null);
-            add(hand.get(0));
+            add(hand.getFirst());
             add(hand.get(1));
             add(hand.size() > 2 ? hand.getLast() : null);
             add(secretObjective);

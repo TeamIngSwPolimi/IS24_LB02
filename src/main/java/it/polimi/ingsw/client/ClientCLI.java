@@ -151,12 +151,8 @@ public class ClientCLI extends Client implements Runnable {
                 break;
             case "ASKMODERESPONSE":
                 persistentMode = (String) streamObjects.get(1);
-            case "USERNAMETAKEN":
-                updateNeeded();
-                break;
             case "LOBBYCLOSED":
                 showLobbyClosed();
-                updateNeeded();
                 break;
             case "FINALUPDATELOBBY":
                 updateLobby((Lobby) streamObjects.get(1));
@@ -176,8 +172,6 @@ public class ClientCLI extends Client implements Runnable {
                 sendMessages("UPDATEPLAYERONCLIENTHANDLER", player);
                 if (lobby.getPlayers().contains(player))
                     startGame();
-            case "SHOWBACKSECRETOBJECTIVE":
-                updateNeeded();
                 break;
             case "STARTTURN":
                 if (lobby.getPlayers().contains(player)) {
@@ -391,7 +385,6 @@ public class ClientCLI extends Client implements Runnable {
                         this.scene = "waitingRoom";
                         sendMessages("JOINLOBBY", username, "load", parts[2].trim());
                     } else textChangeNotify("Username already taken!");
-
                     return;
                 } else {
                     textChangeNotify("Choose file (load *username* *file name*)");
@@ -429,8 +422,7 @@ public class ClientCLI extends Client implements Runnable {
                     this.scene = "waitingRoom";
                     sendMessages("JOINLOBBY", username, mode, numberOfPlayers);
                     sendMessages("ASKMODE");
-                }
-                textChangeNotify("Username already taken!");
+                } else textChangeNotify("Username already taken!");
             }
         }
     }
@@ -506,8 +498,6 @@ public class ClientCLI extends Client implements Runnable {
             case "1":
                 sendMessages("SECRETOBJECTIVESELECTED", Integer.parseInt(input.toLowerCase()));
                 this.scene = "mainGame";
-                textChangeNotify("Wait for the other players!");
-                updateUserField();
                 break;
             case "quit":
                 quit();

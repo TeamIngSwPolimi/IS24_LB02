@@ -340,7 +340,6 @@ public class ClientHandler implements Runnable {
     public void joinLobby(Lobby lobby, ArrayList<User> players, String username, Object thirdObject) throws Exception {
         if (usernameTaken(username, players)) {
             sendObjects("SHOWALERT", "The username: " + username + " has already been taken, retry");
-            sendObjects("USERNAMETAKEN");
             return;
         }
         int lobbySize = 2;
