@@ -111,6 +111,7 @@ public class ObjectMission extends Mission {
         return this.seed;
     }
 
+    @Override
     public String getSimpleSeed() {
         int simpleSeed = 0;
         for (int seedIndex = 4; seedIndex < 7; seedIndex++)
