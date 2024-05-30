@@ -467,9 +467,13 @@ public class ClientHandler implements Runnable {
         this.server.getClientList().remove(this);
         if (players.contains(this.player))
             this.server.broadcast("DISABLEALL", this.player.getUsername());
-        if (!players.isEmpty() && players.contains(this.player))
+        if (!players.isEmpty() && players.contains(this.player)) {
             removePlayerFromLobby(lobby);
-        System.out.println("closingssfsfds");
+            if (lobby.getNumOfPlayers() == 0) {
+                lobby.setIsInGame(false);
+                lobby.setWaiting(false);
+            }
+        }
     }
 
     public void sendObjects(Object @NotNull ... objects) throws IOException {
