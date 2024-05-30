@@ -62,7 +62,6 @@ public class ClientHandler implements Runnable {
                 throw new RuntimeException(e);
             }
         }
-        System.out.println("fuorissios");
         try {
             in.close();
             out.close();

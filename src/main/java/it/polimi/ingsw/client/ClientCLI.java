@@ -85,8 +85,11 @@ public class ClientCLI extends Client implements Runnable {
                 if (disconnection)
                     break;
             } catch (EOFException e) {
-                System.out.println("Disconnected from server");
+               /* System.out.println("Disconnected from server");
                 disconnection = true;
+
+                */ // TODO CHECK
+                throw new RuntimeException(e);
             } catch (ClassNotFoundException | IOException | InterruptedException e) {
                 System.out.println("Server closed");
                 disconnection = true;
@@ -238,7 +241,7 @@ public class ClientCLI extends Client implements Runnable {
         lobby.setIsInGame(false);
         this.scene = "startScreen";
         contentChangeNotify(getStartingFile());
-        textChangeNotify(username + " disconnected from game");
+        textChangeNotify(username + " disconnected from the game");
         updateNeeded();
     }
 
@@ -343,7 +346,7 @@ public class ClientCLI extends Client implements Runnable {
     }
 
     @Override
-    public void updateLobbyChangeScene(Lobby lobbyParam) {
+    public void updateLobbyChangeScene(Lobby lobbyParam) throws IOException, InterruptedException {
         lobby = lobbyParam;
         if (Objects.equals(this.scene, "waitingRoom")) {
             if (lobby.getNumOfPlayers() < 1) {
@@ -355,6 +358,8 @@ public class ClientCLI extends Client implements Runnable {
                 contentChangeNotify(cliApplication.drawLobby(lobby.getLobbySize(), lobby.getPlayersUsernames()));
             }
         }
+        if (Objects.equals(this.scene, "mainGame"))
+            updateUserField();
         updateNeeded();
     }
 
@@ -476,6 +481,7 @@ public class ClientCLI extends Client implements Runnable {
             case "1":
                 sendMessages("SECRETOBJECTIVESELECTED", Integer.parseInt(input.toLowerCase()));
                 this.scene = "mainGame";
+                textChangeNotify("Wait for the other players!");
                 updateUserField();
                 break;
             case "quit":
@@ -535,12 +541,10 @@ public class ClientCLI extends Client implements Runnable {
                 textChangeNotify("Invalid command, retry (draw *deckStringType(gold/resource)* *deckIndex(0-1-2)*");
             assert drawInput != null;
             int index = Integer.parseInt(drawInput[1]);
-            System.out.println("-------------------1-");
             if (drawInput[0].equals("g") || drawInput[1].startsWith("gold")) {
                 if (index == 0) {
                     sendMessages("GOLDDECKCARDDRAWN", board.getGoldDeck().getFirst());
                     // TODO manage last?
-                    System.out.println("-------------------G-");
                     return;
                 }
                 sendMessages("RESOURCECARDDRAWN", board.getFlippedGoldCards().get(index - 1));
@@ -554,7 +558,6 @@ public class ClientCLI extends Client implements Runnable {
                 // TODO manage last?
                 sendMessages("GOLDCARDDRAWN", board.getFlippedGoldCards().get(index - 1));
             }
-            System.out.println("-------------------2-");
         } else textChangeNotify("You are in placing phase!");
     }
 
@@ -588,6 +591,11 @@ public class ClientCLI extends Client implements Runnable {
                 String[] placeInput = handlePlaceInput(input);
                 if (placeInput == null) {
                     textChangeNotify("Invalid command, retry ('place *cardIndex(0-1-2)* *x* *y*' or 'flip *cardIndex(0-1-2)*')");
+                    return;
+                }
+                int index = Integer.parseInt(placeInput[0]);
+                if (index < 0 || index > 3) {
+                    textChangeNotify("Invalid cardIndex, retry with a number between 0 and 2 ('place *cardIndex(0-1-2)* *x* *y*' or 'flip *cardIndex(0-1-2)*')");
                     return;
                 }
                 GameCard card = player.getHand().get(Integer.parseInt(placeInput[0]));
@@ -743,6 +751,9 @@ public class ClientCLI extends Client implements Runnable {
                             break;
                         case "resultScreen":
                             resultScreenInputs(input);
+                            break;
+                        default:
+                            textChangeNotify("Wait for the other players!");
                             break;
                     }
                 }
