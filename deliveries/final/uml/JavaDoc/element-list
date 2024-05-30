@@ -1,0 +1,10 @@
+it.polimi.ingsw
+it.polimi.ingsw.client
+it.polimi.ingsw.client.view
+it.polimi.ingsw.client.view.GUI
+it.polimi.ingsw.server
+it.polimi.ingsw.server.exceptions
+it.polimi.ingsw.server.model
+it.polimi.ingsw.server.model.utils
+it.polimi.ingsw.server.model.utils.card
+it.polimi.ingsw.server.model.utils.mission
