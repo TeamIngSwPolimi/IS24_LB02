@@ -387,8 +387,11 @@ public class ClientCLI extends Client implements Runnable {
                 } else
                     textChangeNotify("Saves folder not found");
                 if (parts.length > 2 && fileNames.stream().anyMatch(sb -> sb.toString().equals(parts[2]))) {
-                    this.scene = "waitingRoom";
-                    sendMessages("JOINLOBBY", username, "load", parts[2].trim());
+                    if (!lobby.getPlayersUsernames().contains(username)) {
+                        this.scene = "waitingRoom";
+                        sendMessages("JOINLOBBY", username, "load", parts[2].trim());
+                    } else textChangeNotify("Username already taken!");
+
                     return;
                 } else {
                     textChangeNotify("Choose file (load *username* *file name*)");
@@ -422,9 +425,12 @@ public class ClientCLI extends Client implements Runnable {
             else if (lobby.getNumOfPlayers() >= lobby.getLobbySize())
                 textChangeNotify("The lobby is full");
             else if (!mode.equals("load")) {
-                this.scene = "waitingRoom";
-                sendMessages("JOINLOBBY", username, mode, numberOfPlayers);
-                sendMessages("ASKMODE");
+                if (!lobby.getPlayersUsernames().contains(username)) {
+                    this.scene = "waitingRoom";
+                    sendMessages("JOINLOBBY", username, mode, numberOfPlayers);
+                    sendMessages("ASKMODE");
+                }
+                textChangeNotify("Username already taken!");
             }
         }
     }
@@ -514,6 +520,11 @@ public class ClientCLI extends Client implements Runnable {
 
     private void updateUserField() {
         this.scene = "mainGame";
+        try {
+            Thread.sleep(25);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
         ArrayList<StringBuilder> userField = Stream.of(
                 cliApplication.drawDrawDecks(board.getResourceDeck(), board.getFlippedResourceCards(), board.getGoldDeck(), board.getFlippedGoldCards()),
                 cliApplication.drawCodexNaturalis(player.getCodex(), lobby.getPlayers().get(player.getPositionSpiedPlayerInLobby()).getUsername()),
@@ -524,6 +535,11 @@ public class ClientCLI extends Client implements Runnable {
     }
 
     private void updateStartingField(boolean isChoosingSecret) {
+        try {
+            Thread.sleep(25);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
         ArrayList<StringBuilder> startingField = Stream.of(cliApplication.drawDrawDecks(board.getResourceDeck(), board.getFlippedResourceCards(), board.getGoldDeck(), board.getFlippedGoldCards()), cliApplication.drawCodexNaturalis(player.getCodex(), lobby.getPlayers().get(player.getPositionSpiedPlayerInLobby()).getUsername()), cliApplication.drawHandAndObjectives(null, player.getHand(), null),
                 cliApplication.drawStatisticsBoard(lobby.getAllHands(), lobby.getAllResources(), lobby.getPlayersUsernames(), lobby.getAllSecretsBack(), lobby.isPreGameEnded(), lobby.getAllScores(), player.getUsername())).flatMap(ArrayList::stream).collect(Collectors.toCollection(ArrayList::new));
         if (isChoosingSecret)
@@ -553,8 +569,10 @@ public class ClientCLI extends Client implements Runnable {
     }
 
     private void spySetupManager(String input) throws IOException, InterruptedException {
-        this.scene = "spying";
-        spyPlayerManager(input);
+        if (lobby.getPlayers().indexOf(player.getSpiedPlayer()) != lobby.getPlayers().indexOf(player)) {
+            this.scene = "spying";
+            spyPlayerManager(input);
+        } else textChangeNotify("You just asked to spy yourself...");
     }
 
     private void spyPlayerManager(@NotNull String input) throws IOException, InterruptedException {
@@ -570,8 +588,10 @@ public class ClientCLI extends Client implements Runnable {
                         break;
                     }
                 if (spiedPlayer != null) {
-                    contentChangeNotify(cliApplication.drawCodexNaturalis(spiedPlayer.getCodex(), username));
-                    textChangeNotify("You are spying " + username + " (return/spy *username*/quit)");
+                    if (!player.equals(spiedPlayer)) {
+                        contentChangeNotify(cliApplication.drawCodexNaturalis(spiedPlayer.getCodex(), username));
+                        textChangeNotify("You are spying " + username + " (return/spy *username*/quit)");
+                    } else textChangeNotify("You just asked to spy yourself...");
                 } else
                     textChangeNotify("This user isn't playing");
             } else
@@ -601,14 +621,14 @@ public class ClientCLI extends Client implements Runnable {
                     if (!board.getGoldDeck().isEmpty())
                         sendMessages("GOLDDECKCARDDRAWN", board.getGoldDeck().getFirst());
                     else textChangeNotify("The chosen deck is ended!");
-                } else if (!board.getFlippedGoldCards().isEmpty() && index < board.getFlippedGoldCards().size())
+                } else if (!board.getFlippedGoldCards().isEmpty() && index - 1 < board.getFlippedGoldCards().size())
                     sendMessages("GOLDCARDDRAWN", board.getFlippedGoldCards().get(index - 1));
             } else {
                 if (index == 0) {
                     if (!board.getResourceDeck().isEmpty())
                         sendMessages("RESOURCEDECKCARDDRAWN", board.getResourceDeck().getFirst());
                     else textChangeNotify("The chosen deck is ended!");
-                } else if (!board.getFlippedResourceCards().isEmpty() && index < board.getFlippedResourceCards().size())
+                } else if (!board.getFlippedResourceCards().isEmpty() && index - 1 < board.getFlippedResourceCards().size())
                     sendMessages("RESOURCECARDDRAWN", board.getFlippedResourceCards().get(index - 1));
             }
         } else textChangeNotify("You are in placing phase!");
@@ -620,8 +640,9 @@ public class ClientCLI extends Client implements Runnable {
             textChangeNotify("Game saved!");
         } else if (input.equalsIgnoreCase("quit")) {
             quit();
-        } else
+        } else if (this.scene.equals("waitingRoom")) {
             textChangeNotify("Invalid command, retry (" + (player.getHand().size() == 3 ? "place *cardIndex(0-1-2)* *x* *y* (or flip *cardIndex(0-1-2)*)" : "draw *deckStringType(gold/resource)* *deckIndex(0-1-2)*") + ")");
+        }
         updateNeeded();
     }
 
