@@ -329,14 +329,13 @@ public class ClientCLI extends Client implements Runnable {
 
     @Override
     public void updateLobby(Lobby lobbyParam) {
-        lobby = lobbyParam; // change
-        //  updateNeeded(); check
+        lobby = lobbyParam;
     }
 
     @Override
     public void updateLobbyChangeScene(Lobby lobbyParam) {
-        lobby = lobbyParam;
-        if (Objects.equals(this.scene, "waitingRoom")) {
+        updateLobby(lobbyParam);
+        if (Objects.equals(this.scene, "waitingRoom"))
             if (lobby.getNumOfPlayers() < 1) {
                 this.scene = "startScreen";
                 contentChangeNotify(getStartingFile());
@@ -345,7 +344,6 @@ public class ClientCLI extends Client implements Runnable {
                 textChangeNotify("Possible actions: back/quit" + (player.isMaster() ? "/start   " : "   "));
                 contentChangeNotify(cliApplication.drawLobby(lobby.getLobbySize(), lobby.getPlayersUsernames()));
             }
-        }
         if (Objects.equals(this.scene, "mainGame"))
             updateUserField();
         updateNeeded();
