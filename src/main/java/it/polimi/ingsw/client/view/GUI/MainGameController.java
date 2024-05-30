@@ -815,7 +815,7 @@ public class MainGameController extends GUIController {
         int finalPositionSpiedPlayerInLobby = positionSpiedPlayerInLobby;
         spyEye.setOnMouseClicked(event -> {
             if (client.getLobby().isPreGameEnded()) {
-                if (client.getPlayer().getTurnStartToken()) {
+                if (client.getPlayer().getTurnStartToken() && client.getPlayer().getHand().size() >= 3) {
                     handPane.setDisable(!Objects.equals(username, client.getPlayer().getUsername()));
                     client.sendMessages("ISABLETOPLACE", Objects.equals(username, client.getPlayer().getUsername()), finalSpiedPlayer, finalPositionSpiedPlayerInLobby);
                 } else {
