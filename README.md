@@ -4,12 +4,15 @@
 
 # IS24-LB02
 
+- Voto finale: 30 e LODE
+
 Members of the group:
 
 - Alessandro Marina (alessandro.marina@mail.polimi.it)
 - Ashvinder Singh (ashvinder.singh@mail.polimi.it)
 - Marco Palese (marco.palese@mail.polimi.it)
 - Tommaso Tosca (tommaso.tosca@mail.polimi.it)
+
 
 ## Implemented features
 Legend:
