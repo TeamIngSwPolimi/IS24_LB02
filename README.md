@@ -1,124 +1,122 @@
-# Prova finale Ingegneria del Software 2024
+# IS24-LB02 - Codex Naturalis
 
-![image](./src/main/resources/images/CodexNaturalisLogo.png)
+Multiplayer implementation of the board game Codex Naturalis, with client-server networking, MVC
+architecture, textual and graphical clients and match persistence.
 
-# IS24-LB02
+![Codex Naturalis logo](./src/main/resources/images/CodexNaturalisLogo.png)
 
-- Voto finale: 30 e LODE
+- Course: Ingegneria del Software (Software Engineering)
+- Academic year: 2023/2024
+- Language: Java
+- Final grade: 30/30 cum laude
 
-Members of the group:
+## Authors
 
 - Alessandro Marina (alessandro.marina@mail.polimi.it)
 - Ashvinder Singh (ashvinder.singh@mail.polimi.it)
 - Marco Palese (marco.palese@mail.polimi.it)
 - Tommaso Tosca (tommaso.tosca@mail.polimi.it)
 
+## Implementation status
 
-## Implemented features
 Legend:
 
 - 🟢: Implemented
-- 🟡: Work in Progress
-- 🔴: Not Implemented
+- 🟡: Work in progress
+- 🔴: Not implemented
 
-| Feature                        | Status |
-|--------------------------------|--------|
-| UML                            | 🟢     |
-| Network                        | 🟢     |
-| Model (Complete Rules)         | 🟢     |
-| Controller                     | 🟢     |
-| Test                           | 🟢     |
-| CLI (TUI)                      | 🟢     |
-| GUI                            | 🟢     |
-| Persistence                    | 🟢     |
+Required features:
 
-## Advanced features
-| Feature                         | Status |
-|---------------------------------|--------|
-| Persistence                     | 🟢    |
-| Multiple Games                  | 🔴     |
-| Resilience to Disconnections    | 🔴     |
-| Chat                            | 🔴     |
+| Feature                | Status |
+|------------------------|--------|
+| UML diagrams           | 🟢     |
+| Network layer          | 🟢     |
+| Model (complete rules) | 🟢     |
+| Controller             | 🟢     |
+| TUI                    | 🟢     |
+| GUI                    | 🟢     |
+| Tests                  | 🟢     |
+
+Advanced features:
+
+| Feature                      | Status |
+|------------------------------|--------|
+| Persistence                  | 🟢     |
+| Multiple games               | 🔴     |
+| Resilience to disconnections | 🔴     |
+| Chat                         | 🔴     |
 
 ## Grade table
-| Requirements                                     | Grade  | Implementation |
-|--------------------------------------------------|--------|----------------|
-| Simplified rules + communication + TUI           | 18     |       🟢       | 
-| Complete rules + communication + TUI             | 21     |       🟢       |  
-| Complete rules + communication + GUI             | 24     |       🟢       |  
-| Complete rules + communication + GUI + 1AF       | 27     |       🟢       |
-| Complete rules + communication + TUI + GUI + 1AF | 30/30L |       🟢       |
 
-AF = Advanced Features
+Official rubric of the course. `AF` stands for advanced feature.
 
-## About the Project
-The project entails developing a software version of the Codex Naturalis tabletop game.
-The final project will include:
+| Requirements                                     | Grade  | Status |
+|--------------------------------------------------|--------|--------|
+| Simplified rules + communication + TUI           | 18     | 🟢     |
+| Complete rules + communication + TUI             | 21     | 🟢     |
+| Complete rules + communication + GUI             | 24     | 🟢     |
+| Complete rules + communication + GUI + 1 AF      | 27     | 🟢     |
+| Complete rules + communication + TUI + GUI + 1 AF | 30/30L | 🟢    |
 
-- High-level UML diagrams depicting the application's overall structure with all relevant details.
-- Detailed UML diagrams showcasing all aspects of the application, possibly generated from the project's source code using automated tools.
-- A functional implementation of the game adhering to the game rules and specifications outlined in this document.
-- Documentation of the communication protocol between client and server.
-- Source code of the implementation.
-- Javadoc documentation of the implementation (generated from the code).
-- Source code of unit tests.
+## Overview
 
+The project is a software version of the Codex Naturalis tabletop game, playable over the network.
+The deliverable includes:
 
-## About Codex Naturalis
-Embark on a quest to reunite the Codex Naturalis, a secret manuscript listing forest kingdom species. Strategically place cards to gather resources, achieve goals, and create a complex manuscript. In this tabletop game, players strategically use cards to gather resources, wealth, and complete objectives. Compete to craft the most elaborate manuscript while facing forest kingdom challenges. 
+- High-level UML diagrams of the overall structure of the application.
+- Detailed UML diagrams of every aspect of the application, generated from the source code.
+- A complete implementation of the game, faithful to the official rules.
+- Documentation of the client-server communication protocol.
+- Source code of the implementation, organized in modular packages.
+- Javadoc documentation generated from the code.
+- Source code of the unit tests.
 
-Game Elements:
-- 40 Resource cards
-- 40 Gold cards
-- 6 Initial (Terrain) cards
-- 16 Objective cards
-- 9 Markers (Pions)
-- 1 Score Track (Plateau Score)
+## Game rules
 
-Published by Cranio Creations.
+Codex Naturalis is a card game about reassembling a secret manuscript that catalogues the species of
+a forest kingdom. Players place cards to gather resources and complete objectives, building an
+increasingly elaborate manuscript, and the most valuable one wins. Published by Cranio Creations.
 
-### How to play
-The game consists in a jar file named [IS24_LB02_CodexNaturalis.jar](deliveries/final/game/IS24_LB02_CodexNaturalis.jar) that can be started by command line. In order to start playing you'll need to start the Server and at least two Clients.
-#### Server
-```shell 
-      > java -jar .\IS24_LB02_CodexNaturalis.jar
-```
-The command above is used to start a server if no server has been started yet via the usage of a try-catch statement.
-```shell 
-      > java -jar .\IS24_LB02_CodexNaturalis.jar server
-```
-The command above is used to start a server without the use of try-catch statements.
-#### Client
-```shell 
-      > java -jar .\IS24_LB02_CodexNaturalis.jar [ipParameter]
-```
-```shell 
-      > java -jar .\IS24_LB02_CodexNaturalis.jar gui [ipParameter]
-```
-The commands above are used to start a Client in GUI mode.
-```shell 
-      > java -jar .\IS24_LB02_CodexNaturalis.jar cli [ipParameter]
-```
-The command above is used to start the Client in TUI mode.
+Components:
 
-(If ipParameter is not given localhost is used instead)
+- 40 resource cards
+- 40 gold cards
+- 6 initial (terrain) cards
+- 16 objective cards
+- 9 markers
+- 1 score track
 
-### Test Coverage
-![image](./src/main/resources/images/TestCoverage.png)
+## How to run
 
-### GUI Gameplay
-![image](./src/main/resources/images/gameplay/gui/guistart.png)
+The deliverable is a single executable jar,
+[IS24_LB02_CodexNaturalis.jar](deliveries/final/game/IS24_LB02_CodexNaturalis.jar), started from the
+command line. A match needs one running server and at least two clients. If the ip address is
+omitted, the client connects to `localhost`.
 
-![image](./src/main/resources/images/gameplay/gui/guiwaiting.png)
+| Command                                          | Role                                                        |
+|--------------------------------------------------|-------------------------------------------------------------|
+| `java -jar IS24_LB02_CodexNaturalis.jar`         | Server, guarded by a try-catch so it starts only if none is already running |
+| `java -jar IS24_LB02_CodexNaturalis.jar server`  | Server, without the try-catch guard                         |
+| `java -jar IS24_LB02_CodexNaturalis.jar [ip]`    | Client in GUI mode                                          |
+| `java -jar IS24_LB02_CodexNaturalis.jar gui [ip]` | Client in GUI mode                                         |
+| `java -jar IS24_LB02_CodexNaturalis.jar cli [ip]` | Client in TUI mode                                         |
 
-![image](./src/main/resources/images/gameplay/gui/guigame.png)
+## Screenshots
 
-![image](./src/main/resources/images/gameplay/gui/guiendgame.png)
-### TUI Gameplay
-![image](./src/main/resources/images/gameplay/tui/tuistart.png)
+Test coverage:
 
-![image](./src/main/resources/images/gameplay/tui/tuiwaiting.png)
+![Test coverage report](./src/main/resources/images/TestCoverage.png)
 
-![image](./src/main/resources/images/gameplay/tui/tuigame.png)
+GUI:
 
-![image](./src/main/resources/images/gameplay/tui/tuiendgame.png)
+![GUI start screen](./src/main/resources/images/gameplay/gui/guistart.png)
+![GUI waiting room](./src/main/resources/images/gameplay/gui/guiwaiting.png)
+![GUI match in progress](./src/main/resources/images/gameplay/gui/guigame.png)
+![GUI end of match](./src/main/resources/images/gameplay/gui/guiendgame.png)
+
+TUI:
+
+![TUI start screen](./src/main/resources/images/gameplay/tui/tuistart.png)
+![TUI waiting room](./src/main/resources/images/gameplay/tui/tuiwaiting.png)
+![TUI match in progress](./src/main/resources/images/gameplay/tui/tuigame.png)
+![TUI end of match](./src/main/resources/images/gameplay/tui/tuiendgame.png)
