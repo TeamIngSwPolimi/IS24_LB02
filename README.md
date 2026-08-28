@@ -1,4 +1,7 @@
-# IS24-LB02 - Codex Naturalis
+# IS24_LB02 - Codex Naturalis
+
+![language](https://img.shields.io/badge/language-Java-007396?style=flat-square&logo=openjdk&logoColor=white)
+![Politecnico di Milano](https://img.shields.io/badge/Politecnico%20di%20Milano-Ingegneria%20del%20Software-lightgrey?style=flat-square)
 
 Multiplayer implementation of the board game Codex Naturalis, with client-server networking, MVC
 architecture, textual and graphical clients and match persistence.
